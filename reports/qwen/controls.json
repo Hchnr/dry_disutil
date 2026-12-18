@@ -1,0 +1,73 @@
+{
+  "models": {
+    "a": "qwen",
+    "b": "qwen-instruct"
+  },
+  "sites": {
+    "residual": "本层入口的残差流",
+    "heads": "各注意力头拼接后、进入输出投影之前",
+    "norm": "注意力输出加回残差后，进入 post_attention_layernorm 之前",
+    "norm_out": "post_attention_layernorm 的输出",
+    "ffn": "前馈层输入",
+    "hidden": "门控乘积，进入下投影之前",
+    "ffn_out": "下投影输出"
+  },
+  "columns": {
+    "layer_head": "层和注意力头从 1 编号。heads.csv 分头报告 RMS，modules.csv 的 heads 合并全部头。",
+    "relative": "模型间相对 L2 差，分母为甲在当前观测位置的 L2 范数。",
+    "matched_shuffled": "同编号及单次随机打乱后，各通道在相同位置的相关系数中位数。",
+    "top_overlap": "按平方和排序，两个模型的前 1% 通道集合重合率。",
+    "top1_energy": "该模型前 1% 通道的能量份额。",
+    "abs_p50_p95_p99": "该观测位置全部激活绝对值的分位数。",
+    "doc_rms_sd": "组内各文档 RMS 的样本标准差。",
+    "rms_b_minus_a": "modules.csv 为逐文档 RMS 差的均值，ci_low 和 ci_high 是按文档配对重采样的 95% 区间。heads.csv 为整组汇总后的 RMS 差。",
+    "shared_a_post_shared_b_post": "仅 OLMo 的 ffn 行填写。两模型共用甲或乙的输入，比较前馈分支各自归一化后的输出。"
+  },
+  "bootstrap": 2000,
+  "bf16_logits": {
+    "checkpoint": "qwen",
+    "parameters": 494032768,
+    "repeat_rel": 0.0,
+    "reload_rel": 0.0,
+    "permutation_rel": 0.013853433541953564,
+    "permutation_top1": 1.0,
+    "positions": 24,
+    "permutation_layer": 1,
+    "relative_tolerance": 0.05,
+    "repeat_reload_pass": true,
+    "permutation_pass": true
+  },
+  "fp32_mlp": {
+    "checkpoint": "qwen",
+    "positions_per_layer": 16,
+    "relative_tolerance": 1e-05,
+    "known_mapping_pass": true,
+    "auto_match_pass": true,
+    "layers": {
+      "1": {
+        "permuted_relative": 4.291468371775409e-07,
+        "expanded_relative": 3.106958601506449e-08,
+        "restored_relative": 0.0,
+        "auto_match_rate": 1.0,
+        "matched_activation_relative": 0.0,
+        "permuted_channel_median": -0.0012280568480491638
+      },
+      "12": {
+        "permuted_relative": 5.87916474614758e-07,
+        "expanded_relative": 4.7450534168547165e-08,
+        "restored_relative": 0.0,
+        "auto_match_rate": 1.0,
+        "matched_activation_relative": 0.0,
+        "permuted_channel_median": -0.004418551921844482
+      },
+      "24": {
+        "permuted_relative": 3.545337960986217e-07,
+        "expanded_relative": 2.458035552876936e-08,
+        "restored_relative": 0.0,
+        "auto_match_rate": 1.0,
+        "matched_activation_relative": 0.0,
+        "permuted_channel_median": -0.0014190301299095154
+      }
+    }
+  }
+}

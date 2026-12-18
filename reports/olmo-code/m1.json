@@ -1,0 +1,329 @@
+{
+  "model": "olmo-code",
+  "config": {
+    "schema": "drydistill.single.v1",
+    "models": {
+      "qwen": {
+        "path": "data/models/qwen",
+        "diagnostic_layers": [
+          1,
+          12,
+          24
+        ],
+        "pre_norm": true
+      },
+      "olmo-math": {
+        "path": "data/models/olmo-math",
+        "diagnostic_layers": [
+          1,
+          16,
+          32
+        ],
+        "pre_norm": false
+      },
+      "olmo-code": {
+        "path": "data/models/olmo-code",
+        "diagnostic_layers": [
+          1,
+          16,
+          32
+        ],
+        "pre_norm": false
+      }
+    },
+    "seed": 17,
+    "probe_rows": 256,
+    "near": 16,
+    "random": 16,
+    "order": 16,
+    "even_guard": 1e-05,
+    "data_root": "data/eval",
+    "segment_seed": 20261217,
+    "sequence_length": 512,
+    "calibration": [
+      4,
+      32
+    ],
+    "validation_count": 32,
+    "ridge_relative": 0.01,
+    "fold_iterations": 15,
+    "lila": {
+      "criterion": "Sensitivity+Split",
+      "rank": 32,
+      "iterations": 100
+    },
+    "main_width": 4096,
+    "short_widths": [
+      4480,
+      3328
+    ],
+    "partial_layers": [
+      [
+        12
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ]
+    ]
+  },
+  "layers": {
+    "1": {
+      "seconds_prediction": 0.4396920371800661,
+      "screen": {
+        "counterfactual_fraction_skipped": 0.0,
+        "full_integral_count": 8192,
+        "wrong_best": 0,
+        "numerical_bound_violations": 0
+      },
+      "audit": {
+        "rows": 8,
+        "full_integral_count": 88056,
+        "missed": 1,
+        "mean_error_gap_vs_deletion": 4.5171871670138645e-06
+      },
+      "spearman": {
+        "weight": 0.3077976081378299,
+        "even": 0.30913644382331373,
+        "cosine": 0.3274548662023461
+      },
+      "gain": {
+        "weight": {
+          "valid": 256,
+          "median": 0.001606524497114166,
+          "negative_fraction": 0.27734375,
+          "weighted": 0.10886116957291624
+        },
+        "even": {
+          "valid": 256,
+          "median": 0.0015008543184800902,
+          "negative_fraction": 0.26953125,
+          "weighted": 0.10911507467185168
+        },
+        "cosine": {
+          "valid": 256,
+          "median": 0.0015858281234858366,
+          "negative_fraction": 0.26953125,
+          "weighted": 0.11051815949612209
+        },
+        "random": {
+          "valid": 256,
+          "median": 4.199861643329741e-05,
+          "negative_fraction": 0.421875,
+          "weighted": -0.0005657922033564275
+        },
+        "fixed_pair_cal4": {
+          "valid": 256,
+          "median": 7.158769472945503e-05,
+          "negative_fraction": 0.48828125,
+          "weighted": 0.11871462462685788
+        },
+        "selected_cal4": {
+          "valid": 256,
+          "median": -0.007301255438819054,
+          "negative_fraction": 0.70703125,
+          "weighted": 0.1144228714696972
+        },
+        "fixed_pair_cal32": {
+          "valid": 256,
+          "median": 0.001372982955302181,
+          "negative_fraction": 0.28515625,
+          "weighted": 0.12966555630079477
+        },
+        "selected_cal32": {
+          "valid": 256,
+          "median": 0.006145874114412804,
+          "negative_fraction": 0.2578125,
+          "weighted": 0.17471706376583399
+        },
+        "diag_best_c_only": {
+          "valid": 256,
+          "median": 0.002690845091600413,
+          "negative_fraction": 0.0,
+          "weighted": 0.13306143104274348
+        },
+        "diag_best_pair_and_c": {
+          "valid": 256,
+          "median": 0.012450417083477834,
+          "negative_fraction": 0.0,
+          "weighted": 0.18799484770066827
+        }
+      }
+    },
+    "16": {
+      "seconds_prediction": 0.04348590038716793,
+      "screen": {
+        "counterfactual_fraction_skipped": 0.0,
+        "full_integral_count": 8192,
+        "wrong_best": 0,
+        "numerical_bound_violations": 0
+      },
+      "audit": {
+        "rows": 8,
+        "full_integral_count": 88056,
+        "missed": 4,
+        "mean_error_gap_vs_deletion": 0.0005587487756894291
+      },
+      "spearman": {
+        "weight": 0.20726178748167157,
+        "even": 0.13781129719574778,
+        "cosine": 0.2354031112536657
+      },
+      "gain": {
+        "weight": {
+          "valid": 256,
+          "median": 0.0013615690541316804,
+          "negative_fraction": 0.29296875,
+          "weighted": 0.024794367065943564
+        },
+        "even": {
+          "valid": 256,
+          "median": 0.0010333529179115072,
+          "negative_fraction": 0.34765625,
+          "weighted": 0.021474906869189816
+        },
+        "cosine": {
+          "valid": 256,
+          "median": 0.0012067213119949986,
+          "negative_fraction": 0.2890625,
+          "weighted": 0.004308299988687462
+        },
+        "random": {
+          "valid": 256,
+          "median": 4.868621361946827e-05,
+          "negative_fraction": 0.40234375,
+          "weighted": 0.003177149735147824
+        },
+        "fixed_pair_cal4": {
+          "valid": 256,
+          "median": 0.000361679975981942,
+          "negative_fraction": 0.41796875,
+          "weighted": 0.0589271778667093
+        },
+        "selected_cal4": {
+          "valid": 256,
+          "median": -0.0025240158400752287,
+          "negative_fraction": 0.57421875,
+          "weighted": 0.06503385774416749
+        },
+        "fixed_pair_cal32": {
+          "valid": 256,
+          "median": 0.0014240068323694661,
+          "negative_fraction": 0.2265625,
+          "weighted": 0.06920193758463268
+        },
+        "selected_cal32": {
+          "valid": 256,
+          "median": 0.004975507479799512,
+          "negative_fraction": 0.203125,
+          "weighted": 0.08088640972492768
+        },
+        "diag_best_c_only": {
+          "valid": 256,
+          "median": 0.0020117241708197285,
+          "negative_fraction": 0.0,
+          "weighted": 0.07133690123425465
+        },
+        "diag_best_pair_and_c": {
+          "valid": 256,
+          "median": 0.009272796964100829,
+          "negative_fraction": 0.0,
+          "weighted": 0.08810167593514173
+        }
+      }
+    },
+    "32": {
+      "seconds_prediction": 0.0450558178126812,
+      "screen": {
+        "counterfactual_fraction_skipped": 0.0037841796875,
+        "full_integral_count": 8192,
+        "wrong_best": 0,
+        "numerical_bound_violations": 0
+      },
+      "audit": {
+        "rows": 8,
+        "full_integral_count": 88056,
+        "missed": 3,
+        "mean_error_gap_vs_deletion": 0.00030613257605041513
+      },
+      "spearman": {
+        "weight": 0.11099449001099707,
+        "even": 0.06631890350073315,
+        "cosine": 0.17535024514296188
+      },
+      "gain": {
+        "weight": {
+          "valid": 256,
+          "median": 0.00019062955542878342,
+          "negative_fraction": 0.46484375,
+          "weighted": 0.01739949280780415
+        },
+        "even": {
+          "valid": 256,
+          "median": 7.573437684537434e-05,
+          "negative_fraction": 0.47265625,
+          "weighted": 0.010051115876378316
+        },
+        "cosine": {
+          "valid": 256,
+          "median": 0.00023657479937792684,
+          "negative_fraction": 0.41015625,
+          "weighted": 0.007096942825183843
+        },
+        "random": {
+          "valid": 256,
+          "median": 1.0739086950566166e-05,
+          "negative_fraction": 0.44140625,
+          "weighted": 0.0013763764051987087
+        },
+        "fixed_pair_cal4": {
+          "valid": 256,
+          "median": -3.211740521928909e-05,
+          "negative_fraction": 0.53125,
+          "weighted": 0.06598970159842908
+        },
+        "selected_cal4": {
+          "valid": 256,
+          "median": -0.003715527374171694,
+          "negative_fraction": 0.625,
+          "weighted": 0.13007595505064437
+        },
+        "fixed_pair_cal32": {
+          "valid": 256,
+          "median": 0.000856038014524002,
+          "negative_fraction": 0.29296875,
+          "weighted": 0.07439025684327465
+        },
+        "selected_cal32": {
+          "valid": 256,
+          "median": 0.0030252527056919103,
+          "negative_fraction": 0.33984375,
+          "weighted": 0.1719714156590353
+        },
+        "diag_best_c_only": {
+          "valid": 256,
+          "median": 0.0016161955371037594,
+          "negative_fraction": 0.0,
+          "weighted": 0.07836627581606163
+        },
+        "diag_best_pair_and_c": {
+          "valid": 256,
+          "median": 0.012127811019853215,
+          "negative_fraction": 0.0,
+          "weighted": 0.1816780890653225
+        }
+      }
+    }
+  },
+  "batch": 1,
+  "command": "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/src/drydistill/single_probe.py --model olmo-code --batch 1",
+  "diagnostic_sha256": "af1911e1e48c6d08f687a749e560f847d358719a9a81bacae25a3719c06f14c9",
+  "calibration_sha256": "291e2b7fa7789e60b83b92daad511f1e17ca0f93e8020749d89ba0114b72ca07",
+  "seconds_total": 42.753870418295264,
+  "weight_positive_layers": 3,
+  "weight_win_layers": 2,
+  "peak_gpu_bytes": 16696317952,
+  "device": "NVIDIA H100 80GB HBM3"
+}
