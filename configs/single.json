@@ -1,0 +1,25 @@
+{
+  "schema": "drydistill.single.v1",
+  "models": {
+    "qwen": {"path":"data/models/qwen", "diagnostic_layers":[1,12,24], "pre_norm":true},
+    "olmo-math": {"path":"data/models/olmo-math", "diagnostic_layers":[1,16,32], "pre_norm":false},
+    "olmo-code": {"path":"data/models/olmo-code", "diagnostic_layers":[1,16,32], "pre_norm":false}
+  },
+  "seed": 17,
+  "probe_rows": 256,
+  "near": 16,
+  "random": 16,
+  "order": 16,
+  "even_guard": 1e-5,
+  "data_root": "data/eval",
+  "segment_seed": 20261217,
+  "sequence_length": 512,
+  "calibration": [4,32],
+  "validation_count": 32,
+  "ridge_relative": 0.01,
+  "fold_iterations": 15,
+  "lila": {"criterion":"Sensitivity+Split", "rank":32, "iterations":100},
+  "main_width": 4096,
+  "short_widths": [4480,3328],
+  "partial_layers": [[12], [11,12,13,14]]
+}

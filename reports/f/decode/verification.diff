@@ -1,0 +1,28 @@
+--- original/olmo_decode.py
++++ cached_check/olmo_decode.py
+@@ -115,7 +115,24 @@
+         d = self.forward(ids.new_tensor([[nxt]]), self.slots[:1], offset)[0].float()
+         err = [float((m - n).norm() / m.norm()) for m, n in ((a, b), (c, d))]
+         if not all(0 <= v < 0.06 for v in err):
+-            raise ValueError(f"Decode verification failed {err}")
++            # BF16 kernels can differ between one full forward and two cached
++            # calls, even in stock Transformers. Compare identical cache usage
++            # before attributing a discrepancy to this decoder.
++            ref = self.model(ids, use_cache=True, logits_to_keep=1)
++            cached = self.model(
++                ids.new_tensor([[nxt]]), past_key_values=ref.past_key_values,
++                use_cache=True, logits_to_keep=1,
++            ).logits[0, 0].float()
++            paired = [err[0], float((cached - d).norm() / cached.norm())]
++            stock_change = float((cached - c).norm() / c.norm())
++            if (not all(0 <= v < 0.06 for v in paired) or stock_change < 0.06
++                    or cached.argmax() != d.argmax()):
++                raise ValueError(f"Decode verification failed: full={err}, cached={paired}")
++            return dict(
++                relative_logits=paired, top1=[bool(a.argmax() == b.argmax()), True],
++                full_prefix_relative_logits=err, stock_cached_vs_full=stock_change,
++                reference="Transformers SDPA, both paths cached",
++            )
+         return dict(relative_logits=err, top1=[bool(m.argmax() == n.argmax()) for m, n in ((a, b), (c, d))])
+ 
+     def generate(self, items, stops, tokenizer, handler):

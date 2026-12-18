@@ -1,0 +1,17 @@
+{
+  "version": "drydistill-zeroshot-v1",
+  "tasks": ["piqa", "arc_easy", "hellaswag", "wiki_test"],
+  "prompt": "No chat template, no BOS/EOS, exactly one space before continuation. PIQA and ARC: Question: {question}\\nAnswer:. HellaSwag: activity_label: ctx_a ctx_b.capitalize(), normalized text.",
+  "choice_score": "sum(log p(continuation | prompt)) / len(continuation excluding leading delimiter), Unicode code points. First maximum wins. Unnormalized accuracy is secondary.",
+  "ppl": "WikiText-2 raw, 60 independent articles, join rows with one newline. 2048-token windows share one context token. Score all except the first token of each article once. PPL=exp(sum(nll)/sum(target_tokens)).",
+  "precision": "bfloat16 weights, FP32 loss, float64 aggregation",
+  "context_length": 2048,
+  "prefill_tokens": 512,
+  "decode_steps": 32,
+  "warmup_runs": 2,
+  "measurement_runs": 5,
+  "bootstrap_reps": 10000,
+  "bootstrap_seed": 20261217,
+  "tokenizer": {"s": "data/models/qwen/tokenizer.json", "f": "data/models/olmo-math/tokenizer.json"},
+  "limits": {"s": {"tokens_per_batch": 16384, "logits_chunk": 4096}, "f": {"tokens_per_batch": 8192, "logits_chunk": 4096}}
+}
