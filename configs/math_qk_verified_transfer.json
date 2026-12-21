@@ -1,0 +1,841 @@
+{
+  "candidate": "math31-code-qk-verified",
+  "control": "math31-code-qk-verified-ce",
+  "layers": [
+    5,
+    11,
+    17,
+    23
+  ],
+  "rank": 8,
+  "adapter_scale": 0.25,
+  "epochs": 18,
+  "learning_rate": 0.0015,
+  "top_k": 64,
+  "body_stride": 3,
+  "head_positions": 4,
+  "source_fraction": 0.5,
+  "math_weight": 2.0,
+  "branch_weight": 0.2,
+  "branch_margin": 1.0,
+  "calibration_token_cap": 2048,
+  "per_code_style_min": 2,
+  "per_code_style_max": 3,
+  "math_min": 3,
+  "math_max": 5,
+  "seed": 20261229,
+  "batch": 16,
+  "bootstrap_reps": 10000,
+  "sources": {
+    "olmo-math31": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+    "olmo-code": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c"
+  },
+  "pool_raw": [
+    {
+      "id": "acer-tiles",
+      "signature": "acer_tiles(values, size)",
+      "description": "From a sequence of integers, discard every item whose value equals its zero-based index modulo size. Size is positive.",
+      "tests": [
+        "assert acer_tiles([0,1,4,0,9],3)==[4,9]",
+        "assert acer_tiles([2,3],1)==[2,3]",
+        "assert acer_tiles([],3)==[]"
+      ]
+    },
+    {
+      "id": "balsa-trim",
+      "signature": "balsa_trim(text)",
+      "description": "Return text with vowels deleted from its interior. The outermost character on each end always stays.",
+      "tests": [
+        "assert balsa_trim('aeioz')=='az'",
+        "assert balsa_trim('aloha')=='alha'",
+        "assert balsa_trim('e')=='e'"
+      ]
+    },
+    {
+      "id": "caper-join",
+      "signature": "caper_join(pairs)",
+      "description": "Take the first number of each pair if they differ in sign and are both nonzero; otherwise take the second. Return these selected values.",
+      "tests": [
+        "assert caper_join([(2,-3),(-2,2),(1,4),(0,8)])==[2,-2,4,8]",
+        "assert caper_join([])==[]",
+        "assert caper_join([(-2,-4)])==[-4]"
+      ]
+    },
+    {
+      "id": "decoy-counter",
+      "signature": "decoy_counter(text)",
+      "description": "Count transitions from an ASCII lowercase letter to an uppercase letter in adjacent pairs.",
+      "tests": [
+        "assert decoy_counter('pQqABC')==2",
+        "assert decoy_counter('AAAaaa')==0",
+        "assert decoy_counter('')==0"
+      ]
+    },
+    {
+      "id": "elm-vanes",
+      "signature": "elm_vanes(widths)",
+      "description": "Compute the sum of all elements whose index is divisible by three, including the zeroth.",
+      "tests": [
+        "assert elm_vanes([3,4,5,6,7,8,9])==18",
+        "assert elm_vanes([6])==6",
+        "assert elm_vanes([])==0"
+      ]
+    },
+    {
+      "id": "fawn-stacks",
+      "signature": "fawn_stacks(rows)",
+      "description": "For each row, return its third element from the right, using None in that position if the row is too short.",
+      "tests": [
+        "assert fawn_stacks([[1,5,7,9],[1,2],[],[8,4,6]])==[5,None,None,8]",
+        "assert fawn_stacks([])==[]",
+        "assert fawn_stacks([[4,3,1]])==[4]"
+      ]
+    },
+    {
+      "id": "ginkgo-stop",
+      "signature": "ginkgo_stop(values, low)",
+      "description": "Read the input left to right until the first value strictly below low. Return the values before it.",
+      "tests": [
+        "assert ginkgo_stop([8,10,3,8],4)==[8,10]",
+        "assert ginkgo_stop([3,8],4)==[]",
+        "assert ginkgo_stop([4,9],4)==[4,9]"
+      ]
+    },
+    {
+      "id": "heather-cuts",
+      "signature": "heather_cuts(values)",
+      "description": "Return a copy in which each zero is replaced by the previous original value. A zero at the front remains zero.",
+      "tests": [
+        "assert heather_cuts([0,2,0,0,4,0])==[0,2,2,0,4,4]",
+        "assert heather_cuts([0])==[0]",
+        "assert heather_cuts([])==[]"
+      ]
+    },
+    {
+      "id": "inkling-spans",
+      "signature": "inkling_spans(word)",
+      "description": "Split a word after every letter e, retain the e as part of the segment, and omit empty segments.",
+      "tests": [
+        "assert inkling_spans('beetle')==['be','e','tle']",
+        "assert inkling_spans('cd')==['cd']",
+        "assert inkling_spans('')==[]"
+      ]
+    },
+    {
+      "id": "jasper-counts",
+      "signature": "jasper_counts(groups, q)",
+      "description": "Return the length of each group that contains q. Keep the original group order.",
+      "tests": [
+        "assert jasper_counts([[1,4,1],[4],[2,3,8]],4)==[3,1]",
+        "assert jasper_counts([[]],2)==[]",
+        "assert jasper_counts([[0,1]],0)==[2]"
+      ]
+    },
+    {
+      "id": "ladle-amend",
+      "signature": "ladle_amend(a, b)",
+      "description": "Extract the values in a that occur strictly more often in a than in b, retaining all their occurrences in input order.",
+      "tests": [
+        "assert ladle_amend([3,3,2,1,2],[3,1,1,2,2])==[3,3]",
+        "assert ladle_amend([5,5],[])==[5,5]",
+        "assert ladle_amend([],[1])==[]"
+      ]
+    },
+    {
+      "id": "maple-skewer",
+      "signature": "maple_skewer(sequence, length)",
+      "description": "Reverse the first length elements. Append the remaining elements in their original order.",
+      "tests": [
+        "assert maple_skewer([1,2,3,4],2)==[2,1,3,4]",
+        "assert maple_skewer([8,9],8)==[9,8]",
+        "assert maple_skewer([],4)==[]"
+      ]
+    },
+    {
+      "id": "nectar-dots",
+      "signature": "nectar_dots(points)",
+      "description": "Return a list of distances from zero for every point except points equal to zero.",
+      "tests": [
+        "assert nectar_dots([-4,0,2,1])==[4,2,1]",
+        "assert nectar_dots([0])==[]",
+        "assert nectar_dots([])==[]"
+      ]
+    },
+    {
+      "id": "opal-schedule",
+      "signature": "opal_schedule(values)",
+      "description": "Compute the signed change at each of the last two adjacent transitions, or fewer when the sequence is short.",
+      "tests": [
+        "assert opal_schedule([7,4,6,13])==[2,7]",
+        "assert opal_schedule([6,3])==[-3]",
+        "assert opal_schedule([])==[]"
+      ]
+    },
+    {
+      "id": "pine-anchors",
+      "signature": "pine_anchors(rows)",
+      "description": "Return the smallest element strictly greater than zero for every row, returning zero when a row has none.",
+      "tests": [
+        "assert pine_anchors([[-1,2,8],[0,-4],[],[8,3]])==[2,0,0,3]",
+        "assert pine_anchors([])==[]",
+        "assert pine_anchors([[7]])==[7]"
+      ]
+    },
+    {
+      "id": "rutabaga-wheels",
+      "signature": "rutabaga_wheels(text, marker)",
+      "description": "Count appearances of marker whose immediately following character is not marker, treating the end of the string as a boundary.",
+      "tests": [
+        "assert rutabaga_wheels('aa-baa-a','a')==3",
+        "assert rutabaga_wheels('x','a')==0",
+        "assert rutabaga_wheels('aa','a')==1"
+      ]
+    },
+    {
+      "id": "sedge-pipes",
+      "signature": "sedge_pipes(items)",
+      "description": "Output the earliest position with maximal string length, or minus one when the input is empty.",
+      "tests": [
+        "assert sedge_pipes(['ax','b','qrst','mnoq'])==2",
+        "assert sedge_pipes(['',''])==0",
+        "assert sedge_pipes([])==-1"
+      ]
+    },
+    {
+      "id": "teal-tongues",
+      "signature": "teal_tongues(values)",
+      "description": "Yield a list of sums of consecutive triples, sliding one place at a time.",
+      "tests": [
+        "assert teal_tongues([1,2,3,4,5])==[6,9,12]",
+        "assert teal_tongues([2,5])==[]",
+        "assert teal_tongues([2,5,-4])==[3]"
+      ]
+    },
+    {
+      "id": "umber-hooks",
+      "signature": "umber_hooks(values)",
+      "description": "Return an integer counting neighboring equal-value pairs. Overlapping pairs both count.",
+      "tests": [
+        "assert umber_hooks([1,1,1,2,2])==3",
+        "assert umber_hooks([])==0",
+        "assert umber_hooks([9,8,9])==0"
+      ]
+    },
+    {
+      "id": "vireo-board",
+      "signature": "vireo_board(sequence)",
+      "description": "Return the positive odd inputs in descending order, retaining duplicates.",
+      "tests": [
+        "assert vireo_board([7,-9,6,3,7])==[7,7,3]",
+        "assert vireo_board([4,-1])==[]",
+        "assert vireo_board([])==[]"
+      ]
+    }
+  ],
+  "pool_signed": [
+    {
+      "id": "adobe-tiers",
+      "signature": "adobe_tiers(values)",
+      "description": "Assign each value its tied descending rank, where rank is one plus the number of entries strictly greater.",
+      "tests": [
+        "assert adobe_tiers([4,6,6,2])==[3,1,1,4]",
+        "assert adobe_tiers([3])==[1]",
+        "assert adobe_tiers([])==[]"
+      ]
+    },
+    {
+      "id": "blush-shims",
+      "signature": "blush_shims(groups)",
+      "description": "Return the count of rows where the sum of the first and last items exceeds the sum of all other items. Skip rows shorter than two.",
+      "tests": [
+        "assert blush_shims([[5,1,3],[],[2],[1,4,1],[2,5]])==2",
+        "assert blush_shims([[0,0]])==0",
+        "assert blush_shims([])==0"
+      ]
+    },
+    {
+      "id": "cedar-roll",
+      "signature": "cedar_roll(a, b)",
+      "description": "Find the first common value by input order in a. Return that value's first index in b, or minus one if no value is common.",
+      "tests": [
+        "assert cedar_roll([4,2,1],[9,1,4,2])==2",
+        "assert cedar_roll([8],[1,4])==-1",
+        "assert cedar_roll([],[0])==-1"
+      ]
+    },
+    {
+      "id": "dahlia-bridges",
+      "signature": "dahlia_bridges(text)",
+      "description": "Return the length of the longest run of identical letters. Return zero for empty text.",
+      "tests": [
+        "assert dahlia_bridges('abbbbccc')==4",
+        "assert dahlia_bridges('')==0",
+        "assert dahlia_bridges('abc')==1"
+      ]
+    },
+    {
+      "id": "egret-groups",
+      "signature": "egret_groups(nums, size)",
+      "description": "Break nums into consecutive groups of size, then reverse each group's entries individually. Keep a short last group.",
+      "tests": [
+        "assert egret_groups([1,2,3,4,5],3)==[3,2,1,5,4]",
+        "assert egret_groups([4,5],1)==[4,5]",
+        "assert egret_groups([],4)==[]"
+      ]
+    },
+    {
+      "id": "fennel-deltas",
+      "signature": "fennel_deltas(values)",
+      "description": "Take the difference of each two adjacent values and return their median using the lower middle on even length. Return None if there are no differences.",
+      "tests": [
+        "assert fennel_deltas([5,9,7,8])==1",
+        "assert fennel_deltas([0,8,3])==-5",
+        "assert fennel_deltas([3]) is None"
+      ]
+    },
+    {
+      "id": "grove-rail",
+      "signature": "grove_rail(first, second)",
+      "description": "Interleave the two lists starting with first. Append any unmatched tail from the longer list.",
+      "tests": [
+        "assert grove_rail([1,2,3],[9])==[1,9,2,3]",
+        "assert grove_rail([1],[7,8])==[1,7,8]",
+        "assert grove_rail([],[7])==[7]"
+      ]
+    },
+    {
+      "id": "hazy-bundles",
+      "signature": "hazy_bundles(rows)",
+      "description": "Return a tuple of first and last row indexes that contain a negative number. Use (-1,-1) if none does.",
+      "tests": [
+        "assert hazy_bundles([[3],[],[-1],[4,-2],[5]])==(2,3)",
+        "assert hazy_bundles([[],[1]])==(-1,-1)",
+        "assert hazy_bundles([[-1]])==(0,0)"
+      ]
+    },
+    {
+      "id": "indigo-nubs",
+      "signature": "indigo_nubs(words)",
+      "description": "Sort strings by increasing length, then reverse the lexical order within every tied length.",
+      "tests": [
+        "assert indigo_nubs(['b','ax','a','r','ay'])==['r','b','a','ay','ax']",
+        "assert indigo_nubs([''])==['']",
+        "assert indigo_nubs([])==[]"
+      ]
+    },
+    {
+      "id": "jute-marks",
+      "signature": "jute_marks(values, gap)",
+      "description": "Keep the first number. Then keep each next number only when it is at least gap larger than the last kept number.",
+      "tests": [
+        "assert jute_marks([4,3,6,7,9,14],3)==[4,7,14]",
+        "assert jute_marks([],1)==[]",
+        "assert jute_marks([4,4,4],0)==[4,4,4]"
+      ]
+    },
+    {
+      "id": "khaki-sieve",
+      "signature": "khaki_sieve(values, cap)",
+      "description": "Starting at zero, increase a running total by each value. Return the first index where the total exceeds cap, or minus one if never.",
+      "tests": [
+        "assert khaki_sieve([2,-3,8,2],6)==2",
+        "assert khaki_sieve([3,3],6)==-1",
+        "assert khaki_sieve([],4)==-1"
+      ]
+    },
+    {
+      "id": "lavender-hands",
+      "signature": "lavender_hands(values, amount)",
+      "description": "Return the earliest position where both a number and its immediate successor are above amount, or minus one if no such pair exists.",
+      "tests": [
+        "assert lavender_hands([9,1,8,9,1],7)==2",
+        "assert lavender_hands([8,7],7)==-1",
+        "assert lavender_hands([],1)==-1"
+      ]
+    },
+    {
+      "id": "meadow-coils",
+      "signature": "meadow_coils(groups)",
+      "description": "Return the sum of the largest values among all groups with at least two elements.",
+      "tests": [
+        "assert meadow_coils([[4,1],[2],[],[-1,-2]])==3",
+        "assert meadow_coils([])==0",
+        "assert meadow_coils([[2,5,4],[3,2]])==8"
+      ]
+    },
+    {
+      "id": "nutmeg-turns",
+      "signature": "nutmeg_turns(seq)",
+      "description": "Return a copy where pairs of elements are exchanged in consecutive nonoverlapping pairs, leaving an unpaired item alone.",
+      "tests": [
+        "assert nutmeg_turns([1,2,3,4,5])==[2,1,4,3,5]",
+        "assert nutmeg_turns([1])==[1]",
+        "assert nutmeg_turns([])==[]"
+      ]
+    },
+    {
+      "id": "osier-mills",
+      "signature": "osier_mills(rows)",
+      "description": "Return the indexes of nonempty rows whose first and last item agree. A singleton qualifies.",
+      "tests": [
+        "assert osier_mills([[],[2],[5,1],[3,8,3]])==[1,3]",
+        "assert osier_mills([[]])==[]",
+        "assert osier_mills([])==[]"
+      ]
+    },
+    {
+      "id": "plum-porter",
+      "signature": "plum_porter(words)",
+      "description": "Find all strings longer than their immediate predecessor in the original list. Skip the first string.",
+      "tests": [
+        "assert plum_porter(['a','xy','m','abc'])==['xy','abc']",
+        "assert plum_porter(['word'])==[]",
+        "assert plum_porter([])==[]"
+      ]
+    },
+    {
+      "id": "quartz-median",
+      "signature": "quartz_median(values)",
+      "description": "Compute the middle value of a sorted copy after dropping all zero values. Use the upper middle for even size and None if empty.",
+      "tests": [
+        "assert quartz_median([0,4,1,9,3])==4",
+        "assert quartz_median([0,0]) is None",
+        "assert quartz_median([-3,0,-4])==-3"
+      ]
+    },
+    {
+      "id": "rye-knurls",
+      "signature": "rye_knurls(values)",
+      "description": "Find two consecutive identical negative values. Return the indexes of the first such pair or None.",
+      "tests": [
+        "assert rye_knurls([2,2,-4,-4,-4])==(2,3)",
+        "assert rye_knurls([-3,-2]) is None",
+        "assert rye_knurls([]) is None"
+      ]
+    },
+    {
+      "id": "sprig-meters",
+      "signature": "sprig_meters(text, sep)",
+      "description": "Split text on sep, keep every other resulting segment starting at index one, and return a fresh list.",
+      "tests": [
+        "assert sprig_meters('a|b||c|d','|')==['b','c']",
+        "assert sprig_meters('one','|')==[]",
+        "assert sprig_meters('||','|')==['']"
+      ]
+    },
+    {
+      "id": "tamarack-stone",
+      "signature": "tamarack_stone(values)",
+      "description": "Return the smallest value whose frequency is maximal, or None on an empty list.",
+      "tests": [
+        "assert tamarack_stone([5,7,7,5,9])==5",
+        "assert tamarack_stone([4,4,2])==4",
+        "assert tamarack_stone([]) is None"
+      ]
+    }
+  ],
+  "pool_math": [
+    [
+      "arrowroot-drum",
+      "An arrowroot drum begins with 137 pegs. Workers remove 29, then deposit three trays each holding 14. How many pegs are in the drum now?",
+      "150"
+    ],
+    [
+      "bayou-cover",
+      "A bayou cover needs 14 panels per row across eleven rows. After measuring, the crew cuts off 18 unneeded panels. How many panels go in the cover?",
+      "136"
+    ],
+    [
+      "cabbage-lift",
+      "A cabbage lift carries 21 crates on each of seven trips. Four crates from the whole load are damaged. How many arrive intact?",
+      "143"
+    ],
+    [
+      "dipper-glass",
+      "A dipper glass contains 254 milliliters. The owner drinks 83 milliliters and shares another 49. How much is left?",
+      "122"
+    ],
+    [
+      "elm-sashes",
+      "The elm store sets out 78 sashes, then adds 57 more. It sells one third of the combined display. How many sashes remain on display?",
+      "90"
+    ],
+    [
+      "falcon-train",
+      "A falcon train carries 168 parcels in eight equal groups. It unloads six groups at a depot. How many parcels stay on the train?",
+      "42"
+    ],
+    [
+      "gloss-bank",
+      "The gloss bank starts with 400 counters. An agent uses five lots of 32 and replenishes 19. How many counters are there now?",
+      "259"
+    ],
+    [
+      "hyssop-sprayer",
+      "A hyssop sprayer moves 88 liters in 8 minutes. It next operates at the same rate for 15 minutes. How many liters are moved in those 15 minutes?",
+      "165"
+    ],
+    [
+      "island-loop",
+      "An island loop is 22 kilometers. A rider completes it four times, then rides an additional seven kilometers. How far does the rider go?",
+      "95"
+    ],
+    [
+      "jackdaw-arc",
+      "A jackdaw drawing has 48 arcs. An artist removes one quarter then draws 15 previously absent arcs. How many arcs does it have now?",
+      "51"
+    ],
+    [
+      "kumquat-van",
+      "A kumquat van carries 196 trays. It unloads 73 at the first stop and 28 at the second. How many remain?",
+      "95"
+    ],
+    [
+      "lilac-tunnel",
+      "A lilac tunnel lights 19 lamps at each of nine switches. The engineer removes 11 bulbs for repairs. How many bulbs stay lit if all others work?",
+      "160"
+    ],
+    [
+      "mead-rack",
+      "A mead rack holds 72 cups of honey and 18 cups of water. Staff pour 25 cups of this mixture away. How many cups remain?",
+      "65"
+    ],
+    [
+      "nightjar-crane",
+      "A nightjar crane makes 30 lifts in five equal shifts. Workers remove the results of one shift. How many lifts count now?",
+      "24"
+    ]
+  ],
+  "development_raw": [
+    {
+      "id": "applewood-slots",
+      "signature": "applewood_slots(values)",
+      "description": "Collect indices of values divisible by four, listing them from highest index down.",
+      "tests": [
+        "assert applewood_slots([4,7,8,0,9])==[3,2,0]",
+        "assert applewood_slots([1,5])==[]",
+        "assert applewood_slots([])==[]"
+      ]
+    },
+    {
+      "id": "bluebird-brackets",
+      "signature": "bluebird_brackets(words)",
+      "description": "Return the first three letters of each word in reverse order while keeping the order of the words.",
+      "tests": [
+        "assert bluebird_brackets(['four','a','rr'])==['uof','a','rr']",
+        "assert bluebird_brackets([])==[]",
+        "assert bluebird_brackets(['abcd'])==['cba']"
+      ]
+    },
+    {
+      "id": "crimson-hooks",
+      "signature": "crimson_hooks(values, n)",
+      "description": "Return the values at indices 0, n, 2*n, and so on. The step n is positive.",
+      "tests": [
+        "assert crimson_hooks([3,5,7,9,11],2)==[3,7,11]",
+        "assert crimson_hooks([],3)==[]",
+        "assert crimson_hooks([1,9],5)==[1]"
+      ]
+    },
+    {
+      "id": "dove-bricks",
+      "signature": "dove_bricks(items)",
+      "description": "Count distinct integers occurring at least twice, regardless of their total frequency.",
+      "tests": [
+        "assert dove_bricks([2,2,4,4,4,3])==2",
+        "assert dove_bricks([3,9])==0",
+        "assert dove_bricks([])==0"
+      ]
+    },
+    {
+      "id": "edelweiss-tags",
+      "signature": "edelweiss_tags(text)",
+      "description": "Return the input split into maximal contiguous runs of matching characters as a list of strings.",
+      "tests": [
+        "assert edelweiss_tags('aabcca')==['aa','b','cc','a']",
+        "assert edelweiss_tags('a')==['a']",
+        "assert edelweiss_tags('')==[]"
+      ]
+    }
+  ],
+  "development_signed": [
+    {
+      "id": "frost-brush",
+      "signature": "frost_brush(groups, key)",
+      "description": "For each group return its last index of key, or minus one if the group lacks it.",
+      "tests": [
+        "assert frost_brush([[1,3,3],[],[2]],3)==[2,-1,-1]",
+        "assert frost_brush([],'a')==[]",
+        "assert frost_brush([['x','x']], 'x')==[1]"
+      ]
+    },
+    {
+      "id": "grape-wheels",
+      "signature": "grape_wheels(values)",
+      "description": "Return the differences between neighboring values only when they alternate sign. A zero has neither sign.",
+      "tests": [
+        "assert grape_wheels([2,-1,3,0,-4])==[-3,4]",
+        "assert grape_wheels([1,3])==[]",
+        "assert grape_wheels([])==[]"
+      ]
+    },
+    {
+      "id": "harvest-dowel",
+      "signature": "harvest_dowel(values, cap)",
+      "description": "Discard the second and later occurrences of any values no larger than cap. Keep every value above cap.",
+      "tests": [
+        "assert harvest_dowel([4,4,6,6,1,1],4)==[4,6,6,1]",
+        "assert harvest_dowel([],3)==[]",
+        "assert harvest_dowel([2,2],1)==[2,2]"
+      ]
+    },
+    {
+      "id": "iris-trays",
+      "signature": "iris_trays(items)",
+      "description": "Return the sums of all prefixes of even length, without including the empty prefix.",
+      "tests": [
+        "assert iris_trays([2,3,1,-2,4])==[5,4]",
+        "assert iris_trays([9])==[]",
+        "assert iris_trays([])==[]"
+      ]
+    },
+    {
+      "id": "jasmine-needle",
+      "signature": "jasmine_needle(records)",
+      "description": "From a list of strings return the lexicographically greatest among those of minimum length, or None when no records exist.",
+      "tests": [
+        "assert jasmine_needle(['xyz','zz','aa'])=='zz'",
+        "assert jasmine_needle(['q',''])==''",
+        "assert jasmine_needle([]) is None"
+      ]
+    }
+  ],
+  "independent_raw": [
+    {
+      "id": "kestrel-buckle",
+      "signature": "kestrel_buckle(text)",
+      "description": "Return a list of positions at which a lowercase vowel follows a non-vowel character. Do not use the first position.",
+      "tests": [
+        "assert kestrel_buckle('abaezu')==[2,5]",
+        "assert kestrel_buckle('u')==[]",
+        "assert kestrel_buckle('zzzz')==[]"
+      ]
+    },
+    {
+      "id": "lilypad-films",
+      "signature": "lilypad_films(rows)",
+      "description": "Build a list of the number of positive elements per row. Retain rows with zero positive items.",
+      "tests": [
+        "assert lilypad_films([[2,0,-4],[],[-1,8,9]])==[1,0,2]",
+        "assert lilypad_films([])==[]",
+        "assert lilypad_films([[0]])==[0]"
+      ]
+    },
+    {
+      "id": "mango-pulses",
+      "signature": "mango_pulses(sequence)",
+      "description": "Produce the sequence's odd-indexed entries in forward order, then even-indexed entries in forward order.",
+      "tests": [
+        "assert mango_pulses([1,2,3,4,5])==[2,4,1,3,5]",
+        "assert mango_pulses([0])==[0]",
+        "assert mango_pulses([])==[]"
+      ]
+    },
+    {
+      "id": "navy-hatches",
+      "signature": "navy_hatches(numbers, x)",
+      "description": "Return the count of adjacent pairs where exactly one entry equals x.",
+      "tests": [
+        "assert navy_hatches([4,4,2,4,5],4)==3",
+        "assert navy_hatches([1,8],2)==0",
+        "assert navy_hatches([],1)==0"
+      ]
+    },
+    {
+      "id": "oat-hurdles",
+      "signature": "oat_hurdles(heights)",
+      "description": "For every adjacent pair, subtract the earlier entry from the later one. Skip pairs with a zero difference.",
+      "tests": [
+        "assert oat_hurdles([4,7,7,2])==[3,-5]",
+        "assert oat_hurdles([5])==[]",
+        "assert oat_hurdles([])==[]"
+      ]
+    }
+  ],
+  "independent_signed": [
+    {
+      "id": "pearl-stripes",
+      "signature": "pearl_stripes(values)",
+      "description": "Choose the earliest value that appears exactly twice or return None if no such value appears.",
+      "tests": [
+        "assert pearl_stripes([1,2,1,2,2,3])==1",
+        "assert pearl_stripes([3,4,4,3])==3",
+        "assert pearl_stripes([]) is None"
+      ]
+    },
+    {
+      "id": "quail-slots",
+      "signature": "quail_slots(words)",
+      "description": "Return the sum of lengths of strings whose first and last character differ, ignoring empty strings.",
+      "tests": [
+        "assert quail_slots(['ab','aba','','def'])==5",
+        "assert quail_slots(['x','a'])==0",
+        "assert quail_slots([])==0"
+      ]
+    },
+    {
+      "id": "reed-wishes",
+      "signature": "reed_wishes(items, step)",
+      "description": "Return consecutive slices of length step, except omit a shorter final slice. The step is positive.",
+      "tests": [
+        "assert reed_wishes([1,2,3,4,5],2)==[[1,2],[3,4]]",
+        "assert reed_wishes([1],3)==[]",
+        "assert reed_wishes([],2)==[]"
+      ]
+    },
+    {
+      "id": "sorrel-chords",
+      "signature": "sorrel_chords(nums)",
+      "description": "Return the sum of the last two values below zero, or the sum of all below zero if fewer exist.",
+      "tests": [
+        "assert sorrel_chords([-1,2,-3,8,-4])==-7",
+        "assert sorrel_chords([0,4,-3])==-3",
+        "assert sorrel_chords([])==0"
+      ]
+    },
+    {
+      "id": "trout-locks",
+      "signature": "trout_locks(values)",
+      "description": "Return tuples pairing an index with its value for every local maximum strictly larger than both its neighbors. Ignore both endpoints.",
+      "tests": [
+        "assert trout_locks([1,5,4,8,7,2])==[(1,5),(3,8)]",
+        "assert trout_locks([1,2])==[]",
+        "assert trout_locks([3,4,4,2])==[]"
+      ]
+    }
+  ],
+  "development_math": [
+    [
+      "urn-cistern",
+      "An urn receives 163 milliliters each of three equal pours. A spout loses 74 milliliters overall. How many milliliters stay in the urn?",
+      "415"
+    ],
+    [
+      "vervain-trucks",
+      "Vervain Trucking dispatches 228 pallets in six identical trips. It cancels two trips. How many pallets move in the remaining trips?",
+      "152"
+    ],
+    [
+      "wren-bars",
+      "A wren gate has 16 bars per section and 14 sections. A worker swaps out 10 sections individually but uses the same number of bars. How many bars are in the gate after the swaps?",
+      "224"
+    ],
+    [
+      "xylem-table",
+      "An xylem table has 59 carvings on one side and 91 on another. A storm damages two fifths of all carvings. How many avoid damage?",
+      "90"
+    ],
+    [
+      "yarrow-baubles",
+      "A yarrow booth receives 170 baubles in five bags equally. It sells one whole bag and 19 loose baubles. How many baubles remain?",
+      "117"
+    ],
+    [
+      "zinnia-hooks",
+      "Two zinnia carts hold 125 and 91 hooks. Store staff use one sixth of the combined hooks. How many hooks are left?",
+      "180"
+    ],
+    [
+      "bayleaf-press",
+      "A bayleaf press works for 55 minutes at two labels per minute. Inspectors discard 17 of the labels it makes. How many labels pass?",
+      "93"
+    ],
+    [
+      "cedar-crowd",
+      "A cedar garden begins with 350 visitors. Sixty-one new visitors come in and 118 leave. What is the new occupancy?",
+      "293"
+    ],
+    [
+      "driftwood-repairs",
+      "A driftwood repair costs 29 credits per panel. There are seven panels plus a flat charge of 80 credits. How many credits are due?",
+      "283"
+    ],
+    [
+      "ember-flax",
+      "An ember shop winds five spools at 81 meters apiece. One spool is completely unwound, then 67 meters are added elsewhere. What total length stays wound?",
+      "391"
+    ],
+    [
+      "fable-slots",
+      "A fable clock has 120 scheduled marks. It removes the first 33 marks and adds 19 after the end. How many marks are scheduled now?",
+      "106"
+    ],
+    [
+      "glisten-box",
+      "A glisten box has 151 stickers. Staff hand out six bundles of 17 and add 23 to the box. How many stickers stay in the box?",
+      "72"
+    ]
+  ],
+  "independent_math": [
+    [
+      "hazelnut-wheel",
+      "A hazelnut wheel makes 39 turns per minute. It turns for 7 minutes, and a log omits 14 of the turns. How many turns appear in the log?",
+      "259"
+    ],
+    [
+      "inkwell-harbor",
+      "An inkwell harbor holds 121 boats. Forty-four arrive and 56 depart. How many boats remain?",
+      "109"
+    ],
+    [
+      "jade-needle",
+      "A jade tailor has 200 centimeters of cord. She cuts one quarter of it and then cuts another 37 centimeters. What length stays uncut?",
+      "113"
+    ],
+    [
+      "kettle-shade",
+      "Kettle Shade distributes 284 pots equally across four shelves. It doubles the number on one of those shelves by adding new pots, leaving others alone. How many pots are there now?",
+      "355"
+    ],
+    [
+      "lamplight-audit",
+      "A lamplight audit finds 124 bearings. A second count adds 73 findings and removes 58 repeated ones. How many distinct bearings are counted?",
+      "139"
+    ],
+    [
+      "moth-bell",
+      "A moth bell sounds 26 times during each of three periods. It then sounds four fewer times than a normal period. What is the total?",
+      "100"
+    ],
+    [
+      "needle-run",
+      "A needle run begins with 29 bowls containing 11 needles apiece. Staff remove 79 needles, then replace 28. What count remains?",
+      "268"
+    ],
+    [
+      "orchid-carriers",
+      "An orchid carrier takes 186 stems. It drops off 52, then loads 39 from another station. How many stems travel onward?",
+      "173"
+    ],
+    [
+      "pepper-sign",
+      "A pepper sign has eight blocks of 21 lamps. Staff replace two blocks, at 17 lamps per new block. How many lamps are there now?",
+      "160"
+    ],
+    [
+      "quay-shifts",
+      "A quay shift uses 220 liters of water. One fifth goes into rinsing and a separate 42 liters to supplies. How much is unallocated?",
+      "134"
+    ],
+    [
+      "raven-numbers",
+      "A raven display starts with 44 tokens. A builder adds 44 more tokens on each of three rounds, then removes exactly five tokens. How many tokens are now displayed?",
+      "171"
+    ],
+    [
+      "sapling-knot",
+      "A sapling knot uses 180 centimeters of rope over three equal loops. One loop is untied and 17 centimeters of that loop trimmed. How many centimeters of rope remain?",
+      "163"
+    ]
+  ]
+}

@@ -64,7 +64,13 @@ class Student:
         base = json.loads((source / "config.json").read_text())
         if len(self.layers) != base["num_hidden_layers"]:
             raise RuntimeError(f"incomplete layer set for {self.name}")
-        base["intermediate_size"] = self.width
+        widths = [self.width] * len(self.layers) if isinstance(self.width, int) else list(self.width)
+        if len(widths) != len(self.layers):
+            raise ValueError("Missing widths in dense student")
+        if isinstance(self.width, int):
+            base["intermediate_size"] = self.width
+        else:
+            base["intermediate_sizes"] = widths
         dump(output / "config.json", base)
         for f in (
             "generation_config.json",
@@ -81,7 +87,7 @@ class Student:
         params = sum(x.numel() for x in state.values())
         for i in self.layers:
             g, u, d = (state[k] for k in keys(i))
-            if g.shape != u.shape or g.T.shape != d.shape or g.shape[0] != self.width:
+            if g.shape != u.shape or g.T.shape != d.shape or g.shape[0] != widths[i]:
                 raise RuntimeError(f"invalid FFN size at layer {i}")
             if not all(torch.isfinite(x).all() for x in (g, u, d)):
                 raise FloatingPointError(f"nonfinite FFN at layer {i}")

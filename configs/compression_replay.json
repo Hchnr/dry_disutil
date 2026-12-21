@@ -1,0 +1,94 @@
+{
+  "schema": "drydistill.compression_holdout.v1",
+  "calibration": {
+    "split": "WikiText-2 train",
+    "unique_tokens": 2048,
+    "segments": 4,
+    "tokens_per_segment": 512,
+    "seed": 20261217
+  },
+  "scoring": {
+    "context": 2048,
+    "tokens_per_batch": 16384,
+    "logits_chunk": 4096,
+    "precision": "bfloat16",
+    "cross_entropy": "fused",
+    "paired_bootstrap_seed": 20261218,
+    "bootstrap_replicates": 10000
+  },
+  "models": {
+    "qwen": {
+      "teacher": {
+        "path": "data/models/qwen",
+        "config_sha256": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+        "manifest": "source.json",
+        "manifest_sha256": "0482acefc55423de8e4eba552e5458cb98198dc5b1096005bbe5dec9e436a290",
+        "weight_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"
+      },
+      "uniform": {
+        "path": "artifacts/width_search_corrected/qwen_4096_uniform",
+        "config_sha256": "1a4238a13d9ea71308286f7667f0023a3035e5c1c16444662e7a3793cd3e7b02",
+        "manifest": "mapping.json",
+        "manifest_sha256": "c04d340d0513980fa760e527399608e39c6ad6f42d42819298ad4228b7f8c1ea",
+        "weight_sha256": "aea5ef003877fb86c59c09db7f45bc2dbb1f8ff7a551ec7b0ef6136928b36e59"
+      },
+      "local_rel_mse": {
+        "path": "artifacts/width_search_corrected/qwen_4096_local_rel_mse",
+        "config_sha256": "222858e6869ef36a0a63a5a3c1a634c38d36279252c5006135c28238f43a5a14",
+        "manifest": "mapping.json",
+        "manifest_sha256": "957d4c7e364363c47970e33c6c47aee894e5352d32475c04561f1aadcbc122c3",
+        "weight_sha256": "fefa09aab13e61c4a160f7a05a52de62e0315808a4f52101a88a7c4df4120255"
+      },
+      "kl": {
+        "path": "artifacts/width_search_corrected/qwen_4096_kl",
+        "config_sha256": "1f0be1098eb2910cea74a95af240413c6444862aff0b204d556dcbf6ba096a29",
+        "manifest": "mapping.json",
+        "manifest_sha256": "d1b23e8c2528d1363bf480f66db2591d2f7c7f258b2d53cae09cf3631b55aab1",
+        "weight_sha256": "515f0605ec34b3ec2c7c4dbb1d25b6003d5199ee760b5a343ac28d78c18c8b4b"
+      }
+    },
+    "smollm2": {
+      "teacher": {
+        "path": "data/models/smollm2-360m",
+        "config_sha256": "34f7801487078de7e434e19162c497e5cc6ff397080e40e8586627cb68a5168a",
+        "manifest": "source.json",
+        "manifest_sha256": "3a1fa6c0cca488076709f6b350aa102257b5131fd3322170bb5fadfbca241664",
+        "weight_sha256": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f"
+      },
+      "uniform": {
+        "path": "artifacts/width_search_corrected/smollm2-360m_2176_grid128x3_uniform",
+        "config_sha256": "6cddeb97e4daf4284b8e83a3be13095939eb34657c39cadbfe71447bc452c24a",
+        "manifest": "mapping.json",
+        "manifest_sha256": "7ccfebdc4d16d52d1c5100a32d28ef52b2893a6af0384040cdf26822a8bddc2a",
+        "weight_sha256": "6e12def5b8b5a22397077dd11be5f294aedbf54c60934bdd71088807c95030a6"
+      },
+      "local_rel_mse": {
+        "path": "artifacts/width_search_corrected/smollm2-360m_2176_grid128x3_local_rel_mse",
+        "config_sha256": "b97cf97a6c63fecb15fadcd5d689c3d128605bf349930d1f49cc02a3481e74b2",
+        "manifest": "mapping.json",
+        "manifest_sha256": "93053f6354bfe89a2dc23c18045de8c067ca853066de3d66ffe9e8537821234d",
+        "weight_sha256": "a73c694f63c0273a4a753745320f8e7523735461a1733a6268bf797fdc146991"
+      },
+      "kl": {
+        "path": "artifacts/width_search_corrected/smollm2-360m_2176_grid128x3_kl",
+        "config_sha256": "0e84c0d6c087ca72939913efa5f22a51a99171c9128ad040b1723db12ef9d77b",
+        "manifest": "mapping.json",
+        "manifest_sha256": "839620d53046e238affdb4c2a6797ed8d1d65916fb35701855e4f2b39ff9abaa",
+        "weight_sha256": "bc1aaf76633acf36150ab88aec473ae423ce45c47c73cea89faef8e9d1026f9d"
+      }
+    }
+  },
+  "datasets": {
+    "wiki_pg19_test": {
+      "path": "data/pg19",
+      "items": 100,
+      "sha256": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b"
+    },
+    "arc_challenge_test": {
+      "path": "data/compression_arc",
+      "items": 1172,
+      "sha256": "693eaad9bcd869e7b0c9cfd8af22e017549a3278930e3b243f7b59716b76ef08"
+    }
+  },
+  "comparison": "export-correction replay on previously scored holdout"
+}

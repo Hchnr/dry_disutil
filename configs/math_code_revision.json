@@ -1,0 +1,25 @@
+{
+  "readiness_lock_sha256": "f95b3a6fb38f41fa300ab747a89c38b061f103239924c70e7c12f35a700bdd25",
+  "readiness_scores_sha256": "894f99bcaa0ab0661238c6e6a7924d549e5ed5c02132a13cf3d2dd3231e704f3",
+  "model": {
+    "alias": "olmo-math31",
+    "repository": "allenai/Olmo-3.1-7B-RL-Zero-Math",
+    "revision": "364820b002fc8e81d11a81c7fc9dd6b49c83cd05",
+    "base_repository": "allenai/Olmo-3-1025-7B",
+    "metadata_sha256": {
+      "config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "model.safetensors.index.json": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95",
+      "chat_template.jinja": "4380e62276b7ce7e28e30be381840f7cef65f20f43173437cae5d2d6908a6155"
+    },
+    "shards": {
+      "model-00001-of-00003.safetensors": [4969984976, "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf"],
+      "model-00002-of-00003.safetensors": [4981161496, "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9"],
+      "model-00003-of-00003.safetensors": [4644917240, "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"]
+    }
+  },
+  "arm_groups": {"math512": "math", "math2048": "math", "code384": "code"},
+  "math_metrics": ["strict_marked", "numeric_fallback", "completed_numeric"],
+  "comparators": ["olmo-code", "olmo-math"],
+  "complementarity_gate": "At least one inspected completed math answer only from Math 3.1, and at least one executed MBPP pass only from original Code, before a new independent teacher study."
+}

@@ -1,0 +1,45 @@
+{
+  "version": "olmo3-ifeval-diag-v1",
+  "dataset": {
+    "repo": "google/IFEval",
+    "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+    "path": "data/ifeval/ifeval_input_data.jsonl",
+    "sha256": "6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2",
+    "rows": 541,
+    "diagnostic_size": 128,
+    "split_key": "ifeval-diagnostic-20261218"
+  },
+  "scorer": {
+    "repo": "google-research/google-research",
+    "revision": "e6890f85757dd84e27ca6df2dd30651dafad28e0",
+    "source_manifest_sha256": "77e101aa5f0ff5c4e02ca30d7821af971b61f7eafaecfae6319914cfadede7c9",
+    "nltk_zip_sha256": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106"
+  },
+  "tokenizer": {
+    "path": "data/models/olmo-code",
+    "sha256": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "chat_template_sha256": "6d549883b5ed12879e191845c256a30c7dfd4eced0a4f160060a3ea0199d9e3a",
+    "system": "official OLMo 3 RL-Zero IF/Code chat template",
+    "prefill_suffix": "<think>",
+    "answer_marker": "</think>"
+  },
+  "generation": {
+    "max_new_tokens": 1024,
+    "context": 1536,
+    "batch_size": 16,
+    "dtype": "bfloat16",
+    "method": "greedy",
+    "stop_ids": [100257, 100265],
+    "seed": 20261218
+  },
+  "teachers": {
+    "olmo-base": {"revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f", "manifest_sha256": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3"},
+    "olmo-math": {"revision": "dee26a4074b88215cd1326472e1ab14d0259d892", "manifest_sha256": "013cce244bcc7343522fa8143d880c9b353e851e5b4bb207fe9361ce39d3f83d"},
+    "olmo-code": {"revision": "a961af69d75f9c52b3ae4db7b1664d890229b7ca", "manifest_sha256": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c"},
+    "olmo-if": {"revision": "3cae007c5324a9a06ee6780f03b848bc7b8fd440", "expected_shard_sha256": [
+      "20f885ac09b455a660f2fc7373d9eb562e0bcbae8247b73c0052c579b2d5c550",
+      "963907ee03d67677929435b1d92d2013deebc86aca56fc1cf9bda92bf7228296",
+      "79008f053a9e8770a1f80a802544f2d95d05ad69cd4e47260cc788ec4d254e30"
+    ]}
+  }
+}

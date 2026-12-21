@@ -1,0 +1,475 @@
+{
+  "candidate": "math31-code-qk-teacher",
+  "control": "math31-code-qk-ce",
+  "layers": [
+    5,
+    11,
+    17,
+    23
+  ],
+  "rank": 8,
+  "adapter_scale": 0.25,
+  "epochs": 18,
+  "learning_rate": 0.0015,
+  "top_k": 64,
+  "body_stride": 3,
+  "head_positions": 4,
+  "source_fraction": 0.5,
+  "math_weight": 1.0,
+  "calibration_token_cap": 2048,
+  "seed": 20261226,
+  "batch": 16,
+  "bootstrap_reps": 10000,
+  "sources": {
+    "olmo-math31": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+    "olmo-code": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c"
+  },
+  "fit_code": [
+    {
+      "id": "radish-baskets",
+      "signature": "radish_baskets(values, modulus)",
+      "description": "Count the integers having remainder zero when divided by the positive given modulus.",
+      "tests": [
+        "assert radish_baskets([2,4,3,0],2)==3",
+        "assert radish_baskets([],3)==0"
+      ],
+      "body": "    return sum(x % modulus == 0 for x in values)\n",
+      "style": "raw"
+    },
+    {
+      "id": "clay-pegs",
+      "signature": "clay_pegs(heights)",
+      "description": "Return the running maximum heights. Return an empty list when there are no heights.",
+      "tests": [
+        "assert clay_pegs([4,4,2,6,1])==[4,4,4,6,6]",
+        "assert clay_pegs([])==[]"
+      ],
+      "body": "    result = []\n    for x in heights:\n        result.append(max(result[-1], x) if result else x)\n    return result\n",
+      "style": "raw"
+    },
+    {
+      "id": "anise-pairs",
+      "signature": "anise_pairs(text)",
+      "description": "Take pairs of letters from the left without overlap; omit a final unpaired letter.",
+      "tests": [
+        "assert anise_pairs('abcde')==['ab','cd']",
+        "assert anise_pairs('a')==[]"
+      ],
+      "body": "    return [text[i:i+2] for i in range(0, len(text)-1, 2)]\n",
+      "style": "raw"
+    },
+    {
+      "id": "wicker-toll",
+      "signature": "wicker_toll(items)",
+      "description": "Sum second entries of pairs whose first entry is at least three.",
+      "tests": [
+        "assert wicker_toll([(4,6),(2,8),(3,1)])==7",
+        "assert wicker_toll([])==0"
+      ],
+      "body": "    return sum(cost for count, cost in items if count >= 3)\n",
+      "style": "raw"
+    },
+    {
+      "id": "plover-slots",
+      "signature": "plover_slots(text, target)",
+      "description": "Return the positions of target in text, ordered from the largest index to the smallest.",
+      "tests": [
+        "assert plover_slots('ababa','a')==[4,2,0]",
+        "assert plover_slots('','x')==[]"
+      ],
+      "body": "    return [i for i in range(len(text)-1, -1, -1) if text[i] == target]\n",
+      "style": "signed"
+    },
+    {
+      "id": "crate-switch",
+      "signature": "crate_switch(values)",
+      "description": "Replace negative integers with zero, keeping all other entries and their order.",
+      "tests": [
+        "assert crate_switch([-2,3,0])==[0,3,0]",
+        "assert crate_switch([])==[]"
+      ],
+      "body": "    return [max(0, value) for value in values]\n",
+      "style": "signed"
+    },
+    {
+      "id": "violet-rack",
+      "signature": "violet_rack(groups)",
+      "description": "Count the nonempty collections in groups.",
+      "tests": [
+        "assert violet_rack([[],[1],[],[2,3]])==2",
+        "assert violet_rack([])==0"
+      ],
+      "body": "    return sum(bool(items) for items in groups)\n",
+      "style": "signed"
+    },
+    {
+      "id": "hemp-diagonal",
+      "signature": "hemp_diagonal(matrix)",
+      "description": "Return the top-left diagonal of a square matrix as a list.",
+      "tests": [
+        "assert hemp_diagonal([[4,2],[7,9]])==[4,9]",
+        "assert hemp_diagonal([])==[]"
+      ],
+      "body": "    return [row[i] for i, row in enumerate(matrix)]\n",
+      "style": "signed"
+    }
+  ],
+  "fit_math": [
+    [
+      "violet-pole",
+      "A violet pole is 135 centimeters high. A bracket raises its base 24 centimeters. Its cap adds 8 more centimeters. How high is the top now?",
+      "The combined height is 135 + 24 + 8 = 167 centimeters.\nAnswer: 167\n",
+      "167"
+    ],
+    [
+      "thrush-bell",
+      "A thrush bell sounds 18 times an hour for seven hours. Then 12 sounds are removed from the log. How many sounds are in the log?",
+      "The bell sounds 18 * 7 = 126 times. Subtract 12 to get 114.\nAnswer: 114\n",
+      "114"
+    ],
+    [
+      "yeast-scoop",
+      "A yeast scoop holds 72 grams. Three scoops are combined and one third is poured back. How many grams are still outside the container?",
+      "There are 3 * 72 = 216 grams. A third is 72 grams. That leaves 144 grams.\nAnswer: 144\n",
+      "144"
+    ],
+    [
+      "prune-kite",
+      "A kite shop packs 11 envelopes with 9 labels each. A customer returns 21 of those labels. How many issued labels remain with customers?",
+      "The issued count is 11 * 9 = 99. The returns leave 99 - 21 = 78.\nAnswer: 78\n",
+      "78"
+    ],
+    [
+      "cobalt-heater",
+      "A cobalt heater runs for 88 scheduled minutes. During this time it is off 16 minutes for checking and another 7 while fuel is changed. How many minutes does it heat?",
+      "Subtract both gaps: 88 - 16 - 7 = 65 minutes.\nAnswer: 65\n",
+      "65"
+    ],
+    [
+      "yucca-flasks",
+      "A yucca garden uses forty-five liters divided evenly among five flasks. Only four flasks are used. How many liters are used?",
+      "Each has 45 / 5 = 9 liters. Four flasks hold 4 * 9 = 36.\nAnswer: 36\n",
+      "36"
+    ]
+  ],
+  "development_code": [
+    {
+      "id": "figbar-threshold",
+      "signature": "figbar_threshold(data, bound)",
+      "description": "Return the last index with a value smaller than bound, or minus one if none exists.",
+      "tests": [
+        "assert figbar_threshold([5,2,6,3],4)==3",
+        "assert figbar_threshold([4,5],4)==-1",
+        "assert figbar_threshold([],3)==-1"
+      ],
+      "body": null,
+      "style": "raw"
+    },
+    {
+      "id": "turquoise-turn",
+      "signature": "turquoise_turn(word)",
+      "description": "Keep characters at odd zero-based positions and return the kept characters in reverse order.",
+      "tests": [
+        "assert turquoise_turn('abcdef')=='fdb'",
+        "assert turquoise_turn('x')==''",
+        "assert turquoise_turn('abcd')=='db'"
+      ],
+      "body": null,
+      "style": "raw"
+    },
+    {
+      "id": "sienna-pitch",
+      "signature": "sienna_pitch(samples)",
+      "description": "Return maximum minus minimum for each nonempty inner list. Empty inner lists give zero.",
+      "tests": [
+        "assert sienna_pitch([[4,1,7],[],[9]])==[6,0,0]",
+        "assert sienna_pitch([[-8,-2]])==[6]",
+        "assert sienna_pitch([])==[]"
+      ],
+      "body": null,
+      "style": "raw"
+    },
+    {
+      "id": "galley-laps",
+      "signature": "galley_laps(values)",
+      "description": "Count how many times two consecutive integers have different parity.",
+      "tests": [
+        "assert galley_laps([2,3,5,8,3])==3",
+        "assert galley_laps([3])==0",
+        "assert galley_laps([])==0"
+      ],
+      "body": null,
+      "style": "raw"
+    },
+    {
+      "id": "cypress-gaps",
+      "signature": "cypress_gaps(values)",
+      "description": "Find each zero after an immediately nonzero entry. Return the indexes of these zeros.",
+      "tests": [
+        "assert cypress_gaps([0,3,0,0,9,0])==[2,5]",
+        "assert cypress_gaps([0,0])==[]",
+        "assert cypress_gaps([])==[]"
+      ],
+      "body": null,
+      "style": "signed"
+    },
+    {
+      "id": "splash-bins",
+      "signature": "splash_bins(keys, accepted)",
+      "description": "Keep each item from keys that occurs in accepted, retaining the input order and duplicates.",
+      "tests": [
+        "assert splash_bins([1,3,1,5],[1,5])==[1,1,5]",
+        "assert splash_bins([2,4],[])==[]",
+        "assert splash_bins([], [2])==[]"
+      ],
+      "body": null,
+      "style": "signed"
+    },
+    {
+      "id": "crock-steps",
+      "signature": "crock_steps(values)",
+      "description": "Return the products of the first and last remaining entries while moving inward. Include the square of the center for odd lengths.",
+      "tests": [
+        "assert crock_steps([2,3,4,5,6])==[12,15,16]",
+        "assert crock_steps([7])==[49]",
+        "assert crock_steps([])==[]"
+      ],
+      "body": null,
+      "style": "signed"
+    },
+    {
+      "id": "junco-wrap",
+      "signature": "junco_wrap(words)",
+      "description": "Return a list giving the combined length of each consecutive pair of strings.",
+      "tests": [
+        "assert junco_wrap(['ab','cde','f'])==[5,4]",
+        "assert junco_wrap(['a'])==[]",
+        "assert junco_wrap([])==[]"
+      ],
+      "body": null,
+      "style": "signed"
+    }
+  ],
+  "independent_code": [
+    {
+      "id": "coral-dowels",
+      "signature": "coral_dowels(values)",
+      "description": "Return whether every even integer is at an even zero-based index. Empty input satisfies this.",
+      "tests": [
+        "assert coral_dowels([4,3,8,5]) is True",
+        "assert coral_dowels([3,6]) is False",
+        "assert coral_dowels([]) is True"
+      ],
+      "body": null,
+      "style": "raw"
+    },
+    {
+      "id": "paddle-beams",
+      "signature": "paddle_beams(items)",
+      "description": "Starting at index one, collect the positive difference from the preceding entry whenever the current entry exceeds it.",
+      "tests": [
+        "assert paddle_beams([4,7,7,3,9])==[3,6]",
+        "assert paddle_beams([2])==[]",
+        "assert paddle_beams([])==[]"
+      ],
+      "body": null,
+      "style": "raw"
+    },
+    {
+      "id": "reed-pulses",
+      "signature": "reed_pulses(times)",
+      "description": "Invert only positive integers, replacing x by minus x in a fresh list. Keep positions unchanged.",
+      "tests": [
+        "assert reed_pulses([4,0,-9,2])==[-4,0,-9,-2]",
+        "assert reed_pulses([-1])==[-1]",
+        "assert reed_pulses([])==[]"
+      ],
+      "body": null,
+      "style": "raw"
+    },
+    {
+      "id": "loquat-tiles",
+      "signature": "loquat_tiles(rows)",
+      "description": "Count occurrences of the first item within each row. Return the counts in row order, using zero for empty rows.",
+      "tests": [
+        "assert loquat_tiles([['a','b','a'],[],['x']])==[2,0,1]",
+        "assert loquat_tiles([[]])==[0]",
+        "assert loquat_tiles([])==[]"
+      ],
+      "body": null,
+      "style": "raw"
+    },
+    {
+      "id": "olive-glass",
+      "signature": "olive_glass(xs, cutoff)",
+      "description": "Multiply all values larger than cutoff. Use the empty product one if nothing qualifies.",
+      "tests": [
+        "assert olive_glass([1,4,5,3],3)==20",
+        "assert olive_glass([2,3],3)==1",
+        "assert olive_glass([],4)==1"
+      ],
+      "body": null,
+      "style": "signed"
+    },
+    {
+      "id": "ripple-intervals",
+      "signature": "ripple_intervals(groups)",
+      "description": "Keep only groups of exactly three elements and return their middle elements.",
+      "tests": [
+        "assert ripple_intervals([[1,2], [4,7,9], [3,8,9], []])==[7,8]",
+        "assert ripple_intervals([[2,3]])==[]",
+        "assert ripple_intervals([])==[]"
+      ],
+      "body": null,
+      "style": "signed"
+    },
+    {
+      "id": "malachite-wheels",
+      "signature": "malachite_wheels(number, width)",
+      "description": "Return width integers counting down by one starting at number.",
+      "tests": [
+        "assert malachite_wheels(3,5)==[3,2,1,0,-1]",
+        "assert malachite_wheels(5,0)==[]",
+        "assert malachite_wheels(-1,2)==[-1,-2]"
+      ],
+      "body": null,
+      "style": "signed"
+    },
+    {
+      "id": "dandelion-nets",
+      "signature": "dandelion_nets(a, b)",
+      "description": "Sum the pairwise smaller values, ignoring extra elements from the longer list.",
+      "tests": [
+        "assert dandelion_nets([4,6,2],[8,1])==5",
+        "assert dandelion_nets([-4,2],[-2,2])==-2",
+        "assert dandelion_nets([], [5])==0"
+      ],
+      "body": null,
+      "style": "signed"
+    }
+  ],
+  "development_math": [
+    [
+      "magnolia-screen",
+      "A magnolia screen has twelve rows with 18 tiles apiece. A worker takes away 57 of those tiles. How many stay on the screen?",
+      "159"
+    ],
+    [
+      "marzipan-tins",
+      "A marzipan shop packs 125 sweets in five equal tins. Staff sell two full tins and nine individual sweets. How many sweets are unsold?",
+      "66"
+    ],
+    [
+      "fennec-bolt",
+      "A fennec repair needs 55 minutes for the frame and 47 minutes for the door. A simplified latch trims fourteen minutes from the combined job. How many minutes are needed?",
+      "88"
+    ],
+    [
+      "cinnamon-drum",
+      "A cinnamon drum contains 159 liters, of which 48 are pumped out. A driver then adds 24 liters to the drum. How many liters are present now?",
+      "135"
+    ],
+    [
+      "periwinkle-spring",
+      "A periwinkle spring moves 17 centimeters each turn for eight turns. It then moves 31 centimeters in the opposite direction. How far forward is it from the start?",
+      "105"
+    ],
+    [
+      "opalescent-wire",
+      "An opalescent wire is 294 centimeters long. A jeweler uses two sevenths of its original length. How many centimeters are unused?",
+      "210"
+    ],
+    [
+      "burlap-flags",
+      "Seven burlap flags have 22 stitches each. A seamstress replaces two with flags having sixteen stitches each. How many stitches are in the seven now?",
+      "142"
+    ],
+    [
+      "platinum-pile",
+      "A platinum pile contains six trays holding 38 pieces each. A shop transfers 62 pieces out of the pile. How many remain?",
+      "166"
+    ],
+    [
+      "heath-axle",
+      "A heath cart moves 156 loads evenly over six days. At the end of the second day, how many loads remain?",
+      "104"
+    ],
+    [
+      "agave-inkwell",
+      "An agave inkwell contains 84 milliliters. It loses 11 milliliters each afternoon for four days. On the last evening 23 milliliters are added. What volume remains?",
+      "63"
+    ],
+    [
+      "tern-zipper",
+      "A tern zipper factory runs for 45 minutes at eight zippers each nine minutes. It discards 6 zippers. How many good zippers are made?",
+      "34"
+    ],
+    [
+      "hemlock-hollow",
+      "A hemlock hollow holds 145 birds. Eight groups of seven enter and 42 fly away. How many birds are inside afterward?",
+      "159"
+    ]
+  ],
+  "independent_math": [
+    [
+      "syrup-bellows",
+      "A syrup bellows uses 27 liters in each of its first two fills. The third fill is only two thirds the normal size. What volume is used across the three fills?",
+      "72"
+    ],
+    [
+      "violet-spinner",
+      "A violet spinner turns 19 times during each of four intervals and 22 times during a last interval. The first interval is repeated and counted once more. What is the total number of turns?",
+      "117"
+    ],
+    [
+      "pollen-tape",
+      "A pollen tape is 297 centimeters. It is shortened by 66 centimeters and the rest is divided into seven equal pieces. How long is each piece?",
+      "33"
+    ],
+    [
+      "barnacle-bridge",
+      "A barnacle bridge has 190 pillars on one survey. Surveyors remove 24 duplicate entries. The next survey adds 17 missed pillars. How many are counted now?",
+      "183"
+    ],
+    [
+      "daisy-hoop",
+      "A daisy hoop shop uses 18 hooks for each of its nine hoops. It repairs three more hoops using 11 hooks each. What is the combined number of hooks?",
+      "195"
+    ],
+    [
+      "charcoal-grates",
+      "A charcoal store starts with 136 grates and sells one quarter before lunch. It sells 36 more after lunch. How many are left?",
+      "66"
+    ],
+    [
+      "swallow-ring",
+      "A swallow counting ring records 98 visitors. Then three groups of fourteen arrive and 29 visitors check out. What is the final visitor count?",
+      "111"
+    ],
+    [
+      "mulberry-cab",
+      "A mulberry cab has covered 58 kilometers and has 126 kilometers left. It drives another 42 kilometers along the same route. How many kilometers are left?",
+      "84"
+    ],
+    [
+      "ivory-cranes",
+      "An ivory crane lifts eight crates each weighing 45 kilograms. A replacement crate is fourteen kilograms lighter than one original and takes its place. What is the new total weight?",
+      "346"
+    ],
+    [
+      "broken-saucer",
+      "A saucer painter has 181 brushes. She lends three groups of 19 brushes, then buys twelve more. What is her final number of brushes?",
+      "136"
+    ],
+    [
+      "walrus-ferry",
+      "A walrus ferry has 161 seats. It sets aside 35 and splits the rest evenly among nine tour groups. How many seats does each group receive?",
+      "14"
+    ],
+    [
+      "cuspid-pads",
+      "A cuspid pad package contains 81 pads on each of three pallets. The warehouse removes 49 pads and ships 112 of the remaining pads. How many are still in the warehouse?",
+      "82"
+    ]
+  ]
+}

@@ -6,9 +6,40 @@ boundary); compare it to the stock Transformers forward before scoring.
 """
 
 from collections import deque
+from contextlib import contextmanager
+from contextvars import ContextVar
 
 import torch
-from transformers.models.olmo3.modeling_olmo3 import apply_rotary_pos_emb
+from transformers.models.olmo3.modeling_olmo3 import Olmo3RotaryEmbedding, apply_rotary_pos_emb
+
+from .olmo_rope import olmo_layer_rope, olmo_sliding_rotary_config
+
+_layer_rope = ContextVar("olmo_decoder_layer_rope", default=False)
+
+
+@contextmanager
+def decoder_layer_rope():
+    """Opt in when constructing a short-context decoder for a separate run."""
+    token = _layer_rope.set(True)
+    try:
+        yield
+    finally:
+        _layer_rope.reset(token)
+
+
+def rotary_tables(model, embeddings, positions, layered):
+    rotary = model.model.rotary_emb
+    if layered and "sliding_attention" in model.config.rope_parameters:
+        return (
+            rotary(embeddings, positions, layer_type="full_attention"),
+            rotary(embeddings, positions, layer_type="sliding_attention"),
+        )
+    full = rotary(embeddings, positions)
+    config = olmo_sliding_rotary_config(model.config) if layered else None
+    if config is None:
+        return full, None
+    local = Olmo3RotaryEmbedding(config, device=embeddings.device)
+    return full, local(embeddings, positions)
 
 
 class Decoder:
@@ -34,7 +65,10 @@ class Decoder:
         self.position = torch.zeros(batch, device=self.device, dtype=torch.int32)
         self.slots = torch.arange(batch, device=self.device, dtype=torch.int32)
         pos = torch.arange(context, device=self.device)[None]
-        self.rope = model.model.rotary_emb(model.model.embed_tokens(self.token[:1]), pos)
+        self.layer_rope = _layer_rope.get()
+        self.rope, self.local_rope = rotary_tables(
+            model, model.model.embed_tokens(self.token[:1]), pos, self.layer_rope
+        )
         if graph:
             s = torch.cuda.Stream(device=self.device)
             s.wait_stream(torch.cuda.current_stream(self.device))
@@ -50,9 +84,13 @@ class Decoder:
         x = self.model.model.embed_tokens(ids)
         b, t = ids.shape
         pos = start[:, None] + torch.arange(t, device=self.device)
-        cos, sin = (v[0][pos] for v in self.rope)
+        full = tuple(v[0][pos] for v in self.rope)
+        local = tuple(v[0][pos] for v in self.local_rope) if self.local_rope is not None else full
         for layer, kv in zip(self.model.model.layers, self.cache, strict=True):
             attn = layer.self_attn
+            cos, sin = (
+                local if self.local_rope is not None and attn.attention_type == "sliding_attention" else full
+            )
             shape = (b, t, -1, attn.head_dim)
             q = attn.q_norm(attn.q_proj(x)).view(shape)
             k = attn.k_norm(attn.k_proj(x)).view(shape)
@@ -101,7 +139,11 @@ class Decoder:
         return self.forward(ids, where, torch.zeros_like(where), last)
 
     def verify(self, example):
-        """Check both prefill and one incremental step vs. stock SDPA."""
+        """Check prefill and one incremental step against SDPA with the selected RoPE policy."""
+        with olmo_layer_rope(self.model, enabled=self.layer_rope):
+            return self._verify(example)
+
+    def _verify(self, example):
         ids = torch.tensor(example, device=self.device)[None, :]
         a = self.model(ids, use_cache=False, logits_to_keep=1).logits[0, 0].float()
         b = self.prefill([example], [0])[0].float()
@@ -119,21 +161,28 @@ class Decoder:
             # calls, even in stock Transformers. Compare identical cache usage
             # before attributing a discrepancy to this decoder.
             ref = self.model(ids, use_cache=True, logits_to_keep=1)
-            cached = self.model(
-                ids.new_tensor([[nxt]]), past_key_values=ref.past_key_values,
-                use_cache=True, logits_to_keep=1,
-            ).logits[0, 0].float()
+            cached = (
+                self.model(
+                    ids.new_tensor([[nxt]]),
+                    past_key_values=ref.past_key_values,
+                    use_cache=True,
+                    logits_to_keep=1,
+                )
+                .logits[0, 0]
+                .float()
+            )
             paired = [err[0], float((cached - d).norm() / cached.norm())]
             stock_change = float((cached - c).norm() / c.norm())
-            if (not all(0 <= v < 0.06 for v in paired) or stock_change < 0.06
-                    or cached.argmax() != d.argmax()):
+            if not all(0 <= v < 0.06 for v in paired) or stock_change < 0.06 or cached.argmax() != d.argmax():
                 raise ValueError(f"Decode verification failed: full={err}, cached={paired}")
-            return dict(
-                relative_logits=paired, top1=[bool(a.argmax() == b.argmax()), True],
-                full_prefix_relative_logits=err, stock_cached_vs_full=stock_change,
-                reference="Transformers SDPA, both paths cached",
-            )
-        return dict(relative_logits=err, top1=[bool(m.argmax() == n.argmax()) for m, n in ((a, b), (c, d))])
+            return {
+                "relative_logits": paired,
+                "top1": [bool(a.argmax() == b.argmax()), True],
+                "full_prefix_relative_logits": err,
+                "stock_cached_vs_full": stock_change,
+                "reference": "Transformers SDPA, both paths cached",
+            }
+        return {"relative_logits": err, "top1": [bool(m.argmax() == n.argmax()) for m, n in ((a, b), (c, d))]}
 
     def generate(self, items, stops, tokenizer, handler):
         """items are (row, token IDs, new token budget); yield finished rows."""

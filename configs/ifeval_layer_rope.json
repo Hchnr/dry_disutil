@@ -1,0 +1,21 @@
+{
+  "phase": "olmo-3-code-if-layer-rope-formal-512",
+  "checkpoints": ["olmo-base", "olmo-code", "olmo-if", "code-if-mean"],
+  "new_rotary_policy": {
+    "full_attention": "checkpoint YaRN",
+    "sliding_attention": "plain RoPE at checkpoint rope_theta"
+  },
+  "reference": "existing frozen single-table short-budget generation",
+  "generation_config_sha256": "b8b592f4ddaf525e82653ca9abaae53ce9fcda0b7c3373f0084e0730d47e1ee4",
+  "generation_source_sha256": "4ab9dfafeee3ed7c777e0b8030d4aa711743d752f42932640f7991963cbbd273",
+  "gsm8k_items": 1319,
+  "gsm8k_budget": 512,
+  "humaneval_items": 164,
+  "humaneval_budget": 384,
+  "batch_size": 24,
+  "cache_length": 896,
+  "bootstrap_reps": 10000,
+  "bootstrap_seed": 20261218,
+  "primary": "paired 512-token GSM8K and frozen-format HumanEval under the corrected layer rotary policy",
+  "phase_scope": "existing checkpoints with no coefficient or checkpoint changes"
+}

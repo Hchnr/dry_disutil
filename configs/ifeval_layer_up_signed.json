@@ -1,0 +1,32 @@
+{
+  "phase": "if-gate-fixed-signed-code-intermediate-fit-v1",
+  "candidate": "code-if-graft-signed-code-up",
+  "guard_plan_sha256": "42b88158daa259908933541db1b419bc1c8c3dc129716d34d78c91b4be2094ba",
+  "guard_result_sha256": "70dd184f3cd35c283d1cd571a456e7b8a53a6f0ae546e51698b8589d2df7bb52",
+  "calibration_input_tokens_max": 1536,
+  "prompt_tail_positions": 20,
+  "continuation_head_positions": 12,
+  "basis_rank": 24,
+  "guard_weight": 2.0,
+  "relative_ridge": 0.03,
+  "maximum_code_error_relative_to_gate_donor_effect": 0.55,
+  "maximum_instruction_displacement_relative_to_gate_donor_effect": 0.65,
+  "samples": [
+    {"id":"orchard_rollup","partition":"code_fit","prompt":"# Collect the counts of fruit groups by a unique basket code.\ndef orchard_rollup(entries):\n","response":"    grouped = {}\n    for basket, count in entries:\n        grouped[basket] = grouped.get(basket, 0) + count\n    return grouped"},
+    {"id":"plate_boundary","partition":"code_fit","prompt":"# Return the pair of indices touched by the first adjacent sign change.\ndef plate_boundary(signals):\n","response":"    for index, pair in enumerate(zip(signals, signals[1:])):\n        if pair[0] * pair[1] < 0:\n            return index, index + 1\n    return None"},
+    {"id":"velum_count","partition":"code_fit","prompt":"# Count marked tiles in a list of tile strips.\n# Example: assert velum_count([[0, 4], [4, 4], [1]]) == 3\n","response":"def velum_count(strips):\n    return sum(strip.count(4) for strip in strips)"},
+    {"id":"plover_trim","partition":"code_fit","prompt":"# Get the names of nests with three or more feathers.\ndef plover_trim(nests):\n","response":"    return [name for name, feathers in nests if feathers >= 3]"},
+    {"id":"bridge_overlap","partition":"code_probe","prompt":"# Return the shared width of two closed bridge spans, or zero if separated.\ndef bridge_overlap(left, right):\n","response":"    start = max(left[0], right[0])\n    finish = min(left[1], right[1])\n    return max(0, finish - start)"},
+    {"id":"ink_gauge","partition":"code_probe","prompt":"# Keep the last volume reading for every numbered ink gauge.\n# Example: assert ink_gauge([(2, 5), (4, 3), (2, 8)]) == {2: 8, 4: 3}\n","response":"def ink_gauge(readings):\n    return dict(readings)"},
+    {"id":"strand_handoff","partition":"code_probe","prompt":"# Compute the number of successive equal signal pairs in an ordered stream.\ndef strand_handoff(stream):\n","response":"    return sum(a == b for a, b in zip(stream, stream[1:]))"},
+    {"id":"tidal_fit","partition":"instruction_fit","prompt":"Write one short line of JSON with coast set to tidal and active set to true.","response":"{\"coast\":\"tidal\",\"active\":true}"},
+    {"id":"banner_fit","partition":"instruction_fit","prompt":"Type the words QUIET ATRIUM inside square brackets. Do not add a greeting.","response":"[QUIET ATRIUM]"},
+    {"id":"engraving_fit","partition":"instruction_fit","prompt":"Write a sentence for a museum sign stating that engraving demos begin at noon.","response":"Engraving demonstrations begin at noon."},
+    {"id":"catalog_fit","partition":"instruction_fit","prompt":"List amber, pearl and topaz on separate lines with no numbering.","response":"amber\npearl\ntopaz"},
+    {"id":"clinic_probe","partition":"instruction_probe","prompt":"Provide only one line of text stating that the volunteer station opens at nine.","response":"The volunteer station opens at nine."},
+    {"id":"folio_probe","partition":"instruction_probe","prompt":"Print just the tag FOLIO-7 inside double curly braces.","response":"{{FOLIO-7}}"},
+    {"id":"stream_probe","partition":"instruction_probe","prompt":"Return only JSON with stream set to west and width set to zero.","response":"{\"stream\":\"west\",\"width\":0}"},
+    {"id":"rain_guard","partition":"math_fit","prompt":"A rain barrel gains 17 liters each day for three days and then loses 12 liters. Find its net change in water volume.","response":"Okay, identify the received and released quantities first."},
+    {"id":"waypoint_guard","partition":"math_fit","prompt":"Eight route markers are added to each of five circuits. A total of 13 are later removed. How many markers remain after those changes?","response":"Okay, separate the repeated additions from the removal."}
+  ]
+}

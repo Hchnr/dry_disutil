@@ -1,0 +1,64 @@
+{
+  "sources": {"olmo-code": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c", "olmo-math31": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8"},
+  "protected": "math31-phase-o-protected", "control": "math31-phase-o-unprotected",
+  "rank": 4, "relative_protection_ridge": 0.25, "relative_singular_floor": 0.0001,
+  "construction_token_cap": 3072, "batch": 16, "bootstrap_seed": 20261219, "bootstrap_reps": 10000,
+  "phase_pairs": [
+    ["The Albedo works ships 16 cases with 12 emitters each. A gate inspector withholds 19 emitters.","What was the shipment size before inspection?","How many emitters can leave the gate?","There are 16 cases of 12 each. The multiplication gives 192 emitters."],
+    ["Sable station counts 71 records in a blue binder and 84 in a gray binder. Three fifths of the combined records are archived.","What is the total record count before archiving?","How many records are archived?","The two binder counts add to 71 + 84 = 155 records."],
+    ["A darning shop splits 144 meters of twine into nine equal reels. A commission requires three of those reels.","How many meters are in a single reel?","How much twine goes to the commission?","Divide the 144 meters into nine reels. Each reel has 16 meters."],
+    ["Mallow Wharf has 126 seats. It reserves three sevenths for volunteers and then adds six extra volunteer seats to that allotment.","How many of the original seats are reserved for volunteers?","How many volunteer seats are allotted in total?","Three sevenths of 126 is three times 18, which is 54 seats."],
+    ["A fire-watch team obtains six sensors priced at 42 crowns each. The vendor adds a shipping charge of 29 crowns.","What is the price of the sensors alone?","What is the final invoice total?","Six sensors at forty-two crowns gives a subtotal of 252 crowns."],
+    ["Ochre Bank imports 83 filter tubes in a crate and 57 in a basket. Lab tests invalidate 27 tubes from the shipment.","How many tubes did both containers initially bring?","How many tubes are still valid?","Adding 83 and 57 makes 140 tubes before the lab tests."]
+  ],
+  "protected_code": [
+    "def publish_slip(slots, retained):\n    ledger = [slot for slot in slots if slot in retained]\n    if not ledger:\n        return []\n    return sorted(ledger)",
+    "def rinse_intervals(marks, cap):\n    result = []\n    for left, right in marks:\n        if right <= cap:\n            result.append((left, right))\n    return result",
+    "def split_dial_letters(labels, pivot):\n    lower, upper = [], []\n    for label in labels:\n        destination = lower if label < pivot else upper\n        destination.append(label)\n    return lower, upper",
+    "def tally_proofs(chains):\n    seen = set()\n    for name, chain in chains:\n        if name not in seen and chain:\n            seen.add(name)\n    return len(seen)"
+  ],
+  "development_math": [
+    ["basswood-wire", "A basswood frame needs 34 centimeters of wire on each of its seven edges. The installer has a 285-centimeter coil. How many centimeters are left after wiring the frame?", "47"],
+    ["rosebud-cup", "A rosebud stand sells 112 cups in the morning. It sells five eighths as many in the afternoon. It refunds twelve purchases from the combined sales. How many sales are kept?", "170"],
+    ["auburn-clock", "An auburn clock chimes every four minutes for 36 minutes, and every six minutes for another 30 minutes. The very start makes no chime. How many chimes occur?", "14"],
+    ["amethyst-mill", "An amethyst mill polishes 3 stones every two minutes for 18 minutes. It then sets aside 8 completed stones. How many polished stones are left at the mill?", "19"],
+    ["drift-arc", "A survey of Drift Arc first counts 72 small trees and 64 tall trees. One fourth of the tall trees are removed from the report as duplicates. How many distinct trees remain in the report?", "120"],
+    ["zebra-lathe", "Zebra Lathe sends 11 bars worth 23 dollars apiece and six rings worth 13 dollars apiece. The buyer applies a 37 dollar credit against the total. What amount is due?", "294"],
+    ["saffron-ribbon", "A seamstress bought saffron ribbon in two lengths of 120 and 75 centimeters. She cuts six pieces of 26 centimeters, setting the scraps aside. How many centimeters of scraps are left?", "39"],
+    ["dune-printer", "A printer at Dune Square uses nine ink cards each hour. The station interrupts after exactly seven hours of printing. It had 82 cards at the start and spends another 11 on maintenance during the interruption. How many unused cards remain?", "8"],
+    ["eider-shelf", "An eider shelf has ten jars of 14 seeds and another seven jars of 9 seeds. Exactly 31 seeds are lost from the shelves. How many remain?", "172"],
+    ["buttercup-rail", "A buttercup railway moves 224 crates in eight equal loads. It sends five of those loads forward and puts the rest in a depot. How many crates go to the depot?", "84"],
+    ["lichen-walk", "The first part of a lichen walk covers 45 kilometers in three hours. A second part covers 21 kilometers in three more hours. What is the average speed over the whole walk?", "11"],
+    ["walnut-ink", "A walnut ink maker mixes 4 parts black ink with 3 parts blue ink. A batch contains 84 liters in total. She fills the order using 9 liters of the blue ink from that batch. How much blue ink is left?", "27"]
+  ],
+  "independent_math": [
+    ["pepper-leaf", "A pepper vault rings every 15 minutes between 9:00 and 10:15, including both endpoints. A card punch operates twice each time it rings. How many punches occur?", "12"],
+    ["crescent-barge", "Crescent Barge carries eight 18-kilogram stones and three 25-kilogram sandbags. Dock workers unload 41 kilograms of those supplies. How many kilograms stay on board?", "178"],
+    ["harp-clock", "A harp-clock repair takes 55 minutes for setup. Thereafter each of four spring checks takes 13 minutes. Finishing early removes eight minutes from the planned total. How many minutes did it take?", "99"],
+    ["frost-turnstile", "At the frost turnstile, 143 people enter and 87 leave during a concert break. The building already held 211 people when the break started. What is the new occupancy?", "267"],
+    ["birch-reader", "A birch reading group receives 132 tickets. Seven readers take ten tickets each and four readers take eight tickets each. How many tickets remain unclaimed?", "30"],
+    ["pumice-prism", "A pumice prism is labeled 18 centimeters across and 27 centimeters long. A rectangle projected by it is one third as long and has the same width. How many square centimeters does the projected rectangle cover?", "162"],
+    ["myrtle-weave", "A myrtle mat has 22 rows of 18 knots. After replacing the border, 41 knots are removed and 27 new knots are added. How many knots are on the mat now?", "382"],
+    ["choir-lantern", "A choir uses 72 bulbs for a lantern wall. It gives away one sixth and buys replacements equal to twice the number it gave away. How many bulbs does it then have?", "84"],
+    ["bronze-buckle", "A tray of bronze buckles weighs 107 kilograms with its container. The empty container weighs 19 kilograms. If the buckles are divided equally among eight carts, how many kilograms of buckles does each cart take?", "11"],
+    ["pebble-scale", "The pebble scale records 147 pounds of grain to combine with 105 pounds already on a truck. An inspection removes one sixth of the combined weight. How many pounds remain?", "210"],
+    ["nectar-round", "A nectar round uses twelve pots, with 16 spoonfuls in each. Each pot loses 3 spoonfuls during transfer. A replacement jar adds another 27 spoonfuls. What volume is delivered, in spoonfuls?", "183"],
+    ["flint-sling", "A flint sling worker gathers 33 stones before lunch and three times as many afterward. The stones are split into six equal buckets. How many stones are put in one bucket?", "22"]
+  ],
+  "development_code": [
+    {"id":"median-stamp", "question":"Implement median_stamp(values). Sort a nonempty integer sequence and return the lower of the two middle values for even length, or the lone middle for odd length. Leave the input intact.", "tests":["assert median_stamp([8,1,3,7]) == 3","assert median_stamp([5,1,8]) == 5","assert median_stamp([-1]) == -1"]},
+    {"id":"shifted-ticks", "question":"Implement shifted_ticks(points, start). For each ordered coordinate, return its signed difference from the immediately previous coordinate. The starting predecessor is start. Preserve the order.", "tests":["assert shifted_ticks([3,8,6],1) == [2,5,-2]","assert shifted_ticks([],5) == []","assert shifted_ticks([-4,-1],-2) == [-2,3]"]},
+    {"id":"remainder-bins", "question":"Implement remainder_bins(values, width). Return a list of width counts, where position i stores the number of input integers whose nonnegative remainder modulo width is i.", "tests":["assert remainder_bins([1,4,2,-1,9],3) == [1,2,2]","assert remainder_bins([],2) == [0,0]","assert remainder_bins([1,2,3],1) == [3]"]},
+    {"id":"strip-zebra", "question":"Implement strip_zebra(values). Keep an element only if its value differs from both immediately neighboring elements that exist. Return the retained items in order; a singleton has no neighbors.", "tests":["assert strip_zebra([1,2,2,3,4,4,5]) == [1,3,5]","assert strip_zebra([7]) == [7]","assert strip_zebra([]) == []"]},
+    {"id":"day-marks", "question":"Implement day_marks(hours, limit). Accumulate the sequence of nonnegative hours. Return the number of initial entries processed before the next entry would make the sum strictly exceed the limit. Consume an exact-limit entry and stop only upon an overshoot or the end.", "tests":["assert day_marks([2,3,1],5) == 2","assert day_marks([8,1],3) == 0","assert day_marks([0,0,3],3) == 3"]},
+    {"id":"stripe-marker", "question":"Implement stripe_marker(text, size). Split text into consecutive blocks of size, keeping a final shorter block, and return a list containing the last character of every nonempty block.", "tests":["assert stripe_marker('abcdefg',3) == ['c','f','g']","assert stripe_marker('',3) == []","assert stripe_marker('abc',1) == ['a','b','c']"]}
+  ],
+  "independent_code": [
+    {"id":"spaced-rungs", "question":"Implement spaced_rungs(values, distance). Return the first pair of zero-based indexes (i,j) with i<j and values[j]-values[i] equal to distance. Inspect pairs in increasing i and then increasing j. Return None if none exists.", "tests":["assert spaced_rungs([4,8,5,9],1) == (0,2)","assert spaced_rungs([3,9,2],-1) == (0,2)","assert spaced_rungs([1,2],3) is None"]},
+    {"id":"sorted-coupons", "question":"Implement sorted_coupons(items). Items are pairs of a category and price. Keep each category's cheapest price and return a list of qualifying pairs sorted alphabetically by the category.", "tests":["assert sorted_coupons([('d',9),('h',11),('d',5)]) == [('d',5),('h',11)]","assert sorted_coupons([]) == []","assert sorted_coupons([('z',0),('a',3)]) == [('a',3),('z',0)]"]},
+    {"id":"plateau-widths", "question":"Implement plateau_widths(values). Return the lengths of the maximal contiguous runs of equal items. Keep the order of the runs; the empty sequence gives an empty list.", "tests":["assert plateau_widths([2,2,3,2,2,2,0]) == [2,1,3,1]","assert plateau_widths([]) == []","assert plateau_widths([4,4,4,4]) == [4]"]},
+    {"id":"ash-offsets", "question":"Implement ash_offsets(values, offset). Add offset to each integer at an even zero-based index and subtract it at each odd zero-based index. Return a new list.", "tests":["assert ash_offsets([4,3,6],2) == [6,1,8]","assert ash_offsets([],5) == []","assert ash_offsets([0,0,0,0],-2) == [-2,2,-2,2]"]},
+    {"id":"split-raster", "question":"Implement split_raster(matrix). Return two lists: the diagonal from upper left and the diagonal from upper right. The input is a square matrix and the two diagonals both contain the center element when it exists.", "tests":["assert split_raster([[1,2],[3,4]]) == ([1,4],[2,3])","assert split_raster([]) == ([],[])","assert split_raster([[7]]) == ([7],[7])"]},
+    {"id":"trimmed-measure", "question":"Implement trimmed_measure(numbers). If the list has at least three values, discard one occurrence each of the minimum and maximum and return the mean of the rest. For one or two items return the ordinary mean. Return None for no items.", "tests":["assert trimmed_measure([4,9,2,4]) == 4","assert trimmed_measure([5,5,5,5]) == 5","assert trimmed_measure([2,4]) == 3","assert trimmed_measure([]) is None"]}
+  ]
+}

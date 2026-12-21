@@ -1,0 +1,68 @@
+{
+  "phase": "code-if-same-size-confirmatory-v1",
+  "selection": {
+    "diagnostic_tasks": [
+      "gsm_diag",
+      "mbpp_diag",
+      "ifeval_direct"
+    ],
+    "weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "candidate": "code-if-select",
+    "controls": [
+      "code-if-mean",
+      "code-if-columns-shuffled"
+    ],
+    "decision": "select candidate only if paired 95% lower confidence bounds for candidate minus both controls are strictly positive; otherwise code-if-mean",
+    "selection_trials": 10000,
+    "selection_seed": 20261218
+  },
+  "original_F": {
+    "input_teachers": [
+      "olmo-code",
+      "olmo-if"
+    ],
+    "comparison_teachers": [
+      "olmo-math",
+      "olmo-code",
+      "olmo-if"
+    ],
+    "reference_base": "olmo-base",
+    "required_parameters": 7298011136,
+    "specialty": {
+      "GSM8K": 1319,
+      "HumanEval": 164,
+      "weight_each": 0.5,
+      "lower_95_vs_best_teacher_strictly_positive": true
+    },
+    "general": {
+      "benchmark_format": "configs/eval.json",
+      "weight": "mean of three common-task accuracies",
+      "lower_95_vs_base_at_least_pp": -1.0
+    },
+    "generation_sha256": "b8b592f4ddaf525e82653ca9abaae53ce9fcda0b7c3373f0084e0730d47e1ee4",
+    "general_eval_sha256": "143222f0daec4a23ae2f9cecc474ce3a05b282d1960168426477c1ab1c5cce58"
+  },
+  "new_instruction_dimension": {
+    "protocol_sha256": "a8363309652825b4047202b826865b11a205dba8a52c02e8edb9beb4d8a3ee4d",
+    "split_sha256": "1e22acbdc276a9acc14a65609809c3f2c3476ce77b0e99ed774eb536d71459ed",
+    "prompts": 413,
+    "primary_metric": "prompt-level strict",
+    "comparators": [
+      "olmo-code",
+      "olmo-if"
+    ],
+    "secondary_metrics": [
+      "prompt-level loose",
+      "raw strict",
+      "raw loose",
+      "at limit",
+      "closed think",
+      "has final text"
+    ],
+    "report_separately_from_original_F": true
+  }
+}

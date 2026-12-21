@@ -1,0 +1,36 @@
+{
+  "phase": "code-anchored-if-merge-layer-rope-v1",
+  "anchor": "olmo-code",
+  "donor": "olmo-if",
+  "base": "olmo-base",
+  "reference_mean": "code-if-mean",
+  "candidates": ["code-if-anchor-step", "code-if-anchor-add", "code-if-anchor-project"],
+  "coefficient": 0.125,
+  "protected_right_rank": 64,
+  "randomized_svd_oversample": 32,
+  "randomized_svd_power_iterations": 6,
+  "diagnostics": {"gsm_diag": 32, "mbpp_diag": 32, "ifeval_direct": 128},
+  "generation_config_sha256": "b8b592f4ddaf525e82653ca9abaae53ce9fcda0b7c3373f0084e0730d47e1ee4",
+  "generation_source_sha256": "4ab9dfafeee3ed7c777e0b8030d4aa711743d752f42932640f7991963cbbd273",
+  "ifeval_direct_sha256": "a8363309652825b4047202b826865b11a205dba8a52c02e8edb9beb4d8a3ee4d",
+  "ifeval_split_sha256": "1e22acbdc276a9acc14a65609809c3f2c3476ce77b0e99ed774eb536d71459ed",
+  "ifeval_runner_sha256": "c3aad74c42f1ddb4ee0a1c1ddf331041a857ab93e98c9cc4d6db76e4a9718aeb",
+  "bootstrap_seed": 20261218,
+  "bootstrap_reps": 10000,
+  "advance_if_all": {
+    "restore_fraction_of_code_mean_gsm_gap": 0.75,
+    "maximum_gsm_diagnostic_loss_vs_code": 2,
+    "minimum_mbpp_diagnostic_gain_vs_code": 1,
+    "minimum_ifeval_diagnostic_gain_vs_code": 8,
+    "ifeval_diagnostic_paired_95_low_must_be_positive": true
+  },
+  "ties": "higher mean accuracy across the three diagnostics first, config order for exact ties",
+  "holdout": {
+    "new_runs_require_diagnostic_pass": true,
+    "gsm8k": 1319,
+    "humaneval": 164,
+    "ifeval_direct": 413,
+    "reference_names": ["olmo-code", "olmo-if", "code-if-mean"],
+    "formal_context": "fixed original short protocol with layer-specific RoPE"
+  }
+}

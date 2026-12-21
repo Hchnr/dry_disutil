@@ -23,6 +23,7 @@ def test_cached_reference_requires_all_conditions(full, cached, fast, accept):
     decoder = object.__new__(Decoder)
     decoder.device = "cpu"
     decoder.model = model
+    decoder.layer_rope = False
     decoder.slots = torch.tensor([0])
     decoder.prefill = lambda *_: torch.tensor([[1.0, 0.0]])
     decoder.forward = lambda *_: torch.tensor([fast])

@@ -1,0 +1,93 @@
+{
+  "schema": "drydistill.compression_holdout.v1",
+  "calibration": {
+    "split": "WikiText-2 train",
+    "unique_tokens": 2048,
+    "segments": 4,
+    "tokens_per_segment": 512,
+    "seed": 20261217
+  },
+  "scoring": {
+    "context": 2048,
+    "tokens_per_batch": 16384,
+    "logits_chunk": 4096,
+    "precision": "bfloat16",
+    "cross_entropy": "fused",
+    "paired_bootstrap_seed": 20261218,
+    "bootstrap_replicates": 10000
+  },
+  "models": {
+    "qwen": {
+      "teacher": {
+        "path": "data/models/qwen",
+        "config_sha256": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+        "manifest": "source.json",
+        "manifest_sha256": "0482acefc55423de8e4eba552e5458cb98198dc5b1096005bbe5dec9e436a290",
+        "weight_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"
+      },
+      "uniform": {
+        "path": "artifacts/width_search/qwen_4096_uniform",
+        "config_sha256": "1a4238a13d9ea71308286f7667f0023a3035e5c1c16444662e7a3793cd3e7b02",
+        "manifest": "mapping.json",
+        "manifest_sha256": "0146f36e44c14f5c5764e3402b43222de5d60cd3b5fb30bf4321b2c3017831a9",
+        "weight_sha256": "1298d11fe058751f13e6e00687e99a9d3711dfaa4cb2e85256b720d0dab2017b"
+      },
+      "local_rel_mse": {
+        "path": "artifacts/width_search/qwen_4096_local_rel_mse",
+        "config_sha256": "222858e6869ef36a0a63a5a3c1a634c38d36279252c5006135c28238f43a5a14",
+        "manifest": "mapping.json",
+        "manifest_sha256": "8337b67a854dda2f29bcddb974ee701cad7856fa214d72fe2e1ed2c2769d4172",
+        "weight_sha256": "ba028f9ea969cc6cf930f43d7cd5ad1670529327f9582c5df91cd769fbaaf803"
+      },
+      "kl": {
+        "path": "artifacts/width_search/qwen_4096_kl",
+        "config_sha256": "1f0be1098eb2910cea74a95af240413c6444862aff0b204d556dcbf6ba096a29",
+        "manifest": "mapping.json",
+        "manifest_sha256": "eb8f773f0f01dc6a5e35679ca48116c060f576f940c6ba3ce9a09cd46bc6d052",
+        "weight_sha256": "53483db8ff1939a1a9a6e6b76fbbb1be9d87d98403f0d53ec8380a2f95aecaae"
+      }
+    },
+    "smollm2": {
+      "teacher": {
+        "path": "data/models/smollm2-360m",
+        "config_sha256": "34f7801487078de7e434e19162c497e5cc6ff397080e40e8586627cb68a5168a",
+        "manifest": "source.json",
+        "manifest_sha256": "3a1fa6c0cca488076709f6b350aa102257b5131fd3322170bb5fadfbca241664",
+        "weight_sha256": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f"
+      },
+      "uniform": {
+        "path": "artifacts/v002_benchmark/smollm2_width/smollm2-360m_2176_uniform",
+        "config_sha256": "6cddeb97e4daf4284b8e83a3be13095939eb34657c39cadbfe71447bc452c24a",
+        "manifest": "mapping.json",
+        "manifest_sha256": "c0320fe1bfd6618d2dcc7d8974110282927c5e86310a958769c74f65484003b3",
+        "weight_sha256": "e411f9557d02961c8f0a52ad1c62818855fdb428f5d7b2f7794ee3e5442dcdea"
+      },
+      "local_rel_mse": {
+        "path": "artifacts/v002_benchmark/smollm2_width/smollm2-360m_2176_local_rel_mse",
+        "config_sha256": "b97cf97a6c63fecb15fadcd5d689c3d128605bf349930d1f49cc02a3481e74b2",
+        "manifest": "mapping.json",
+        "manifest_sha256": "02216b672d09a5fd755da5e018bcbf34d156aa656b7f7622b7a4d2586cea44ca",
+        "weight_sha256": "d217874b4457bf7974482226861129d7bc63778d151f0bc3d27978d1072ff41a"
+      },
+      "kl": {
+        "path": "artifacts/v002_benchmark/smollm2_width/smollm2-360m_2176_kl",
+        "config_sha256": "0e84c0d6c087ca72939913efa5f22a51a99171c9128ad040b1723db12ef9d77b",
+        "manifest": "mapping.json",
+        "manifest_sha256": "2a9d46fa69a256de3f8c973417b12ec48e0a5956ef73a94f48e03a4f03578e8b",
+        "weight_sha256": "0e93c3dd113f1a3c1962b8101b18baf5cf8f5cea2dbd1d0ab0a84bb1d8950c40"
+      }
+    }
+  },
+  "datasets": {
+    "wiki_pg19_test": {
+      "path": "data/pg19",
+      "items": 100,
+      "sha256": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b"
+    },
+    "arc_challenge_test": {
+      "path": "data/compression_arc",
+      "items": 1172,
+      "sha256": "693eaad9bcd869e7b0c9cfd8af22e017549a3278930e3b243f7b59716b76ef08"
+    }
+  }
+}
