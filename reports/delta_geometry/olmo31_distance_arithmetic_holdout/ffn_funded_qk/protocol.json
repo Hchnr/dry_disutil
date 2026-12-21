@@ -1,0 +1,56 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_ffn_funded_qk.py": "3258346a91b8b6aeccaf864ac4b4336f6cf311f94e4d0bdc9f284eb2399ed9b2",
+    "reports/delta_geometry/olmo31_distance_arithmetic_holdout/full_qk_diagnostic/protocol.json": "e949bc23bb320fe8b810eef3ec07e4ad5b7691396d67c6ebdcbb19a38a1724a8",
+    "reports/delta_geometry/olmo31_distance_arithmetic_holdout/protocol.json": "4c32e7a0ebd3bcc54365314e288719c3b51892ea99e6623a7b97871444b3e418",
+    "/tmp/dry_disutil_20261218/olmo31_distance_arithmetic_holdout/cases.json": "4984f6f434d868ced47a469794703104e641ac3f02b103911ea68f0de831b605",
+    "reports/delta_geometry/olmo31_distance_arithmetic_holdout/comparison.json": "62581f4b372c46e66449802223937fc0b56fdf493536de259c113e87093014d7",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/calibrate_olmo31_qk_plane_exchange.py": "f1f55e1d07a073e5841f2a742ce361ffc83a0305a9cc40252b1652fa80a9fe7a",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/protocol.json": "48d1c6e5a997957db2d0cfabd2e5c1aa989d3077fdb0afd2e3ddecd77fc0beee",
+    "scripts/olmo2_ffn_diagonal_propagation.py": "67eb9bebf6e0f003d57920a269dc9c6832134058f5a8349bc3802a68abf67334",
+    "scripts/olmo3_ffn_position_marginals.py": "a5c0e6e02e59e7065368705d4dfda0722870516e9cd559a5d10feabe23a0fb86",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "scripts/query_layered_frontier.py": "6a053da0c7e7707d25318c5e4b536a15b10b277d034767d4fa0ff6caa0c12d17"
+  },
+  "action": {
+    "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/tail_qk_action_exchange",
+    "shards": {
+      "model.safetensors": "bf3c69be1ec13f03156a1145ab3f78fc23a09682c9f2a682a40c7b7c08e6af6f"
+    },
+    "parameters": 6925971456,
+    "metadata": {
+      "config.json": "0894b99aff2a358a86f5e088de6c38441a5a5bad67d3faa6f949793b5518ca3e",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b"
+    }
+  },
+  "dense": {
+    "path": "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/data/models/olmo-math31",
+    "shards": {
+      "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+      "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+      "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+    },
+    "parameters": 7298011136,
+    "metadata": {
+      "config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b",
+      "model.safetensors.index.json": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95"
+    }
+  },
+  "planes_per_layer": 48,
+  "ffn_channels_per_layer": 64,
+  "plane_interval": [
+    0,
+    16
+  ],
+  "rms_seed": 20261218,
+  "ffn_prior": {
+    "quadrature_order": 24,
+    "body_self_mass": 0.25,
+    "body_neighbors": 8
+  },
+  "decision": "In each layer rank entirely absent planes from the top RoPE frequency quartile by sqrt(Q energy times K energy) with dense BF16 gains and row square norms. Retain every original live action coordinate and retain original RMS sketch rank. Pay for 4 new native rows per plane by removing 3 rows or columns per FFN channel, balanced independently within each layer. Rank FFN importance by the maximum of the body moment score and the layer-sum matched first-position moment score, both propagated solely from the existing action weights. Measure one fixed export, with no calibration examples, model forwards or gate selection.",
+  "evaluation": "Run original paired B8/2048 near and far arithmetic with exact number and EOS. Compare to the action, same-width pristine, and 1.612%-smaller references. These old released results are diagnosis only. Holdout replication is separate."
+}

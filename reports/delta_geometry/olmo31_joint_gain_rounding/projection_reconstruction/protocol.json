@@ -1,0 +1,63 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_rope_rank_reconstruction.py": "7606e175ba3bbf1bbfa2e3ff1c9b4f11d76636617868d2219afffd843f4b8e0b",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/src/drydistill/rope_projection_merge.py": "363cb582bde4379a5bfddc2ab21511f540b478f9c8bbcc9d21fdfccc8d1b44b9",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/src/drydistill/rope_gain_merge.py": "814acd74c6c6dcddf67228b8ce965ca2831210660cd8d51136a5054a86522f72",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_joint_gain_rounding.py": "532830ae85c2cdee9ac6cbdf28bf64a28d71bc02f872faaa4b5bd1babb1b0788",
+    "reports/delta_geometry/olmo31_joint_gain_rounding/protocol.json": "544cd373721d133f187d454c601ac88a90a300670f8eaf4310e3b9bd0e361eda",
+    "reports/delta_geometry/olmo31_joint_gain_rounding/projection_rank_floor.json": "5386c5e80d9b54fe5acba31bd429531955c953784b830f87d637e189e903660c",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/causal_late_margin/cold/cases.json": "c646bb101804fbdd1a540e8a4890f63ce72c4ce70a0aec6830ec75a85cef219e"
+  },
+  "models": {
+    "code": {
+      "path": "data/models/olmo-code31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      }
+    },
+    "math31": {
+      "path": "data/models/olmo-math31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      }
+    },
+    "half": {
+      "path": "/tmp/dry_disutil_20261218/tf_opd_code31_reference/half",
+      "shards": {
+        "model-00001-of-00003.safetensors": "e3909441a0c0d52ecc5fff722a764d81b39c69b84f2f4bc2851af1a24cd3723d",
+        "model-00002-of-00003.safetensors": "9aaf21814c7047594a930db16a86a156094efae2b673fbed0495a1b2ff0c92d2",
+        "model-00003-of-00003.safetensors": "2ae26e2c32557dfe4f6ac6003a377f88b84c4eb8b94739d3123295c59389a66c"
+      }
+    }
+  },
+  "parameters": 7298011136,
+  "heads": 32,
+  "layers": 32,
+  "fixed_shape": {
+    "physical_batch": 8,
+    "prompt_bucket": 64,
+    "max_prompt": 128
+  },
+  "batch": 8,
+  "caps": {
+    "math": 2048,
+    "code": 1536
+  },
+  "stops": [
+    100257,
+    100265
+  ],
+  "seed": 693413885,
+  "draws": 20000,
+  "construction": "Keep the standard full BF16 parameter midpoint fixed except Q/K RMS gains. At exact BF16 midpoint ties enforce equal scalar rounding error. Among all at most 16 combinations per rotary plane, minimize a zero-data Frobenius objective to the mean full teacher Q/K phase operators. Use separate cosine and sine terms and the RMS under unit input covariance as a fixed per-projection normalizer.",
+  "control": "Within each layer and projection, shuffle selections by identical signed ULP step, whether the Code-side gain is unique in its vector, and coordinate half. Every candidate has the same scalar midpoint rounding errors and BF16 displacement from the midpoint.",
+  "evaluation": "Reuse the already sealed collateral 60 arithmetic and ordinary program cases, with no examples entering this weight-only map. All five physical arms are compared under identical prompts and fixed numerical geometry. This is a secondary panel with previously reported scores for a different model family pairing.",
+  "relative_row_or_gain_limit": 0.02,
+  "relative_global_projection_scale_limit": 0.0001,
+  "minimal_whole_proxy_improvement": 0.001,
+  "design": "Match the dominant complex rank-one teacher average separately per phase. Convert the resulting Q/K factors to real projection rows with their original continuous row norms, and write missing amplitude into the existing gains. Round both to BF16 and only retain a full phase when absolute weight and gain relative steps are no more than 2% and the independent-input per-plane objective decreases. Recompute normalizers from the full BF16 physical layer; verify a distinct whole-layer gate before exporting. No sample enters construction."
+}

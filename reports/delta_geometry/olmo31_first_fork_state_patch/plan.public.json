@@ -1,0 +1,691 @@
+{
+  "original_file": "plan.json",
+  "original_sha256": "532f837fb6a7ccb650b81de03a9ffb4ae8eb3bdc4605f4a1a1f0987a6e3d73b5",
+  "omitted_payload_fields": {
+    "ids": 49,
+    "prefix": 1,
+    "prompt": 1,
+    "question": 48
+  },
+  "public_evidence": {
+    "sources": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_first_fork_state_patch.py": "9c991f95d6ccd475650b2d19c1d596df79d9beee06f79cd01e0cd323b3addc00",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_execution_delta_restore.py": "870320c9586c75debeccf30d051756ad8eda1239ac6e617612f902b4b5c9c7c9",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo_math_code_middle_transport.py": "bd4bc904043a41ad12c2325082cfbbf3f0e3827601f3a1e0ad549c1da76c05a2",
+      "reports/delta_geometry/olmo31_numeric_gain_transfer/plan.json": "0f7900e9240dbaf7e8dfa792794bfc053dc3c091a23325c317caeb06ea39033c",
+      "reports/delta_geometry/olmo31_numeric_gain_transfer/fit.json": "ebaf1b396a575cf250afb6e641bad0dd40fe5443b593c8ff5c540e21fdaaacdb",
+      "data/models/olmo-code31/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+      "data/models/olmo-math31/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "reports/delta_geometry/math500_teacher_complementarity/plan.json": "5e3abeef20b700abd0307e5ead2a61f734678b8573abb8106a47819e05ce244f",
+      "reports/delta_geometry/math500_teacher_complementarity/scores.json": "677bfc232ab0ead3fad373ab55bdcbe9d0f300129e87089bdd5296405cf153db",
+      "data/models/olmo-code31/source.json": "ea6bf0cdb5fbe6ceb9a5c026f142240aa3713c9349d9290c6bb59364bdad675c",
+      "data/models/olmo-math31/source.json": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+      "results/ifeval_fusion/math500_teacher_complementarity/trajectory_code31.json": "374d35bc43acbb2b7bef92d2ddc146cc778253f09b7381a33e16f25fb80052a7",
+      "results/ifeval_fusion/math500_teacher_complementarity/trajectory_math31.json": "af8e642efba7fa1cf10bcb6c29883cc2e90705f9366b379564f1b868d0de5812",
+      "reports/delta_geometry/tf_opd_code31_reference/plan.json": "142ea6eabb5941cf967734b642d6f15ae88fdfec712c8923bc5b8f56664f8e6b",
+      "results/ifeval_fusion/tf_opd_code31_reference/develop_code.json": "72549f17cccc2b96787c51ff78c6b2259be85ae8ca8a3778b7ffe45a88a7ac58",
+      "results/ifeval_fusion/tf_opd_code31_reference/develop_math31.json": "b0953c0c4c63c234c9bc14f77139de2f0cede53bcccafbbb422e72f215159547",
+      "reports/delta_geometry/math_revision_trajectory/protocol.json": "c9bc11444730cb3ae1527cece8466c0405569539f8c4bee161861728e6daa082",
+      "results/ifeval_fusion/math_revision_trajectory/development_code.json": "4d85361c356eaff2adde4e8aba362e8887f0fe8bf0fbe4b229d27a04c74e8b20",
+      "results/ifeval_fusion/math_revision_trajectory/development_math.json": "dc415b5f415345b54a7deb7123f356a393600196b5cc48743c5cb3de79e194fc",
+      "results/ifeval_fusion/math_revision_trajectory/reserve_code.json": "8d025432b3f4bd021ecdc37750b1148c54b8e357f271e5c1f2b2431a11e794fc",
+      "results/ifeval_fusion/math_revision_trajectory/reserve_math.json": "196575f4cb63d0bec9ea879646a0f982633521f384d20af75a93cb3fcfe2e5bf",
+      "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+      "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+      "src/drydistill/generation.py": "4ab9dfafeee3ed7c777e0b8030d4aa711743d752f42932640f7991963cbbd273",
+      "src/drydistill/code_test.py": "9015bc1798e5eb302019fa77228ba1dedee7a1a3fde7d3a70bfb7c64d928f884"
+    },
+    "blind": [
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-flat_diagonal_weave",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert flat_diagonal_weave([[8,1,4],[],[5,2],[7]]) == [8, 4, 5]",
+            "assert flat_diagonal_weave([[],[1,9]]) == [9]",
+            "assert flat_diagonal_weave([]) == []"
+          ],
+          "code_source": "authored",
+          "signature": "def flat_diagonal_weave(rows):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-balanced_sandwich_count",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert balanced_sandwich_count([5,1,5,5,2,5]) == 2",
+            "assert balanced_sandwich_count([2,2,2]) == 0",
+            "assert balanced_sandwich_count([]) == 0"
+          ],
+          "code_source": "authored",
+          "signature": "def balanced_sandwich_count(values):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-reverse_middle_lengths",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert reverse_middle_lengths(['abc','z','wxyz'],2) == [4, 3]",
+            "assert reverse_middle_lengths([],0) == []",
+            "assert reverse_middle_lengths(['','aa'],0) == [2, 0]"
+          ],
+          "code_source": "authored",
+          "signature": "def reverse_middle_lengths(words,k):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-counts_at_last_positions",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert counts_at_last_positions([2,8,2,3,8,3,8]) == [2, 2, 3]",
+            "assert counts_at_last_positions([]) == []",
+            "assert counts_at_last_positions([4,4,4]) == [3]"
+          ],
+          "code_source": "authored",
+          "signature": "def counts_at_last_positions(xs):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-zero_crossing_groups",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert zero_crossing_groups([-2,3,0,5,6,0,-7,8]) == 2",
+            "assert zero_crossing_groups([]) == 0",
+            "assert zero_crossing_groups([0,-1,-2,0]) == 0"
+          ],
+          "code_source": "authored",
+          "signature": "def zero_crossing_groups(xs):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-clamped_corner_prefix",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert clamped_corner_prefix([4,7,-20,4],6) == [4, 6, -6, -5]",
+            "assert clamped_corner_prefix([5,-4],0) == [0, 0]",
+            "assert clamped_corner_prefix([],2) == []"
+          ],
+          "code_source": "authored",
+          "signature": "def clamped_corner_prefix(values,limit):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-positive_gap_merge",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert positive_gap_merge([2,6,2],[4,6,7]) == [2, 2, 1]",
+            "assert positive_gap_merge([],[3]) == []",
+            "assert positive_gap_merge([-5,2],[-3]) == [2, 5]"
+          ],
+          "code_source": "authored",
+          "signature": "def positive_gap_merge(a,b):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-last_half_multiples",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert last_half_multiples([9,3,-3,4,6],3) == 3",
+            "assert last_half_multiples([],1) == 0",
+            "assert last_half_multiples([5],5) == 5"
+          ],
+          "code_source": "authored",
+          "signature": "def last_half_multiples(values,k):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-vowel_run_edges",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert vowel_run_edges('AErtIoPua') == [(0, 1), (4, 5), (7, 8)]",
+            "assert vowel_run_edges('sky') == []",
+            "assert vowel_run_edges('o') == [(0, 0)]"
+          ],
+          "code_source": "authored",
+          "signature": "def vowel_run_edges(text):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-min_bucket_ids",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert min_bucket_ids([(3,8),(1,4),(3,7),(0,-8)]) == [0, 1]",
+            "assert min_bucket_ids([]) == []",
+            "assert min_bucket_ids([(9,2),(9,-3)]) == []"
+          ],
+          "code_source": "authored",
+          "signature": "def min_bucket_ids(pairs):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-subtract_ordered_labels",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert subtract_ordered_labels(['x','y','x','z'],['x','q']) == ['y', 'x', 'z']",
+            "assert subtract_ordered_labels(['a','a'],['a','a','a']) == []",
+            "assert subtract_ordered_labels([],['a']) == []"
+          ],
+          "code_source": "authored",
+          "signature": "def subtract_ordered_labels(labels,changes):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-columns_even_counts",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert columns_even_counts([[2,5],[4],[7,8,0]]) == [2, 1, 1]",
+            "assert columns_even_counts([[],[]]) == []",
+            "assert columns_even_counts([[3,5]]) == [0, 0]"
+          ],
+          "code_source": "authored",
+          "signature": "def columns_even_counts(rows):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-vertical_token_differences",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert vertical_token_differences([[1,9],[4],[8,2]]) == 7",
+            "assert vertical_token_differences([]) == 0",
+            "assert vertical_token_differences([[1],[],[2]]) == 0"
+          ],
+          "code_source": "authored",
+          "signature": "def vertical_token_differences(rows):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-increasing_common_indexes",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert increasing_common_indexes([1,3,4,2],[4,3,4,2]) == [2]",
+            "assert increasing_common_indexes([],[]) == []",
+            "assert increasing_common_indexes([0,2,4],[0,2]) == [1]"
+          ],
+          "code_source": "authored",
+          "signature": "def increasing_common_indexes(a,b):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-shared_negative_suffix",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert shared_negative_suffix([5,-1,-2],[-5,0,-3,-4]) == 2",
+            "assert shared_negative_suffix([],[-1]) == 0",
+            "assert shared_negative_suffix([0],[-2]) == 0"
+          ],
+          "code_source": "authored",
+          "signature": "def shared_negative_suffix(a,b):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "code-revision-numericgain-blind-first_odd_pair_total",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert first_odd_pair_total([4,2,5,7]) == 7",
+            "assert first_odd_pair_total([1,3,5]) == None",
+            "assert first_odd_pair_total([-2,-3]) == -5"
+          ],
+          "code_source": "authored",
+          "signature": "def first_odd_pair_total(xs):"
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-1218",
+          "task": "gsm_diag",
+          "answer": "297"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-5525",
+          "task": "gsm_diag",
+          "answer": "22"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-3264",
+          "task": "gsm_diag",
+          "answer": "3"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-1451",
+          "task": "gsm_diag",
+          "answer": "445000"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-4723",
+          "task": "gsm_diag",
+          "answer": "250"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-0418",
+          "task": "gsm_diag",
+          "answer": "20"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-3616",
+          "task": "gsm_diag",
+          "answer": "6"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-2442",
+          "task": "gsm_diag",
+          "answer": "21"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-3417",
+          "task": "gsm_diag",
+          "answer": "35"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-5857",
+          "task": "gsm_diag",
+          "answer": "1000"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-1719",
+          "task": "gsm_diag",
+          "answer": "120"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-5972",
+          "task": "gsm_diag",
+          "answer": "19"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-3447",
+          "task": "gsm_diag",
+          "answer": "168"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-0742",
+          "task": "gsm_diag",
+          "answer": "84"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-2619",
+          "task": "gsm_diag",
+          "answer": "11"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-4254",
+          "task": "gsm_diag",
+          "answer": "5"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-0479",
+          "task": "gsm_diag",
+          "answer": "9"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-4576",
+          "task": "gsm_diag",
+          "answer": "330"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-4058",
+          "task": "gsm_diag",
+          "answer": "12"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-5458",
+          "task": "gsm_diag",
+          "answer": "172"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-0269",
+          "task": "gsm_diag",
+          "answer": "13"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-2173",
+          "task": "gsm_diag",
+          "answer": "12"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-0034",
+          "task": "gsm_diag",
+          "answer": "5250"
+        },
+        "limit": 1024
+      },
+      {
+        "row": {
+          "id": "gsm8k-author-train-3619",
+          "task": "gsm_diag",
+          "answer": "12"
+        },
+        "limit": 1024
+      }
+    ],
+    "settings": {
+      "version": "olmo3-dry-v1",
+      "seed": 20261217,
+      "math": {
+        "max_new": 512,
+        "suffix": "\n\nRemember to put your answer on its own line after \"Answer:\"\n"
+      },
+      "human": {
+        "max_new": 384,
+        "prompt": "raw function completion"
+      },
+      "mbpp": {
+        "max_new": 384
+      },
+      "decoder": "greedy",
+      "bos": false,
+      "stops": [
+        100257,
+        100265
+      ],
+      "batch_size": 16,
+      "cache_length": 896,
+      "bootstrap": 10000,
+      "tokenizer": "data/models/olmo-code31/tokenizer.json"
+    },
+    "parameters": 7298011136,
+    "bootstrap": [
+      10000,
+      20261219
+    ],
+    "archived": {
+      "math": [
+        {
+          "row": {
+            "id": "gsm8k-public-train-5786",
+            "task": "gsm_diag",
+            "answer": "18",
+            "author_steps": 3
+          },
+          "shared": [],
+          "split": 0,
+          "limit": 1536,
+          "code_action": 16533,
+          "math_action": 2268,
+          "origin": "short"
+        },
+        {
+          "row": {
+            "id": "gsm8k-public-train-4484",
+            "task": "gsm_diag",
+            "answer": "4800",
+            "author_steps": 2
+          },
+          "shared": [],
+          "split": 0,
+          "limit": 1536,
+          "code_action": 16533,
+          "math_action": 33413,
+          "origin": "short"
+        },
+        {
+          "row": {
+            "id": "test/algebra/2159.json",
+            "level": 3,
+            "subject": "Algebra",
+            "task": "gsm_diag",
+            "question": "What is the value of $$\n(3x-2)(4x+1)-(3x-2)4x+1\n$$ when $x=4$?",
+            "answer": "11"
+          },
+          "shared": [
+            33413,
+            11,
+            1095,
+            596,
+            1518,
+            13,
+            358,
+            1205,
+            311
+          ],
+          "split": 9,
+          "limit": 1536,
+          "code_action": 1505,
+          "math_action": 11886,
+          "origin": "long"
+        },
+        {
+          "row": {
+            "id": "gsm8k-public-train-2350",
+            "task": "gsm_diag",
+            "answer": "20",
+            "author_steps": 2
+          },
+          "shared": [
+            33413,
+            11,
+            1095,
+            596,
+            1518,
+            13
+          ],
+          "split": 6,
+          "limit": 1536,
+          "code_action": 29607,
+          "math_action": 2100,
+          "origin": "short"
+        },
+        {
+          "row": {
+            "id": "test/intermediate_algebra/834.json",
+            "level": 3,
+            "subject": "Intermediate Algebra",
+            "task": "gsm_diag",
+            "answer": "9"
+          },
+          "shared": [
+            33413,
+            11
+          ],
+          "split": 2,
+          "limit": 1536,
+          "code_action": 1095,
+          "math_action": 779,
+          "origin": "long"
+        },
+        {
+          "row": {
+            "id": "gsm8k-public-train-4055",
+            "task": "gsm_diag",
+            "answer": "20",
+            "author_steps": 4
+          },
+          "shared": [],
+          "split": 0,
+          "limit": 1536,
+          "code_action": 16533,
+          "math_action": 2268,
+          "origin": "short"
+        },
+        {
+          "row": {
+            "id": "gsm8k-public-train-5657",
+            "task": "gsm_diag",
+            "answer": "130",
+            "author_steps": 2
+          },
+          "shared": [
+            33413,
+            11
+          ],
+          "split": 2,
+          "limit": 1536,
+          "code_action": 1095,
+          "math_action": 779,
+          "origin": "short"
+        },
+        {
+          "row": {
+            "id": "gsm8k-public-train-2932",
+            "task": "gsm_diag",
+            "answer": "5",
+            "author_steps": 4
+          },
+          "shared": [
+            33413,
+            11,
+            1095,
+            596,
+            1518,
+            13
+          ],
+          "split": 6,
+          "limit": 1536,
+          "code_action": 578,
+          "math_action": 358,
+          "origin": "short"
+        }
+      ],
+      "code": [
+        {
+          "row": {
+            "id": "mbpp-author-validation-545",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert toggle_F_and_L_bits(10) == 3",
+              "assert toggle_F_and_L_bits(15) == 6",
+              "assert toggle_F_and_L_bits(20) == 5"
+            ]
+          },
+          "shared": [
+            2,
+            72387,
+            25,
+            220,
+            605,
+            304,
+            8026,
+            374,
+            220,
+            4645,
+            15
+          ],
+          "split": 11,
+          "limit": 384,
+          "code_action": 13,
+          "math_action": 11,
+          "origin": "short"
+        }
+      ]
+    },
+    "aliases": [
+      100256,
+      100266,
+      100267,
+      100268,
+      100269,
+      100270,
+      100271,
+      100272,
+      100273,
+      100274,
+      100275
+    ],
+    "depths_counting_completed_blocks": [
+      8,
+      16,
+      24,
+      32
+    ],
+    "decode_depth": 16,
+    "max_split": 64,
+    "policy": "Fresh natural full teacher baselines on every locked item. First different token within 64; condition only on common IDs, two observable different IDs, and no named math final already visible. Do not select by fresh correctness. Frozen depth16 activation from free Math shared-prefix state at the last common position only. Same prefix native Code replay and same modified first token with clean Code KV are both controls. All conditions then continue with unmodified Code weights. All tokens including shared text count against same budget. Layer diagnostics and archive outcomes never select a fresh layer.",
+    "no_checkpoint_modification": true,
+    "training": 0
+  }
+}

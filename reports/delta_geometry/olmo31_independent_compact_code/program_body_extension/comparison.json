@@ -1,0 +1,3483 @@
+{
+  "protocol_sha256": "98f954a57b0a48d00a90e22f405d42bf15c1b4e754420238235fe9513b3a0d40",
+  "execution_replay_sha256": "a837bc9702c4fbe0351a5650392cf6b38930f0a6e4cf7b5ab817cbc61ba7bd52",
+  "n_functions": 36,
+  "summary": {
+    "math_forward": {
+      "original_break": {
+        "correct": 1,
+        "joint": 1,
+        "robust_execution": 1,
+        "robust_joint": 1,
+        "single_python_block": 26,
+        "eos": 36,
+        "cap": 0
+      },
+      "direct_break": {
+        "correct": 5,
+        "joint": 5,
+        "robust_execution": 5,
+        "robust_joint": 5,
+        "single_python_block": 30,
+        "eos": 34,
+        "cap": 2
+      }
+    },
+    "role_readout_fit_compact": {
+      "original_break": {
+        "correct": 2,
+        "joint": 2,
+        "robust_execution": 2,
+        "robust_joint": 2,
+        "single_python_block": 29,
+        "eos": 36,
+        "cap": 0
+      },
+      "direct_break": {
+        "correct": 6,
+        "joint": 4,
+        "robust_execution": 5,
+        "robust_joint": 4,
+        "single_python_block": 27,
+        "eos": 32,
+        "cap": 4
+      }
+    },
+    "role_readout_fit": {
+      "original_break": {
+        "correct": 2,
+        "joint": 2,
+        "robust_execution": 2,
+        "robust_joint": 2,
+        "single_python_block": 29,
+        "eos": 36,
+        "cap": 0
+      },
+      "direct_break": {
+        "correct": 5,
+        "joint": 4,
+        "robust_execution": 5,
+        "robust_joint": 4,
+        "single_python_block": 28,
+        "eos": 32,
+        "cap": 4
+      }
+    },
+    "program_body": {
+      "original_break": {
+        "correct": 4,
+        "joint": 4,
+        "robust_execution": 4,
+        "robust_joint": 4,
+        "single_python_block": 24,
+        "eos": 28,
+        "cap": 8
+      },
+      "direct_break": {
+        "correct": 4,
+        "joint": 4,
+        "robust_execution": 4,
+        "robust_joint": 4,
+        "single_python_block": 22,
+        "eos": 26,
+        "cap": 10
+      }
+    },
+    "program_body_reverse": {
+      "original_break": {
+        "correct": 2,
+        "joint": 2,
+        "robust_execution": 2,
+        "robust_joint": 2,
+        "single_python_block": 22,
+        "eos": 36,
+        "cap": 0
+      },
+      "direct_break": {
+        "correct": 5,
+        "joint": 4,
+        "robust_execution": 5,
+        "robust_joint": 4,
+        "single_python_block": 25,
+        "eos": 33,
+        "cap": 3
+      }
+    }
+  },
+  "paired": {
+    "program_body_vs_math_forward": {
+      "joint": {
+        "delta_pp": 2.7777777777777777,
+        "ci95_pp": [
+          -2.7777777777777777,
+          8.333333333333334
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/grid/rearrange_columns_by_bottom",
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "losses": [],
+            "case_details": {
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 130
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 18
+                },
+                "first_comparison": {
+                  "at": 17,
+                  "reference_token": 74694,
+                  "candidate_token": 262,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 178
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 191
+                },
+                "first_comparison": {
+                  "at": 105,
+                  "reference_token": 602,
+                  "candidate_token": 19163,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 116
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 74694,
+                  "candidate_token": 755,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 7,
+            "same_native_text_and_stop": 7
+          },
+          "direct_break": {
+            "wins": [],
+            "losses": [
+              "compact-code-new/sequence/borrowed_units_per_bin"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/borrowed_units_per_bin": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 144
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 78
+                },
+                "first_comparison": {
+                  "at": 14,
+                  "reference_token": 46664,
+                  "candidate_token": 674,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 6,
+            "same_native_text_and_stop": 6
+          }
+        }
+      },
+      "robust_joint": {
+        "delta_pp": 2.7777777777777777,
+        "ci95_pp": [
+          -2.7777777777777777,
+          8.333333333333334
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/grid/rearrange_columns_by_bottom",
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "losses": [],
+            "case_details": {
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 130
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 18
+                },
+                "first_comparison": {
+                  "at": 17,
+                  "reference_token": 74694,
+                  "candidate_token": 262,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 178
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 191
+                },
+                "first_comparison": {
+                  "at": 105,
+                  "reference_token": 602,
+                  "candidate_token": 19163,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 116
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 74694,
+                  "candidate_token": 755,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 7,
+            "same_native_text_and_stop": 7
+          },
+          "direct_break": {
+            "wins": [],
+            "losses": [
+              "compact-code-new/sequence/borrowed_units_per_bin"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/borrowed_units_per_bin": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 144
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 78
+                },
+                "first_comparison": {
+                  "at": 14,
+                  "reference_token": 46664,
+                  "candidate_token": 674,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 6,
+            "same_native_text_and_stop": 6
+          }
+        }
+      },
+      "robust_execution": {
+        "delta_pp": 2.7777777777777777,
+        "ci95_pp": [
+          -2.7777777777777777,
+          8.333333333333334
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/grid/rearrange_columns_by_bottom",
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "losses": [],
+            "case_details": {
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 130
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 18
+                },
+                "first_comparison": {
+                  "at": 17,
+                  "reference_token": 74694,
+                  "candidate_token": 262,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 178
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 191
+                },
+                "first_comparison": {
+                  "at": 105,
+                  "reference_token": 602,
+                  "candidate_token": 19163,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 116
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 74694,
+                  "candidate_token": 755,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 7,
+            "same_native_text_and_stop": 7
+          },
+          "direct_break": {
+            "wins": [],
+            "losses": [
+              "compact-code-new/sequence/borrowed_units_per_bin"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/borrowed_units_per_bin": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 144
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 78
+                },
+                "first_comparison": {
+                  "at": 14,
+                  "reference_token": 46664,
+                  "candidate_token": 674,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 6,
+            "same_native_text_and_stop": 6
+          }
+        }
+      }
+    },
+    "program_body_vs_role_readout_fit_compact": {
+      "joint": {
+        "delta_pp": 2.7777777777777777,
+        "ci95_pp": [
+          0.0,
+          6.944444444444445
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/grid/rearrange_columns_by_bottom",
+              "compact-code-new/timeline/next_service_start_and_wait"
+            ],
+            "losses": [],
+            "case_details": {
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 130
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 18
+                },
+                "first_comparison": {
+                  "at": 17,
+                  "reference_token": 74694,
+                  "candidate_token": 262,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 178
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 163
+                },
+                "first_comparison": {
+                  "at": 105,
+                  "reference_token": 602,
+                  "candidate_token": 19163,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 8,
+            "same_native_text_and_stop": 8
+          },
+          "direct_break": {
+            "wins": [],
+            "losses": [],
+            "case_details": {},
+            "same_token_and_stop": 5,
+            "same_native_text_and_stop": 5
+          }
+        }
+      },
+      "robust_joint": {
+        "delta_pp": 2.7777777777777777,
+        "ci95_pp": [
+          0.0,
+          6.944444444444445
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/grid/rearrange_columns_by_bottom",
+              "compact-code-new/timeline/next_service_start_and_wait"
+            ],
+            "losses": [],
+            "case_details": {
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 130
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 18
+                },
+                "first_comparison": {
+                  "at": 17,
+                  "reference_token": 74694,
+                  "candidate_token": 262,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 178
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 163
+                },
+                "first_comparison": {
+                  "at": 105,
+                  "reference_token": 602,
+                  "candidate_token": 19163,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 8,
+            "same_native_text_and_stop": 8
+          },
+          "direct_break": {
+            "wins": [],
+            "losses": [],
+            "case_details": {},
+            "same_token_and_stop": 5,
+            "same_native_text_and_stop": 5
+          }
+        }
+      },
+      "robust_execution": {
+        "delta_pp": 1.3888888888888888,
+        "ci95_pp": [
+          0.0,
+          4.166666666666667
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/grid/rearrange_columns_by_bottom",
+              "compact-code-new/timeline/next_service_start_and_wait"
+            ],
+            "losses": [],
+            "case_details": {
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 130
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 18
+                },
+                "first_comparison": {
+                  "at": 17,
+                  "reference_token": 74694,
+                  "candidate_token": 262,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 178
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 163
+                },
+                "first_comparison": {
+                  "at": 105,
+                  "reference_token": 602,
+                  "candidate_token": 19163,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 8,
+            "same_native_text_and_stop": 8
+          },
+          "direct_break": {
+            "wins": [],
+            "losses": [
+              "compact-code-new/grid/rearrange_columns_by_bottom"
+            ],
+            "case_details": {
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 243
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 213
+                },
+                "first_comparison": {
+                  "at": 13,
+                  "reference_token": 4343,
+                  "candidate_token": 422,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 5,
+            "same_native_text_and_stop": 5
+          }
+        }
+      }
+    },
+    "program_body_vs_role_readout_fit": {
+      "joint": {
+        "delta_pp": 2.7777777777777777,
+        "ci95_pp": [
+          0.0,
+          6.944444444444445
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/grid/rearrange_columns_by_bottom",
+              "compact-code-new/timeline/next_service_start_and_wait"
+            ],
+            "losses": [],
+            "case_details": {
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 130
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 18
+                },
+                "first_comparison": {
+                  "at": 17,
+                  "reference_token": 74694,
+                  "candidate_token": 262,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 178
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 163
+                },
+                "first_comparison": {
+                  "at": 105,
+                  "reference_token": 602,
+                  "candidate_token": 19163,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 8,
+            "same_native_text_and_stop": 8
+          },
+          "direct_break": {
+            "wins": [],
+            "losses": [],
+            "case_details": {},
+            "same_token_and_stop": 5,
+            "same_native_text_and_stop": 5
+          }
+        }
+      },
+      "robust_joint": {
+        "delta_pp": 2.7777777777777777,
+        "ci95_pp": [
+          0.0,
+          6.944444444444445
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/grid/rearrange_columns_by_bottom",
+              "compact-code-new/timeline/next_service_start_and_wait"
+            ],
+            "losses": [],
+            "case_details": {
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 130
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 18
+                },
+                "first_comparison": {
+                  "at": 17,
+                  "reference_token": 74694,
+                  "candidate_token": 262,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 178
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 163
+                },
+                "first_comparison": {
+                  "at": 105,
+                  "reference_token": 602,
+                  "candidate_token": 19163,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 8,
+            "same_native_text_and_stop": 8
+          },
+          "direct_break": {
+            "wins": [],
+            "losses": [],
+            "case_details": {},
+            "same_token_and_stop": 5,
+            "same_native_text_and_stop": 5
+          }
+        }
+      },
+      "robust_execution": {
+        "delta_pp": 1.3888888888888888,
+        "ci95_pp": [
+          0.0,
+          4.166666666666667
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/grid/rearrange_columns_by_bottom",
+              "compact-code-new/timeline/next_service_start_and_wait"
+            ],
+            "losses": [],
+            "case_details": {
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 130
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 18
+                },
+                "first_comparison": {
+                  "at": 17,
+                  "reference_token": 74694,
+                  "candidate_token": 262,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 178
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 163
+                },
+                "first_comparison": {
+                  "at": 105,
+                  "reference_token": 602,
+                  "candidate_token": 19163,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 8,
+            "same_native_text_and_stop": 8
+          },
+          "direct_break": {
+            "wins": [],
+            "losses": [
+              "compact-code-new/grid/rearrange_columns_by_bottom"
+            ],
+            "case_details": {
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 243
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 213
+                },
+                "first_comparison": {
+                  "at": 13,
+                  "reference_token": 4343,
+                  "candidate_token": 422,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 5,
+            "same_native_text_and_stop": 5
+          }
+        }
+      }
+    },
+    "program_body_reverse_vs_math_forward": {
+      "joint": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -6.944444444444445,
+          8.333333333333334
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates"
+            ],
+            "losses": [],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 21,
+            "same_native_text_and_stop": 21
+          },
+          "direct_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates",
+              "compact-code-new/grid/visible_exhibit_counts"
+            ],
+            "losses": [
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/timeline/shared_calendar_duration",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/visible_exhibit_counts": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 286
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 304
+                },
+                "first_comparison": {
+                  "at": 39,
+                  "reference_token": 436,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 195
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 118
+                },
+                "first_comparison": {
+                  "at": 42,
+                  "reference_token": 369,
+                  "candidate_token": 3868,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/shared_calendar_duration": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 201
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 109
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 9,
+            "same_native_text_and_stop": 9
+          }
+        }
+      },
+      "robust_joint": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -6.944444444444445,
+          8.333333333333334
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates"
+            ],
+            "losses": [],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 21,
+            "same_native_text_and_stop": 21
+          },
+          "direct_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates",
+              "compact-code-new/grid/visible_exhibit_counts"
+            ],
+            "losses": [
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/timeline/shared_calendar_duration",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/visible_exhibit_counts": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 286
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 304
+                },
+                "first_comparison": {
+                  "at": 39,
+                  "reference_token": 436,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 195
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 118
+                },
+                "first_comparison": {
+                  "at": 42,
+                  "reference_token": 369,
+                  "candidate_token": 3868,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/shared_calendar_duration": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 201
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 109
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 9,
+            "same_native_text_and_stop": 9
+          }
+        }
+      },
+      "robust_execution": {
+        "delta_pp": 1.3888888888888888,
+        "ci95_pp": [
+          -6.944444444444445,
+          9.722222222222221
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates"
+            ],
+            "losses": [],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 21,
+            "same_native_text_and_stop": 21
+          },
+          "direct_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates",
+              "compact-code-new/grid/visible_exhibit_counts",
+              "compact-code-new/grid/rearrange_columns_by_bottom"
+            ],
+            "losses": [
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/timeline/shared_calendar_duration",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/visible_exhibit_counts": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 286
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 304
+                },
+                "first_comparison": {
+                  "at": 39,
+                  "reference_token": 436,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 303
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 18
+                },
+                "first_comparison": {
+                  "at": 13,
+                  "reference_token": 4718,
+                  "candidate_token": 4343,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 195
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 118
+                },
+                "first_comparison": {
+                  "at": 42,
+                  "reference_token": 369,
+                  "candidate_token": 3868,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/shared_calendar_duration": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 201
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 109
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 9,
+            "same_native_text_and_stop": 9
+          }
+        }
+      }
+    },
+    "program_body_reverse_vs_role_readout_fit_compact": {
+      "joint": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -9.722222222222221,
+          9.722222222222221
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates"
+            ],
+            "losses": [
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 116
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 15,
+            "same_native_text_and_stop": 15
+          },
+          "direct_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates",
+              "compact-code-new/sequence/borrowed_units_per_bin",
+              "compact-code-new/grid/visible_exhibit_counts"
+            ],
+            "losses": [
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/timeline/shared_calendar_duration",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/sequence/borrowed_units_per_bin": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 156
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 148
+                },
+                "first_comparison": {
+                  "at": 106,
+                  "reference_token": 46664,
+                  "candidate_token": 422,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/visible_exhibit_counts": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 286
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 304
+                },
+                "first_comparison": {
+                  "at": 39,
+                  "reference_token": 436,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 195
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 118
+                },
+                "first_comparison": {
+                  "at": 42,
+                  "reference_token": 369,
+                  "candidate_token": 3868,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/shared_calendar_duration": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 199
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 109
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 10,
+            "same_native_text_and_stop": 10
+          }
+        }
+      },
+      "robust_joint": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -9.722222222222221,
+          9.722222222222221
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates"
+            ],
+            "losses": [
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 116
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 15,
+            "same_native_text_and_stop": 15
+          },
+          "direct_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates",
+              "compact-code-new/sequence/borrowed_units_per_bin",
+              "compact-code-new/grid/visible_exhibit_counts"
+            ],
+            "losses": [
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/timeline/shared_calendar_duration",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/sequence/borrowed_units_per_bin": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 156
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 148
+                },
+                "first_comparison": {
+                  "at": 106,
+                  "reference_token": 46664,
+                  "candidate_token": 422,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/visible_exhibit_counts": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 286
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 304
+                },
+                "first_comparison": {
+                  "at": 39,
+                  "reference_token": 436,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 195
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 118
+                },
+                "first_comparison": {
+                  "at": 42,
+                  "reference_token": 369,
+                  "candidate_token": 3868,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/shared_calendar_duration": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 199
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 109
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 10,
+            "same_native_text_and_stop": 10
+          }
+        }
+      },
+      "robust_execution": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -9.722222222222221,
+          9.722222222222221
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates"
+            ],
+            "losses": [
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 116
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 15,
+            "same_native_text_and_stop": 15
+          },
+          "direct_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates",
+              "compact-code-new/sequence/borrowed_units_per_bin",
+              "compact-code-new/grid/visible_exhibit_counts"
+            ],
+            "losses": [
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/timeline/shared_calendar_duration",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/sequence/borrowed_units_per_bin": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 156
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 148
+                },
+                "first_comparison": {
+                  "at": 106,
+                  "reference_token": 46664,
+                  "candidate_token": 422,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/visible_exhibit_counts": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 286
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 304
+                },
+                "first_comparison": {
+                  "at": 39,
+                  "reference_token": 436,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 195
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 118
+                },
+                "first_comparison": {
+                  "at": 42,
+                  "reference_token": 369,
+                  "candidate_token": 3868,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/shared_calendar_duration": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 199
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 109
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 10,
+            "same_native_text_and_stop": 10
+          }
+        }
+      }
+    },
+    "program_body_reverse_vs_role_readout_fit": {
+      "joint": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -9.722222222222221,
+          9.722222222222221
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates"
+            ],
+            "losses": [
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 116
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 15,
+            "same_native_text_and_stop": 15
+          },
+          "direct_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates",
+              "compact-code-new/sequence/borrowed_units_per_bin",
+              "compact-code-new/grid/visible_exhibit_counts"
+            ],
+            "losses": [
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/timeline/shared_calendar_duration",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/sequence/borrowed_units_per_bin": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 156
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 148
+                },
+                "first_comparison": {
+                  "at": 106,
+                  "reference_token": 46664,
+                  "candidate_token": 422,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/visible_exhibit_counts": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 286
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 304
+                },
+                "first_comparison": {
+                  "at": 39,
+                  "reference_token": 436,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 195
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 118
+                },
+                "first_comparison": {
+                  "at": 42,
+                  "reference_token": 369,
+                  "candidate_token": 3868,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/shared_calendar_duration": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 199
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 109
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 11,
+            "same_native_text_and_stop": 11
+          }
+        }
+      },
+      "robust_joint": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -9.722222222222221,
+          9.722222222222221
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates"
+            ],
+            "losses": [
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 116
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 15,
+            "same_native_text_and_stop": 15
+          },
+          "direct_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates",
+              "compact-code-new/sequence/borrowed_units_per_bin",
+              "compact-code-new/grid/visible_exhibit_counts"
+            ],
+            "losses": [
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/timeline/shared_calendar_duration",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/sequence/borrowed_units_per_bin": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 156
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 148
+                },
+                "first_comparison": {
+                  "at": 106,
+                  "reference_token": 46664,
+                  "candidate_token": 422,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/visible_exhibit_counts": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 286
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 304
+                },
+                "first_comparison": {
+                  "at": 39,
+                  "reference_token": 436,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 195
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 118
+                },
+                "first_comparison": {
+                  "at": 42,
+                  "reference_token": 369,
+                  "candidate_token": 3868,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/shared_calendar_duration": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 199
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 109
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 11,
+            "same_native_text_and_stop": 11
+          }
+        }
+      },
+      "robust_execution": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -9.722222222222221,
+          9.722222222222221
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates"
+            ],
+            "losses": [
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 116
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 15,
+            "same_native_text_and_stop": 15
+          },
+          "direct_break": {
+            "wins": [
+              "compact-code-new/sequence/retained_balances_at_gates",
+              "compact-code-new/sequence/borrowed_units_per_bin",
+              "compact-code-new/grid/visible_exhibit_counts"
+            ],
+            "losses": [
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/timeline/shared_calendar_duration",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 369,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/sequence/borrowed_units_per_bin": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 156
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 148
+                },
+                "first_comparison": {
+                  "at": 106,
+                  "reference_token": 46664,
+                  "candidate_token": 422,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/visible_exhibit_counts": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 286
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 304
+                },
+                "first_comparison": {
+                  "at": 39,
+                  "reference_token": 436,
+                  "candidate_token": 602,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 195
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 118
+                },
+                "first_comparison": {
+                  "at": 42,
+                  "reference_token": 369,
+                  "candidate_token": 3868,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/shared_calendar_duration": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 199
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 109
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 755,
+                  "candidate_token": 74694,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 11,
+            "same_native_text_and_stop": 11
+          }
+        }
+      }
+    },
+    "program_body_vs_program_body_reverse": {
+      "joint": {
+        "delta_pp": 2.7777777777777777,
+        "ci95_pp": [
+          -8.333333333333334,
+          13.88888888888889
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/grid/rearrange_columns_by_bottom",
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "losses": [
+              "compact-code-new/sequence/retained_balances_at_gates"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 602,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 130
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 12
+                },
+                "first_comparison": {
+                  "at": 11,
+                  "reference_token": 74694,
+                  "candidate_token": 262,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 178
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 231
+                },
+                "first_comparison": {
+                  "at": 104,
+                  "reference_token": 602,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 116
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 74694,
+                  "candidate_token": 755,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 4,
+            "same_native_text_and_stop": 4
+          },
+          "direct_break": {
+            "wins": [
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/timeline/shared_calendar_duration",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "losses": [
+              "compact-code-new/sequence/retained_balances_at_gates",
+              "compact-code-new/sequence/borrowed_units_per_bin",
+              "compact-code-new/grid/visible_exhibit_counts"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": false,
+                  "finish": "length",
+                  "tokens": 1024
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 602,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "length"
+                }
+              },
+              "compact-code-new/sequence/borrowed_units_per_bin": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 144
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 156
+                },
+                "first_comparison": {
+                  "at": 23,
+                  "reference_token": 198,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/visible_exhibit_counts": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "length",
+                  "tokens": 1024
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 286
+                },
+                "first_comparison": {
+                  "at": 11,
+                  "reference_token": 7123,
+                  "candidate_token": 14921,
+                  "reference_finish": "eos",
+                  "candidate_finish": "length"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 119
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 195
+                },
+                "first_comparison": {
+                  "at": 42,
+                  "reference_token": 3868,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/shared_calendar_duration": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 201
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 74694,
+                  "candidate_token": 755,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 109
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 74694,
+                  "candidate_token": 755,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 3,
+            "same_native_text_and_stop": 3
+          }
+        }
+      },
+      "robust_joint": {
+        "delta_pp": 2.7777777777777777,
+        "ci95_pp": [
+          -8.333333333333334,
+          13.88888888888889
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/grid/rearrange_columns_by_bottom",
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "losses": [
+              "compact-code-new/sequence/retained_balances_at_gates"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 602,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 130
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 12
+                },
+                "first_comparison": {
+                  "at": 11,
+                  "reference_token": 74694,
+                  "candidate_token": 262,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 178
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 231
+                },
+                "first_comparison": {
+                  "at": 104,
+                  "reference_token": 602,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 116
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 74694,
+                  "candidate_token": 755,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 4,
+            "same_native_text_and_stop": 4
+          },
+          "direct_break": {
+            "wins": [
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/timeline/shared_calendar_duration",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "losses": [
+              "compact-code-new/sequence/retained_balances_at_gates",
+              "compact-code-new/sequence/borrowed_units_per_bin",
+              "compact-code-new/grid/visible_exhibit_counts"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": false,
+                  "finish": "length",
+                  "tokens": 1024
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 602,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "length"
+                }
+              },
+              "compact-code-new/sequence/borrowed_units_per_bin": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 144
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 156
+                },
+                "first_comparison": {
+                  "at": 23,
+                  "reference_token": 198,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/visible_exhibit_counts": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "length",
+                  "tokens": 1024
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 286
+                },
+                "first_comparison": {
+                  "at": 11,
+                  "reference_token": 7123,
+                  "candidate_token": 14921,
+                  "reference_finish": "eos",
+                  "candidate_finish": "length"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 119
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 195
+                },
+                "first_comparison": {
+                  "at": 42,
+                  "reference_token": 3868,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/shared_calendar_duration": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 201
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 74694,
+                  "candidate_token": 755,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 109
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 74694,
+                  "candidate_token": 755,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 3,
+            "same_native_text_and_stop": 3
+          }
+        }
+      },
+      "robust_execution": {
+        "delta_pp": 1.3888888888888888,
+        "ci95_pp": [
+          -8.333333333333334,
+          12.5
+        ],
+        "wordings": {
+          "original_break": {
+            "wins": [
+              "compact-code-new/grid/rearrange_columns_by_bottom",
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "losses": [
+              "compact-code-new/sequence/retained_balances_at_gates"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 58
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 602,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 130
+                },
+                "reference": {
+                  "verdict": "syntax",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 12
+                },
+                "first_comparison": {
+                  "at": 11,
+                  "reference_token": 74694,
+                  "candidate_token": 262,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 178
+                },
+                "reference": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 231
+                },
+                "first_comparison": {
+                  "at": 104,
+                  "reference_token": 602,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 116
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 74694,
+                  "candidate_token": 755,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 4,
+            "same_native_text_and_stop": 4
+          },
+          "direct_break": {
+            "wins": [
+              "compact-code-new/timeline/next_service_start_and_wait",
+              "compact-code-new/timeline/shared_calendar_duration",
+              "compact-code-new/arithmetic/cumulative_gap_extrema"
+            ],
+            "losses": [
+              "compact-code-new/sequence/retained_balances_at_gates",
+              "compact-code-new/sequence/borrowed_units_per_bin",
+              "compact-code-new/grid/visible_exhibit_counts",
+              "compact-code-new/grid/rearrange_columns_by_bottom"
+            ],
+            "case_details": {
+              "compact-code-new/sequence/retained_balances_at_gates": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": false,
+                  "finish": "length",
+                  "tokens": 1024
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 73
+                },
+                "first_comparison": {
+                  "at": 26,
+                  "reference_token": 602,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "length"
+                }
+              },
+              "compact-code-new/sequence/borrowed_units_per_bin": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 144
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 156
+                },
+                "first_comparison": {
+                  "at": 23,
+                  "reference_token": 198,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/grid/visible_exhibit_counts": {
+                "teacher": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "length",
+                  "tokens": 1024
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 286
+                },
+                "first_comparison": {
+                  "at": 11,
+                  "reference_token": 7123,
+                  "candidate_token": 14921,
+                  "reference_finish": "eos",
+                  "candidate_finish": "length"
+                }
+              },
+              "compact-code-new/grid/rearrange_columns_by_bottom": {
+                "teacher": {
+                  "verdict": "wrong",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 243
+                },
+                "reference": {
+                  "verdict": "pass",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 303
+                },
+                "first_comparison": {
+                  "at": 13,
+                  "reference_token": 4343,
+                  "candidate_token": 422,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/next_service_start_and_wait": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 119
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 195
+                },
+                "first_comparison": {
+                  "at": 42,
+                  "reference_token": 3868,
+                  "candidate_token": 369,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/timeline/shared_calendar_duration": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 201
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 74694,
+                  "candidate_token": 755,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              },
+              "compact-code-new/arithmetic/cumulative_gap_extrema": {
+                "teacher": {
+                  "verdict": "pass",
+                  "format": true,
+                  "finish": "eos",
+                  "tokens": 109
+                },
+                "reference": {
+                  "verdict": "exception",
+                  "format": false,
+                  "finish": "eos",
+                  "tokens": 4
+                },
+                "first_comparison": {
+                  "at": 3,
+                  "reference_token": 74694,
+                  "candidate_token": 755,
+                  "reference_finish": "eos",
+                  "candidate_finish": "eos"
+                }
+              }
+            },
+            "same_token_and_stop": 3,
+            "same_native_text_and_stop": 3
+          }
+        }
+      }
+    }
+  },
+  "packets": {
+    "reports/delta_geometry/olmo31_independent_compact_code/math_forward/original_break_00.json": "9ffbcde851646db7beb2bcfac3e65f578139f99684758f45b4cea2810e8b902b",
+    "reports/delta_geometry/olmo31_independent_compact_code/math_forward/original_break_08.json": "528e1ee48a1eb5111bc7f55ba644f16c9a3a0e9acb011d4c023258e491ab9e86",
+    "reports/delta_geometry/olmo31_independent_compact_code/math_forward/original_break_16.json": "8e2a9976b75985631cd8f236626abdb85aab098085289e1754bb82eb883f51f3",
+    "reports/delta_geometry/olmo31_independent_compact_code/math_forward/original_break_24.json": "40bd0cf82270f97a6254e26c898822a679918909c33f13f723be7a3a1f37919a",
+    "reports/delta_geometry/olmo31_independent_compact_code/math_forward/original_break_32.json": "f82fbb2a6f79aecb62e26897d6dc01eb0ac43f658d4e6c9ec4b0e06ee2d5229a",
+    "reports/delta_geometry/olmo31_independent_compact_code/math_forward/direct_break_00.json": "a0748ffed379053ed00350befc77f7229c6ffb584214d43425df6368d9ec6c75",
+    "reports/delta_geometry/olmo31_independent_compact_code/math_forward/direct_break_08.json": "16cf63950d6b2afc9ca1eaf7ef08a3dfcb98886fa9b198eef8fec2b8e8219e8b",
+    "reports/delta_geometry/olmo31_independent_compact_code/math_forward/direct_break_16.json": "597eac13aa63c6d92bd09696b5a1ddfed8a36258c13b5d02e4aa39a39a2d0a42",
+    "reports/delta_geometry/olmo31_independent_compact_code/math_forward/direct_break_24.json": "8c76ce55817bae02feb914130d1de17677cce5505fb4b3db55143143dacfe60f",
+    "reports/delta_geometry/olmo31_independent_compact_code/math_forward/direct_break_32.json": "3b99dcc7f9a35a4c150287f0a2217842bd07e08d49313cfd33df625cc7cbf144",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit_compact/original_break_00.json": "30457f29a3281eb932e594a509067e91ce993411055ef3af25b995160e3bdb6e",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit_compact/original_break_08.json": "a7427b05f3217b0fa8e059c2c2e4dd2e3f5a8112f73a4e91133db84bc2b7d55b",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit_compact/original_break_16.json": "58c3759500e1f9ab359ab2ffebd7293bdc547c6e511c9329289aa6cb75656d3f",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit_compact/original_break_24.json": "e4b4104f54e8c238556947525e9078ddddcb02f066a55160c4e27936acb887d9",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit_compact/original_break_32.json": "1e225b8fcf446570a8a8cd5530caa089c46fba8f7eec9fbff93e2e20d3325279",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit_compact/direct_break_00.json": "ebe02a660435f9c6256200fb26a58b6a25d4055739585f1efdd0a465fc8e5c8b",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit_compact/direct_break_08.json": "186f1e7fe5cb9bd3ad6ff88fb24dc353bf9b10d794e6c1a963a9e736de8326d4",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit_compact/direct_break_16.json": "79ee7e22a53f646a470e16a98d85871781fa0e58504d867e9e1c906e4a11401e",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit_compact/direct_break_24.json": "f994ebbb1a7324137d6cf1baa055c7cd2ed18678bbf64c270dea98870eaa6fc0",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit_compact/direct_break_32.json": "1216ad4a6fb3d7712d4a127c3cc380426446ea0dfd3b36a6d49dfb9d4a6c204d",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit/original_break_00.json": "ab33a612517546e54f0d833780a4f03aeff0c63424dc561b4173739ca1b846c7",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit/original_break_08.json": "d3feb0a6d1223673903c48796756a88b373f2f1418e9d73d8fa57ff7a579c01a",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit/original_break_16.json": "c752bc9c2405ab7b0a047299dd50d96f83a2c0e4084c6593c9a5d465b721e364",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit/original_break_24.json": "fa567f705ede1325a91e547e271b8e3e1549872adfe9dfa45604a13d7ab840bb",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit/original_break_32.json": "216e71b8fa64908387c863e2faec0a21776db822bc866475d9155e0d1257962b",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit/direct_break_00.json": "c0b5cd8834cb7eb3369d6e649094f5c8c6e00354b703a7dce0f1aedbc5550726",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit/direct_break_08.json": "206ad075edb5b3a8b1b68623619039b4a31ff1a66188f7f1f1e7376545e2cd2d",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit/direct_break_16.json": "0c2d4fa6c0cbc90254624f4a8f8860ac7fc9c58befa9f8eb2d06d232a9f1d37f",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit/direct_break_24.json": "239ba002337441a85d76a00aff2331fd8549cae69de3fdcd5f756aa88c90a963",
+    "reports/delta_geometry/olmo31_independent_compact_code/role_readout_fit/direct_break_32.json": "d7e6788ec3b0e6ec9877b63313096f2a81576cc74f3ba1a3c3deffeeaf48e084",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body/original_break_00.json": "b9f0af3e110b39285f311f9b8a041bd5581cede4ba8d4c76290919387f723641",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body/original_break_08.json": "13f897bd878a3cfe276fadf6eb8593a6f4f9d1b889719eaef5311b0dbba7f59b",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body/original_break_16.json": "44e1e60647b1388d0f8d15542155ab3734985f23ed09672894a05ef4a4d566ed",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body/original_break_24.json": "10b2d7e6994343a32713148c491273c36e3309e70d28233e1622e9cdcf407bcf",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body/original_break_32.json": "175f8a2ca3cc1768b4714b1ef4e85725f85ed35bafff38a539b59a6dd89c3f35",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body/direct_break_00.json": "9cb5f6bca6554b22fc0f596a830b7b0c94f5bf6a996b5923b67810d7235638c0",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body/direct_break_08.json": "c5a98bfc765f612267895a02a671c6a1993324b164ecbe31494b45aded5dfd00",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body/direct_break_16.json": "e16417554982b334c7437381f1380edb267953b4630cb013ae08b35ea4076db8",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body/direct_break_24.json": "d163f885c69e8fce2ba0d6bd867a5cfe6b55c8c2102a09046ecb7eacea82cbe5",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body/direct_break_32.json": "b89e86f27f7441378d858213f1da90a5fff0b2eb13886b8e083161de10b3113e",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body_reverse/original_break_00.json": "62f0940f4e0745af08cf884cdff80709765fea923c3c87dee8727ffc46043660",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body_reverse/original_break_08.json": "4934cf0cc894723c6dddc4ea848ff22cad816a390b09c7c255f731f874851e59",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body_reverse/original_break_16.json": "9b4e2fecec91da7b0df445f912900664598728a6e643a9f4bdd6c332e791a6c7",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body_reverse/original_break_24.json": "478ee60ee8c2f7d3dfb1b6a7f478aa38481a153836139bca817316c75bde0695",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body_reverse/original_break_32.json": "7519e5cd90b8b7a08c8a98df45bf5cfb3d0305336bb41dda5c7f55e05d53cc6c",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body_reverse/direct_break_00.json": "01caa887f3438fbe196dc102bc585418b3dd78c753ed4733a600c3b7080ed553",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body_reverse/direct_break_08.json": "dae787b49e51e256507b5da5aa16caa2c0202eb982fa2fd13459fd76cd1f6ed6",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body_reverse/direct_break_16.json": "a728e9c8fb3e8969dd129bcff9fbe5b746ac32d02fa6200f4b7d5ffddcc3034c",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body_reverse/direct_break_24.json": "f30974ab3a39c84b77791fc365db4a9ed741267f100b165ed0029922bcf8d59a",
+    "reports/delta_geometry/olmo31_independent_compact_code/program_body_extension/program_body_reverse/direct_break_32.json": "ed1a2d6a023aa1569b96074d9f401235eeba45f9062f27f694df60a954ed53fb"
+  }
+}
