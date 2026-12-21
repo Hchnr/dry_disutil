@@ -1,0 +1,42 @@
+{
+  "earlier_experiment": "reports/query_compact/olmo3_bpe_head_transport/plan.json",
+  "output": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_envelope",
+  "views": [
+    {
+      "path": "data/eval/wiki_train.jsonl",
+      "documents": [
+        "train-0004",
+        "train-0005",
+        "train-0006",
+        "train-0007"
+      ],
+      "length": 256
+    },
+    {
+      "path": "data/query_folded_kl_training/training.jsonl",
+      "documents": [
+        "c4-train-00000-000015",
+        "c4-train-00000-000063",
+        "c4-train-00000-000133",
+        "c4-train-00000-000187"
+      ],
+      "length": 256
+    }
+  ],
+  "checkpoints_and_budget": "Keep all 17152 previous released removals, then select exactly 4096 additional ASCII rows within the same analytic-mass guard. On the actual existing mask, take the maximum expected first-slice KL plus follow-up risk across original WikiText, additional WikiText, and C4 training views. Multiply by unchanged analytic risk and take the smallest product. Frozen body, graph, 6758199296 parameters, no head fit.",
+  "admission": "Independent evaluation only after both original development upper bounds versus dense <= +2%. Compare directly to immutable same-count 4096-row extension and report paired intervals. No inference or weight selection from an independent corpus.",
+  "checksums": {
+    "reports/query_compact/olmo3_bpe_head_transport/plan.json": "fd472cc62af96a90abd4bccba3e713b66c2b93b00a37ac0c55752fe40ea61c64",
+    "data/eval/wiki_train.jsonl": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "data/query_folded_kl_training/training.jsonl": "a8e19ce553265099e846ecc20c4f759df1ef9e39a99087ea9ca345c17ce2c9b5",
+    "data/query_folded_kl_training/manifest.json": "603a69d8ff93d6982c379c0b7db18a6e5700907dc8ee2508557a2b641f16c60c",
+    "reports/query_compact/olmo3_bpe_visibility/context_risk/plan.json": "1b452ff53b333d1d392730a7c81d878fea888a84e33550601dc02259712c6338",
+    "reports/query_compact/olmo3_bpe_head_transport/development/plan.json": "68525b0f44523f93b4147c6d88aa77ed81b9e562d3a20ae960b43820db2f6416",
+    "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/head_transport_direct/mapping.json": "4f791dd1c9575dabb3802dfd72480340354d4f18230a47c5ce0bf938a92680a2",
+    "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_rebalanced/mapping.json": "dd57153bd282d76bf4300e0cd41d95b70456002d1f504f4ec236a3fbd58c0d1b",
+    "scripts/olmo_bpe_context_envelope.py": "09b4d6b1f358a4632e0626731c8c33110b6f622bddb715b5e4434f1267c6dd5b",
+    "scripts/olmo_bpe_head_transport.py": "48d95820e27b96dd9dc2e3ac967aa5bc01514da349b0dd7b1387298d71729602",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098/model.safetensors": "e68fbeaa3e5407ee27751c55c03c5b1cafe17c8b7a69d2f794b44d8e3b6a00eb",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/model.safetensors": "0170e30161b90a16b561c96fc4ced13a3407911185a5e15d72e07abb753f1647"
+  }
+}

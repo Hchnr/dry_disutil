@@ -1,0 +1,130 @@
+{
+  "protocol_sha256": "95499d3fadef94d46e1fc1abdaf6ee02418dd68dca7e95eca4c15f2f76e4cb6b",
+  "comparison_sha256": "84b463901f99101458638d245461509589763799581a5eed999b26bfd06c528b",
+  "cases": {
+    "pg19/layer_17": {
+      "FP32_variance_native": [
+        [
+          0.10739676654338837,
+          0.05618959292769432
+        ],
+        [
+          0.13773176074028015,
+          0.05596970394253731
+        ]
+      ],
+      "FP32_variance_joint": [
+        [
+          0.10739676654338837,
+          0.05618959292769432
+        ],
+        [
+          0.13773177564144135,
+          0.05596970394253731
+        ]
+      ],
+      "variance_abs_difference": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.4901161193847656e-08,
+          0.0
+        ]
+      ],
+      "scales_native": [
+        [
+          3.0514228343963623,
+          4.21859884262085
+        ],
+        [
+          2.6945197582244873,
+          4.226877212524414
+        ]
+      ],
+      "scales_joint": [
+        [
+          3.0514228343963623,
+          4.21859884262085
+        ],
+        [
+          2.694519519805908,
+          4.226877212524414
+        ]
+      ],
+      "normalized_differences": [
+        {
+          "projection": "q",
+          "changed_elements": 0,
+          "max_absolute_delta": 0.0,
+          "first_examples": []
+        },
+        {
+          "projection": "k",
+          "changed_elements": 2,
+          "max_absolute_delta": 0.0078125,
+          "first_examples": [
+            {
+              "row": 0,
+              "coordinate": 2719,
+              "native": -0.51171875,
+              "joint": -0.5078125
+            },
+            {
+              "row": 0,
+              "coordinate": 3203,
+              "native": -1.0234375,
+              "joint": -1.015625
+            }
+          ]
+        }
+      ],
+      "isolated_variance_and_rsqrt_timing": {
+        "rows_ms": [
+          {
+            "separate": 0.07276300340890884,
+            "joint": 0.007242999970912933
+          },
+          {
+            "joint": 0.007207999937236309,
+            "separate": 0.011328999884426594
+          },
+          {
+            "separate": 0.011303000152111053,
+            "joint": 0.007215000223368406
+          },
+          {
+            "joint": 0.007193999830633402,
+            "separate": 0.011312000453472137
+          },
+          {
+            "separate": 0.011311000213027,
+            "joint": 0.007187000010162592
+          },
+          {
+            "joint": 0.007185999769717455,
+            "separate": 0.011308999732136726
+          },
+          {
+            "separate": 0.011301999911665916,
+            "joint": 0.007189000025391579
+          },
+          {
+            "joint": 0.007180999964475632,
+            "separate": 0.011309999972581863
+          },
+          {
+            "separate": 0.01130400039255619,
+            "joint": 0.007187000010162592
+          }
+        ],
+        "median_ms": {
+          "separate": 0.011309999972581863,
+          "joint": 0.007189000025391579
+        }
+      },
+      "shared": "Same materialized Q/K GEMMs, rank sums, diagonal FP32 dots, BF16 energy slots and FP32 coordinate squares."
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "expected_student_parameters": 6791753728,
+  "dense_teacher_parameters": 7298011136,
+  "teacher": "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9",
+  "anchor_weights_sha256": "0170e30161b90a16b561c96fc4ced13a3407911185a5e15d72e07abb753f1647",
+  "ranking_teacher": "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098",
+  "ranking_registration": "reports/query_compact/olmo3_bpe_visibility/context_risk/plan.json",
+  "ranking_parent": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_risk",
+  "ranking_parent_model_sha256": "bf6cae0d9b728939d55228145e999204bd4b2e1d6136624ca92c83c85077ef31",
+  "output": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_rebalanced",
+  "removed": 17152,
+  "additional_ascii_rows": 768,
+  "restored_ffn_channels": 512,
+  "restored_ffn_parameters": 6291456,
+  "rule": "Restore full native FFNs from the pinned 5.011615% Q/K-only parent of the 5.097823% ranking anchor. Replay identical original four times 512 training input IDs on the old ranking anchor, with identical risk terms and score ordering. Exact full original 16,384 ordered prefix required. Remove the next 768 eligible ASCII rows in both matrices. No newly fitted data or change to non-ASCII/control IDs. Prior OPUS and WMT observations are developmental evidence for this budget hypothesis only.",
+  "scoring_scope": "One same-parameter FFN/vocabulary reallocation. Original English development and the legacy OPUS six-way are development for this variant; a mutually disjoint fresh OPUS gate is the independent multilingual result. The old context-risk gate stands unchanged.",
+  "stages": {
+    "development": {
+      "template": "reports/query_compact/olmo3_bpe_visibility/ascii_development/plan.json",
+      "same_budget": {
+        "context16384": "reports/query_compact/olmo3_bpe_visibility/context_risk/development/per_document.csv",
+        "ascii45": "reports/query_compact/olmo3_bpe_visibility/ascii_development/per_document.csv",
+        "ascii25": "reports/query_compact/olmo3_bpe_visibility/ascii_wide/ascii_development/per_document.csv"
+      },
+      "requires": [],
+      "template_sha256": "793117ba494724fd7df854297c53a9dcd919011cf66a249ac77e25c6eb6691c2",
+      "same_budget_sha256": {
+        "reports/query_compact/olmo3_bpe_visibility/context_risk/development/per_document.csv": "1ea0698bc2827889eb20ae7ac6e775e48034920f2c21132764258bae1848d08b",
+        "reports/query_compact/olmo3_bpe_visibility/ascii_development/per_document.csv": "ea7557c54fc3816c9074f77355a5069faa117d1a09719558a0c5446bd92b836d",
+        "reports/query_compact/olmo3_bpe_visibility/ascii_wide/ascii_development/per_document.csv": "4dcfded923ceb4cdb1777ace3f8d1f52602a5efaaa69ca020caacb93c119ee96"
+      }
+    },
+    "opus100": {
+      "template": "reports/query_compact/olmo3_bpe_visibility/opus100/plan.json",
+      "same_budget": {
+        "context16384": "reports/query_compact/olmo3_bpe_visibility/context_risk/opus100/per_document.csv",
+        "ascii45": "reports/query_compact/olmo3_bpe_visibility/opus100/per_document.csv",
+        "ascii25": "reports/query_compact/olmo3_bpe_visibility/ascii_wide/opus100/per_document.csv"
+      },
+      "requires": [
+        "development"
+      ],
+      "template_sha256": "f0b54fe70c65cb02b11069cf867d5192f879b8f22edcf9a3bb3054541c3ed387",
+      "same_budget_sha256": {
+        "reports/query_compact/olmo3_bpe_visibility/context_risk/opus100/per_document.csv": "2291ae4622742d183537e85d070b669c5976555e3f50d6b8beb513db3ce2c85a",
+        "reports/query_compact/olmo3_bpe_visibility/opus100/per_document.csv": "a94a35a788a1ac55fcf5f908cdedb497593a0620bb95ed19a017f2752607baf6",
+        "reports/query_compact/olmo3_bpe_visibility/ascii_wide/opus100/per_document.csv": "9c1b65810b81bb270238727c476701a926d238477d037456d37a0015c482c296"
+      }
+    }
+  },
+  "admission": {
+    "references": [
+      "teacher",
+      "anchor"
+    ],
+    "max_paired_percent_upper": 2.0,
+    "legacy_development_requires": [
+      "development",
+      "opus100"
+    ],
+    "fresh_only_against_dense_upper_percent": 2.0
+  },
+  "fresh_opus": {
+    "legacy_manifest": "data/opus100_vocab_eval/manifest.json",
+    "legacy_manifest_sha256": "a7e9849199717c41a77bdc42c5ab10951a964016d69583478296c798704b8a32",
+    "dataset_revision": "805090dc28bf78897da9641cdf08b61287580df9",
+    "output": "data/opus100_context_rebalanced_fresh",
+    "pair_policy": "Reuse the five pinned Official OPUS-100 test parquet pairs; English and Chinese are the two sides of en-zh, exactly like the legacy study.",
+    "fresh_index_rule": "Exclude all old source indices per original pair. Exclude any sentence whose NFC plus collapsed-whitespace text equals any old sentence in the same language across the five pairs, checking both English and non-English sides. Within each remaining pair exclude duplicates on either language side, ascending original file index. Group all eligible rows by ascending SHA256(drydistill-opus100-context-rebalanced-fresh-v1/{pair}/{original_index}), eight rows per group, omit and record final incomplete group. Output exact source-ID lists, content checks, and exact original raw SHA for every pair.",
+    "bootstrap_document_rule": "The legacy fixed UTF-8 byte limit and reference scorer apply. Certify only if all six fresh dense teacher-relative paired 95% upper BPB changes are <= +2%. No adjustment based on any legacy or fresh scores."
+  },
+  "checksums": {
+    "reports/query_compact/olmo3_bpe_visibility/context_risk/plan.json": "1b452ff53b333d1d392730a7c81d878fea888a84e33550601dc02259712c6338",
+    "reports/query_compact/olmo3_bpe_visibility/context_risk/original_outcome.json": "aa5a2ce267d1542a23e658c3bded70f6a87a6059119f38033883cfaaa7e9e63d",
+    "reports/query_compact/olmo3_bpe_visibility/context_risk/wmt24pp_replication/replication_status.json": "36033aa4f779a943de46838fe5a4329212d98110a0244b97e796f2e56245c2ea",
+    "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_risk/mapping.json": "3af1ee627a6b028d1655ab32a211da97a9cbfe07f29c21fb6de6a973622726dd",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/config.json": "ca883a07e88c445b046568967acea657ca61e6b470f09f5ef845f75998d12ba4",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/mapping.json": "bd4fd6f86a5e4d26e53cbde5b0ec4cc4eab31d2b968e3f36515a898518120d8b",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "data/opus100_vocab_eval/manifest.json": "a7e9849199717c41a77bdc42c5ab10951a964016d69583478296c798704b8a32",
+    "scripts/prepare_olmo_bpe_context_rebalanced.py": "e12477c2cf35b587fd89574e876b4db96694cd1f6b377f05412e74b15378cd5b",
+    "scripts/prepare_olmo_bpe_context_risk.py": "0f5f0fe78e1ccd45af51156af606d255f8cda2c8ad0892a89b9c05adc4b7055a",
+    "scripts/prepare_olmo_bpe_visibility.py": "00630192a4f99f5b9e360924d17a4ff6f8d6553075fc0333971197884adfaec9",
+    "scripts/prepare_olmo_bpe_semantic_guard.py": "a776a67a456e74a2151d145105c2823b3a1d09c1d0fcc522ddd15be91b3e0ba4",
+    "scripts/seal_olmo_bpe_semantic_guard.py": "b437fbf153c8214a1fcbaec2d9c9e3622d5757b36f2e1a333c0511aebdd53a11",
+    "scripts/prepare_opus100_vocab_eval.py": "19da27b1bd96c71e0398461581addfc6dd6042e5131ea2fcca5ea6b3cd233054",
+    "scripts/olmo_bpe_weight_trim.py": "49ed3d52b661ba66b1d0abcdccc336db2cc6da47384fc799c0886fc6043a0f94",
+    "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0"
+  }
+}

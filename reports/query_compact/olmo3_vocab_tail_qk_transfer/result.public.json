@@ -1,0 +1,1455 @@
+{
+  "original_file": "result.json",
+  "original_sha256": "53a1e4f0df5aa98038a4e059223782b47b8ee5682629e4bd1dfcdfe144f2098b",
+  "omitted_payload_fields": {
+    "ids": 72,
+    "native_ids": 4
+  },
+  "public_evidence": {
+    "protocol_sha256": "125a68a652167247a847cc94fc2b66f977fa6c5778e0241365565bc93e43333b",
+    "gpu_start": {
+      "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+      "values": "NVIDIA H100 80GB HBM3, 535.183.06, 21 %, 38028 MiB, 1830 MHz, 32",
+      "processes": [
+        "323494, [Not Found], 28056 MiB",
+        "887128, [Not Found], 522 MiB"
+      ]
+    },
+    "cases": [
+      {
+        "id": "olmo-tail-c4-validation07-002870",
+        "context": 128,
+        "parity": {
+          "forced": {
+            "positions": 32,
+            "bitwise_positions": 32,
+            "mismatched_positions": [],
+            "maximum_absolute_difference": 0.0,
+            "relative_l2": 0.0,
+            "same_ids": true,
+            "optimized_ids": [
+              46574,
+              1139,
+              264,
+              16700,
+              15140,
+              17937,
+              2115,
+              627,
+              791,
+              8990,
+              11,
+              961,
+              62884,
+              71,
+              75767,
+              304,
+              279,
+              4997,
+              1354,
+              6690,
+              71422,
+              22872,
+              304,
+              16272,
+              679,
+              19,
+              11,
+              4184,
+              433,
+              33840,
+              388,
+              1047
+            ],
+            "same_final_cache_layers": 32,
+            "total_cache_layers": 32
+          },
+          "free": {
+            "positions": 32,
+            "bitwise_positions": 32,
+            "mismatched_positions": [],
+            "maximum_absolute_difference": 0.0,
+            "relative_l2": 0.0,
+            "same_ids": true,
+            "optimized_ids": [
+              46574,
+              1139,
+              264,
+              16700,
+              304,
+              279,
+              7188,
+              24521,
+              627,
+              791,
+              8990,
+              1766,
+              430,
+              279,
+              25879,
+              574,
+              539,
+              10489,
+              62884,
+              323,
+              18908,
+              11,
+              323,
+              430,
+              279,
+              25879,
+              574,
+              539,
+              12860,
+              994,
+              433,
+              1288
+            ],
+            "same_final_cache_layers": 32,
+            "total_cache_layers": 32
+          }
+        },
+        "gpu_before": {
+          "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+          "values": "NVIDIA H100 80GB HBM3, 535.183.06, 47 %, 65327 MiB, 1830 MHz, 32",
+          "processes": [
+            "323494, [Not Found], 28056 MiB",
+            "887128, [Not Found], 28000 MiB"
+          ]
+        },
+        "qualified": true,
+        "rows": [
+          {
+            "order": [
+              "teacher",
+              "student_lookup",
+              "student_lookup_qk"
+            ],
+            "teacher": {
+              "ttft_ms": 48.51141478866339,
+              "decode_ms_per_token": 36.99175013048995,
+              "wall_ms": 1195.2556688338518,
+              "ttft_cuda_ms": 48.466529846191406,
+              "decode_cuda_ms_per_token": 36.99120306199597,
+              "cuda_ms": 1195.19384765625,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup": {
+              "ttft_ms": 112.71103750914335,
+              "decode_ms_per_token": 63.36925040569998,
+              "wall_ms": 2077.1578000858426,
+              "ttft_cuda_ms": 112.66265869140625,
+              "decode_cuda_ms_per_token": 63.36858146421371,
+              "cuda_ms": 2077.088623046875,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 115.52973184734583,
+              "decode_ms_per_token": 41.51013811990138,
+              "wall_ms": 1402.3440135642886,
+              "ttft_cuda_ms": 115.48489379882812,
+              "decode_cuda_ms_per_token": 41.509615990423384,
+              "cuda_ms": 1402.282958984375,
+              "request_peak_extra_bytes": 103771648
+            }
+          },
+          {
+            "order": [
+              "teacher",
+              "student_lookup_qk",
+              "student_lookup"
+            ],
+            "teacher": {
+              "ttft_ms": 51.13503709435463,
+              "decode_ms_per_token": 36.27327712432992,
+              "wall_ms": 1175.6066279485822,
+              "ttft_cuda_ms": 51.089054107666016,
+              "decode_cuda_ms_per_token": 36.272720829133064,
+              "cuda_ms": 1175.5433349609375,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 64.76911623030901,
+              "decode_ms_per_token": 38.62275216247766,
+              "wall_ms": 1262.0744332671165,
+              "ttft_cuda_ms": 64.7245101928711,
+              "decode_cuda_ms_per_token": 38.62231839087702,
+              "cuda_ms": 1262.016357421875,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup": {
+              "ttft_ms": 95.53998429328203,
+              "decode_ms_per_token": 63.51727520626399,
+              "wall_ms": 2064.5755156874657,
+              "ttft_cuda_ms": 95.4966049194336,
+              "decode_cuda_ms_per_token": 63.51671575730847,
+              "cuda_ms": 2064.514892578125,
+              "request_peak_extra_bytes": 103771648
+            }
+          },
+          {
+            "order": [
+              "student_lookup",
+              "teacher",
+              "student_lookup_qk"
+            ],
+            "student_lookup": {
+              "ttft_ms": 84.08053312450647,
+              "decode_ms_per_token": 63.55322260529764,
+              "wall_ms": 2054.2304338887334,
+              "ttft_cuda_ms": 84.03353881835938,
+              "decode_cuda_ms_per_token": 63.55280919228831,
+              "cuda_ms": 2054.170654296875,
+              "request_peak_extra_bytes": 103771648
+            },
+            "teacher": {
+              "ttft_ms": 51.81825626641512,
+              "decode_ms_per_token": 36.995957184943464,
+              "wall_ms": 1198.6929289996624,
+              "ttft_cuda_ms": 51.76841735839844,
+              "decode_cuda_ms_per_token": 36.99528651083669,
+              "cuda_ms": 1198.622314453125,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 96.03355638682842,
+              "decode_ms_per_token": 40.3589578345418,
+              "wall_ms": 1347.1612492576241,
+              "ttft_cuda_ms": 95.98518371582031,
+              "decode_cuda_ms_per_token": 40.358426001764116,
+              "cuda_ms": 1347.096435546875,
+              "request_peak_extra_bytes": 103771648
+            }
+          },
+          {
+            "order": [
+              "student_lookup",
+              "student_lookup_qk",
+              "teacher"
+            ],
+            "student_lookup": {
+              "ttft_ms": 90.38729406893253,
+              "decode_ms_per_token": 64.13914061962596,
+              "wall_ms": 2078.7006532773376,
+              "ttft_cuda_ms": 90.33875274658203,
+              "decode_cuda_ms_per_token": 64.13853405367944,
+              "cuda_ms": 2078.63330078125,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 56.4828272908926,
+              "decode_ms_per_token": 38.75498332443737,
+              "wall_ms": 1257.8873103484511,
+              "ttft_cuda_ms": 56.439422607421875,
+              "decode_cuda_ms_per_token": 38.754461473034276,
+              "cuda_ms": 1257.8277587890625,
+              "request_peak_extra_bytes": 103771648
+            },
+            "teacher": {
+              "ttft_ms": 104.34087179601192,
+              "decode_ms_per_token": 36.25065755219229,
+              "wall_ms": 1228.1112559139729,
+              "ttft_cuda_ms": 104.29638671875,
+              "decode_cuda_ms_per_token": 36.250267767137096,
+              "cuda_ms": 1228.0546875,
+              "request_peak_extra_bytes": 103771648
+            }
+          },
+          {
+            "order": [
+              "student_lookup_qk",
+              "teacher",
+              "student_lookup"
+            ],
+            "student_lookup_qk": {
+              "ttft_ms": 71.03648968040943,
+              "decode_ms_per_token": 39.45965557208946,
+              "wall_ms": 1294.2858124151826,
+              "ttft_cuda_ms": 70.9901123046875,
+              "decode_cuda_ms_per_token": 39.45930333291331,
+              "cuda_ms": 1294.228515625,
+              "request_peak_extra_bytes": 103771648
+            },
+            "teacher": {
+              "ttft_ms": 49.30427111685276,
+              "decode_ms_per_token": 35.78146955659312,
+              "wall_ms": 1158.5298273712397,
+              "ttft_cuda_ms": 49.26176071166992,
+              "decode_cuda_ms_per_token": 35.780907415574596,
+              "cuda_ms": 1158.4698486328125,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup": {
+              "ttft_ms": 78.78792099654675,
+              "decode_ms_per_token": 62.861702825513575,
+              "wall_ms": 2027.5007085874677,
+              "ttft_cuda_ms": 78.74163055419922,
+              "decode_cuda_ms_per_token": 62.86146200856855,
+              "cuda_ms": 2027.447021484375,
+              "request_peak_extra_bytes": 103771648
+            }
+          },
+          {
+            "order": [
+              "student_lookup_qk",
+              "student_lookup",
+              "teacher"
+            ],
+            "student_lookup_qk": {
+              "ttft_ms": 70.91183960437775,
+              "decode_ms_per_token": 37.85164999745546,
+              "wall_ms": 1244.312989525497,
+              "ttft_cuda_ms": 70.8691177368164,
+              "decode_cuda_ms_per_token": 37.8511962890625,
+              "cuda_ms": 1244.256103515625,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup": {
+              "ttft_ms": 72.90798518806696,
+              "decode_ms_per_token": 63.159042068066135,
+              "wall_ms": 2030.8382892981172,
+              "ttft_cuda_ms": 72.86473846435547,
+              "decode_cuda_ms_per_token": 63.15860477570565,
+              "cuda_ms": 2030.781494140625,
+              "request_peak_extra_bytes": 103771648
+            },
+            "teacher": {
+              "ttft_ms": 66.62358529865742,
+              "decode_ms_per_token": 35.670268048922864,
+              "wall_ms": 1172.4018948152661,
+              "ttft_cuda_ms": 66.5816650390625,
+              "decode_cuda_ms_per_token": 35.669650170110884,
+              "cuda_ms": 1172.3408203125,
+              "request_peak_extra_bytes": 103771648
+            }
+          },
+          {
+            "order": [
+              "teacher",
+              "student_lookup",
+              "student_lookup_qk"
+            ],
+            "teacher": {
+              "ttft_ms": 41.24649427831173,
+              "decode_ms_per_token": 35.96262931222877,
+              "wall_ms": 1156.0880029574037,
+              "ttft_cuda_ms": 41.20124816894531,
+              "decode_cuda_ms_per_token": 35.962103074596776,
+              "cuda_ms": 1156.0264892578125,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup": {
+              "ttft_ms": 93.09706557542086,
+              "decode_ms_per_token": 62.59544671423012,
+              "wall_ms": 2033.5559137165546,
+              "ttft_cuda_ms": 93.05574035644531,
+              "decode_cuda_ms_per_token": 62.594789566532256,
+              "cuda_ms": 2033.4942626953125,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 70.86782343685627,
+              "decode_ms_per_token": 36.62848706927992,
+              "wall_ms": 1206.3509225845337,
+              "ttft_cuda_ms": 70.83010864257812,
+              "decode_cuda_ms_per_token": 36.62797694052419,
+              "cuda_ms": 1206.29736328125,
+              "request_peak_extra_bytes": 103771648
+            }
+          },
+          {
+            "order": [
+              "teacher",
+              "student_lookup_qk",
+              "student_lookup"
+            ],
+            "teacher": {
+              "ttft_ms": 41.13050177693367,
+              "decode_ms_per_token": 35.84537856400974,
+              "wall_ms": 1152.3372372612357,
+              "ttft_cuda_ms": 41.087646484375,
+              "decode_cuda_ms_per_token": 35.844951014364916,
+              "cuda_ms": 1152.2811279296875,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 57.263342663645744,
+              "decode_ms_per_token": 35.56365465685244,
+              "wall_ms": 1159.7366370260715,
+              "ttft_cuda_ms": 57.21788787841797,
+              "decode_cuda_ms_per_token": 35.56328361265121,
+              "cuda_ms": 1159.6796875,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup": {
+              "ttft_ms": 136.9241951033473,
+              "decode_ms_per_token": 63.151130212410806,
+              "wall_ms": 2094.609231688082,
+              "ttft_cuda_ms": 136.8726348876953,
+              "decode_cuda_ms_per_token": 63.150772586945564,
+              "cuda_ms": 2094.546630859375,
+              "request_peak_extra_bytes": 103771648
+            }
+          },
+          {
+            "order": [
+              "student_lookup",
+              "teacher",
+              "student_lookup_qk"
+            ],
+            "student_lookup": {
+              "ttft_ms": 73.202820494771,
+              "decode_ms_per_token": 63.21800452086233,
+              "wall_ms": 2032.9609606415033,
+              "ttft_cuda_ms": 73.16182708740234,
+              "decode_cuda_ms_per_token": 63.21748991935484,
+              "cuda_ms": 2032.904052734375,
+              "request_peak_extra_bytes": 103771648
+            },
+            "teacher": {
+              "ttft_ms": 71.29129488021135,
+              "decode_ms_per_token": 36.837504425596805,
+              "wall_ms": 1213.2539320737123,
+              "ttft_cuda_ms": 71.24105834960938,
+              "decode_cuda_ms_per_token": 36.837134576612904,
+              "cuda_ms": 1213.1922607421875,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 58.22953023016453,
+              "decode_ms_per_token": 37.57180270528601,
+              "wall_ms": 1222.9554140940309,
+              "ttft_cuda_ms": 58.18793487548828,
+              "decode_cuda_ms_per_token": 37.57145838583669,
+              "cuda_ms": 1222.903076171875,
+              "request_peak_extra_bytes": 103771648
+            }
+          },
+          {
+            "order": [
+              "student_lookup",
+              "student_lookup_qk",
+              "teacher"
+            ],
+            "student_lookup": {
+              "ttft_ms": 86.94651443511248,
+              "decode_ms_per_token": 62.74837180371246,
+              "wall_ms": 2032.1460403501987,
+              "ttft_cuda_ms": 86.90348815917969,
+              "decode_cuda_ms_per_token": 62.74781060987903,
+              "cuda_ms": 2032.085693359375,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 94.01920344680548,
+              "decode_ms_per_token": 39.38529433141793,
+              "wall_ms": 1314.9633277207613,
+              "ttft_cuda_ms": 93.97737884521484,
+              "decode_cuda_ms_per_token": 39.384706558719756,
+              "cuda_ms": 1314.9031982421875,
+              "request_peak_extra_bytes": 103771648
+            },
+            "teacher": {
+              "ttft_ms": 49.88657496869564,
+              "decode_ms_per_token": 35.81210961865802,
+              "wall_ms": 1160.0619731470942,
+              "ttft_cuda_ms": 49.8416633605957,
+              "decode_cuda_ms_per_token": 35.81153525075605,
+              "cuda_ms": 1159.999267578125,
+              "request_peak_extra_bytes": 103771648
+            }
+          },
+          {
+            "order": [
+              "student_lookup_qk",
+              "teacher",
+              "student_lookup"
+            ],
+            "student_lookup_qk": {
+              "ttft_ms": 93.42391230165958,
+              "decode_ms_per_token": 35.86548104161216,
+              "wall_ms": 1205.2538245916367,
+              "ttft_cuda_ms": 93.3815689086914,
+              "decode_cuda_ms_per_token": 35.864966607862904,
+              "cuda_ms": 1205.195556640625,
+              "request_peak_extra_bytes": 103771648
+            },
+            "teacher": {
+              "ttft_ms": 39.62945286184549,
+              "decode_ms_per_token": 38.47927990699968,
+              "wall_ms": 1232.4871299788356,
+              "ttft_cuda_ms": 39.582942962646484,
+              "decode_cuda_ms_per_token": 38.47885033392137,
+              "cuda_ms": 1232.4273681640625,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup": {
+              "ttft_ms": 109.42767560482025,
+              "decode_ms_per_token": 63.65333461473065,
+              "wall_ms": 2082.6810486614704,
+              "ttft_cuda_ms": 109.3832015991211,
+              "decode_cuda_ms_per_token": 63.65267058341734,
+              "cuda_ms": 2082.615966796875,
+              "request_peak_extra_bytes": 103771648
+            }
+          },
+          {
+            "order": [
+              "student_lookup_qk",
+              "student_lookup",
+              "teacher"
+            ],
+            "student_lookup_qk": {
+              "ttft_ms": 92.57584903389215,
+              "decode_ms_per_token": 37.60074286331092,
+              "wall_ms": 1258.1988777965307,
+              "ttft_cuda_ms": 92.52694702148438,
+              "decode_cuda_ms_per_token": 37.600404800907256,
+              "cuda_ms": 1258.1395263671875,
+              "request_peak_extra_bytes": 103771648
+            },
+            "student_lookup": {
+              "ttft_ms": 75.38585644215345,
+              "decode_ms_per_token": 62.9217938009289,
+              "wall_ms": 2025.9614642709494,
+              "ttft_cuda_ms": 75.33081817626953,
+              "decode_cuda_ms_per_token": 62.921654485887096,
+              "cuda_ms": 2025.902099609375,
+              "request_peak_extra_bytes": 103771648
+            },
+            "teacher": {
+              "ttft_ms": 39.73124176263809,
+              "decode_ms_per_token": 35.856851316507786,
+              "wall_ms": 1151.2936325743794,
+              "ttft_cuda_ms": 39.69388961791992,
+              "decode_cuda_ms_per_token": 35.85618935861895,
+              "cuda_ms": 1151.2357177734375,
+              "request_peak_extra_bytes": 103771648
+            }
+          }
+        ],
+        "stats": {
+          "median": {
+            "teacher": {
+              "ttft_ms": 49.5954230427742,
+              "decode_ms_per_token": 36.10664343221053,
+              "wall_ms": 1174.0042613819242,
+              "ttft_cuda_ms": 49.55171203613281,
+              "decode_cuda_ms_per_token": 36.106185420866936,
+              "cuda_ms": 1173.9420776367188,
+              "request_peak_extra_bytes": 103771648.0
+            },
+            "student_lookup": {
+              "ttft_ms": 88.6669042520225,
+              "decode_ms_per_token": 63.18852329446423,
+              "wall_ms": 2043.893173802644,
+              "ttft_cuda_ms": 88.62112045288086,
+              "decode_cuda_ms_per_token": 63.188047347530244,
+              "cuda_ms": 2043.8324584960938,
+              "request_peak_extra_bytes": 103771648.0
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 70.97416464239359,
+              "decode_ms_per_token": 38.23720107996656,
+              "wall_ms": 1258.043094072491,
+              "ttft_cuda_ms": 70.92961502075195,
+              "decode_cuda_ms_per_token": 38.236757339969756,
+              "cuda_ms": 1257.983642578125,
+              "request_peak_extra_bytes": 103771648.0
+            }
+          },
+          "contrasts": {
+            "student_lookup_vs_teacher": {
+              "ttft_ms": {
+                "median_percent": 80.56349805592653,
+                "paired_95_percent": [
+                  34.61603917632512,
+                  129.02412377691076
+                ]
+              },
+              "decode_ms_per_token": {
+                "median_percent": 75.16157085572358,
+                "paired_95_percent": [
+                  71.69869706934031,
+                  75.92938740535435
+                ]
+              },
+              "wall_ms": {
+                "median_percent": 74.39495039657027,
+                "paired_95_percent": [
+                  70.3162477741874,
+                  75.75881863186402
+                ]
+              },
+              "ttft_cuda_ms": {
+                "median_percent": 80.64048737574514,
+                "paired_95_percent": [
+                  34.63997773688256,
+                  129.15558251952262
+                ]
+              },
+              "decode_cuda_ms_per_token": {
+                "median_percent": 75.16276402151271,
+                "paired_95_percent": [
+                  71.6998584646619,
+                  75.93098277418565
+                ]
+              },
+              "cuda_ms": {
+                "median_percent": 74.39876413268587,
+                "paired_95_percent": [
+                  70.31995824188917,
+                  75.76298130420363
+                ]
+              },
+              "request_peak_extra_bytes": {
+                "median_percent": 0.0,
+                "paired_95_percent": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "student_lookup_qk_vs_teacher": {
+              "ttft_ms": {
+                "median_percent": 57.94657337306387,
+                "paired_95_percent": [
+                  16.549715875860414,
+                  110.73555804141374
+                ]
+              },
+              "decode_ms_per_token": {
+                "median_percent": 6.296278977210267,
+                "paired_95_percent": [
+                  1.9224355815148142,
+                  9.533886038565186
+                ]
+              },
+              "wall_ms": {
+                "median_percent": 6.744410228420305,
+                "paired_95_percent": [
+                  1.6120827467029253,
+                  12.05190219429605
+                ]
+              },
+              "ttft_cuda_ms": {
+                "median_percent": 58.01023942696766,
+                "paired_95_percent": [
+                  16.564486785429466,
+                  110.82654313886255
+                ]
+              },
+              "decode_cuda_ms_per_token": {
+                "median_percent": 6.296780630224297,
+                "paired_95_percent": [
+                  1.9225161839366067,
+                  9.534217379870359
+                ]
+              },
+              "cuda_ms": {
+                "median_percent": 6.745168546431557,
+                "paired_95_percent": [
+                  1.6124221171480713,
+                  12.052928115162398
+                ]
+              },
+              "request_peak_extra_bytes": {
+                "median_percent": 0.0,
+                "paired_95_percent": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "student_lookup_qk_vs_student_lookup": {
+              "ttft_ms": {
+                "median_percent": -12.231659279229406,
+                "paired_95_percent": [
+                  -28.042404580854274,
+                  5.317671672473489
+                ]
+              },
+              "decode_ms_per_token": {
+                "median_percent": -39.82300635364171,
+                "paired_95_percent": [
+                  -41.02582989357346,
+                  -37.23039554941877
+                ]
+              },
+              "wall_ms": {
+                "median_percent": -38.799561765474756,
+                "paired_95_percent": [
+                  -40.26069747005414,
+                  -35.72768624356407
+                ]
+              },
+              "ttft_cuda_ms": {
+                "median_percent": -12.23660560801974,
+                "paired_95_percent": [
+                  -28.053723893874427,
+                  5.322485120689091
+                ]
+              },
+              "decode_cuda_ms_per_token": {
+                "median_percent": -39.82327916438861,
+                "paired_95_percent": [
+                  -41.02596064933675,
+                  -37.23074316120465
+                ]
+              },
+              "cuda_ms": {
+                "median_percent": -38.800614578138735,
+                "paired_95_percent": [
+                  -40.26156041781594,
+                  -35.72877275221761
+                ]
+              },
+              "request_peak_extra_bytes": {
+                "median_percent": 0.0,
+                "paired_95_percent": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "gpu_after": {
+          "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+          "values": "NVIDIA H100 80GB HBM3, 535.183.06, 58 %, 65571 MiB, 1830 MHz, 38",
+          "processes": [
+            "323494, [Not Found], 28056 MiB",
+            "887128, [Not Found], 28272 MiB"
+          ]
+        }
+      },
+      {
+        "id": "pg19-test-10146",
+        "context": 384,
+        "parity": {
+          "forced": {
+            "positions": 32,
+            "bitwise_positions": 32,
+            "mismatched_positions": [],
+            "maximum_absolute_difference": 0.0,
+            "relative_l2": 0.0,
+            "same_ids": true,
+            "optimized_ids": [
+              3697,
+              315,
+              279,
+              46168,
+              11,
+              330,
+              791,
+              846,
+              689,
+              1,
+              48049,
+              5139,
+              54895,
+              279,
+              315,
+              279,
+              8396,
+              13,
+              791,
+              279,
+              2768,
+              1938,
+              279,
+              574,
+              264,
+              38883,
+              13734,
+              520,
+              279,
+              26474,
+              13856,
+              319
+            ],
+            "same_final_cache_layers": 32,
+            "total_cache_layers": 32
+          },
+          "free": {
+            "positions": 32,
+            "bitwise_positions": 32,
+            "mismatched_positions": [],
+            "maximum_absolute_difference": 0.0,
+            "relative_l2": 0.0,
+            "same_ids": true,
+            "optimized_ids": [
+              3697,
+              315,
+              264,
+              6367,
+              8396,
+              1109,
+              279,
+              319,
+              36369,
+              5983,
+              315,
+              279,
+              1614,
+              315,
+              21073,
+              13,
+              578,
+              87838,
+              574,
+              264,
+              6800,
+              319,
+              5748,
+              11,
+              323,
+              279,
+              15051,
+              1051,
+              12020,
+              311,
+              264,
+              8205
+            ],
+            "same_final_cache_layers": 32,
+            "total_cache_layers": 32
+          }
+        },
+        "gpu_before": {
+          "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+          "values": "NVIDIA H100 80GB HBM3, 535.183.06, 60 %, 65571 MiB, 1830 MHz, 38",
+          "processes": [
+            "323494, [Not Found], 28056 MiB",
+            "887128, [Not Found], 28272 MiB"
+          ]
+        },
+        "qualified": true,
+        "rows": [
+          {
+            "order": [
+              "teacher",
+              "student_lookup",
+              "student_lookup_qk"
+            ],
+            "teacher": {
+              "ttft_ms": 77.82058883458376,
+              "decode_ms_per_token": 36.0816209126384,
+              "wall_ms": 1196.3508371263742,
+              "ttft_cuda_ms": 77.77632141113281,
+              "decode_cuda_ms_per_token": 36.08118463331653,
+              "cuda_ms": 1196.2930908203125,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup": {
+              "ttft_ms": 91.29182063043118,
+              "decode_ms_per_token": 63.42231956941466,
+              "wall_ms": 2057.3837272822857,
+              "ttft_cuda_ms": 91.24345397949219,
+              "decode_cuda_ms_per_token": 63.421697801159276,
+              "cuda_ms": 2057.316162109375,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 69.6062333881855,
+              "decode_ms_per_token": 39.71234982412669,
+              "wall_ms": 1300.6890779361129,
+              "ttft_cuda_ms": 69.56531524658203,
+              "decode_cuda_ms_per_token": 39.71182349420363,
+              "cuda_ms": 1300.6318359375,
+              "request_peak_extra_bytes": 236533760
+            }
+          },
+          {
+            "order": [
+              "teacher",
+              "student_lookup_qk",
+              "student_lookup"
+            ],
+            "teacher": {
+              "ttft_ms": 47.646610997617245,
+              "decode_ms_per_token": 35.89960608270861,
+              "wall_ms": 1160.534399561584,
+              "ttft_cuda_ms": 47.60121536254883,
+              "decode_cuda_ms_per_token": 35.89913054435484,
+              "cuda_ms": 1160.4742431640625,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 111.26642674207687,
+              "decode_ms_per_token": 38.46308285550725,
+              "wall_ms": 1303.6219952628016,
+              "ttft_cuda_ms": 111.22013092041016,
+              "decode_cuda_ms_per_token": 38.46277249243952,
+              "cuda_ms": 1303.566162109375,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup": {
+              "ttft_ms": 138.48661165684462,
+              "decode_ms_per_token": 63.33136309178606,
+              "wall_ms": 2101.7588675022125,
+              "ttft_cuda_ms": 138.438720703125,
+              "decode_cuda_ms_per_token": 63.330834173387096,
+              "cuda_ms": 2101.694580078125,
+              "request_peak_extra_bytes": 236533760
+            }
+          },
+          {
+            "order": [
+              "student_lookup",
+              "teacher",
+              "student_lookup_qk"
+            ],
+            "student_lookup": {
+              "ttft_ms": 73.1732277199626,
+              "decode_ms_per_token": 63.17534532037474,
+              "wall_ms": 2031.6089326515794,
+              "ttft_cuda_ms": 73.13423919677734,
+              "decode_cuda_ms_per_token": 63.17483618951613,
+              "cuda_ms": 2031.5540771484375,
+              "request_peak_extra_bytes": 236533760
+            },
+            "teacher": {
+              "ttft_ms": 63.53703048080206,
+              "decode_ms_per_token": 36.02194194231303,
+              "wall_ms": 1180.2172306925058,
+              "ttft_cuda_ms": 63.48249435424805,
+              "decode_cuda_ms_per_token": 36.02172064012097,
+              "cuda_ms": 1180.1558837890625,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 60.350759886205196,
+              "decode_ms_per_token": 38.1215155244835,
+              "wall_ms": 1242.1177411451936,
+              "ttft_cuda_ms": 60.30710220336914,
+              "decode_cuda_ms_per_token": 38.12110162550403,
+              "cuda_ms": 1242.0611572265625,
+              "request_peak_extra_bytes": 236533760
+            }
+          },
+          {
+            "order": [
+              "student_lookup",
+              "student_lookup_qk",
+              "teacher"
+            ],
+            "student_lookup": {
+              "ttft_ms": 98.01487810909748,
+              "decode_ms_per_token": 63.660590909421444,
+              "wall_ms": 2071.4931963011622,
+              "ttft_cuda_ms": 97.96656036376953,
+              "decode_cuda_ms_per_token": 63.66010899697581,
+              "cuda_ms": 2071.429931640625,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 71.38229068368673,
+              "decode_ms_per_token": 37.501714162288174,
+              "wall_ms": 1233.93542971462,
+              "ttft_cuda_ms": 71.33484649658203,
+              "decode_cuda_ms_per_token": 37.501323084677416,
+              "cuda_ms": 1233.8758544921875,
+              "request_peak_extra_bytes": 236533760
+            },
+            "teacher": {
+              "ttft_ms": 92.34004374593496,
+              "decode_ms_per_token": 36.354433084207194,
+              "wall_ms": 1219.327469356358,
+              "ttft_cuda_ms": 92.29472351074219,
+              "decode_cuda_ms_per_token": 36.35400390625,
+              "cuda_ms": 1219.268798828125,
+              "request_peak_extra_bytes": 236533760
+            }
+          },
+          {
+            "order": [
+              "student_lookup_qk",
+              "teacher",
+              "student_lookup"
+            ],
+            "student_lookup_qk": {
+              "ttft_ms": 120.44260464608669,
+              "decode_ms_per_token": 39.20450662412951,
+              "wall_ms": 1335.7823099941015,
+              "ttft_cuda_ms": 120.39462280273438,
+              "decode_cuda_ms_per_token": 39.20397161668347,
+              "cuda_ms": 1335.7176513671875,
+              "request_peak_extra_bytes": 236533760
+            },
+            "teacher": {
+              "ttft_ms": 78.32951005548239,
+              "decode_ms_per_token": 35.91594959218656,
+              "wall_ms": 1191.7239474132657,
+              "ttft_cuda_ms": 78.27865600585938,
+              "decode_cuda_ms_per_token": 35.915472215221776,
+              "cuda_ms": 1191.6583251953125,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup": {
+              "ttft_ms": 145.35642322152853,
+              "decode_ms_per_token": 63.116731452605414,
+              "wall_ms": 2101.9750982522964,
+              "ttft_cuda_ms": 145.3123779296875,
+              "decode_cuda_ms_per_token": 63.11613612021169,
+              "cuda_ms": 2101.91259765625,
+              "request_peak_extra_bytes": 236533760
+            }
+          },
+          {
+            "order": [
+              "student_lookup_qk",
+              "student_lookup",
+              "teacher"
+            ],
+            "student_lookup_qk": {
+              "ttft_ms": 103.89102064073086,
+              "decode_ms_per_token": 36.39937288338138,
+              "wall_ms": 1232.2715800255537,
+              "ttft_cuda_ms": 103.84883117675781,
+              "decode_cuda_ms_per_token": 36.39879977318548,
+              "cuda_ms": 1232.211669921875,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup": {
+              "ttft_ms": 88.8887420296669,
+              "decode_ms_per_token": 63.54696423776688,
+              "wall_ms": 2058.84463340044,
+              "ttft_cuda_ms": 88.84124755859375,
+              "decode_cuda_ms_per_token": 63.54663479712702,
+              "cuda_ms": 2058.786865234375,
+              "request_peak_extra_bytes": 236533760
+            },
+            "teacher": {
+              "ttft_ms": 66.85564015060663,
+              "decode_ms_per_token": 35.930434392104225,
+              "wall_ms": 1180.6991063058376,
+              "ttft_cuda_ms": 66.81346893310547,
+              "decode_cuda_ms_per_token": 35.93004189768145,
+              "cuda_ms": 1180.644775390625,
+              "request_peak_extra_bytes": 236533760
+            }
+          },
+          {
+            "order": [
+              "teacher",
+              "student_lookup",
+              "student_lookup_qk"
+            ],
+            "teacher": {
+              "ttft_ms": 37.38261107355356,
+              "decode_ms_per_token": 35.82480838221888,
+              "wall_ms": 1147.951670922339,
+              "ttft_cuda_ms": 37.34220886230469,
+              "decode_cuda_ms_per_token": 35.8243408203125,
+              "cuda_ms": 1147.8968505859375,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup": {
+              "ttft_ms": 71.80418446660042,
+              "decode_ms_per_token": 63.36052205053068,
+              "wall_ms": 2035.9803680330515,
+              "ttft_cuda_ms": 71.75945281982422,
+              "decode_cuda_ms_per_token": 63.360253118699596,
+              "cuda_ms": 2035.92724609375,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 57.462689466774464,
+              "decode_ms_per_token": 37.62151367000995,
+              "wall_ms": 1223.729613237083,
+              "ttft_cuda_ms": 57.42393493652344,
+              "decode_cuda_ms_per_token": 37.62113706527218,
+              "cuda_ms": 1223.67919921875,
+              "request_peak_extra_bytes": 236533760
+            }
+          },
+          {
+            "order": [
+              "teacher",
+              "student_lookup_qk",
+              "student_lookup"
+            ],
+            "teacher": {
+              "ttft_ms": 47.13775962591171,
+              "decode_ms_per_token": 35.917651599213,
+              "wall_ms": 1160.5849592015147,
+              "ttft_cuda_ms": 47.08927917480469,
+              "decode_cuda_ms_per_token": 35.91703156502016,
+              "cuda_ms": 1160.5172119140625,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 70.55828534066677,
+              "decode_ms_per_token": 36.9837250740778,
+              "wall_ms": 1217.0537626370788,
+              "ttft_cuda_ms": 70.51692962646484,
+              "decode_cuda_ms_per_token": 36.9832763671875,
+              "cuda_ms": 1216.99853515625,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup": {
+              "ttft_ms": 104.76091224700212,
+              "decode_ms_per_token": 63.4193109468587,
+              "wall_ms": 2070.759551599622,
+              "ttft_cuda_ms": 104.7175064086914,
+              "decode_cuda_ms_per_token": 63.41868935861895,
+              "cuda_ms": 2070.69677734375,
+              "request_peak_extra_bytes": 236533760
+            }
+          },
+          {
+            "order": [
+              "student_lookup",
+              "teacher",
+              "student_lookup_qk"
+            ],
+            "student_lookup": {
+              "ttft_ms": 82.88324624300003,
+              "decode_ms_per_token": 63.28049966044003,
+              "wall_ms": 2044.578735716641,
+              "ttft_cuda_ms": 82.83334350585938,
+              "decode_cuda_ms_per_token": 63.280367943548384,
+              "cuda_ms": 2044.524658203125,
+              "request_peak_extra_bytes": 236533760
+            },
+            "teacher": {
+              "ttft_ms": 42.3126183450222,
+              "decode_ms_per_token": 36.744043471351745,
+              "wall_ms": 1181.3779659569263,
+              "ttft_cuda_ms": 42.26668930053711,
+              "decode_cuda_ms_per_token": 36.74357752646169,
+              "cuda_ms": 1181.317626953125,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 84.39711760729551,
+              "decode_ms_per_token": 37.0546588373761,
+              "wall_ms": 1233.0915415659547,
+              "ttft_cuda_ms": 84.35222625732422,
+              "decode_cuda_ms_per_token": 37.054419732862904,
+              "cuda_ms": 1233.0391845703125,
+              "request_peak_extra_bytes": 236533760
+            }
+          },
+          {
+            "order": [
+              "student_lookup",
+              "student_lookup_qk",
+              "teacher"
+            ],
+            "student_lookup": {
+              "ttft_ms": 107.1648970246315,
+              "decode_ms_per_token": 63.58013208955526,
+              "wall_ms": 2078.1489918008447,
+              "ttft_cuda_ms": 107.12079620361328,
+              "decode_cuda_ms_per_token": 63.579778855846776,
+              "cuda_ms": 2078.093994140625,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 101.71742644160986,
+              "decode_ms_per_token": 40.12359874022584,
+              "wall_ms": 1345.5489873886108,
+              "ttft_cuda_ms": 101.67593383789062,
+              "decode_cuda_ms_per_token": 40.123149256552416,
+              "cuda_ms": 1345.4935302734375,
+              "request_peak_extra_bytes": 236533760
+            },
+            "teacher": {
+              "ttft_ms": 48.921143636107445,
+              "decode_ms_per_token": 36.271019328025076,
+              "wall_ms": 1173.322742804885,
+              "ttft_cuda_ms": 48.87180709838867,
+              "decode_cuda_ms_per_token": 36.270480248235884,
+              "cuda_ms": 1173.256591796875,
+              "request_peak_extra_bytes": 236533760
+            }
+          },
+          {
+            "order": [
+              "student_lookup_qk",
+              "teacher",
+              "student_lookup"
+            ],
+            "student_lookup_qk": {
+              "ttft_ms": 65.56096207350492,
+              "decode_ms_per_token": 37.50444999745777,
+              "wall_ms": 1228.1989119946957,
+              "ttft_cuda_ms": 65.51404571533203,
+              "decode_cuda_ms_per_token": 37.504044071320564,
+              "cuda_ms": 1228.139404296875,
+              "request_peak_extra_bytes": 236533760
+            },
+            "teacher": {
+              "ttft_ms": 96.64520435035229,
+              "decode_ms_per_token": 35.945118915650156,
+              "wall_ms": 1210.943890735507,
+              "ttft_cuda_ms": 96.598876953125,
+              "decode_cuda_ms_per_token": 35.94450919858871,
+              "cuda_ms": 1210.878662109375,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup": {
+              "ttft_ms": 97.40494657307863,
+              "decode_ms_per_token": 62.88422133413054,
+              "wall_ms": 2046.8158079311252,
+              "ttft_cuda_ms": 97.36121368408203,
+              "decode_cuda_ms_per_token": 62.88382056451613,
+              "cuda_ms": 2046.7596435546875,
+              "request_peak_extra_bytes": 236533760
+            }
+          },
+          {
+            "order": [
+              "student_lookup_qk",
+              "student_lookup",
+              "teacher"
+            ],
+            "student_lookup_qk": {
+              "ttft_ms": 70.09032182395458,
+              "decode_ms_per_token": 36.84023010634607,
+              "wall_ms": 1212.1374551206827,
+              "ttft_cuda_ms": 70.05142211914062,
+              "decode_cuda_ms_per_token": 36.839666551159276,
+              "cuda_ms": 1212.0810546875,
+              "request_peak_extra_bytes": 236533760
+            },
+            "student_lookup": {
+              "ttft_ms": 173.1011476367712,
+              "decode_ms_per_token": 63.60299098155191,
+              "wall_ms": 2144.7938680648804,
+              "ttft_cuda_ms": 173.0485382080078,
+              "decode_cuda_ms_per_token": 63.602476058467744,
+              "cuda_ms": 2144.725341796875,
+              "request_peak_extra_bytes": 236533760
+            },
+            "teacher": {
+              "ttft_ms": 122.741405852139,
+              "decode_ms_per_token": 35.9393966294104,
+              "wall_ms": 1236.8627013638616,
+              "ttft_cuda_ms": 122.69356536865234,
+              "decode_cuda_ms_per_token": 35.93889396421371,
+              "cuda_ms": 1236.79931640625,
+              "request_peak_extra_bytes": 236533760
+            }
+          }
+        ],
+        "stats": {
+          "median": {
+            "teacher": {
+              "ttft_ms": 65.19633531570435,
+              "decode_ms_per_token": 35.94225777253028,
+              "wall_ms": 1181.038536131382,
+              "ttft_cuda_ms": 65.14798164367676,
+              "decode_cuda_ms_per_token": 35.94170158140121,
+              "cuda_ms": 1180.981201171875,
+              "request_peak_extra_bytes": 236533760.0
+            },
+            "student_lookup": {
+              "ttft_ms": 97.70991234108806,
+              "decode_ms_per_token": 63.38991649869469,
+              "wall_ms": 2064.802092500031,
+              "ttft_cuda_ms": 97.66388702392578,
+              "decode_cuda_ms_per_token": 63.38947123865927,
+              "cuda_ms": 2064.7418212890625,
+              "request_peak_extra_bytes": 236533760.0
+            },
+            "student_lookup_qk": {
+              "ttft_ms": 70.97028801217675,
+              "decode_ms_per_token": 37.56298183373386,
+              "wall_ms": 1233.5134856402874,
+              "ttft_cuda_ms": 70.92588806152344,
+              "decode_cuda_ms_per_token": 37.56259056829637,
+              "cuda_ms": 1233.45751953125,
+              "request_peak_extra_bytes": 236533760.0
+            }
+          },
+          "contrasts": {
+            "student_lookup_vs_teacher": {
+              "ttft_ms": {
+                "median_percent": 63.29979372129236,
+                "paired_95_percent": [
+                  16.238448179050568,
+                  107.46972465015514
+                ]
+              },
+              "decode_ms_per_token": {
+                "median_percent": 75.75456639577877,
+                "paired_95_percent": [
+                  75.2013849318743,
+                  76.71487659053295
+                ]
+              },
+              "wall_ms": {
+                "median_percent": 73.89051317357698,
+                "paired_95_percent": [
+                  72.0550815776618,
+                  77.2371211580764
+                ]
+              },
+              "ttft_cuda_ms": {
+                "median_percent": 63.337993940341285,
+                "paired_95_percent": [
+                  16.25949925139897,
+                  107.5825703552079
+                ]
+              },
+              "decode_cuda_ms_per_token": {
+                "median_percent": 75.7551065771194,
+                "paired_95_percent": [
+                  75.20257148186144,
+                  76.71604288264356
+                ]
+              },
+              "cuda_ms": {
+                "median_percent": 73.8937520534016,
+                "paired_95_percent": [
+                  72.05855823993133,
+                  77.24169165349949
+                ]
+              },
+              "request_peak_extra_bytes": {
+                "median_percent": 0.0,
+                "paired_95_percent": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "student_lookup_qk_vs_teacher": {
+              "ttft_ms": {
+                "median_percent": 51.70014957270867,
+                "paired_95_percent": [
+                  -16.62589106619831,
+                  77.42845859715389
+                ]
+              },
+              "decode_ms_per_token": {
+                "median_percent": 4.67667147915185,
+                "paired_95_percent": [
+                  2.7373196986774984,
+                  8.148470121590723
+                ]
+              },
+              "wall_ms": {
+                "median_percent": 5.055193574837579,
+                "paired_95_percent": [
+                  2.8964420165552007,
+                  10.404803710369636
+                ]
+              },
+              "ttft_cuda_ms": {
+                "median_percent": 51.7645558187109,
+                "paired_95_percent": [
+                  -16.633464824006154,
+                  77.50119440696494
+                ]
+              },
+              "decode_cuda_ms_per_token": {
+                "median_percent": 4.67715142914783,
+                "paired_95_percent": [
+                  2.7375166378786453,
+                  8.148728091192236
+                ]
+              },
+              "cuda_ms": {
+                "median_percent": 5.0562131121748894,
+                "paired_95_percent": [
+                  2.896580851721031,
+                  10.405408551145213
+                ]
+              },
+              "request_peak_extra_bytes": {
+                "median_percent": 0.0,
+                "paired_95_percent": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "student_lookup_qk_vs_student_lookup": {
+              "ttft_ms": {
+                "median_percent": -19.814263072200983,
+                "paired_95_percent": [
+                  -29.9101278967635,
+                  -11.111536422713158
+                ]
+              },
+              "decode_ms_per_token": {
+                "median_percent": -40.49131126962179,
+                "paired_95_percent": [
+                  -41.56380333869427,
+                  -38.57632096477329
+                ]
+              },
+              "wall_ms": {
+                "median_percent": -39.79226194742529,
+                "paired_95_percent": [
+                  -40.28999214017604,
+                  -37.377086481013656
+                ]
+              },
+              "ttft_cuda_ms": {
+                "median_percent": -19.81914719429961,
+                "paired_95_percent": [
+                  -29.92217028985631,
+                  -11.115317491408135
+                ]
+              },
+              "decode_cuda_ms_per_token": {
+                "median_percent": -40.49161515975746,
+                "paired_95_percent": [
+                  -41.563999298653286,
+                  -38.57644327302933
+                ]
+              },
+              "cuda_ms": {
+                "median_percent": -39.79319873552689,
+                "paired_95_percent": [
+                  -40.29113579535078,
+                  -37.377819198952324
+                ]
+              },
+              "request_peak_extra_bytes": {
+                "median_percent": 0.0,
+                "paired_95_percent": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "gpu_after": {
+          "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+          "values": "NVIDIA H100 80GB HBM3, 535.183.06, 42 %, 65710 MiB, 1830 MHz, 34",
+          "processes": [
+            "323494, [Not Found], 28056 MiB",
+            "887128, [Not Found], 28588 MiB"
+          ]
+        }
+      }
+    ],
+    "storage_bytes": {
+      "teacher": [
+        14596022272,
+        14596022784
+      ],
+      "student": [
+        13703831552,
+        13706012480
+      ]
+    },
+    "active_projection_count": 64,
+    "active_prefill_pair_count": 32,
+    "gpu_final": {
+      "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+      "values": "NVIDIA H100 80GB HBM3, 535.183.06, 72 %, 65714 MiB, 1830 MHz, 34",
+      "processes": [
+        "323494, [Not Found], 28056 MiB",
+        "887128, [Not Found], 28588 MiB"
+      ]
+    }
+  }
+}

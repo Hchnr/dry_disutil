@@ -1,0 +1,44 @@
+{
+  "parent_request_protocol_sha256": "0c6dd218a198107dfbe270bc16019c63bcaa1f8aae74dba0134a5785faaec120",
+  "source": {
+    "scripts/olmo2_plane_validation.py": "115c54a9744ba6f9f8a6034b728013a96b24ea8343581ffe3063cf0d56657e08",
+    "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "src/drydistill/compact_projection_prefill.py": "a57d34dad2197e243c959b886a71e2b15b9121741780c5aa7c24f78d7b0d960b",
+    "scripts/bench_olmo2_whole_graph.py": "cfb65c20c225f876b2e19084c77630c7c7610d1ed5809ef662a9370d14a349c2"
+  },
+  "checkpoint_receipts": {
+    "teacher": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+    "physical": "3e4d43c11f9f4ca8e1ee39d856d8ae8747525e978c3918a3f75abb6b7fd5e472"
+  },
+  "fixed_prompt_and_suffix": {
+    "c4": [
+      "3018fcd8d5735a1a0b8ab8e0ad1bb7678f608d0919e6abdb91d0c1ab9b8539a2",
+      "d1c1f5a72bcaadeaafb929ab26079767622bab9f2f239bf966c4726e9a9145ca"
+    ],
+    "pg19": [
+      "8340d382ce68e98270820be029810ae9fa2e960c2c892467260d8c77ea6143c1",
+      "f27c60859cdbb2c6865609d0bc45a471351dcc2dcd357f8c96313d39ef8d3a9b"
+    ]
+  },
+  "batch": 1,
+  "context_capacity": 2112,
+  "steps": 64,
+  "rounds": 6,
+  "warmups": 1,
+  "fixed_runtime": "Original full Olmo2 RoPE, BF16, FlashAttention cache, 1 CUDA Graph for each entire incremental step",
+  "prefill_scope": {
+    "teacher": "FlashAttention and native dense projections",
+    "physical": "FlashAttention and original unpadded Triton Q/K row restoration"
+  },
+  "precision_reference": "Unmodified native SDPA plus DynamicCache; all 65 full-vocabulary vectors at the identical forced path and two independent free-generating 64-token sequences per model and prefix.",
+  "admission": "Both sources, both cases: finite, each forced full-vocabulary relative L2 < 0.06, and the first whole graph increment exactly equals the same uncaptured Flash increment. Free-generation mismatches are measured and disclosed separately. Timings use fixed identical corpus token IDs.",
+  "request_scope": "Prefill, 64 graph steps with device-to-device token and position copies, one final synchronization. Exclude model load, capture, corpus tokenization, host-to-device inputs and output materialization. Compare both models with exactly this scope.",
+  "deterministic_cuda": true,
+  "cublas_workspace_config": ":4096:8",
+  "allow_bf16_reduced_precision_reduction": true,
+  "torch": "2.12.0a0+0291f960b6.nv26.04.48445190",
+  "transformers": "5.6.2",
+  "flash_attn": "2.7.4.post1"
+}

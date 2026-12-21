@@ -1,0 +1,3480 @@
+{
+  "cells": {
+    "core_tangent": {
+      "domains": {
+        "pg19_train": {
+          "mean_nll": 0.002792291210794842,
+          "worst_nll": 0.019881610688571527,
+          "top3_nll": 0.012337135098332078,
+          "mean_kl": 0.0024064448754689367
+        },
+        "c4_train": {
+          "mean_nll": 0.005262898775086455,
+          "worst_nll": 0.09097565588308498,
+          "top3_nll": 0.04340990904953893,
+          "mean_kl": 0.00631988798865098
+        }
+      },
+      "passed": false,
+      "guards": {
+        "pg19_train": {
+          "rare_top4_mean": 0.34124016761779785,
+          "confident_top1_flip_rate": 0.0027002700270027003,
+          "eligible_confident_positions": 2222,
+          "confident_flips": 6,
+          "rare_positions": 458
+        },
+        "c4_train": {
+          "rare_top4_mean": 0.6666234731674194,
+          "confident_top1_flip_rate": 0.011168384879725086,
+          "eligible_confident_positions": 1164,
+          "confident_flips": 13,
+          "rare_positions": 291
+        }
+      },
+      "documents": {
+        "train/34170.txt": {
+          "domain": "pg19_train",
+          "tokens": 768,
+          "nll": 0.004325393896607466,
+          "kl": 0.00276732619656985,
+          "rare_positions": 137,
+          "rare_worst_positive": [
+            0.28016042709350586,
+            0.1430816650390625,
+            0.11340141296386719,
+            0.0965585708618164
+          ],
+          "confident_positions": 698,
+          "confident_flip": 3,
+          "worst_single_nll": 2.0519886016845703,
+          "worst_single_kl": 0.8314708558330173
+        },
+        "train/31992.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0010087565997309866,
+          "kl": 0.0008679319258888165,
+          "rare_positions": 22,
+          "rare_worst_positive": [
+            0.0791482925415039,
+            0.04198312759399414,
+            0.04100990295410156,
+            0.02733135223388672
+          ],
+          "confident_positions": 115,
+          "confident_flip": 0,
+          "worst_single_nll": 0.0791482925415039,
+          "worst_single_kl": 0.047795242926678826
+        },
+        "train/43961.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.004764320217873319,
+          "kl": 0.0037444310478982664,
+          "rare_positions": 25,
+          "rare_worst_positive": [
+            0.6299047470092773,
+            0.09757232666015625,
+            0.025574684143066406,
+            0.02348804473876953
+          ],
+          "confident_positions": 109,
+          "confident_flip": 1,
+          "worst_single_nll": 0.6299047470092773,
+          "worst_single_kl": 0.19499552338997156
+        },
+        "train/25356.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0006389829966337857,
+          "kl": 0.0021321302505390837,
+          "rare_positions": 17,
+          "rare_worst_positive": [
+            0.17280197143554688,
+            0.059514522552490234,
+            0.035836219787597656,
+            0.018650531768798828
+          ],
+          "confident_positions": 114,
+          "confident_flip": 0,
+          "worst_single_nll": 0.17280197143554688,
+          "worst_single_kl": 0.19043579114631354
+        },
+        "train/52250.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.003188187715750246,
+          "kl": 0.0009578610804388641,
+          "rare_positions": 18,
+          "rare_worst_positive": [
+            0.0820465087890625,
+            0.03358316421508789,
+            0.023615360260009766,
+            0.017516136169433594
+          ],
+          "confident_positions": 106,
+          "confident_flip": 0,
+          "worst_single_nll": 0.08598065376281738,
+          "worst_single_kl": 0.06709819248512738
+        },
+        "train/35668.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.004781244776268068,
+          "kl": 0.0009184117889608175,
+          "rare_positions": 20,
+          "rare_worst_positive": [
+            0.10034322738647461,
+            0.05151224136352539,
+            0.048996925354003906,
+            0.0484619140625
+          ],
+          "confident_positions": 113,
+          "confident_flip": 0,
+          "worst_single_nll": 0.45279836654663086,
+          "worst_single_kl": 0.055952776471448695
+        },
+        "train/54939.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.0013427896162738762,
+          "kl": 0.0007365071244512955,
+          "rare_positions": 20,
+          "rare_worst_positive": [
+            0.08885049819946289,
+            0.04207801818847656,
+            0.022813796997070312,
+            0.021386146545410156
+          ],
+          "confident_positions": 115,
+          "confident_flip": 0,
+          "worst_single_nll": 0.14997494220733643,
+          "worst_single_kl": 0.022580515798001067
+        },
+        "train/53009.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0006482131657321588,
+          "kl": 0.0005073381995273628,
+          "rare_positions": 35,
+          "rare_worst_positive": [
+            0.053985595703125,
+            0.034279823303222656,
+            0.02939891815185547,
+            0.01986074447631836
+          ],
+          "confident_positions": 105,
+          "confident_flip": 0,
+          "worst_single_nll": 0.07604062557220459,
+          "worst_single_kl": 0.008901912665470552
+        },
+        "train/3189.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.0014231111653657535,
+          "kl": 0.0038288533890896504,
+          "rare_positions": 19,
+          "rare_worst_positive": [
+            0.17614507675170898,
+            0.1403360366821289,
+            0.07945060729980469,
+            0.06696367263793945
+          ],
+          "confident_positions": 107,
+          "confident_flip": 0,
+          "worst_single_nll": 0.3995323181152344,
+          "worst_single_kl": 0.22352922206997186
+        },
+        "train/19396.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.019881610688571527,
+          "kl": 0.009240927776649682,
+          "rare_positions": 28,
+          "rare_worst_positive": [
+            0.10969924926757812,
+            0.061359405517578125,
+            0.056542396545410156,
+            0.05409860610961914
+          ],
+          "confident_positions": 111,
+          "confident_flip": 1,
+          "worst_single_nll": 1.1707744598388672,
+          "worst_single_kl": 0.781959089859324
+        },
+        "train/45747.txt": {
+          "domain": "pg19_train",
+          "tokens": 112,
+          "nll": 0.012348549830156635,
+          "kl": 0.0069901258771151425,
+          "rare_positions": 23,
+          "rare_worst_positive": [
+            0.13744354248046875,
+            0.1236734390258789,
+            0.06296730041503906,
+            0.04069995880126953
+          ],
+          "confident_positions": 90,
+          "confident_flip": 1,
+          "worst_single_nll": 0.46794891357421875,
+          "worst_single_kl": 0.3010394372321484
+        },
+        "train/32547.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0018807543367529433,
+          "kl": 0.0021544875457401844,
+          "rare_positions": 26,
+          "rare_worst_positive": [
+            0.2787504196166992,
+            0.05755758285522461,
+            0.05181884765625,
+            0.03696250915527344
+          ],
+          "confident_positions": 109,
+          "confident_flip": 0,
+          "worst_single_nll": 0.2787504196166992,
+          "worst_single_kl": 0.18887026499184423
+        },
+        "train/1890.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.00029441226780591023,
+          "kl": 0.0006148543215939863,
+          "rare_positions": 24,
+          "rare_worst_positive": [
+            0.03478431701660156,
+            0.033718109130859375,
+            0.026597023010253906,
+            0.026187896728515625
+          ],
+          "confident_positions": 114,
+          "confident_flip": 0,
+          "worst_single_nll": 0.15255504846572876,
+          "worst_single_kl": 0.015473981260826289
+        },
+        "train/48578.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0002996206055740913,
+          "kl": 0.0003702609525839972,
+          "rare_positions": 20,
+          "rare_worst_positive": [
+            0.07867240905761719,
+            0.030328750610351562,
+            0.02514934539794922,
+            0.015696048736572266
+          ],
+          "confident_positions": 108,
+          "confident_flip": 0,
+          "worst_single_nll": 0.07867240905761719,
+          "worst_single_kl": 0.003957779868314387
+        },
+        "train/49294.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.0024445781867825644,
+          "kl": 0.0002652256549870595,
+          "rare_positions": 24,
+          "rare_worst_positive": [
+            0.053009986877441406,
+            0.019140243530273438,
+            0.014622211456298828,
+            0.01364898681640625
+          ],
+          "confident_positions": 108,
+          "confident_flip": 0,
+          "worst_single_nll": 0.053009986877441406,
+          "worst_single_kl": 0.005978709698586757
+        },
+        "official-c4-en-train-00000/5558": {
+          "domain": "c4_train",
+          "tokens": 64,
+          "nll": 0.09097565588308498,
+          "kl": 0.05869689688175744,
+          "rare_positions": 18,
+          "rare_worst_positive": [
+            1.0127363204956055,
+            0.6802034378051758,
+            0.633760929107666,
+            0.33979320526123047
+          ],
+          "confident_positions": 52,
+          "confident_flip": 2,
+          "worst_single_nll": 2.594336986541748,
+          "worst_single_kl": 0.6354519975799348
+        },
+        "official-c4-en-train-00000/6260": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.004631215077097295,
+          "kl": 0.002426391123917588,
+          "rare_positions": 40,
+          "rare_worst_positive": [
+            0.15741348266601562,
+            0.125030517578125,
+            0.062392234802246094,
+            0.061377525329589844
+          ],
+          "confident_positions": 99,
+          "confident_flip": 1,
+          "worst_single_nll": 0.281902551651001,
+          "worst_single_kl": 0.15398112347130663
+        },
+        "official-c4-en-train-00000/6313": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": -9.173974740406265e-05,
+          "kl": 0.0003121124584791296,
+          "rare_positions": 14,
+          "rare_worst_positive": [
+            0.03448200225830078,
+            0.03208732604980469,
+            0.030086040496826172,
+            0.015976905822753906
+          ],
+          "confident_positions": 118,
+          "confident_flip": 0,
+          "worst_single_nll": 0.036416053771972656,
+          "worst_single_kl": 0.01846485969021969
+        },
+        "official-c4-en-train-00000/7786": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.01100593079081591,
+          "kl": 0.002244574894720693,
+          "rare_positions": 17,
+          "rare_worst_positive": [
+            0.12097501754760742,
+            0.08786725997924805,
+            0.03525400161743164,
+            0.0322113037109375
+          ],
+          "confident_positions": 110,
+          "confident_flip": 1,
+          "worst_single_nll": 0.47255682945251465,
+          "worst_single_kl": 0.051844965986324265
+        },
+        "official-c4-en-train-00000/7760": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": -0.0008655424868493355,
+          "kl": 0.001465390667105014,
+          "rare_positions": 9,
+          "rare_worst_positive": [
+            0.11281728744506836,
+            0.08464717864990234,
+            0.06093883514404297,
+            0.05182647705078125
+          ],
+          "confident_positions": 112,
+          "confident_flip": 1,
+          "worst_single_nll": 0.1998615264892578,
+          "worst_single_kl": 0.03024474650756389
+        },
+        "official-c4-en-train-00000/525": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.0010338111605960876,
+          "kl": 0.00045860645506090917,
+          "rare_positions": 29,
+          "rare_worst_positive": [
+            0.08937835693359375,
+            0.02879810333251953,
+            0.025115013122558594,
+            0.021732330322265625
+          ],
+          "confident_positions": 107,
+          "confident_flip": 0,
+          "worst_single_nll": 0.08937835693359375,
+          "worst_single_kl": 0.00928355811785137
+        },
+        "official-c4-en-train-00000/1683": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": -0.006879602357003023,
+          "kl": 0.0008149364503483769,
+          "rare_positions": 29,
+          "rare_worst_positive": [
+            0.115325927734375,
+            0.05522346496582031,
+            0.051667213439941406,
+            0.03835630416870117
+          ],
+          "confident_positions": 116,
+          "confident_flip": 0,
+          "worst_single_nll": 0.115325927734375,
+          "worst_single_kl": 0.025832186675784297
+        },
+        "official-c4-en-train-00000/12033": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.0009451545774936676,
+          "kl": 0.0014080885805672553,
+          "rare_positions": 11,
+          "rare_worst_positive": [
+            0.0830841064453125,
+            0.05403327941894531,
+            0.04344797134399414,
+            0.002956390380859375
+          ],
+          "confident_positions": 29,
+          "confident_flip": 0,
+          "worst_single_nll": 0.09186840057373047,
+          "worst_single_kl": 0.010074744144017642
+        },
+        "official-c4-en-train-00000/4276": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.0060325843442115,
+          "kl": 0.0010967728419728714,
+          "rare_positions": 11,
+          "rare_worst_positive": [
+            0.03527641296386719,
+            0.012200355529785156,
+            0.0008940696716308594,
+            0.0
+          ],
+          "confident_positions": 31,
+          "confident_flip": 0,
+          "worst_single_nll": 0.041735172271728516,
+          "worst_single_kl": 0.008597074782277012
+        },
+        "official-c4-en-train-00000/14214": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.010033669750555418,
+          "kl": 0.0017415587663138954,
+          "rare_positions": 6,
+          "rare_worst_positive": [
+            0.04236030578613281,
+            0.032892704010009766,
+            0.018701553344726562,
+            0.018275737762451172
+          ],
+          "confident_positions": 25,
+          "confident_flip": 0,
+          "worst_single_nll": 0.06067526340484619,
+          "worst_single_kl": 0.012334009228106676
+        },
+        "official-c4-en-train-00000/5620": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.022044041194021702,
+          "kl": 0.013986848294307864,
+          "rare_positions": 8,
+          "rare_worst_positive": [
+            0.10361242294311523,
+            0.08402061462402344,
+            0.0,
+            0.0
+          ],
+          "confident_positions": 28,
+          "confident_flip": 3,
+          "worst_single_nll": 0.28646183013916016,
+          "worst_single_kl": 0.35843608308569036
+        },
+        "official-c4-en-train-00000/4714": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.000885025800926087,
+          "kl": 0.0012164828350652924,
+          "rare_positions": 8,
+          "rare_worst_positive": [
+            0.0727071762084961,
+            0.029668807983398438,
+            0.00805044174194336,
+            0.006178379058837891
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.10077285766601562,
+          "worst_single_kl": 0.012708856843230781
+        },
+        "official-c4-en-train-00000/368": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.00219332124106586,
+          "kl": 0.0013766586336005039,
+          "rare_positions": 9,
+          "rare_worst_positive": [
+            0.056316375732421875,
+            0.04951286315917969,
+            0.04343605041503906,
+            0.0
+          ],
+          "confident_positions": 26,
+          "confident_flip": 0,
+          "worst_single_nll": 0.14127826690673828,
+          "worst_single_kl": 0.011009590511586658
+        },
+        "official-c4-en-train-00000/15509": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.00614753452828154,
+          "kl": 0.0014751824246087503,
+          "rare_positions": 1,
+          "rare_worst_positive": [
+            0.016779422760009766
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.1951770782470703,
+          "worst_single_kl": 0.006803233668085697
+        },
+        "official-c4-en-train-00000/11606": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.008663938249810599,
+          "kl": 0.0028391279797162507,
+          "rare_positions": 9,
+          "rare_worst_positive": [
+            0.25827932357788086,
+            0.029766559600830078,
+            0.022197723388671875,
+            0.018253803253173828
+          ],
+          "confident_positions": 26,
+          "confident_flip": 1,
+          "worst_single_nll": 0.25827932357788086,
+          "worst_single_kl": 0.05328879649222447
+        },
+        "official-c4-en-train-00000/8924": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.0018996130675077438,
+          "kl": 0.0005225045938978806,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.017455101013183594,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "confident_positions": 25,
+          "confident_flip": 0,
+          "worst_single_nll": 0.06067371368408203,
+          "worst_single_kl": 0.005178120195616764
+        },
+        "official-c4-en-train-00000/13834": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.032221260451478884,
+          "kl": 0.04130195182752856,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.020277976989746094,
+            0.017065048217773438,
+            0.011136054992675781,
+            0.00293731689453125
+          ],
+          "confident_positions": 27,
+          "confident_flip": 1,
+          "worst_single_nll": 0.053056955337524414,
+          "worst_single_kl": 1.1639441357233784
+        },
+        "official-c4-en-train-00000/12227": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.01721003007151012,
+          "kl": 0.00716179840950107,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.31064796447753906,
+            0.19565582275390625,
+            0.11517810821533203,
+            0.039764404296875
+          ],
+          "confident_positions": 26,
+          "confident_flip": 0,
+          "worst_single_nll": 0.31064796447753906,
+          "worst_single_kl": 0.14262409836566856
+        },
+        "official-c4-en-train-00000/13587": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.012320047630055342,
+          "kl": 0.00186788460590446,
+          "rare_positions": 6,
+          "rare_worst_positive": [
+            0.035631656646728516,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "confident_positions": 27,
+          "confident_flip": 1,
+          "worst_single_nll": 0.26689958572387695,
+          "worst_single_kl": 0.009183332039581072
+        },
+        "official-c4-en-train-00000/11634": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.009041258599609137,
+          "kl": 0.002070565043105114,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.09455108642578125,
+            0.044869422912597656,
+            0.036808013916015625,
+            0.031032562255859375
+          ],
+          "confident_positions": 23,
+          "confident_flip": 1,
+          "worst_single_nll": 0.09455108642578125,
+          "worst_single_kl": 0.0266250769380099
+        },
+        "official-c4-en-train-00000/9953": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.014515189330268186,
+          "kl": 0.004792762357998395,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.07878589630126953,
+            0.058007240295410156,
+            0.023026466369628906,
+            0.0004968643188476562
+          ],
+          "confident_positions": 22,
+          "confident_flip": 1,
+          "worst_single_nll": 0.07878589630126953,
+          "worst_single_kl": 0.11798500679161734
+        },
+        "official-c4-en-train-00000/7222": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.004887845911071054,
+          "kl": 0.0015063441322805396,
+          "rare_positions": 3,
+          "rare_worst_positive": [
+            0.06816911697387695,
+            0.0,
+            0.0
+          ],
+          "confident_positions": 29,
+          "confident_flip": 0,
+          "worst_single_nll": 0.2305741310119629,
+          "worst_single_kl": 0.008102288082198952
+        },
+        "official-c4-en-train-00000/2114": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.007556495507742511,
+          "kl": 0.0005029926664501559,
+          "rare_positions": 5,
+          "rare_worst_positive": [
+            0.013457298278808594,
+            0.009140968322753906,
+            0.00042057037353515625,
+            0.0
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.12940120697021484,
+          "worst_single_kl": 0.0037193790792846067
+        },
+        "official-c4-en-train-00000/842": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.0036941083963029087,
+          "kl": 0.00039087880341552843,
+          "rare_positions": 8,
+          "rare_worst_positive": [
+            0.04294013977050781,
+            0.0324702262878418,
+            0.028620243072509766,
+            0.013675212860107422
+          ],
+          "confident_positions": 25,
+          "confident_flip": 0,
+          "worst_single_nll": 0.054956674575805664,
+          "worst_single_kl": 0.0021157088115346203
+        }
+      }
+    },
+    "core_native": {
+      "domains": {
+        "pg19_train": {
+          "mean_nll": 0.0021079107720385084,
+          "worst_nll": 0.014838415621170498,
+          "top3_nll": 0.010116819858365845,
+          "mean_kl": 0.0027259983203011917
+        },
+        "c4_train": {
+          "mean_nll": 0.005880083994493172,
+          "worst_nll": 0.09232651453930885,
+          "top3_nll": 0.045193073993535414,
+          "mean_kl": 0.006307732960611971
+        }
+      },
+      "passed": false,
+      "guards": {
+        "pg19_train": {
+          "rare_top4_mean": 0.3786658048629761,
+          "confident_top1_flip_rate": 0.0036003600360036,
+          "eligible_confident_positions": 2222,
+          "confident_flips": 8,
+          "rare_positions": 458
+        },
+        "c4_train": {
+          "rare_top4_mean": 0.6721217632293701,
+          "confident_top1_flip_rate": 0.005154639175257732,
+          "eligible_confident_positions": 1164,
+          "confident_flips": 6,
+          "rare_positions": 291
+        }
+      },
+      "documents": {
+        "train/34170.txt": {
+          "domain": "pg19_train",
+          "tokens": 768,
+          "nll": 0.0032794148367717804,
+          "kl": 0.0027357318926274207,
+          "rare_positions": 137,
+          "rare_worst_positive": [
+            0.12564992904663086,
+            0.09588336944580078,
+            0.08552360534667969,
+            0.07958221435546875
+          ],
+          "confident_positions": 698,
+          "confident_flip": 2,
+          "worst_single_nll": 2.0004916191101074,
+          "worst_single_kl": 0.8168603283336866
+        },
+        "train/31992.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0007594500111736124,
+          "kl": 0.0003818908278934865,
+          "rare_positions": 22,
+          "rare_worst_positive": [
+            0.3368501663208008,
+            0.05363178253173828,
+            0.04123401641845703,
+            0.022188186645507812
+          ],
+          "confident_positions": 115,
+          "confident_flip": 1,
+          "worst_single_nll": 0.3368501663208008,
+          "worst_single_kl": 0.008384585188622444
+        },
+        "train/43961.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0035846446717187064,
+          "kl": 0.0037622257505753867,
+          "rare_positions": 25,
+          "rare_worst_positive": [
+            0.7260332107543945,
+            0.11378717422485352,
+            0.05077838897705078,
+            0.04833984375
+          ],
+          "confident_positions": 109,
+          "confident_flip": 1,
+          "worst_single_nll": 0.7260332107543945,
+          "worst_single_kl": 0.21168684138038923
+        },
+        "train/25356.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0025172445939460886,
+          "kl": 0.005431336476197261,
+          "rare_positions": 17,
+          "rare_worst_positive": [
+            0.16843318939208984,
+            0.07910537719726562,
+            0.0601506233215332,
+            0.029775619506835938
+          ],
+          "confident_positions": 114,
+          "confident_flip": 1,
+          "worst_single_nll": 0.4810331463813782,
+          "worst_single_kl": 0.23920634784052267
+        },
+        "train/52250.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0035803869991468673,
+          "kl": 0.000971763454919666,
+          "rare_positions": 18,
+          "rare_worst_positive": [
+            0.042172908782958984,
+            0.029129505157470703,
+            0.018307209014892578,
+            0.015154838562011719
+          ],
+          "confident_positions": 106,
+          "confident_flip": 0,
+          "worst_single_nll": 0.17061924934387207,
+          "worst_single_kl": 0.06894143022822821
+        },
+        "train/35668.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.003255844754903592,
+          "kl": 0.0012594157448990442,
+          "rare_positions": 20,
+          "rare_worst_positive": [
+            0.14332103729248047,
+            0.07500791549682617,
+            0.025791645050048828,
+            0.022280216217041016
+          ],
+          "confident_positions": 113,
+          "confident_flip": 0,
+          "worst_single_nll": 0.3991008996963501,
+          "worst_single_kl": 0.08424474777974095
+        },
+        "train/54939.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.009678855260744967,
+          "kl": 0.0022570759192352013,
+          "rare_positions": 20,
+          "rare_worst_positive": [
+            0.02770519256591797,
+            0.02460193634033203,
+            0.009059906005859375,
+            0.0074787139892578125
+          ],
+          "confident_positions": 115,
+          "confident_flip": 1,
+          "worst_single_nll": 0.11367511749267578,
+          "worst_single_kl": 0.13578318743163797
+        },
+        "train/53009.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.0005415740079115494,
+          "kl": 0.0012486259555067865,
+          "rare_positions": 35,
+          "rare_worst_positive": [
+            0.20893049240112305,
+            0.0618748664855957,
+            0.04053497314453125,
+            0.028569698333740234
+          ],
+          "confident_positions": 105,
+          "confident_flip": 0,
+          "worst_single_nll": 0.20893049240112305,
+          "worst_single_kl": 0.07313861553258069
+        },
+        "train/3189.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.004228457964330801,
+          "kl": 0.004510068773048824,
+          "rare_positions": 19,
+          "rare_worst_positive": [
+            0.19434261322021484,
+            0.19129037857055664,
+            0.07899188995361328,
+            0.06900739669799805
+          ],
+          "confident_positions": 107,
+          "confident_flip": 0,
+          "worst_single_nll": 0.27194133400917053,
+          "worst_single_kl": 0.23384931441585494
+        },
+        "train/19396.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.014838415621170498,
+          "kl": 0.007818170616611123,
+          "rare_positions": 28,
+          "rare_worst_positive": [
+            0.10062122344970703,
+            0.07060432434082031,
+            0.038968563079833984,
+            0.03850269317626953
+          ],
+          "confident_positions": 111,
+          "confident_flip": 1,
+          "worst_single_nll": 1.1920104026794434,
+          "worst_single_kl": 0.7693624734965302
+        },
+        "train/45747.txt": {
+          "domain": "pg19_train",
+          "tokens": 112,
+          "nll": 0.011283585989596239,
+          "kl": 0.007060761203132449,
+          "rare_positions": 23,
+          "rare_worst_positive": [
+            0.13276100158691406,
+            0.1062021255493164,
+            0.08103036880493164,
+            0.06199359893798828
+          ],
+          "confident_positions": 90,
+          "confident_flip": 1,
+          "worst_single_nll": 0.49989795684814453,
+          "worst_single_kl": 0.3038732794482725
+        },
+        "train/32547.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.0023194345873207567,
+          "kl": 0.002028413938014984,
+          "rare_positions": 26,
+          "rare_worst_positive": [
+            0.24284934997558594,
+            0.031472206115722656,
+            0.02697467803955078,
+            0.019138336181640625
+          ],
+          "confident_positions": 109,
+          "confident_flip": 0,
+          "worst_single_nll": 0.24284934997558594,
+          "worst_single_kl": 0.19087255201875591
+        },
+        "train/1890.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.004496231457153499,
+          "kl": 0.0005179823769357347,
+          "rare_positions": 24,
+          "rare_worst_positive": [
+            0.11853694915771484,
+            0.033270835876464844,
+            0.029892444610595703,
+            0.021364212036132812
+          ],
+          "confident_positions": 114,
+          "confident_flip": 0,
+          "worst_single_nll": 0.11853694915771484,
+          "worst_single_kl": 0.009961231247670566
+        },
+        "train/48578.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0022242977081532445,
+          "kl": 0.0006674393350720659,
+          "rare_positions": 20,
+          "rare_worst_positive": [
+            0.093170166015625,
+            0.04841423034667969,
+            0.02685070037841797,
+            0.01750469207763672
+          ],
+          "confident_positions": 108,
+          "confident_flip": 0,
+          "worst_single_nll": 1.1707191467285156,
+          "worst_single_kl": 0.020752817217334817
+        },
+        "train/49294.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.0008969862572030252,
+          "kl": 0.00023907253984845322,
+          "rare_positions": 24,
+          "rare_worst_positive": [
+            0.040660858154296875,
+            0.029478073120117188,
+            0.017080307006835938,
+            0.008462905883789062
+          ],
+          "confident_positions": 108,
+          "confident_flip": 0,
+          "worst_single_nll": 0.04203319549560547,
+          "worst_single_kl": 0.005415774721249971
+        },
+        "official-c4-en-train-00000/5558": {
+          "domain": "c4_train",
+          "tokens": 64,
+          "nll": 0.09232651453930885,
+          "kl": 0.05903609422709196,
+          "rare_positions": 18,
+          "rare_worst_positive": [
+            0.9999055862426758,
+            0.6923904418945312,
+            0.6654167175292969,
+            0.33077430725097656
+          ],
+          "confident_positions": 52,
+          "confident_flip": 3,
+          "worst_single_nll": 2.6223039627075195,
+          "worst_single_kl": 0.654517958912132
+        },
+        "official-c4-en-train-00000/6260": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.006847729175206041,
+          "kl": 0.0036467508453341202,
+          "rare_positions": 40,
+          "rare_worst_positive": [
+            0.1842489242553711,
+            0.06775712966918945,
+            0.054352760314941406,
+            0.05099153518676758
+          ],
+          "confident_positions": 99,
+          "confident_flip": 1,
+          "worst_single_nll": 0.345212459564209,
+          "worst_single_kl": 0.15405455369457768
+        },
+        "official-c4-en-train-00000/6313": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.0013127104779755427,
+          "kl": 0.00032511154393112497,
+          "rare_positions": 14,
+          "rare_worst_positive": [
+            0.0750722885131836,
+            0.04329967498779297,
+            0.025734901428222656,
+            0.022215843200683594
+          ],
+          "confident_positions": 118,
+          "confident_flip": 0,
+          "worst_single_nll": 0.08294820785522461,
+          "worst_single_kl": 0.018233343175914293
+        },
+        "official-c4-en-train-00000/7786": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.0028043722932125092,
+          "kl": 0.003870346683255905,
+          "rare_positions": 17,
+          "rare_worst_positive": [
+            0.17807292938232422,
+            0.09952163696289062,
+            0.056565284729003906,
+            0.030696868896484375
+          ],
+          "confident_positions": 110,
+          "confident_flip": 1,
+          "worst_single_nll": 0.44711971282958984,
+          "worst_single_kl": 0.151455037901753
+        },
+        "official-c4-en-train-00000/7760": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.005630105717898459,
+          "kl": 0.0013154276399500136,
+          "rare_positions": 9,
+          "rare_worst_positive": [
+            0.1765437126159668,
+            0.17171525955200195,
+            0.16168212890625,
+            0.029250144958496094
+          ],
+          "confident_positions": 112,
+          "confident_flip": 0,
+          "worst_single_nll": 0.2107982635498047,
+          "worst_single_kl": 0.012758929737515513
+        },
+        "official-c4-en-train-00000/525": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.0034498790046200156,
+          "kl": 0.004679756194045311,
+          "rare_positions": 29,
+          "rare_worst_positive": [
+            0.2758159637451172,
+            0.05776023864746094,
+            0.05271339416503906,
+            0.0491790771484375
+          ],
+          "confident_positions": 107,
+          "confident_flip": 0,
+          "worst_single_nll": 1.7813000679016113,
+          "worst_single_kl": 0.27278702893986306
+        },
+        "official-c4-en-train-00000/1683": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": -0.007909084451966919,
+          "kl": 0.0014964751123598664,
+          "rare_positions": 29,
+          "rare_worst_positive": [
+            0.15469932556152344,
+            0.05713844299316406,
+            0.055692195892333984,
+            0.04858541488647461
+          ],
+          "confident_positions": 116,
+          "confident_flip": 0,
+          "worst_single_nll": 0.15469932556152344,
+          "worst_single_kl": 0.09071107640054125
+        },
+        "official-c4-en-train-00000/12033": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.0029166610911488533,
+          "kl": 0.0013747433238774165,
+          "rare_positions": 11,
+          "rare_worst_positive": [
+            0.04028129577636719,
+            0.022989749908447266,
+            0.01215505599975586,
+            0.007579326629638672
+          ],
+          "confident_positions": 29,
+          "confident_flip": 0,
+          "worst_single_nll": 0.13958466053009033,
+          "worst_single_kl": 0.008855949341450058
+        },
+        "official-c4-en-train-00000/4276": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.0039729863910906715,
+          "kl": 0.0010443978187770204,
+          "rare_positions": 11,
+          "rare_worst_positive": [
+            0.07635498046875,
+            0.06290817260742188,
+            0.03508758544921875,
+            0.011244773864746094
+          ],
+          "confident_positions": 31,
+          "confident_flip": 0,
+          "worst_single_nll": 0.09078371524810791,
+          "worst_single_kl": 0.008111665096701769
+        },
+        "official-c4-en-train-00000/14214": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.01714395843737293,
+          "kl": 0.005913430380939597,
+          "rare_positions": 6,
+          "rare_worst_positive": [
+            0.1268758773803711,
+            0.08089923858642578,
+            0.043318748474121094,
+            0.0
+          ],
+          "confident_positions": 25,
+          "confident_flip": 0,
+          "worst_single_nll": 0.1268758773803711,
+          "worst_single_kl": 0.03129162784414344
+        },
+        "official-c4-en-train-00000/5620": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.0054367342963814735,
+          "kl": 0.0010605360607380083,
+          "rare_positions": 8,
+          "rare_worst_positive": [
+            0.11621236801147461,
+            0.03070545196533203,
+            0.02296924591064453,
+            0.0
+          ],
+          "confident_positions": 28,
+          "confident_flip": 0,
+          "worst_single_nll": 0.11621236801147461,
+          "worst_single_kl": 0.011134531629692853
+        },
+        "official-c4-en-train-00000/4714": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.02722921163922365,
+          "kl": 0.008726181085228999,
+          "rare_positions": 8,
+          "rare_worst_positive": [
+            0.05664539337158203,
+            0.01097249984741211,
+            0.00842905044555664,
+            0.004281044006347656
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.8044455051422119,
+          "worst_single_kl": 0.24650985830345556
+        },
+        "official-c4-en-train-00000/368": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.010644316440448165,
+          "kl": 0.001311537270088571,
+          "rare_positions": 9,
+          "rare_worst_positive": [
+            0.10686111450195312,
+            0.10473823547363281,
+            0.08301973342895508,
+            0.052664756774902344
+          ],
+          "confident_positions": 26,
+          "confident_flip": 0,
+          "worst_single_nll": 0.10686111450195312,
+          "worst_single_kl": 0.010237786006712594
+        },
+        "official-c4-en-train-00000/15509": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.0017605112807359546,
+          "kl": 0.0021622698518565546,
+          "rare_positions": 1,
+          "rare_worst_positive": [
+            0.03444623947143555
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.1757972240447998,
+          "worst_single_kl": 0.023881326658827598
+        },
+        "official-c4-en-train-00000/11606": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.01602349580207374,
+          "kl": 0.0048638087938132225,
+          "rare_positions": 9,
+          "rare_worst_positive": [
+            0.21847105026245117,
+            0.16048717498779297,
+            0.012977123260498047,
+            0.011859893798828125
+          ],
+          "confident_positions": 26,
+          "confident_flip": 1,
+          "worst_single_nll": 0.21847105026245117,
+          "worst_single_kl": 0.06111047946530847
+        },
+        "official-c4-en-train-00000/8924": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.0047507137060165405,
+          "kl": 0.0007788685268177645,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.030536651611328125,
+            0.02229595184326172,
+            0.016931533813476562,
+            0.0009613037109375
+          ],
+          "confident_positions": 25,
+          "confident_flip": 0,
+          "worst_single_nll": 0.04308319091796875,
+          "worst_single_kl": 0.012163953269367353
+        },
+        "official-c4-en-train-00000/13834": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.02710223727626726,
+          "kl": 0.035782767214599574,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.1465010643005371,
+            0.051690101623535156,
+            0.034731388092041016,
+            0.013602256774902344
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.1465010643005371,
+          "worst_single_kl": 1.1240689190404272
+        },
+        "official-c4-en-train-00000/12227": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.005384729087836604,
+          "kl": 0.0017961449682185348,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.18884944915771484,
+            0.027956008911132812,
+            0.01269388198852539,
+            0.0
+          ],
+          "confident_positions": 26,
+          "confident_flip": 0,
+          "worst_single_nll": 0.18884944915771484,
+          "worst_single_kl": 0.00885162447186599
+        },
+        "official-c4-en-train-00000/13587": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.004988004904589616,
+          "kl": 0.0033453708201235726,
+          "rare_positions": 6,
+          "rare_worst_positive": [
+            0.04503154754638672,
+            0.04210090637207031,
+            0.014221668243408203,
+            0.0
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.08200883865356445,
+          "worst_single_kl": 0.0117674810218429
+        },
+        "official-c4-en-train-00000/11634": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.0015229834243655205,
+          "kl": 0.0009548912785911694,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.13473892211914062,
+            0.05971717834472656,
+            0.01611185073852539,
+            0.011553764343261719
+          ],
+          "confident_positions": 23,
+          "confident_flip": 0,
+          "worst_single_nll": 0.13473892211914062,
+          "worst_single_kl": 0.011899810825451511
+        },
+        "official-c4-en-train-00000/9953": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.011972568066994427,
+          "kl": 0.004476958429142799,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.16571617126464844,
+            0.07859611511230469,
+            0.04333019256591797,
+            0.034173011779785156
+          ],
+          "confident_positions": 22,
+          "confident_flip": 0,
+          "worst_single_nll": 0.30150723457336426,
+          "worst_single_kl": 0.06283876156197093
+        },
+        "official-c4-en-train-00000/7222": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.0009573057486704784,
+          "kl": 0.00228783377547617,
+          "rare_positions": 3,
+          "rare_worst_positive": [
+            0.062010765075683594,
+            0.033272743225097656,
+            0.0
+          ],
+          "confident_positions": 29,
+          "confident_flip": 0,
+          "worst_single_nll": 0.14574790000915527,
+          "worst_single_kl": 0.031023729090722735
+        },
+        "official-c4-en-train-00000/2114": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.011480722267151577,
+          "kl": 0.0007308870346071215,
+          "rare_positions": 5,
+          "rare_worst_positive": [
+            0.015570640563964844,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.2605016231536865,
+          "worst_single_kl": 0.009571908440581728
+        },
+        "official-c4-en-train-00000/842": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.005632958636851981,
+          "kl": 0.0004050021758228652,
+          "rare_positions": 8,
+          "rare_worst_positive": [
+            0.03696107864379883,
+            0.03550148010253906,
+            0.033718109130859375,
+            0.014185905456542969
+          ],
+          "confident_positions": 25,
+          "confident_flip": 0,
+          "worst_single_nll": 0.03817009925842285,
+          "worst_single_kl": 0.0019800577542179714
+        }
+      }
+    },
+    "broad_tangent": {
+      "domains": {
+        "pg19_train": {
+          "mean_nll": -0.0005743131646797718,
+          "worst_nll": 0.005888242321816506,
+          "top3_nll": 0.004779071264162364,
+          "mean_kl": 0.0025334002424467353
+        },
+        "c4_train": {
+          "mean_nll": 0.009409985547667551,
+          "worst_nll": 0.0851850239560008,
+          "top3_nll": 0.06556831714563789,
+          "mean_kl": 0.006901584471033054
+        }
+      },
+      "passed": false,
+      "guards": {
+        "pg19_train": {
+          "rare_top4_mean": 0.4829120635986328,
+          "confident_top1_flip_rate": 0.004050405040504051,
+          "eligible_confident_positions": 2222,
+          "confident_flips": 9,
+          "rare_positions": 458
+        },
+        "c4_train": {
+          "rare_top4_mean": 0.9238568544387817,
+          "confident_top1_flip_rate": 0.006872852233676976,
+          "eligible_confident_positions": 1164,
+          "confident_flips": 8,
+          "rare_positions": 291
+        }
+      },
+      "documents": {
+        "train/34170.txt": {
+          "domain": "pg19_train",
+          "tokens": 768,
+          "nll": 0.003341509052569691,
+          "kl": 0.004936055265982802,
+          "rare_positions": 137,
+          "rare_worst_positive": [
+            0.6090583801269531,
+            0.4064664840698242,
+            0.23660659790039062,
+            0.05859947204589844
+          ],
+          "confident_positions": 698,
+          "confident_flip": 4,
+          "worst_single_nll": 2.0386977195739746,
+          "worst_single_kl": 0.8190377307891082
+        },
+        "train/31992.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.001154256826339406,
+          "kl": 0.0004124420140961683,
+          "rare_positions": 22,
+          "rare_worst_positive": [
+            0.05808210372924805,
+            0.05268049240112305,
+            0.03273439407348633,
+            0.03191089630126953
+          ],
+          "confident_positions": 115,
+          "confident_flip": 0,
+          "worst_single_nll": 0.06760239601135254,
+          "worst_single_kl": 0.009740600603959558
+        },
+        "train/43961.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.004176742713752901,
+          "kl": 0.0035410518875694814,
+          "rare_positions": 25,
+          "rare_worst_positive": [
+            0.6795167922973633,
+            0.09526443481445312,
+            0.06707763671875,
+            0.059871673583984375
+          ],
+          "confident_positions": 109,
+          "confident_flip": 1,
+          "worst_single_nll": 0.6795167922973633,
+          "worst_single_kl": 0.19534119709349593
+        },
+        "train/25356.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0028081732584723795,
+          "kl": 0.005807045881634751,
+          "rare_positions": 17,
+          "rare_worst_positive": [
+            0.1505260467529297,
+            0.0935373306274414,
+            0.0677037239074707,
+            0.05535745620727539
+          ],
+          "confident_positions": 114,
+          "confident_flip": 1,
+          "worst_single_nll": 0.47991663217544556,
+          "worst_single_kl": 0.2416979399317673
+        },
+        "train/52250.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.009177491301215923,
+          "kl": 0.002366567687866793,
+          "rare_positions": 18,
+          "rare_worst_positive": [
+            0.03337574005126953,
+            0.02304220199584961,
+            0.022261619567871094,
+            0.021299362182617188
+          ],
+          "confident_positions": 106,
+          "confident_flip": 0,
+          "worst_single_nll": 0.04026150703430176,
+          "worst_single_kl": 0.23796553683886545
+        },
+        "train/35668.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.004272228756917684,
+          "kl": 0.0013513597004943595,
+          "rare_positions": 20,
+          "rare_worst_positive": [
+            0.0896902084350586,
+            0.05972433090209961,
+            0.03882741928100586,
+            0.035610198974609375
+          ],
+          "confident_positions": 113,
+          "confident_flip": 0,
+          "worst_single_nll": 0.3449881076812744,
+          "worst_single_kl": 0.12234656504003197
+        },
+        "train/54939.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.01107495675660175,
+          "kl": 0.003238274778895388,
+          "rare_positions": 20,
+          "rare_worst_positive": [
+            0.09212017059326172,
+            0.045248985290527344,
+            0.034560203552246094,
+            0.027635574340820312
+          ],
+          "confident_positions": 115,
+          "confident_flip": 1,
+          "worst_single_nll": 0.16706395149230957,
+          "worst_single_kl": 0.1441346169024027
+        },
+        "train/53009.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.002060719386463461,
+          "kl": 0.0004101273989924156,
+          "rare_positions": 35,
+          "rare_worst_positive": [
+            0.06764030456542969,
+            0.061954498291015625,
+            0.030238628387451172,
+            0.0291748046875
+          ],
+          "confident_positions": 105,
+          "confident_flip": 0,
+          "worst_single_nll": 0.0868840217590332,
+          "worst_single_kl": 0.006528920774507074
+        },
+        "train/3189.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.004786151148110207,
+          "kl": 0.0016305277264105935,
+          "rare_positions": 19,
+          "rare_worst_positive": [
+            0.18836545944213867,
+            0.06898117065429688,
+            0.019075393676757812,
+            0.01820850372314453
+          ],
+          "confident_positions": 107,
+          "confident_flip": 0,
+          "worst_single_nll": 0.18836545944213867,
+          "worst_single_kl": 0.031755316443276865
+        },
+        "train/19396.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.005888242321816506,
+          "kl": 0.008423163234198384,
+          "rare_positions": 28,
+          "rare_worst_positive": [
+            0.10873603820800781,
+            0.06271171569824219,
+            0.06168365478515625,
+            0.05357933044433594
+          ],
+          "confident_positions": 111,
+          "confident_flip": 1,
+          "worst_single_nll": 1.1518292427062988,
+          "worst_single_kl": 0.755553458737335
+        },
+        "train/45747.txt": {
+          "domain": "pg19_train",
+          "tokens": 112,
+          "nll": 0.0018535878954415758,
+          "kl": 0.00042889808148371115,
+          "rare_positions": 23,
+          "rare_worst_positive": [
+            0.061614036560058594,
+            0.04424715042114258,
+            0.03808784484863281,
+            0.029959678649902344
+          ],
+          "confident_positions": 90,
+          "confident_flip": 0,
+          "worst_single_nll": 0.0646674633026123,
+          "worst_single_kl": 0.008023267125242883
+        },
+        "train/32547.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -4.5965329150021716e-05,
+          "kl": 0.0006900665702371204,
+          "rare_positions": 26,
+          "rare_worst_positive": [
+            0.07213354110717773,
+            0.044748783111572266,
+            0.03477001190185547,
+            0.019097328186035156
+          ],
+          "confident_positions": 109,
+          "confident_flip": 0,
+          "worst_single_nll": 0.12704670429229736,
+          "worst_single_kl": 0.03329316216944932
+        },
+        "train/1890.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.004294390591610409,
+          "kl": 0.0004187417097122828,
+          "rare_positions": 24,
+          "rare_worst_positive": [
+            0.04677391052246094,
+            0.026590347290039062,
+            0.02500295639038086,
+            0.013259410858154297
+          ],
+          "confident_positions": 114,
+          "confident_flip": 0,
+          "worst_single_nll": 0.060169339179992676,
+          "worst_single_kl": 0.008653250310549629
+        },
+        "train/48578.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0023715052618058508,
+          "kl": 0.003746669250647983,
+          "rare_positions": 20,
+          "rare_worst_positive": [
+            0.22739267349243164,
+            0.06245136260986328,
+            0.051589012145996094,
+            0.01665019989013672
+          ],
+          "confident_positions": 108,
+          "confident_flip": 1,
+          "worst_single_nll": 0.3338027000427246,
+          "worst_single_kl": 0.1495055925435082
+        },
+        "train/49294.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.0030412690441607992,
+          "kl": 0.0006000124484787962,
+          "rare_positions": 24,
+          "rare_worst_positive": [
+            0.03352165222167969,
+            0.025693893432617188,
+            0.024016380310058594,
+            0.02014923095703125
+          ],
+          "confident_positions": 108,
+          "confident_flip": 0,
+          "worst_single_nll": 0.07752823829650879,
+          "worst_single_kl": 0.02084018641378719
+        },
+        "official-c4-en-train-00000/5558": {
+          "domain": "c4_train",
+          "tokens": 64,
+          "nll": 0.0851850239560008,
+          "kl": 0.05753578118978026,
+          "rare_positions": 18,
+          "rare_worst_positive": [
+            0.9207963943481445,
+            0.6462202072143555,
+            0.5959920883178711,
+            0.3415508270263672
+          ],
+          "confident_positions": 52,
+          "confident_flip": 3,
+          "worst_single_nll": 2.5004405975341797,
+          "worst_single_kl": 0.6249572953506692
+        },
+        "official-c4-en-train-00000/6260": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.005218741094722645,
+          "kl": 0.003757078219341352,
+          "rare_positions": 40,
+          "rare_worst_positive": [
+            0.2093520164489746,
+            0.16417837142944336,
+            0.13519763946533203,
+            0.09617233276367188
+          ],
+          "confident_positions": 99,
+          "confident_flip": 1,
+          "worst_single_nll": 0.27113115787506104,
+          "worst_single_kl": 0.1334065718670953
+        },
+        "official-c4-en-train-00000/6313": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": -0.005741372911984399,
+          "kl": 0.00022961586884612424,
+          "rare_positions": 14,
+          "rare_worst_positive": [
+            0.05529975891113281,
+            0.04383516311645508,
+            0.03914451599121094,
+            0.021336078643798828
+          ],
+          "confident_positions": 118,
+          "confident_flip": 0,
+          "worst_single_nll": 0.09652519226074219,
+          "worst_single_kl": 0.010246288763539666
+        },
+        "official-c4-en-train-00000/7786": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.012324878076469759,
+          "kl": 0.0027576601311195036,
+          "rare_positions": 17,
+          "rare_worst_positive": [
+            0.18118906021118164,
+            0.05904388427734375,
+            0.04833984375,
+            0.03413105010986328
+          ],
+          "confident_positions": 110,
+          "confident_flip": 1,
+          "worst_single_nll": 0.8408651351928711,
+          "worst_single_kl": 0.0996537228996531
+        },
+        "official-c4-en-train-00000/7760": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.005814383285610347,
+          "kl": 0.0018878600558152087,
+          "rare_positions": 9,
+          "rare_worst_positive": [
+            0.06667757034301758,
+            0.0599360466003418,
+            0.04345417022705078,
+            0.038048744201660156
+          ],
+          "confident_positions": 112,
+          "confident_flip": 1,
+          "worst_single_nll": 0.379275918006897,
+          "worst_single_kl": 0.01938545400180335
+        },
+        "official-c4-en-train-00000/525": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.0010150210873689502,
+          "kl": 0.00033553909334367213,
+          "rare_positions": 29,
+          "rare_worst_positive": [
+            0.10612201690673828,
+            0.04585838317871094,
+            0.03601980209350586,
+            0.035780906677246094
+          ],
+          "confident_positions": 107,
+          "confident_flip": 0,
+          "worst_single_nll": 0.10612201690673828,
+          "worst_single_kl": 0.007219491701636835
+        },
+        "official-c4-en-train-00000/1683": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": -0.006589156781046768,
+          "kl": 0.0007464932199025133,
+          "rare_positions": 29,
+          "rare_worst_positive": [
+            0.06844949722290039,
+            0.060082435607910156,
+            0.04774665832519531,
+            0.044666290283203125
+          ],
+          "confident_positions": 116,
+          "confident_flip": 0,
+          "worst_single_nll": 0.1507415771484375,
+          "worst_single_kl": 0.027622385605618388
+        },
+        "official-c4-en-train-00000/12033": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.003847970161587,
+          "kl": 0.0018694607465161658,
+          "rare_positions": 11,
+          "rare_worst_positive": [
+            0.050694942474365234,
+            0.03258705139160156,
+            0.01149749755859375,
+            0.011026382446289062
+          ],
+          "confident_positions": 29,
+          "confident_flip": 0,
+          "worst_single_nll": 0.1276717185974121,
+          "worst_single_kl": 0.01607041195543145
+        },
+        "official-c4-en-train-00000/4276": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.0008787109545664862,
+          "kl": 0.001112436552784179,
+          "rare_positions": 11,
+          "rare_worst_positive": [
+            0.020223140716552734,
+            0.0093231201171875,
+            0.00912332534790039,
+            0.007678031921386719
+          ],
+          "confident_positions": 31,
+          "confident_flip": 0,
+          "worst_single_nll": 0.043012797832489014,
+          "worst_single_kl": 0.00915971409870081
+        },
+        "official-c4-en-train-00000/14214": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.03985604859190062,
+          "kl": 0.003950446895692233,
+          "rare_positions": 6,
+          "rare_worst_positive": [
+            0.25619029998779297,
+            0.1274089813232422,
+            0.10113143920898438,
+            0.0
+          ],
+          "confident_positions": 25,
+          "confident_flip": 1,
+          "worst_single_nll": 1.038973093032837,
+          "worst_single_kl": 0.046666899531486825
+        },
+        "official-c4-en-train-00000/5620": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.002651969436556101,
+          "kl": 0.0016637459070875853,
+          "rare_positions": 8,
+          "rare_worst_positive": [
+            0.04364967346191406,
+            0.017484188079833984,
+            0.0,
+            0.0
+          ],
+          "confident_positions": 28,
+          "confident_flip": 0,
+          "worst_single_nll": 0.15935838222503662,
+          "worst_single_kl": 0.03366422978756863
+        },
+        "official-c4-en-train-00000/4714": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.005620933832688024,
+          "kl": 0.0014497998053322018,
+          "rare_positions": 8,
+          "rare_worst_positive": [
+            0.048427581787109375,
+            0.028285980224609375,
+            0.012127399444580078,
+            0.010849952697753906
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.1077122688293457,
+          "worst_single_kl": 0.015091366453301346
+        },
+        "official-c4-en-train-00000/368": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.007628141902387142,
+          "kl": 0.001275363730325584,
+          "rare_positions": 9,
+          "rare_worst_positive": [
+            0.029922008514404297,
+            0.005188941955566406,
+            0.004062652587890625,
+            0.0
+          ],
+          "confident_positions": 26,
+          "confident_flip": 0,
+          "worst_single_nll": 0.06101584434509277,
+          "worst_single_kl": 0.016275279494967838
+        },
+        "official-c4-en-train-00000/15509": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.04633197802468203,
+          "kl": 0.01461931957336656,
+          "rare_positions": 1,
+          "rare_worst_positive": [
+            0.0
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.6911568641662598,
+          "worst_single_kl": 0.19268902385362396
+        },
+        "official-c4-en-train-00000/11606": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.0011639202275546268,
+          "kl": 0.0044140172543262225,
+          "rare_positions": 9,
+          "rare_worst_positive": [
+            0.08872318267822266,
+            0.06107759475708008,
+            0.05865287780761719,
+            0.0318455696105957
+          ],
+          "confident_positions": 26,
+          "confident_flip": 1,
+          "worst_single_nll": 0.08872318267822266,
+          "worst_single_kl": 0.05796149166709935
+        },
+        "official-c4-en-train-00000/8924": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.022481240332126617,
+          "kl": 0.0015444975422648536,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.46595191955566406,
+            0.028308868408203125,
+            0.027149200439453125,
+            0.021877288818359375
+          ],
+          "confident_positions": 25,
+          "confident_flip": 0,
+          "worst_single_nll": 0.46595191955566406,
+          "worst_single_kl": 0.028493087564599437
+        },
+        "official-c4-en-train-00000/13834": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.023508179670898244,
+          "kl": 0.035683400586926095,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.07330751419067383,
+            0.011571884155273438,
+            0.002337932586669922,
+            0.0
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.15026593208312988,
+          "worst_single_kl": 1.1130179815025243
+        },
+        "official-c4-en-train-00000/12227": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.004544314135273453,
+          "kl": 0.0008185759747548794,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.03244495391845703,
+            0.02201986312866211,
+            0.017597198486328125,
+            0.010033607482910156
+          ],
+          "confident_positions": 26,
+          "confident_flip": 0,
+          "worst_single_nll": 0.06038403511047363,
+          "worst_single_kl": 0.003210582514626286
+        },
+        "official-c4-en-train-00000/13587": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.015412185159220826,
+          "kl": 0.015365259807182823,
+          "rare_positions": 6,
+          "rare_worst_positive": [
+            0.11896610260009766,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.628298282623291,
+          "worst_single_kl": 0.30269894785918583
+        },
+        "official-c4-en-train-00000/11634": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.009734138380736113,
+          "kl": 0.0007865434833924355,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.09394645690917969,
+            0.09151220321655273,
+            0.07506656646728516,
+            0.009682178497314453
+          ],
+          "confident_positions": 23,
+          "confident_flip": 0,
+          "worst_single_nll": 0.09394645690917969,
+          "worst_single_kl": 0.01451393659789416
+        },
+        "official-c4-en-train-00000/9953": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.024756976425123867,
+          "kl": 0.00299266299883958,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.06377315521240234,
+            0.03184700012207031,
+            0.019079208374023438,
+            0.0
+          ],
+          "confident_positions": 22,
+          "confident_flip": 0,
+          "worst_single_nll": 0.06377315521240234,
+          "worst_single_kl": 0.02035290243359634
+        },
+        "official-c4-en-train-00000/7222": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.00869879272977414,
+          "kl": 0.00241900143290518,
+          "rare_positions": 3,
+          "rare_worst_positive": [
+            0.10591983795166016,
+            0.09312963485717773,
+            0.0
+          ],
+          "confident_positions": 29,
+          "confident_flip": 0,
+          "worst_single_nll": 0.10591983795166016,
+          "worst_single_kl": 0.016118724487460927
+        },
+        "official-c4-en-train-00000/2114": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.06518794945623085,
+          "kl": 0.007145675100226343,
+          "rare_positions": 5,
+          "rare_worst_positive": [
+            1.5324187278747559,
+            0.005736351013183594,
+            0.0013685226440429688,
+            0.0002722740173339844
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 1.5324187278747559,
+          "worst_single_kl": 0.14393995097288928
+        },
+        "official-c4-en-train-00000/842": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.003455142636084929,
+          "kl": 0.0012777921347217403,
+          "rare_positions": 8,
+          "rare_worst_positive": [
+            0.06200695037841797,
+            0.04170036315917969,
+            0.028953075408935547,
+            0.0017194747924804688
+          ],
+          "confident_positions": 25,
+          "confident_flip": 0,
+          "worst_single_nll": 0.06200695037841797,
+          "worst_single_kl": 0.029469611925093984
+        }
+      }
+    },
+    "broad_native": {
+      "domains": {
+        "pg19_train": {
+          "mean_nll": -0.0005743131646797718,
+          "worst_nll": 0.005888242321816506,
+          "top3_nll": 0.004779071264162364,
+          "mean_kl": 0.0025334002424467353
+        },
+        "c4_train": {
+          "mean_nll": 0.009409985547667551,
+          "worst_nll": 0.0851850239560008,
+          "top3_nll": 0.06556831714563789,
+          "mean_kl": 0.006901584471033054
+        }
+      },
+      "passed": false,
+      "guards": {
+        "pg19_train": {
+          "rare_top4_mean": 0.4829120635986328,
+          "confident_top1_flip_rate": 0.004050405040504051,
+          "eligible_confident_positions": 2222,
+          "confident_flips": 9,
+          "rare_positions": 458
+        },
+        "c4_train": {
+          "rare_top4_mean": 0.9238568544387817,
+          "confident_top1_flip_rate": 0.006872852233676976,
+          "eligible_confident_positions": 1164,
+          "confident_flips": 8,
+          "rare_positions": 291
+        }
+      },
+      "documents": {
+        "train/34170.txt": {
+          "domain": "pg19_train",
+          "tokens": 768,
+          "nll": 0.003341509052569691,
+          "kl": 0.004936055265982802,
+          "rare_positions": 137,
+          "rare_worst_positive": [
+            0.6090583801269531,
+            0.4064664840698242,
+            0.23660659790039062,
+            0.05859947204589844
+          ],
+          "confident_positions": 698,
+          "confident_flip": 4,
+          "worst_single_nll": 2.0386977195739746,
+          "worst_single_kl": 0.8190377307891082
+        },
+        "train/31992.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.001154256826339406,
+          "kl": 0.0004124420140961683,
+          "rare_positions": 22,
+          "rare_worst_positive": [
+            0.05808210372924805,
+            0.05268049240112305,
+            0.03273439407348633,
+            0.03191089630126953
+          ],
+          "confident_positions": 115,
+          "confident_flip": 0,
+          "worst_single_nll": 0.06760239601135254,
+          "worst_single_kl": 0.009740600603959558
+        },
+        "train/43961.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.004176742713752901,
+          "kl": 0.0035410518875694814,
+          "rare_positions": 25,
+          "rare_worst_positive": [
+            0.6795167922973633,
+            0.09526443481445312,
+            0.06707763671875,
+            0.059871673583984375
+          ],
+          "confident_positions": 109,
+          "confident_flip": 1,
+          "worst_single_nll": 0.6795167922973633,
+          "worst_single_kl": 0.19534119709349593
+        },
+        "train/25356.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0028081732584723795,
+          "kl": 0.005807045881634751,
+          "rare_positions": 17,
+          "rare_worst_positive": [
+            0.1505260467529297,
+            0.0935373306274414,
+            0.0677037239074707,
+            0.05535745620727539
+          ],
+          "confident_positions": 114,
+          "confident_flip": 1,
+          "worst_single_nll": 0.47991663217544556,
+          "worst_single_kl": 0.2416979399317673
+        },
+        "train/52250.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.009177491301215923,
+          "kl": 0.002366567687866793,
+          "rare_positions": 18,
+          "rare_worst_positive": [
+            0.03337574005126953,
+            0.02304220199584961,
+            0.022261619567871094,
+            0.021299362182617188
+          ],
+          "confident_positions": 106,
+          "confident_flip": 0,
+          "worst_single_nll": 0.04026150703430176,
+          "worst_single_kl": 0.23796553683886545
+        },
+        "train/35668.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.004272228756917684,
+          "kl": 0.0013513597004943595,
+          "rare_positions": 20,
+          "rare_worst_positive": [
+            0.0896902084350586,
+            0.05972433090209961,
+            0.03882741928100586,
+            0.035610198974609375
+          ],
+          "confident_positions": 113,
+          "confident_flip": 0,
+          "worst_single_nll": 0.3449881076812744,
+          "worst_single_kl": 0.12234656504003197
+        },
+        "train/54939.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.01107495675660175,
+          "kl": 0.003238274778895388,
+          "rare_positions": 20,
+          "rare_worst_positive": [
+            0.09212017059326172,
+            0.045248985290527344,
+            0.034560203552246094,
+            0.027635574340820312
+          ],
+          "confident_positions": 115,
+          "confident_flip": 1,
+          "worst_single_nll": 0.16706395149230957,
+          "worst_single_kl": 0.1441346169024027
+        },
+        "train/53009.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.002060719386463461,
+          "kl": 0.0004101273989924156,
+          "rare_positions": 35,
+          "rare_worst_positive": [
+            0.06764030456542969,
+            0.061954498291015625,
+            0.030238628387451172,
+            0.0291748046875
+          ],
+          "confident_positions": 105,
+          "confident_flip": 0,
+          "worst_single_nll": 0.0868840217590332,
+          "worst_single_kl": 0.006528920774507074
+        },
+        "train/3189.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.004786151148110207,
+          "kl": 0.0016305277264105935,
+          "rare_positions": 19,
+          "rare_worst_positive": [
+            0.18836545944213867,
+            0.06898117065429688,
+            0.019075393676757812,
+            0.01820850372314453
+          ],
+          "confident_positions": 107,
+          "confident_flip": 0,
+          "worst_single_nll": 0.18836545944213867,
+          "worst_single_kl": 0.031755316443276865
+        },
+        "train/19396.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.005888242321816506,
+          "kl": 0.008423163234198384,
+          "rare_positions": 28,
+          "rare_worst_positive": [
+            0.10873603820800781,
+            0.06271171569824219,
+            0.06168365478515625,
+            0.05357933044433594
+          ],
+          "confident_positions": 111,
+          "confident_flip": 1,
+          "worst_single_nll": 1.1518292427062988,
+          "worst_single_kl": 0.755553458737335
+        },
+        "train/45747.txt": {
+          "domain": "pg19_train",
+          "tokens": 112,
+          "nll": 0.0018535878954415758,
+          "kl": 0.00042889808148371115,
+          "rare_positions": 23,
+          "rare_worst_positive": [
+            0.061614036560058594,
+            0.04424715042114258,
+            0.03808784484863281,
+            0.029959678649902344
+          ],
+          "confident_positions": 90,
+          "confident_flip": 0,
+          "worst_single_nll": 0.0646674633026123,
+          "worst_single_kl": 0.008023267125242883
+        },
+        "train/32547.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -4.5965329150021716e-05,
+          "kl": 0.0006900665702371204,
+          "rare_positions": 26,
+          "rare_worst_positive": [
+            0.07213354110717773,
+            0.044748783111572266,
+            0.03477001190185547,
+            0.019097328186035156
+          ],
+          "confident_positions": 109,
+          "confident_flip": 0,
+          "worst_single_nll": 0.12704670429229736,
+          "worst_single_kl": 0.03329316216944932
+        },
+        "train/1890.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.004294390591610409,
+          "kl": 0.0004187417097122828,
+          "rare_positions": 24,
+          "rare_worst_positive": [
+            0.04677391052246094,
+            0.026590347290039062,
+            0.02500295639038086,
+            0.013259410858154297
+          ],
+          "confident_positions": 114,
+          "confident_flip": 0,
+          "worst_single_nll": 0.060169339179992676,
+          "worst_single_kl": 0.008653250310549629
+        },
+        "train/48578.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": 0.0023715052618058508,
+          "kl": 0.003746669250647983,
+          "rare_positions": 20,
+          "rare_worst_positive": [
+            0.22739267349243164,
+            0.06245136260986328,
+            0.051589012145996094,
+            0.01665019989013672
+          ],
+          "confident_positions": 108,
+          "confident_flip": 1,
+          "worst_single_nll": 0.3338027000427246,
+          "worst_single_kl": 0.1495055925435082
+        },
+        "train/49294.txt": {
+          "domain": "pg19_train",
+          "tokens": 128,
+          "nll": -0.0030412690441607992,
+          "kl": 0.0006000124484787962,
+          "rare_positions": 24,
+          "rare_worst_positive": [
+            0.03352165222167969,
+            0.025693893432617188,
+            0.024016380310058594,
+            0.02014923095703125
+          ],
+          "confident_positions": 108,
+          "confident_flip": 0,
+          "worst_single_nll": 0.07752823829650879,
+          "worst_single_kl": 0.02084018641378719
+        },
+        "official-c4-en-train-00000/5558": {
+          "domain": "c4_train",
+          "tokens": 64,
+          "nll": 0.0851850239560008,
+          "kl": 0.05753578118978026,
+          "rare_positions": 18,
+          "rare_worst_positive": [
+            0.9207963943481445,
+            0.6462202072143555,
+            0.5959920883178711,
+            0.3415508270263672
+          ],
+          "confident_positions": 52,
+          "confident_flip": 3,
+          "worst_single_nll": 2.5004405975341797,
+          "worst_single_kl": 0.6249572953506692
+        },
+        "official-c4-en-train-00000/6260": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.005218741094722645,
+          "kl": 0.003757078219341352,
+          "rare_positions": 40,
+          "rare_worst_positive": [
+            0.2093520164489746,
+            0.16417837142944336,
+            0.13519763946533203,
+            0.09617233276367188
+          ],
+          "confident_positions": 99,
+          "confident_flip": 1,
+          "worst_single_nll": 0.27113115787506104,
+          "worst_single_kl": 0.1334065718670953
+        },
+        "official-c4-en-train-00000/6313": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": -0.005741372911984399,
+          "kl": 0.00022961586884612424,
+          "rare_positions": 14,
+          "rare_worst_positive": [
+            0.05529975891113281,
+            0.04383516311645508,
+            0.03914451599121094,
+            0.021336078643798828
+          ],
+          "confident_positions": 118,
+          "confident_flip": 0,
+          "worst_single_nll": 0.09652519226074219,
+          "worst_single_kl": 0.010246288763539666
+        },
+        "official-c4-en-train-00000/7786": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.012324878076469759,
+          "kl": 0.0027576601311195036,
+          "rare_positions": 17,
+          "rare_worst_positive": [
+            0.18118906021118164,
+            0.05904388427734375,
+            0.04833984375,
+            0.03413105010986328
+          ],
+          "confident_positions": 110,
+          "confident_flip": 1,
+          "worst_single_nll": 0.8408651351928711,
+          "worst_single_kl": 0.0996537228996531
+        },
+        "official-c4-en-train-00000/7760": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.005814383285610347,
+          "kl": 0.0018878600558152087,
+          "rare_positions": 9,
+          "rare_worst_positive": [
+            0.06667757034301758,
+            0.0599360466003418,
+            0.04345417022705078,
+            0.038048744201660156
+          ],
+          "confident_positions": 112,
+          "confident_flip": 1,
+          "worst_single_nll": 0.379275918006897,
+          "worst_single_kl": 0.01938545400180335
+        },
+        "official-c4-en-train-00000/525": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": 0.0010150210873689502,
+          "kl": 0.00033553909334367213,
+          "rare_positions": 29,
+          "rare_worst_positive": [
+            0.10612201690673828,
+            0.04585838317871094,
+            0.03601980209350586,
+            0.035780906677246094
+          ],
+          "confident_positions": 107,
+          "confident_flip": 0,
+          "worst_single_nll": 0.10612201690673828,
+          "worst_single_kl": 0.007219491701636835
+        },
+        "official-c4-en-train-00000/1683": {
+          "domain": "c4_train",
+          "tokens": 128,
+          "nll": -0.006589156781046768,
+          "kl": 0.0007464932199025133,
+          "rare_positions": 29,
+          "rare_worst_positive": [
+            0.06844949722290039,
+            0.060082435607910156,
+            0.04774665832519531,
+            0.044666290283203125
+          ],
+          "confident_positions": 116,
+          "confident_flip": 0,
+          "worst_single_nll": 0.1507415771484375,
+          "worst_single_kl": 0.027622385605618388
+        },
+        "official-c4-en-train-00000/12033": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.003847970161587,
+          "kl": 0.0018694607465161658,
+          "rare_positions": 11,
+          "rare_worst_positive": [
+            0.050694942474365234,
+            0.03258705139160156,
+            0.01149749755859375,
+            0.011026382446289062
+          ],
+          "confident_positions": 29,
+          "confident_flip": 0,
+          "worst_single_nll": 0.1276717185974121,
+          "worst_single_kl": 0.01607041195543145
+        },
+        "official-c4-en-train-00000/4276": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.0008787109545664862,
+          "kl": 0.001112436552784179,
+          "rare_positions": 11,
+          "rare_worst_positive": [
+            0.020223140716552734,
+            0.0093231201171875,
+            0.00912332534790039,
+            0.007678031921386719
+          ],
+          "confident_positions": 31,
+          "confident_flip": 0,
+          "worst_single_nll": 0.043012797832489014,
+          "worst_single_kl": 0.00915971409870081
+        },
+        "official-c4-en-train-00000/14214": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.03985604859190062,
+          "kl": 0.003950446895692233,
+          "rare_positions": 6,
+          "rare_worst_positive": [
+            0.25619029998779297,
+            0.1274089813232422,
+            0.10113143920898438,
+            0.0
+          ],
+          "confident_positions": 25,
+          "confident_flip": 1,
+          "worst_single_nll": 1.038973093032837,
+          "worst_single_kl": 0.046666899531486825
+        },
+        "official-c4-en-train-00000/5620": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.002651969436556101,
+          "kl": 0.0016637459070875853,
+          "rare_positions": 8,
+          "rare_worst_positive": [
+            0.04364967346191406,
+            0.017484188079833984,
+            0.0,
+            0.0
+          ],
+          "confident_positions": 28,
+          "confident_flip": 0,
+          "worst_single_nll": 0.15935838222503662,
+          "worst_single_kl": 0.03366422978756863
+        },
+        "official-c4-en-train-00000/4714": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.005620933832688024,
+          "kl": 0.0014497998053322018,
+          "rare_positions": 8,
+          "rare_worst_positive": [
+            0.048427581787109375,
+            0.028285980224609375,
+            0.012127399444580078,
+            0.010849952697753906
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.1077122688293457,
+          "worst_single_kl": 0.015091366453301346
+        },
+        "official-c4-en-train-00000/368": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.007628141902387142,
+          "kl": 0.001275363730325584,
+          "rare_positions": 9,
+          "rare_worst_positive": [
+            0.029922008514404297,
+            0.005188941955566406,
+            0.004062652587890625,
+            0.0
+          ],
+          "confident_positions": 26,
+          "confident_flip": 0,
+          "worst_single_nll": 0.06101584434509277,
+          "worst_single_kl": 0.016275279494967838
+        },
+        "official-c4-en-train-00000/15509": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.04633197802468203,
+          "kl": 0.01461931957336656,
+          "rare_positions": 1,
+          "rare_worst_positive": [
+            0.0
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.6911568641662598,
+          "worst_single_kl": 0.19268902385362396
+        },
+        "official-c4-en-train-00000/11606": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.0011639202275546268,
+          "kl": 0.0044140172543262225,
+          "rare_positions": 9,
+          "rare_worst_positive": [
+            0.08872318267822266,
+            0.06107759475708008,
+            0.05865287780761719,
+            0.0318455696105957
+          ],
+          "confident_positions": 26,
+          "confident_flip": 1,
+          "worst_single_nll": 0.08872318267822266,
+          "worst_single_kl": 0.05796149166709935
+        },
+        "official-c4-en-train-00000/8924": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.022481240332126617,
+          "kl": 0.0015444975422648536,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.46595191955566406,
+            0.028308868408203125,
+            0.027149200439453125,
+            0.021877288818359375
+          ],
+          "confident_positions": 25,
+          "confident_flip": 0,
+          "worst_single_nll": 0.46595191955566406,
+          "worst_single_kl": 0.028493087564599437
+        },
+        "official-c4-en-train-00000/13834": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.023508179670898244,
+          "kl": 0.035683400586926095,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.07330751419067383,
+            0.011571884155273438,
+            0.002337932586669922,
+            0.0
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.15026593208312988,
+          "worst_single_kl": 1.1130179815025243
+        },
+        "official-c4-en-train-00000/12227": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.004544314135273453,
+          "kl": 0.0008185759747548794,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.03244495391845703,
+            0.02201986312866211,
+            0.017597198486328125,
+            0.010033607482910156
+          ],
+          "confident_positions": 26,
+          "confident_flip": 0,
+          "worst_single_nll": 0.06038403511047363,
+          "worst_single_kl": 0.003210582514626286
+        },
+        "official-c4-en-train-00000/13587": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.015412185159220826,
+          "kl": 0.015365259807182823,
+          "rare_positions": 6,
+          "rare_worst_positive": [
+            0.11896610260009766,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 0.628298282623291,
+          "worst_single_kl": 0.30269894785918583
+        },
+        "official-c4-en-train-00000/11634": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.009734138380736113,
+          "kl": 0.0007865434833924355,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.09394645690917969,
+            0.09151220321655273,
+            0.07506656646728516,
+            0.009682178497314453
+          ],
+          "confident_positions": 23,
+          "confident_flip": 0,
+          "worst_single_nll": 0.09394645690917969,
+          "worst_single_kl": 0.01451393659789416
+        },
+        "official-c4-en-train-00000/9953": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.024756976425123867,
+          "kl": 0.00299266299883958,
+          "rare_positions": 10,
+          "rare_worst_positive": [
+            0.06377315521240234,
+            0.03184700012207031,
+            0.019079208374023438,
+            0.0
+          ],
+          "confident_positions": 22,
+          "confident_flip": 0,
+          "worst_single_nll": 0.06377315521240234,
+          "worst_single_kl": 0.02035290243359634
+        },
+        "official-c4-en-train-00000/7222": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": -0.00869879272977414,
+          "kl": 0.00241900143290518,
+          "rare_positions": 3,
+          "rare_worst_positive": [
+            0.10591983795166016,
+            0.09312963485717773,
+            0.0
+          ],
+          "confident_positions": 29,
+          "confident_flip": 0,
+          "worst_single_nll": 0.10591983795166016,
+          "worst_single_kl": 0.016118724487460927
+        },
+        "official-c4-en-train-00000/2114": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.06518794945623085,
+          "kl": 0.007145675100226343,
+          "rare_positions": 5,
+          "rare_worst_positive": [
+            1.5324187278747559,
+            0.005736351013183594,
+            0.0013685226440429688,
+            0.0002722740173339844
+          ],
+          "confident_positions": 27,
+          "confident_flip": 0,
+          "worst_single_nll": 1.5324187278747559,
+          "worst_single_kl": 0.14393995097288928
+        },
+        "official-c4-en-train-00000/842": {
+          "domain": "c4_train",
+          "tokens": 32,
+          "nll": 0.003455142636084929,
+          "kl": 0.0012777921347217403,
+          "rare_positions": 8,
+          "rare_worst_positive": [
+            0.06200695037841797,
+            0.04170036315917969,
+            0.028953075408935547,
+            0.0017194747924804688
+          ],
+          "confident_positions": 25,
+          "confident_flip": 0,
+          "worst_single_nll": 0.06200695037841797,
+          "worst_single_kl": 0.029469611925093984
+        }
+      }
+    }
+  },
+  "passed": false,
+  "locked_admission_arm": "broad_native",
+  "actual_cold": {
+    "domains": {
+      "pg19_train": {
+        "mean_nll": -0.0005743131646797718,
+        "worst_nll": 0.005888242321816506,
+        "top3_nll": 0.004779071264162364,
+        "mean_kl": 0.0025334002424467353
+      },
+      "c4_train": {
+        "mean_nll": 0.009409985547667551,
+        "worst_nll": 0.0851850239560008,
+        "top3_nll": 0.06556831714563789,
+        "mean_kl": 0.006901584471033054
+      }
+    },
+    "passed": false,
+    "guards": {
+      "pg19_train": {
+        "rare_top4_mean": 0.4829120635986328,
+        "confident_top1_flip_rate": 0.004050405040504051,
+        "eligible_confident_positions": 2222,
+        "confident_flips": 9,
+        "rare_positions": 458
+      },
+      "c4_train": {
+        "rare_top4_mean": 0.9238568544387817,
+        "confident_top1_flip_rate": 0.006872852233676976,
+        "eligible_confident_positions": 1164,
+        "confident_flips": 8,
+        "rare_positions": 291
+      }
+    },
+    "documents": {
+      "train/34170.txt": {
+        "domain": "pg19_train",
+        "tokens": 768,
+        "nll": 0.003341509052569691,
+        "kl": 0.004936055265982802,
+        "rare_positions": 137,
+        "rare_worst_positive": [
+          0.6090583801269531,
+          0.4064664840698242,
+          0.23660659790039062,
+          0.05859947204589844
+        ],
+        "confident_positions": 698,
+        "confident_flip": 4,
+        "worst_single_nll": 2.0386977195739746,
+        "worst_single_kl": 0.8190377307891082
+      },
+      "train/31992.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": 0.001154256826339406,
+        "kl": 0.0004124420140961683,
+        "rare_positions": 22,
+        "rare_worst_positive": [
+          0.05808210372924805,
+          0.05268049240112305,
+          0.03273439407348633,
+          0.03191089630126953
+        ],
+        "confident_positions": 115,
+        "confident_flip": 0,
+        "worst_single_nll": 0.06760239601135254,
+        "worst_single_kl": 0.009740600603959558
+      },
+      "train/43961.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": 0.004176742713752901,
+        "kl": 0.0035410518875694814,
+        "rare_positions": 25,
+        "rare_worst_positive": [
+          0.6795167922973633,
+          0.09526443481445312,
+          0.06707763671875,
+          0.059871673583984375
+        ],
+        "confident_positions": 109,
+        "confident_flip": 1,
+        "worst_single_nll": 0.6795167922973633,
+        "worst_single_kl": 0.19534119709349593
+      },
+      "train/25356.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": 0.0028081732584723795,
+        "kl": 0.005807045881634751,
+        "rare_positions": 17,
+        "rare_worst_positive": [
+          0.1505260467529297,
+          0.0935373306274414,
+          0.0677037239074707,
+          0.05535745620727539
+        ],
+        "confident_positions": 114,
+        "confident_flip": 1,
+        "worst_single_nll": 0.47991663217544556,
+        "worst_single_kl": 0.2416979399317673
+      },
+      "train/52250.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": -0.009177491301215923,
+        "kl": 0.002366567687866793,
+        "rare_positions": 18,
+        "rare_worst_positive": [
+          0.03337574005126953,
+          0.02304220199584961,
+          0.022261619567871094,
+          0.021299362182617188
+        ],
+        "confident_positions": 106,
+        "confident_flip": 0,
+        "worst_single_nll": 0.04026150703430176,
+        "worst_single_kl": 0.23796553683886545
+      },
+      "train/35668.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": 0.004272228756917684,
+        "kl": 0.0013513597004943595,
+        "rare_positions": 20,
+        "rare_worst_positive": [
+          0.0896902084350586,
+          0.05972433090209961,
+          0.03882741928100586,
+          0.035610198974609375
+        ],
+        "confident_positions": 113,
+        "confident_flip": 0,
+        "worst_single_nll": 0.3449881076812744,
+        "worst_single_kl": 0.12234656504003197
+      },
+      "train/54939.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": -0.01107495675660175,
+        "kl": 0.003238274778895388,
+        "rare_positions": 20,
+        "rare_worst_positive": [
+          0.09212017059326172,
+          0.045248985290527344,
+          0.034560203552246094,
+          0.027635574340820312
+        ],
+        "confident_positions": 115,
+        "confident_flip": 1,
+        "worst_single_nll": 0.16706395149230957,
+        "worst_single_kl": 0.1441346169024027
+      },
+      "train/53009.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": -0.002060719386463461,
+        "kl": 0.0004101273989924156,
+        "rare_positions": 35,
+        "rare_worst_positive": [
+          0.06764030456542969,
+          0.061954498291015625,
+          0.030238628387451172,
+          0.0291748046875
+        ],
+        "confident_positions": 105,
+        "confident_flip": 0,
+        "worst_single_nll": 0.0868840217590332,
+        "worst_single_kl": 0.006528920774507074
+      },
+      "train/3189.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": -0.004786151148110207,
+        "kl": 0.0016305277264105935,
+        "rare_positions": 19,
+        "rare_worst_positive": [
+          0.18836545944213867,
+          0.06898117065429688,
+          0.019075393676757812,
+          0.01820850372314453
+        ],
+        "confident_positions": 107,
+        "confident_flip": 0,
+        "worst_single_nll": 0.18836545944213867,
+        "worst_single_kl": 0.031755316443276865
+      },
+      "train/19396.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": 0.005888242321816506,
+        "kl": 0.008423163234198384,
+        "rare_positions": 28,
+        "rare_worst_positive": [
+          0.10873603820800781,
+          0.06271171569824219,
+          0.06168365478515625,
+          0.05357933044433594
+        ],
+        "confident_positions": 111,
+        "confident_flip": 1,
+        "worst_single_nll": 1.1518292427062988,
+        "worst_single_kl": 0.755553458737335
+      },
+      "train/45747.txt": {
+        "domain": "pg19_train",
+        "tokens": 112,
+        "nll": 0.0018535878954415758,
+        "kl": 0.00042889808148371115,
+        "rare_positions": 23,
+        "rare_worst_positive": [
+          0.061614036560058594,
+          0.04424715042114258,
+          0.03808784484863281,
+          0.029959678649902344
+        ],
+        "confident_positions": 90,
+        "confident_flip": 0,
+        "worst_single_nll": 0.0646674633026123,
+        "worst_single_kl": 0.008023267125242883
+      },
+      "train/32547.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": -4.5965329150021716e-05,
+        "kl": 0.0006900665702371204,
+        "rare_positions": 26,
+        "rare_worst_positive": [
+          0.07213354110717773,
+          0.044748783111572266,
+          0.03477001190185547,
+          0.019097328186035156
+        ],
+        "confident_positions": 109,
+        "confident_flip": 0,
+        "worst_single_nll": 0.12704670429229736,
+        "worst_single_kl": 0.03329316216944932
+      },
+      "train/1890.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": -0.004294390591610409,
+        "kl": 0.0004187417097122828,
+        "rare_positions": 24,
+        "rare_worst_positive": [
+          0.04677391052246094,
+          0.026590347290039062,
+          0.02500295639038086,
+          0.013259410858154297
+        ],
+        "confident_positions": 114,
+        "confident_flip": 0,
+        "worst_single_nll": 0.060169339179992676,
+        "worst_single_kl": 0.008653250310549629
+      },
+      "train/48578.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": 0.0023715052618058508,
+        "kl": 0.003746669250647983,
+        "rare_positions": 20,
+        "rare_worst_positive": [
+          0.22739267349243164,
+          0.06245136260986328,
+          0.051589012145996094,
+          0.01665019989013672
+        ],
+        "confident_positions": 108,
+        "confident_flip": 1,
+        "worst_single_nll": 0.3338027000427246,
+        "worst_single_kl": 0.1495055925435082
+      },
+      "train/49294.txt": {
+        "domain": "pg19_train",
+        "tokens": 128,
+        "nll": -0.0030412690441607992,
+        "kl": 0.0006000124484787962,
+        "rare_positions": 24,
+        "rare_worst_positive": [
+          0.03352165222167969,
+          0.025693893432617188,
+          0.024016380310058594,
+          0.02014923095703125
+        ],
+        "confident_positions": 108,
+        "confident_flip": 0,
+        "worst_single_nll": 0.07752823829650879,
+        "worst_single_kl": 0.02084018641378719
+      },
+      "official-c4-en-train-00000/5558": {
+        "domain": "c4_train",
+        "tokens": 64,
+        "nll": 0.0851850239560008,
+        "kl": 0.05753578118978026,
+        "rare_positions": 18,
+        "rare_worst_positive": [
+          0.9207963943481445,
+          0.6462202072143555,
+          0.5959920883178711,
+          0.3415508270263672
+        ],
+        "confident_positions": 52,
+        "confident_flip": 3,
+        "worst_single_nll": 2.5004405975341797,
+        "worst_single_kl": 0.6249572953506692
+      },
+      "official-c4-en-train-00000/6260": {
+        "domain": "c4_train",
+        "tokens": 128,
+        "nll": 0.005218741094722645,
+        "kl": 0.003757078219341352,
+        "rare_positions": 40,
+        "rare_worst_positive": [
+          0.2093520164489746,
+          0.16417837142944336,
+          0.13519763946533203,
+          0.09617233276367188
+        ],
+        "confident_positions": 99,
+        "confident_flip": 1,
+        "worst_single_nll": 0.27113115787506104,
+        "worst_single_kl": 0.1334065718670953
+      },
+      "official-c4-en-train-00000/6313": {
+        "domain": "c4_train",
+        "tokens": 128,
+        "nll": -0.005741372911984399,
+        "kl": 0.00022961586884612424,
+        "rare_positions": 14,
+        "rare_worst_positive": [
+          0.05529975891113281,
+          0.04383516311645508,
+          0.03914451599121094,
+          0.021336078643798828
+        ],
+        "confident_positions": 118,
+        "confident_flip": 0,
+        "worst_single_nll": 0.09652519226074219,
+        "worst_single_kl": 0.010246288763539666
+      },
+      "official-c4-en-train-00000/7786": {
+        "domain": "c4_train",
+        "tokens": 128,
+        "nll": 0.012324878076469759,
+        "kl": 0.0027576601311195036,
+        "rare_positions": 17,
+        "rare_worst_positive": [
+          0.18118906021118164,
+          0.05904388427734375,
+          0.04833984375,
+          0.03413105010986328
+        ],
+        "confident_positions": 110,
+        "confident_flip": 1,
+        "worst_single_nll": 0.8408651351928711,
+        "worst_single_kl": 0.0996537228996531
+      },
+      "official-c4-en-train-00000/7760": {
+        "domain": "c4_train",
+        "tokens": 128,
+        "nll": 0.005814383285610347,
+        "kl": 0.0018878600558152087,
+        "rare_positions": 9,
+        "rare_worst_positive": [
+          0.06667757034301758,
+          0.0599360466003418,
+          0.04345417022705078,
+          0.038048744201660156
+        ],
+        "confident_positions": 112,
+        "confident_flip": 1,
+        "worst_single_nll": 0.379275918006897,
+        "worst_single_kl": 0.01938545400180335
+      },
+      "official-c4-en-train-00000/525": {
+        "domain": "c4_train",
+        "tokens": 128,
+        "nll": 0.0010150210873689502,
+        "kl": 0.00033553909334367213,
+        "rare_positions": 29,
+        "rare_worst_positive": [
+          0.10612201690673828,
+          0.04585838317871094,
+          0.03601980209350586,
+          0.035780906677246094
+        ],
+        "confident_positions": 107,
+        "confident_flip": 0,
+        "worst_single_nll": 0.10612201690673828,
+        "worst_single_kl": 0.007219491701636835
+      },
+      "official-c4-en-train-00000/1683": {
+        "domain": "c4_train",
+        "tokens": 128,
+        "nll": -0.006589156781046768,
+        "kl": 0.0007464932199025133,
+        "rare_positions": 29,
+        "rare_worst_positive": [
+          0.06844949722290039,
+          0.060082435607910156,
+          0.04774665832519531,
+          0.044666290283203125
+        ],
+        "confident_positions": 116,
+        "confident_flip": 0,
+        "worst_single_nll": 0.1507415771484375,
+        "worst_single_kl": 0.027622385605618388
+      },
+      "official-c4-en-train-00000/12033": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": 0.003847970161587,
+        "kl": 0.0018694607465161658,
+        "rare_positions": 11,
+        "rare_worst_positive": [
+          0.050694942474365234,
+          0.03258705139160156,
+          0.01149749755859375,
+          0.011026382446289062
+        ],
+        "confident_positions": 29,
+        "confident_flip": 0,
+        "worst_single_nll": 0.1276717185974121,
+        "worst_single_kl": 0.01607041195543145
+      },
+      "official-c4-en-train-00000/4276": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": 0.0008787109545664862,
+        "kl": 0.001112436552784179,
+        "rare_positions": 11,
+        "rare_worst_positive": [
+          0.020223140716552734,
+          0.0093231201171875,
+          0.00912332534790039,
+          0.007678031921386719
+        ],
+        "confident_positions": 31,
+        "confident_flip": 0,
+        "worst_single_nll": 0.043012797832489014,
+        "worst_single_kl": 0.00915971409870081
+      },
+      "official-c4-en-train-00000/14214": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": 0.03985604859190062,
+        "kl": 0.003950446895692233,
+        "rare_positions": 6,
+        "rare_worst_positive": [
+          0.25619029998779297,
+          0.1274089813232422,
+          0.10113143920898438,
+          0.0
+        ],
+        "confident_positions": 25,
+        "confident_flip": 1,
+        "worst_single_nll": 1.038973093032837,
+        "worst_single_kl": 0.046666899531486825
+      },
+      "official-c4-en-train-00000/5620": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": -0.002651969436556101,
+        "kl": 0.0016637459070875853,
+        "rare_positions": 8,
+        "rare_worst_positive": [
+          0.04364967346191406,
+          0.017484188079833984,
+          0.0,
+          0.0
+        ],
+        "confident_positions": 28,
+        "confident_flip": 0,
+        "worst_single_nll": 0.15935838222503662,
+        "worst_single_kl": 0.03366422978756863
+      },
+      "official-c4-en-train-00000/4714": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": -0.005620933832688024,
+        "kl": 0.0014497998053322018,
+        "rare_positions": 8,
+        "rare_worst_positive": [
+          0.048427581787109375,
+          0.028285980224609375,
+          0.012127399444580078,
+          0.010849952697753906
+        ],
+        "confident_positions": 27,
+        "confident_flip": 0,
+        "worst_single_nll": 0.1077122688293457,
+        "worst_single_kl": 0.015091366453301346
+      },
+      "official-c4-en-train-00000/368": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": -0.007628141902387142,
+        "kl": 0.001275363730325584,
+        "rare_positions": 9,
+        "rare_worst_positive": [
+          0.029922008514404297,
+          0.005188941955566406,
+          0.004062652587890625,
+          0.0
+        ],
+        "confident_positions": 26,
+        "confident_flip": 0,
+        "worst_single_nll": 0.06101584434509277,
+        "worst_single_kl": 0.016275279494967838
+      },
+      "official-c4-en-train-00000/15509": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": 0.04633197802468203,
+        "kl": 0.01461931957336656,
+        "rare_positions": 1,
+        "rare_worst_positive": [
+          0.0
+        ],
+        "confident_positions": 27,
+        "confident_flip": 0,
+        "worst_single_nll": 0.6911568641662598,
+        "worst_single_kl": 0.19268902385362396
+      },
+      "official-c4-en-train-00000/11606": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": -0.0011639202275546268,
+        "kl": 0.0044140172543262225,
+        "rare_positions": 9,
+        "rare_worst_positive": [
+          0.08872318267822266,
+          0.06107759475708008,
+          0.05865287780761719,
+          0.0318455696105957
+        ],
+        "confident_positions": 26,
+        "confident_flip": 1,
+        "worst_single_nll": 0.08872318267822266,
+        "worst_single_kl": 0.05796149166709935
+      },
+      "official-c4-en-train-00000/8924": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": 0.022481240332126617,
+        "kl": 0.0015444975422648536,
+        "rare_positions": 10,
+        "rare_worst_positive": [
+          0.46595191955566406,
+          0.028308868408203125,
+          0.027149200439453125,
+          0.021877288818359375
+        ],
+        "confident_positions": 25,
+        "confident_flip": 0,
+        "worst_single_nll": 0.46595191955566406,
+        "worst_single_kl": 0.028493087564599437
+      },
+      "official-c4-en-train-00000/13834": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": -0.023508179670898244,
+        "kl": 0.035683400586926095,
+        "rare_positions": 10,
+        "rare_worst_positive": [
+          0.07330751419067383,
+          0.011571884155273438,
+          0.002337932586669922,
+          0.0
+        ],
+        "confident_positions": 27,
+        "confident_flip": 0,
+        "worst_single_nll": 0.15026593208312988,
+        "worst_single_kl": 1.1130179815025243
+      },
+      "official-c4-en-train-00000/12227": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": -0.004544314135273453,
+        "kl": 0.0008185759747548794,
+        "rare_positions": 10,
+        "rare_worst_positive": [
+          0.03244495391845703,
+          0.02201986312866211,
+          0.017597198486328125,
+          0.010033607482910156
+        ],
+        "confident_positions": 26,
+        "confident_flip": 0,
+        "worst_single_nll": 0.06038403511047363,
+        "worst_single_kl": 0.003210582514626286
+      },
+      "official-c4-en-train-00000/13587": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": 0.015412185159220826,
+        "kl": 0.015365259807182823,
+        "rare_positions": 6,
+        "rare_worst_positive": [
+          0.11896610260009766,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "confident_positions": 27,
+        "confident_flip": 0,
+        "worst_single_nll": 0.628298282623291,
+        "worst_single_kl": 0.30269894785918583
+      },
+      "official-c4-en-train-00000/11634": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": 0.009734138380736113,
+        "kl": 0.0007865434833924355,
+        "rare_positions": 10,
+        "rare_worst_positive": [
+          0.09394645690917969,
+          0.09151220321655273,
+          0.07506656646728516,
+          0.009682178497314453
+        ],
+        "confident_positions": 23,
+        "confident_flip": 0,
+        "worst_single_nll": 0.09394645690917969,
+        "worst_single_kl": 0.01451393659789416
+      },
+      "official-c4-en-train-00000/9953": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": -0.024756976425123867,
+        "kl": 0.00299266299883958,
+        "rare_positions": 10,
+        "rare_worst_positive": [
+          0.06377315521240234,
+          0.03184700012207031,
+          0.019079208374023438,
+          0.0
+        ],
+        "confident_positions": 22,
+        "confident_flip": 0,
+        "worst_single_nll": 0.06377315521240234,
+        "worst_single_kl": 0.02035290243359634
+      },
+      "official-c4-en-train-00000/7222": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": -0.00869879272977414,
+        "kl": 0.00241900143290518,
+        "rare_positions": 3,
+        "rare_worst_positive": [
+          0.10591983795166016,
+          0.09312963485717773,
+          0.0
+        ],
+        "confident_positions": 29,
+        "confident_flip": 0,
+        "worst_single_nll": 0.10591983795166016,
+        "worst_single_kl": 0.016118724487460927
+      },
+      "official-c4-en-train-00000/2114": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": 0.06518794945623085,
+        "kl": 0.007145675100226343,
+        "rare_positions": 5,
+        "rare_worst_positive": [
+          1.5324187278747559,
+          0.005736351013183594,
+          0.0013685226440429688,
+          0.0002722740173339844
+        ],
+        "confident_positions": 27,
+        "confident_flip": 0,
+        "worst_single_nll": 1.5324187278747559,
+        "worst_single_kl": 0.14393995097288928
+      },
+      "official-c4-en-train-00000/842": {
+        "domain": "c4_train",
+        "tokens": 32,
+        "nll": 0.003455142636084929,
+        "kl": 0.0012777921347217403,
+        "rare_positions": 8,
+        "rare_worst_positive": [
+          0.06200695037841797,
+          0.04170036315917969,
+          0.028953075408935547,
+          0.0017194747924804688
+        ],
+        "confident_positions": 25,
+        "confident_flip": 0,
+        "worst_single_nll": 0.06200695037841797,
+        "worst_single_kl": 0.029469611925093984
+      }
+    }
+  },
+  "parent_boundary_equal_logprob_elements": 393379840,
+  "cold_primary_matches_local": true,
+  "fit_selection_sha256": "8590ee40d060c3f2b4c2fb877ca692d18f148f03d4825b5264cb8d8f920b82b2",
+  "physical_sha256": "8763ec4b8a6b919aec3debbe83af236357a44266f20728e99a607b12f7fbb5cf"
+}

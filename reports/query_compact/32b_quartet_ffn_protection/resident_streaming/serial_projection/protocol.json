@@ -1,0 +1,16 @@
+{
+  "source_sha256": "b07ee6e8ef5ca7aa29e551cdb7b738d98694377bac317ce22b0a0b73f9146b81",
+  "runner_sha256": "19b31d3ea6ebb01e607a238f91be2665fb2225f6b9c50d5542022102cd8ea723",
+  "benchmark_sha256": "380862f47b474b55fb98b043826dc9f35c23ebc2319e3a28724cef7f054c11fb",
+  "pad_probe_sha256": "da12430727b41d357fbbf3d7bd0e32436ca371fa8267e32962f61d369c609f4b",
+  "kernel_sha256": "a5c760094e19d6c14c379e3b6fcc02725c9f6b8b92a2ae40181760c76130ae61",
+  "gpu": "cuda:3",
+  "native_family": "cutlass_75_tensorop_bf16_s1688gemm_bf16_(128|256)x128_tn_align1",
+  "scope": "Native-family shape checks with actual weights and the same first-layer activations as padding test. Include both full-prefill shapes. Register the actual CTA geometry and grid split only. Require complete BF16 equality on the full controlled x and sign/scale-mixed fixed holdout x, including the rank columns. Local paired timing only after both comparisons pass.",
+  "layers": [
+    1,
+    17,
+    33,
+    64
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "protocol_sha256": "ee5174bb8a9b0efc94036f4a72404a233aa5938e2f88ba535dc790914d9b18af",
+  "gpu_start": {
+    "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+    "values": "NVIDIA H100 80GB HBM3, 535.183.06, 15 %, 36077 MiB, 1830 MHz, 31",
+    "processes": [
+      "323494, [Not Found], 28056 MiB",
+      "1037223, [Not Found], 522 MiB"
+    ]
+  },
+  "cases": {
+    "c4": {
+      "parity": {
+        "positions": 2,
+        "bitwise_positions": 1,
+        "mismatched_positions": [
+          1
+        ],
+        "maximum_absolute_difference": 0.125,
+        "relative_l2": 0.001628734404221177,
+        "same_ids": true,
+        "native_ids": [
+          274,
+          2324
+        ],
+        "optimized_ids": [
+          274,
+          2324
+        ],
+        "same_final_cache_layers": 1,
+        "total_cache_layers": 32
+      },
+      "reentrant_first_layer": {
+        "q": {
+          "shape": [
+            1,
+            32,
+            1,
+            128
+          ],
+          "a_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "b_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "bitwise": true,
+          "different": 0,
+          "elements": 4096,
+          "max_abs": 0.0
+        },
+        "k": {
+          "shape": [
+            1,
+            32,
+            129,
+            128
+          ],
+          "a_stride": [
+            528384,
+            16512,
+            128,
+            1
+          ],
+          "b_stride": [
+            528384,
+            16512,
+            128,
+            1
+          ],
+          "bitwise": true,
+          "different": 0,
+          "elements": 528384,
+          "max_abs": 0.0
+        },
+        "v": {
+          "shape": [
+            1,
+            32,
+            129,
+            128
+          ],
+          "a_stride": [
+            528384,
+            16512,
+            128,
+            1
+          ],
+          "b_stride": [
+            528384,
+            16512,
+            128,
+            1
+          ],
+          "bitwise": true,
+          "different": 0,
+          "elements": 528384,
+          "max_abs": 0.0
+        },
+        "sdpa": {
+          "shape": [
+            1,
+            32,
+            1,
+            128
+          ],
+          "a_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "b_stride": [
+            4096,
+            128,
+            4096,
+            1
+          ],
+          "bitwise": false,
+          "different": 222,
+          "elements": 4096,
+          "max_abs": 0.0009765625
+        }
+      },
+      "sdpa_kwargs": {
+        "native": {
+          "attn_mask": null,
+          "dropout_p": 0.0,
+          "scale": 0.08838834764831845,
+          "is_causal": false,
+          "enable_gqa": true
+        },
+        "captured": {
+          "attn_mask": {
+            "shape": [
+              1,
+              1,
+              1,
+              129
+            ],
+            "stride": [
+              129,
+              129,
+              129,
+              1
+            ],
+            "dtype": "torch.bool"
+          },
+          "dropout_p": 0.0,
+          "scale": 0.08838834764831845,
+          "is_causal": false
+        }
+      },
+      "direct_sdpa": {
+        "native_backend": {
+          "id": 1,
+          "name": "SDPBackend.FLASH_ATTENTION"
+        },
+        "graph_backend": {
+          "id": 1,
+          "name": "SDPBackend.FLASH_ATTENTION"
+        },
+        "same_native_call": {
+          "shape": [
+            1,
+            32,
+            1,
+            128
+          ],
+          "a_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "b_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "bitwise": true,
+          "different": 0,
+          "elements": 4096,
+          "max_abs": 0.0
+        },
+        "same_pointers_eager_vs_graph": {
+          "shape": [
+            1,
+            32,
+            1,
+            128
+          ],
+          "a_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "b_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "bitwise": true,
+          "different": 0,
+          "elements": 4096,
+          "max_abs": 0.0
+        },
+        "eager_kernel": {
+          "gpu": [
+            "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul>)",
+            "void pytorch_flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, false, true, false>(pytorch_flash::Flash_fwd_params)",
+            "void pytorch_flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 1, true>(pytorch_flash::Flash_fwd_params)"
+          ],
+          "sdpa_aten": [
+            "aten::scaled_dot_product_attention",
+            "aten::_scaled_dot_product_flash_attention",
+            "aten::_flash_attention_forward"
+          ]
+        },
+        "graph_kernel": {
+          "gpu": [
+            "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul>)",
+            "void pytorch_flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, false, true, false>(pytorch_flash::Flash_fwd_params)",
+            "void pytorch_flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 1, true>(pytorch_flash::Flash_fwd_params)"
+          ],
+          "sdpa_aten": []
+        }
+      }
+    },
+    "pg19": {
+      "parity": {
+        "positions": 2,
+        "bitwise_positions": 1,
+        "mismatched_positions": [
+          1
+        ],
+        "maximum_absolute_difference": 0.125,
+        "relative_l2": 0.0024042401928454638,
+        "same_ids": true,
+        "native_ids": [
+          323,
+          430
+        ],
+        "optimized_ids": [
+          323,
+          430
+        ],
+        "same_final_cache_layers": 1,
+        "total_cache_layers": 32
+      },
+      "reentrant_first_layer": {
+        "q": {
+          "shape": [
+            1,
+            32,
+            1,
+            128
+          ],
+          "a_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "b_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "bitwise": true,
+          "different": 0,
+          "elements": 4096,
+          "max_abs": 0.0
+        },
+        "k": {
+          "shape": [
+            1,
+            32,
+            385,
+            128
+          ],
+          "a_stride": [
+            1576960,
+            49280,
+            128,
+            1
+          ],
+          "b_stride": [
+            1576960,
+            49280,
+            128,
+            1
+          ],
+          "bitwise": true,
+          "different": 0,
+          "elements": 1576960,
+          "max_abs": 0.0
+        },
+        "v": {
+          "shape": [
+            1,
+            32,
+            385,
+            128
+          ],
+          "a_stride": [
+            1576960,
+            49280,
+            128,
+            1
+          ],
+          "b_stride": [
+            1576960,
+            49280,
+            128,
+            1
+          ],
+          "bitwise": true,
+          "different": 0,
+          "elements": 1576960,
+          "max_abs": 0.0
+        },
+        "sdpa": {
+          "shape": [
+            1,
+            32,
+            1,
+            128
+          ],
+          "a_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "b_stride": [
+            4096,
+            128,
+            4096,
+            1
+          ],
+          "bitwise": false,
+          "different": 650,
+          "elements": 4096,
+          "max_abs": 0.001953125
+        }
+      },
+      "sdpa_kwargs": {
+        "native": {
+          "attn_mask": null,
+          "dropout_p": 0.0,
+          "scale": 0.08838834764831845,
+          "is_causal": false,
+          "enable_gqa": true
+        },
+        "captured": {
+          "attn_mask": {
+            "shape": [
+              1,
+              1,
+              1,
+              385
+            ],
+            "stride": [
+              385,
+              385,
+              385,
+              1
+            ],
+            "dtype": "torch.bool"
+          },
+          "dropout_p": 0.0,
+          "scale": 0.08838834764831845,
+          "is_causal": false
+        }
+      },
+      "direct_sdpa": {
+        "native_backend": {
+          "id": 1,
+          "name": "SDPBackend.FLASH_ATTENTION"
+        },
+        "graph_backend": {
+          "id": 1,
+          "name": "SDPBackend.FLASH_ATTENTION"
+        },
+        "same_native_call": {
+          "shape": [
+            1,
+            32,
+            1,
+            128
+          ],
+          "a_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "b_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "bitwise": true,
+          "different": 0,
+          "elements": 4096,
+          "max_abs": 0.0
+        },
+        "same_pointers_eager_vs_graph": {
+          "shape": [
+            1,
+            32,
+            1,
+            128
+          ],
+          "a_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "b_stride": [
+            4096,
+            128,
+            128,
+            1
+          ],
+          "bitwise": true,
+          "different": 0,
+          "elements": 4096,
+          "max_abs": 0.0
+        },
+        "eager_kernel": {
+          "gpu": [
+            "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul>)",
+            "void pytorch_flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, false, true, false>(pytorch_flash::Flash_fwd_params)",
+            "void pytorch_flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 2, true>(pytorch_flash::Flash_fwd_params)"
+          ],
+          "sdpa_aten": [
+            "aten::scaled_dot_product_attention",
+            "aten::_scaled_dot_product_flash_attention",
+            "aten::_flash_attention_forward"
+          ]
+        },
+        "graph_kernel": {
+          "gpu": [
+            "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul>)",
+            "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<unsigned long>, std::array<char*, 1ul>)",
+            "void pytorch_flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, false, true, false>(pytorch_flash::Flash_fwd_params)",
+            "void pytorch_flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 2, true>(pytorch_flash::Flash_fwd_params)"
+          ],
+          "sdpa_aten": []
+        }
+      }
+    }
+  },
+  "gpu_final": {
+    "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+    "values": "NVIDIA H100 80GB HBM3, 535.183.06, 81 %, 51090 MiB, 1830 MHz, 34",
+    "processes": [
+      "323494, [Not Found], 28056 MiB",
+      "1037223, [Not Found], 15486 MiB"
+    ]
+  }
+}

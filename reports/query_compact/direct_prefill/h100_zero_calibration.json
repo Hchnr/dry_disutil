@@ -1,0 +1,133 @@
+{
+  "model": "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098",
+  "model_mapping_sha256": "43ac7ac025de4982339180b83ab491e3eedeb28a31c676e9d0a149d6a4ac5f10",
+  "parameters": 6925971456,
+  "device": "NVIDIA H100 80GB HBM3",
+  "conditioning_tokens": [
+    "pg19-validation-1022",
+    "pg19-validation-11155"
+  ],
+  "chunk_size": 512,
+  "dtype": "torch.bfloat16",
+  "method": "Alternating passes, identical SDPA prefill chunks, same physical weights and preallocated ring",
+  "warm_allocator": true,
+  "results": [
+    {
+      "batch": 2,
+      "prompt_tokens": 8192,
+      "prefix_sha256": "4e7b596f61c70c78934c6a622f35847738d1fcb814927ad9d6e70fa0bfced357",
+      "decode_probe_tokens": 8,
+      "bytes_in_decode_ring": 4479473424,
+      "comparison": {
+        "prefill_logits": {
+          "max_abs_logit_difference": 0.0,
+          "mean_kl": 0.0,
+          "top1_agreement": 1.0
+        },
+        "decode_logits": {
+          "max_abs_logit_difference": 0.0,
+          "mean_kl": 0.0,
+          "top1_agreement": 1.0
+        }
+      },
+      "samples": {
+        "dense_then_seed": [
+          {
+            "cuda_ms": 2080.1494140625,
+            "wall_ms": 2080.2321303635836,
+            "resident_before_bytes": 18450661888,
+            "peak_allocated_bytes": 24405652992,
+            "scratch_peak_bytes": 5954991104,
+            "resident_after_bytes": 18451063296,
+            "peak_reserved_bytes": 32881246208
+          },
+          {
+            "cuda_ms": 1936.0762939453125,
+            "wall_ms": 1936.2542303279042,
+            "resident_before_bytes": 18450661888,
+            "peak_allocated_bytes": 24405652992,
+            "scratch_peak_bytes": 5954991104,
+            "resident_after_bytes": 18451063296,
+            "peak_reserved_bytes": 32881246208
+          },
+          {
+            "cuda_ms": 2223.09033203125,
+            "wall_ms": 2227.4949476122856,
+            "resident_before_bytes": 18450661888,
+            "peak_allocated_bytes": 24405652992,
+            "scratch_peak_bytes": 5954991104,
+            "resident_after_bytes": 18451063296,
+            "peak_reserved_bytes": 32881246208
+          },
+          {
+            "cuda_ms": 2013.80712890625,
+            "wall_ms": 2016.292984597385,
+            "resident_before_bytes": 18450661888,
+            "peak_allocated_bytes": 24405652992,
+            "scratch_peak_bytes": 5954991104,
+            "resident_after_bytes": 18451063296,
+            "peak_reserved_bytes": 32881246208
+          }
+        ],
+        "direct_to_ring": [
+          {
+            "cuda_ms": 1747.2816162109375,
+            "wall_ms": 1750.1721698790789,
+            "resident_before_bytes": 18450661888,
+            "peak_allocated_bytes": 18777443328,
+            "scratch_peak_bytes": 326781440,
+            "resident_after_bytes": 18451063296,
+            "peak_reserved_bytes": 32881246208
+          },
+          {
+            "cuda_ms": 1943.85400390625,
+            "wall_ms": 1944.030199199915,
+            "resident_before_bytes": 18450661888,
+            "peak_allocated_bytes": 18777443328,
+            "scratch_peak_bytes": 326781440,
+            "resident_after_bytes": 18451063296,
+            "peak_reserved_bytes": 32881246208
+          },
+          {
+            "cuda_ms": 1753.42138671875,
+            "wall_ms": 1756.896810606122,
+            "resident_before_bytes": 18450661888,
+            "peak_allocated_bytes": 18777443328,
+            "scratch_peak_bytes": 326781440,
+            "resident_after_bytes": 18451063296,
+            "peak_reserved_bytes": 32881246208
+          },
+          {
+            "cuda_ms": 1857.9215087890625,
+            "wall_ms": 1858.6893193423748,
+            "resident_before_bytes": 18450661888,
+            "peak_allocated_bytes": 18777443328,
+            "scratch_peak_bytes": 326781440,
+            "resident_after_bytes": 18451063296,
+            "peak_reserved_bytes": 32881246208
+          }
+        ]
+      },
+      "medians": {
+        "dense_then_seed": {
+          "cuda_ms": 2046.978271484375,
+          "wall_ms": 2048.2625574804842,
+          "resident_before_bytes": 18450661888.0,
+          "peak_allocated_bytes": 24405652992.0,
+          "scratch_peak_bytes": 5954991104.0,
+          "resident_after_bytes": 18451063296.0,
+          "peak_reserved_bytes": 32881246208.0
+        },
+        "direct_to_ring": {
+          "cuda_ms": 1805.6714477539062,
+          "wall_ms": 1807.7930649742484,
+          "resident_before_bytes": 18450661888.0,
+          "peak_allocated_bytes": 18777443328.0,
+          "scratch_peak_bytes": 326781440.0,
+          "resident_after_bytes": 18451063296.0,
+          "peak_reserved_bytes": 32881246208.0
+        }
+      }
+    }
+  ]
+}

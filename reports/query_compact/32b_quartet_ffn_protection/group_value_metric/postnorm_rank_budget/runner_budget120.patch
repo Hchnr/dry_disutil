@@ -1,0 +1,168 @@
+--- a/scripts/olmo32b_group_value_rank_budget.py
++++ b/scripts/olmo32b_group_value_rank_budget.py
+@@ -21,35 +21,56 @@
+ from drydistill.eval_run import save
+ from drydistill.olmo_rope import olmo_layer_rope
+ 
+-REPORT = base.REPORT / "postnorm_rank_budget"
+ ROLES = ("postnorm_fixed", "postnorm_allocated")
+ OPTIONS = (128, 120, 112, 104, 96)
+ STRIDE = 8
+ EXPOSURE_WEIGHT = 0.5
++HISTORICAL_112_SOURCE = "5d0009cefb680478c7666763fe695d8b0e46431ee582e8ec87f1ff1aaa6b9e60"
+ 
+ 
+-def freeze(devices):
++def report_path(rank):
++    return base.REPORT / ("postnorm_rank_budget" if rank == base.RANK else f"postnorm_rank_budget_{rank}")
++
++
++def freeze(devices, rank, report):
+     original = base.REPORT / "protocol.json"
+     old = release.read(original)
++    groups = len(old["local_zero_based_layers"]) * base.VALUE_HEADS
++    coordinates = groups * (base.HEAD_DIM - rank)
++    parameters_per_axis, remainder = divmod(old["extra_removed_parameters"], groups * (base.HEAD_DIM - base.RANK))
++    if remainder:
++        raise ValueError("Expected constant physical V/O cost per axis")
+     plan = {"parent_protocol_sha256": sha256(original), "devices": [str(x) for x in devices],
+             "source_files_sha256": {str(x): sha256(x) for x in (Path(__file__), Path(base.__file__))},
+             "rank_options": OPTIONS, "stride": STRIDE, "max_document_weight": EXPOSURE_WEIGHT,
+-            "calibration": old["calibration"], "same_physical_parameters": old["student_parameters"],
+-            "paid_value_coordinates": len(old["local_zero_based_layers"]) * base.VALUE_HEADS * (128 - base.RANK),
++            "calibration": old["calibration"],
++            "same_physical_parameters": old["parent_parameters"] - coordinates * parameters_per_axis,
++            "paid_value_coordinates": coordinates,
+             "roles": ROLES,
+             "method": "Collect document-level attended-head moments after dividing by the actual native attention "
+                       "branch RMS. Include the RMS affine gain in each output metric. Use the same oblique basis "
+-                      "per group for the fixed-112 role and the budgeted role. Allocate nested rank tails by "
++                      f"per group for the fixed-{rank} role and the budgeted role. Allocate nested rank tails by "
+                       "dynamic programming at the same total 8-axis block count. For each tail axis use mean "
+                       "document loss plus half of its maximum, then sum over the nested suffix. Ignore the "
+                       "normalization rank-one term and cross-output terms for this static allocation proxy.",
+             "gate": "Same 2K development and 2K/8K gates, frozen original teacher rows. Compare both physical "
+                     "roles by document, including equal structure and no extra weight count."}
+-    REPORT.mkdir(exist_ok=True)
+-    lock = REPORT / "protocol.json"
+-    if lock.exists() and release.read(lock) != plan | {"roles": list(ROLES), "rank_options": list(OPTIONS)}:
+-        raise ValueError("The frozen equal-budget value allocation changed")
+-    if not lock.exists():
++    if rank != base.RANK:
++        plan["fixed_rank"] = rank
++        plan["pressure_tier_result_sha256"] = sha256(report_path(base.RANK) / "result.json")
++        plan["budget_choice"] = "Remove half as many V/O coordinates as the failed mean-112 development tier."
++    report.mkdir(exist_ok=True)
++    lock = report / "protocol.json"
++    if lock.exists():
++        archived = release.read(lock)
++        expected = plan | {"roles": list(ROLES), "rank_options": list(OPTIONS)}
++        runner = str(Path(__file__))
++        if rank == base.RANK and archived["source_files_sha256"].get(runner) == HISTORICAL_112_SOURCE:
++            # The historical runner used the same allocation, fixed rank and artifact destinations.
++            expected["source_files_sha256"][runner] = HISTORICAL_112_SOURCE
++        if archived != expected:
++            raise ValueError("The frozen equal-budget value allocation changed")
++    else:
+         save(lock, plan)
+     return old, plan
+ 
+@@ -135,7 +156,7 @@
+     return layer, value, output
+ 
+ 
+-def export(model, plan, moment):
++def export(model, plan, moment, rank, report):
+     number = base.VALUE_HEADS
+     layers = list(moment)
+     directions, costs = {}, []
+@@ -147,8 +168,8 @@
+         cost = torch.stack([risk[:, rank:].sum(-1) for rank in OPTIONS], dim=1).cpu().numpy()
+         costs.extend(cost)
+     allocated, estimated = allocate(costs, plan["paid_value_coordinates"] // STRIDE)
+-    fixed = float(sum(x[OPTIONS.index(base.RANK)] for x in costs))
+-    ranks = {ROLES[0]: {i: [base.RANK] * number for i in layers},
++    fixed = float(sum(x[OPTIONS.index(rank)] for x in costs))
++    ranks = {ROLES[0]: {i: [rank] * number for i in layers},
+              ROLES[1]: {i: allocated[j * number:(j + 1) * number] for j, i in enumerate(layers)}}
+     receipts = {}
+     for role, placement in ranks.items():
+@@ -169,7 +190,8 @@
+             prefix = f"model.layers.{i}.self_attn."
+             data[prefix + "v_proj.weight"] = torch.cat(a, dim=0).contiguous()
+             data[prefix + "o_proj.weight"] = torch.cat(b, dim=1).contiguous()
+-        target = base.OUT / f"{role}.safetensors"
++        target_name = role if rank == base.RANK else f"{role}_{rank}"
++        target = base.OUT / f"{target_name}.safetensors"
+         save_file(data, target, metadata={"format": "pt"})
+         actual = load_file(target)
+         if any(not weight.isfinite().all() or not weight.view(torch.uint16).equal(actual[k].view(torch.uint16))
+@@ -179,7 +201,7 @@
+             raise ValueError("The ranked value candidate has a different physical budget")
+         receipts[role] = {"path": str(target), "sha256": sha256(target), "widths": placement,
+                           "tensors": len(actual), "student_parameters": plan["same_physical_parameters"]}
+-    save(REPORT / "construction.json", {"roles": receipts, "allocated_surrogate_loss": estimated,
++    save(report / "construction.json", {"roles": receipts, "allocated_surrogate_loss": estimated,
+                                         "fixed_surrogate_loss": fixed})
+     return receipts
+ 
+@@ -209,8 +231,9 @@
+ 
+ 
+ @torch.inference_mode()
+-def run(devices):
+-    parent, plan = freeze(devices)
++def run(devices, rank):
++    report = report_path(rank)
++    parent, plan = freeze(devices, rank, report)
+     torch.cuda.set_device(devices[0])
+     torch.set_float32_matmul_precision("highest")
+     model = release.load_standalone(release.DEFAULT_PACKAGE, [str(d) for d in devices], split_at=32)
+@@ -219,38 +242,39 @@
+     with olmo_layer_rope(model):
+         started = monotonic()
+         moment = collect_document_cov(model, parent, devices[0])
+-        receipts = export(model, plan, moment)
++        receipts = export(model, plan, moment, rank, report)
+         del moment
+         gc.collect()
+-        save(REPORT / "construction_seconds.json", {"calibrate_and_export": monotonic() - started})
++        save(report / "construction_seconds.json", {"calibrate_and_export": monotonic() - started})
+         for role in ROLES:
+-            with patch.object(base, "REPORT", REPORT), installed(model, receipts[role]):
++            with patch.object(base, "REPORT", report), installed(model, receipts[role]):
+                 dev = base.evaluate(model, tokenizer, parent, role, "development")
+-                save(REPORT / role / "development_gate.json", dev)
++                save(report / role / "development_gate.json", dev)
+                 admitted = all(q["passes_2pct"] for q in dev.values())
+                 hold = base.evaluate(model, tokenizer, parent, role, "holdout") if admitted else None
+             results[role] = {"development": dev, "holdout": hold, "holds_development": admitted,
+                              "holds_language_gate": hold is not None and all(v["passes_2pct"] for v in hold.values())}
+             paired = {} if role == ROLES[0] else {name: compare(
+-                REPORT / ROLES[0] / "development" / f"{name}.jsonl", REPORT / role / "development" / f"{name}.jsonl")
++                report / ROLES[0] / "development" / f"{name}.jsonl", report / role / "development" / f"{name}.jsonl")
+                 for name in dev}
+-            save(REPORT / "result.json", {"protocol_sha256": sha256(REPORT / "protocol.json"), "roles": results,
++            save(report / "result.json", {"protocol_sha256": sha256(report / "protocol.json"), "roles": results,
+                                           "allocated_vs_fixed": paired})
+ 
+ 
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--devices", nargs=2, type=int, default=(3, 7))
++    parser.add_argument("--mean-rank", type=int, choices=(112, 120), default=112)
+     parser.add_argument("--freeze-only", action="store_true")
+     args = parser.parse_args()
+     devices = [torch.device(f"cuda:{index}") for index in args.devices]
+     if len(set(devices)) != 2:
+         parser.error("Use two distinct CUDA devices")
+     if args.freeze_only:
+-        freeze(devices)
++        freeze(devices, args.mean_rank, report_path(args.mean_rank))
+     else:
+         with ExitStack() as locks:
+             for index in sorted(args.devices):
+                 lease = locks.enter_context((release.ROOT.parent / f"cuda{index}.lease").open("r+"))
+                 fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+-            run(devices)
++            run(devices, args.mean_rank)

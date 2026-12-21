@@ -1,0 +1,246 @@
+{
+  "construction_sha256": "1994e67755e2914235ab2df50db887562c051e9cc929b7aaf8e2691d43dd6910",
+  "layers_sha256": "6f68cf78d7cc98e341f62f5505a850784e2b02616c4f39519ae3264c34d5d159",
+  "physical_audit": {
+    "unchanged_non_q_tensors": 384,
+    "changed_q_tails": 64,
+    "identical_qk_projection_plans": 64,
+    "identical_ffn_widths": 64
+  },
+  "energy": {
+    "fit": {
+      "before_layer_median_rms_relative_error": 0.0013288545955558566,
+      "after_layer_median_rms_relative_error": 0.0011523347040535898,
+      "before_pooled_layer_token_rms_relative_error": 0.0014795590351189601,
+      "after_pooled_layer_token_rms_relative_error": 0.0011979589882591902,
+      "layers_with_lower_error": 62
+    },
+    "training_probe": {
+      "before_layer_median_rms_relative_error": 0.0012916356171614398,
+      "after_layer_median_rms_relative_error": 0.0011670127083073427,
+      "before_pooled_layer_token_rms_relative_error": 0.0014846450271186248,
+      "after_pooled_layer_token_rms_relative_error": 0.001214578075414085,
+      "layers_with_lower_error": 57
+    },
+    "omitted_q_rows": 110329,
+    "clipped_linear_factors_total": 283,
+    "diagonal_factor_range": [
+      0.75,
+      1.25
+    ]
+  },
+  "stages": {
+    "development": {
+      "outcome": {
+        "cohorts": {
+          "wiki_pg19_validation": {
+            "documents": 50,
+            "tokens": 97678,
+            "teacher_ppl": 8.873743283277403,
+            "student_ppl": 9.026070518572913,
+            "ppl_ratio": 1.0171660628928236,
+            "paired_ratio_95ci": [
+              1.0145786172143347,
+              1.0200191963017338
+            ],
+            "pass_at_2pct": false
+          },
+          "wiki_c4_validation": {
+            "documents": 128,
+            "tokens": 222399,
+            "teacher_ppl": 9.91343351610427,
+            "student_ppl": 10.034070200090007,
+            "ppl_ratio": 1.0121690112502155,
+            "paired_ratio_95ci": [
+              1.011078711589251,
+              1.0133175163647246
+            ],
+            "pass_at_2pct": true
+          }
+        },
+        "all_cohorts_pass": false,
+        "greedy": [
+          {
+            "id": "pg19-validation-1022",
+            "exact": false
+          },
+          {
+            "id": "pg19-validation-11155",
+            "exact": false
+          }
+        ]
+      },
+      "per_document_sha256": "19c56ad3c7cd7376194fabb9de25f128fa757f2f70c0ec5c1548cfdfc59f015e",
+      "input_row_hashes": {
+        "wiki_pg19_validation": {
+          "teacher": "ae82f1d5d5a9bdd1219535ad8924d37b0e735e48af25d677717a5633db4a3a6b",
+          "old_gram": "7aabcba3bdb1c524480ecd00f47e1e831a41906e849927e5deaefa4b5ed62c41",
+          "old_diagonal": "92f7a08913227981365540b8154ff9193ef790e84c349744b541173db7c215db",
+          "conditional_same_budget": "51c90ffe97350ac216a021a381504bb48d54daa44f79df46e1e1579bc0a7fe27",
+          "old_width_anchor": "a50e64651f4c689ba048e84486b8d0e2fe2b3e63649464342f0f69fbb71f97a9",
+          "energy_calibration": "2d8d82c392bcf544f69332f08b18c4008011e3531a07a1a41530072704a3af6c"
+        },
+        "wiki_c4_validation": {
+          "teacher": "cdc0b767ad3d6d8708846b4785f3ecf29bc563b0a41e6465ba2196984d9dc31f",
+          "old_gram": "192482d398df71b8c3677814cfb1ea3dd4cbb6f57778dc0bf6ad13366e6e4a5a",
+          "old_diagonal": "ab2a31ddd318f63782aa5dbcbd9691488156a796983fe7c5af8350f7d3920c0e",
+          "conditional_same_budget": "d19c1e744ef9d0f80d5f3133c76259de5f11d3b909047ce88a5c1501c27bb088",
+          "old_width_anchor": "28aded15e6ab0778ff9ef50da03ddc20bbb5d6907eb24a4c72b2ea59e7f425b7",
+          "energy_calibration": "c0f8085e13145981bda3a94fa6ac714267177504b376e45e722041e24df99241"
+        }
+      },
+      "paired_student_comparisons": {
+        "old_gram": {
+          "wiki_pg19_validation": {
+            "documents": 50,
+            "tokens": 97678,
+            "teacher_ppl": 9.02606555864098,
+            "student_ppl": 9.026070518572913,
+            "ppl_ratio": 1.000000549512066,
+            "paired_ratio_95ci": [
+              0.999869741633127,
+              1.0001399591805493
+            ],
+            "documents_with_lower_nll": 25
+          },
+          "wiki_c4_validation": {
+            "documents": 128,
+            "tokens": 222399,
+            "teacher_ppl": 10.033994754437815,
+            "student_ppl": 10.034070200090007,
+            "ppl_ratio": 1.0000075190045479,
+            "paired_ratio_95ci": [
+              0.9999313241365387,
+              1.0000825736765446
+            ],
+            "documents_with_lower_nll": 63
+          }
+        },
+        "old_diagonal": {
+          "wiki_pg19_validation": {
+            "documents": 50,
+            "tokens": 97678,
+            "teacher_ppl": 9.027329754849575,
+            "student_ppl": 9.026070518572913,
+            "ppl_ratio": 0.9998605084437084,
+            "paired_ratio_95ci": [
+              0.99970753380667,
+              1.0000122193706582
+            ],
+            "documents_with_lower_nll": 25
+          },
+          "wiki_c4_validation": {
+            "documents": 128,
+            "tokens": 222399,
+            "teacher_ppl": 10.0346801851686,
+            "student_ppl": 10.034070200090007,
+            "ppl_ratio": 0.9999392123049925,
+            "paired_ratio_95ci": [
+              0.9998571062054149,
+              1.000022973915815
+            ],
+            "documents_with_lower_nll": 73
+          }
+        },
+        "conditional_same_budget": {
+          "wiki_pg19_validation": {
+            "documents": 50,
+            "tokens": 97678,
+            "teacher_ppl": 9.038189047786368,
+            "student_ppl": 9.026070518572913,
+            "ppl_ratio": 0.9986591861323787,
+            "paired_ratio_95ci": [
+              0.9981299465038523,
+              0.999217305528512
+            ],
+            "documents_with_lower_nll": 39
+          },
+          "wiki_c4_validation": {
+            "documents": 128,
+            "tokens": 222399,
+            "teacher_ppl": 10.047459320901984,
+            "student_ppl": 10.034070200090007,
+            "ppl_ratio": 0.9986674122895801,
+            "paired_ratio_95ci": [
+              0.9982846456106265,
+              0.9990228981835158
+            ],
+            "documents_with_lower_nll": 94
+          }
+        },
+        "old_width_anchor": {
+          "wiki_pg19_validation": {
+            "documents": 50,
+            "tokens": 97678,
+            "teacher_ppl": 8.9981568128615,
+            "student_ppl": 9.026070518572913,
+            "ppl_ratio": 1.0031021581743846,
+            "paired_ratio_95ci": [
+              1.0021494068781132,
+              1.004067352035502
+            ],
+            "documents_with_lower_nll": 10
+          },
+          "wiki_c4_validation": {
+            "documents": 128,
+            "tokens": 222399,
+            "teacher_ppl": 10.009467876997155,
+            "student_ppl": 10.034070200090007,
+            "ppl_ratio": 1.0024579051948797,
+            "paired_ratio_95ci": [
+              1.0019978737895678,
+              1.0029663557520825
+            ],
+            "documents_with_lower_nll": 19
+          }
+        }
+      }
+    }
+  },
+  "result": {
+    "parameters": 30929622016,
+    "removed_parameters": 1303900160,
+    "overlay_sha256": "4ca8cba1b37f33cd305b79243d69e491cd5ca0ed158f3c5799e22d0752b16f67",
+    "freeze_sha256": "6a93036f0ea2853f5fab86b5100f929a738141c3dead131d1c5a79536661cfa1",
+    "development": {
+      "cohorts": {
+        "wiki_pg19_validation": {
+          "documents": 50,
+          "tokens": 97678,
+          "teacher_ppl": 8.873743283277403,
+          "student_ppl": 9.026070518572913,
+          "ppl_ratio": 1.0171660628928236,
+          "paired_ratio_95ci": [
+            1.0145786172143347,
+            1.0200191963017338
+          ],
+          "pass_at_2pct": false
+        },
+        "wiki_c4_validation": {
+          "documents": 128,
+          "tokens": 222399,
+          "teacher_ppl": 9.91343351610427,
+          "student_ppl": 10.034070200090007,
+          "ppl_ratio": 1.0121690112502155,
+          "paired_ratio_95ci": [
+            1.011078711589251,
+            1.0133175163647246
+          ],
+          "pass_at_2pct": true
+        }
+      },
+      "all_cohorts_pass": false,
+      "greedy": [
+        {
+          "id": "pg19-validation-1022",
+          "exact": false
+        },
+        {
+          "id": "pg19-validation-11155",
+          "exact": false
+        }
+      ]
+    },
+    "holdout": null
+  }
+}

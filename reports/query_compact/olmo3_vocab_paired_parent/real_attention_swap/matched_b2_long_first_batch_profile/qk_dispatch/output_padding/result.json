@@ -1,0 +1,1313 @@
+{
+  "protocol_sha256": "1c6746262b5df4f276418020637e8b978d1abb879a46123b5d3d89c066e9d7a5",
+  "physical_parameters": 6849500672,
+  "gpu_before": {
+    "timestamp": "2026/12/19 18:05:33.762",
+    "index": 3,
+    "uuid": "GPU-eac6e049-5af6-9eb7-c6df-e33b932685a7",
+    "name": "NVIDIA H100 80GB HBM3",
+    "memory.total": 81559,
+    "memory.used": 22957,
+    "memory.free": 58050,
+    "utilization.gpu": 100,
+    "utilization.memory": 5,
+    "power.draw": 378.85,
+    "clocks.sm": 1830,
+    "local_monotonic_seconds": 4682320.132795069
+  },
+  "processes_before": [
+    {
+      "pid": "1000797",
+      "process_name": "[Not Found]",
+      "used_gpu_memory": "22948"
+    },
+    {
+      "pid": "2651352",
+      "process_name": "[Not Found]",
+      "used_gpu_memory": "14206"
+    }
+  ],
+  "layers": [
+    {
+      "layer_one_based": 1,
+      "original_width": 927,
+      "rows": 2560,
+      "arms": {
+        "native": {
+          "projection_width": 927,
+          "retained_width": 919,
+          "repair_rows": 8,
+          "bytes": {
+            "derived_padding_only": 0,
+            "derived_weight_while_original_resident": 0,
+            "extra_gemm_output": 0,
+            "extra_contiguous_crop": 0
+          },
+          "retained_k": {
+            "elements": 2352640,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "repair_k": {
+            "elements": 20480,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "normalized_q": {
+            "elements": 10485760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "normalized_k": {
+            "elements": 10485760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "dispatched": [
+            {
+              "name": "Memset (Device)",
+              "device_us": 1.0880000000001928
+            },
+            {
+              "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)",
+              "device_us": 234.01700000000028
+            }
+          ],
+          "median_ms": {
+            "gemm": 0.227183997631073,
+            "slice_contiguous": 0.0029120000544935465,
+            "through_crop_ms": 0.23860400170087814
+          }
+        },
+        "pad64": {
+          "projection_width": 960,
+          "retained_width": 919,
+          "repair_rows": 8,
+          "bytes": {
+            "derived_padding_only": 270336,
+            "derived_weight_while_original_resident": 7864320,
+            "extra_gemm_output": 168960,
+            "extra_contiguous_crop": 4746240
+          },
+          "retained_k": {
+            "elements": 2352640,
+            "distinct_bf16": 807480,
+            "max_abs_delta": 0.015625,
+            "mean_abs_delta": 0.00010683991422411054
+          },
+          "repair_k": {
+            "elements": 20480,
+            "distinct_bf16": 5909,
+            "max_abs_delta": 0.0078125,
+            "mean_abs_delta": 0.0001282304583583027
+          },
+          "normalized_q": {
+            "elements": 10485760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "normalized_k": {
+            "elements": 10485760,
+            "distinct_bf16": 789011,
+            "max_abs_delta": 0.25,
+            "mean_abs_delta": 0.00019171713211108
+          },
+          "dispatched": [
+            {
+              "name": "nvjet_sm90_tst_128x160_64x5_2x1_v_bz_TNT",
+              "device_us": 31.71199999999999
+            }
+          ],
+          "median_ms": {
+            "gemm": 0.032496001571416855,
+            "slice_contiguous": 0.01190400030463934,
+            "through_crop_ms": 0.05160999856889248
+          }
+        },
+        "pad128": {
+          "projection_width": 1024,
+          "retained_width": 919,
+          "repair_rows": 8,
+          "bytes": {
+            "derived_padding_only": 794624,
+            "derived_weight_while_original_resident": 8388608,
+            "extra_gemm_output": 496640,
+            "extra_contiguous_crop": 4746240
+          },
+          "retained_k": {
+            "elements": 2352640,
+            "distinct_bf16": 807480,
+            "max_abs_delta": 0.015625,
+            "mean_abs_delta": 0.00010683991422411054
+          },
+          "repair_k": {
+            "elements": 20480,
+            "distinct_bf16": 5909,
+            "max_abs_delta": 0.0078125,
+            "mean_abs_delta": 0.0001282304583583027
+          },
+          "normalized_q": {
+            "elements": 10485760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "normalized_k": {
+            "elements": 10485760,
+            "distinct_bf16": 789011,
+            "max_abs_delta": 0.25,
+            "mean_abs_delta": 0.00019171713211108
+          },
+          "dispatched": [
+            {
+              "name": "nvjet_sm90_tst_128x160_64x5_2x1_v_bz_TNT",
+              "device_us": 31.23199999999997
+            }
+          ],
+          "median_ms": {
+            "gemm": 0.03244800120592117,
+            "slice_contiguous": 0.011935999616980553,
+            "through_crop_ms": 0.05176999978721142
+          }
+        }
+      },
+      "rounds": [
+        {
+          "order": [
+            "native",
+            "pad64",
+            "pad128"
+          ],
+          "native": {
+            "gemm": 0.2282239943742752,
+            "slice_contiguous": 0.002848000032827258,
+            "through_crop_ms": 0.23754000663757324
+          },
+          "pad64": {
+            "gemm": 0.03232000023126602,
+            "slice_contiguous": 0.012000000104308128,
+            "through_crop_ms": 0.0514799989759922
+          },
+          "pad128": {
+            "gemm": 0.032416000962257385,
+            "slice_contiguous": 0.011776000261306763,
+            "through_crop_ms": 0.05150400102138519
+          }
+        },
+        {
+          "order": [
+            "native",
+            "pad128",
+            "pad64"
+          ],
+          "native": {
+            "gemm": 0.22649599611759186,
+            "slice_contiguous": 0.0030720001086592674,
+            "through_crop_ms": 0.23846399784088135
+          },
+          "pad128": {
+            "gemm": 0.03254399821162224,
+            "slice_contiguous": 0.012415999546647072,
+            "through_crop_ms": 0.051683999598026276
+          },
+          "pad64": {
+            "gemm": 0.03251200169324875,
+            "slice_contiguous": 0.01190400030463934,
+            "through_crop_ms": 0.05158799886703491
+          }
+        },
+        {
+          "order": [
+            "pad64",
+            "native",
+            "pad128"
+          ],
+          "pad64": {
+            "gemm": 0.03248000144958496,
+            "slice_contiguous": 0.011776000261306763,
+            "through_crop_ms": 0.05157199874520302
+          },
+          "native": {
+            "gemm": 0.22588799893856049,
+            "slice_contiguous": 0.0029440000653266907,
+            "through_crop_ms": 0.23848000168800354
+          },
+          "pad128": {
+            "gemm": 0.03270399942994118,
+            "slice_contiguous": 0.01190400030463934,
+            "through_crop_ms": 0.05177199840545654
+          }
+        },
+        {
+          "order": [
+            "pad64",
+            "pad128",
+            "native"
+          ],
+          "pad64": {
+            "gemm": 0.033504001796245575,
+            "slice_contiguous": 0.011711999773979187,
+            "through_crop_ms": 0.051688000559806824
+          },
+          "pad128": {
+            "gemm": 0.032287999987602234,
+            "slice_contiguous": 0.01190400030463934,
+            "through_crop_ms": 0.05159199982881546
+          },
+          "native": {
+            "gemm": 0.22703999280929565,
+            "slice_contiguous": 0.0029120000544935465,
+            "through_crop_ms": 0.23871199786663055
+          }
+        },
+        {
+          "order": [
+            "pad128",
+            "native",
+            "pad64"
+          ],
+          "pad128": {
+            "gemm": 0.03251200169324875,
+            "slice_contiguous": 0.012191999703645706,
+            "through_crop_ms": 0.05176800116896629
+          },
+          "native": {
+            "gemm": 0.22729599475860596,
+            "slice_contiguous": 0.003008000086992979,
+            "through_crop_ms": 0.23871199786663055
+          },
+          "pad64": {
+            "gemm": 0.0323840007185936,
+            "slice_contiguous": 0.011776000261306763,
+            "through_crop_ms": 0.05142800137400627
+          }
+        },
+        {
+          "order": [
+            "pad128",
+            "pad64",
+            "native"
+          ],
+          "pad128": {
+            "gemm": 0.03244800120592117,
+            "slice_contiguous": 0.01196799986064434,
+            "through_crop_ms": 0.0516199991106987
+          },
+          "pad64": {
+            "gemm": 0.0323840007185936,
+            "slice_contiguous": 0.012032000347971916,
+            "through_crop_ms": 0.051816001534461975
+          },
+          "native": {
+            "gemm": 0.22972799837589264,
+            "slice_contiguous": 0.0028800000436604023,
+            "through_crop_ms": 0.2384600043296814
+          }
+        },
+        {
+          "order": [
+            "native",
+            "pad64",
+            "pad128"
+          ],
+          "native": {
+            "gemm": 0.22678400576114655,
+            "slice_contiguous": 0.0028800000436604023,
+            "through_crop_ms": 0.2403479963541031
+          },
+          "pad64": {
+            "gemm": 0.032575998455286026,
+            "slice_contiguous": 0.01228800043463707,
+            "through_crop_ms": 0.051924001425504684
+          },
+          "pad128": {
+            "gemm": 0.03244800120592117,
+            "slice_contiguous": 0.011935999616980553,
+            "through_crop_ms": 0.05196800082921982
+          }
+        },
+        {
+          "order": [
+            "native",
+            "pad128",
+            "pad64"
+          ],
+          "native": {
+            "gemm": 0.22659200429916382,
+            "slice_contiguous": 0.003008000086992979,
+            "through_crop_ms": 0.23879599571228027
+          },
+          "pad128": {
+            "gemm": 0.03232000023126602,
+            "slice_contiguous": 0.011935999616980553,
+            "through_crop_ms": 0.05185599997639656
+          },
+          "pad64": {
+            "gemm": 0.03286400064826012,
+            "slice_contiguous": 0.01190400030463934,
+            "through_crop_ms": 0.05184800177812576
+          }
+        },
+        {
+          "order": [
+            "pad64",
+            "native",
+            "pad128"
+          ],
+          "pad64": {
+            "gemm": 0.03254399821162224,
+            "slice_contiguous": 0.012032000347971916,
+            "through_crop_ms": 0.05180799961090088
+          },
+          "native": {
+            "gemm": 0.2279680073261261,
+            "slice_contiguous": 0.0029120000544935465,
+            "through_crop_ms": 0.23891200125217438
+          },
+          "pad128": {
+            "gemm": 0.03276799991726875,
+            "slice_contiguous": 0.012095999903976917,
+            "through_crop_ms": 0.05198799818754196
+          }
+        },
+        {
+          "order": [
+            "pad64",
+            "pad128",
+            "native"
+          ],
+          "pad64": {
+            "gemm": 0.03286400064826012,
+            "slice_contiguous": 0.011839999817311764,
+            "through_crop_ms": 0.05153999850153923
+          },
+          "pad128": {
+            "gemm": 0.03244800120592117,
+            "slice_contiguous": 0.01196799986064434,
+            "through_crop_ms": 0.05181200057268143
+          },
+          "native": {
+            "gemm": 0.22707200050354004,
+            "slice_contiguous": 0.002816000021994114,
+            "through_crop_ms": 0.2387080043554306
+          }
+        },
+        {
+          "order": [
+            "pad128",
+            "native",
+            "pad64"
+          ],
+          "pad128": {
+            "gemm": 0.03248000144958496,
+            "slice_contiguous": 0.01190400030463934,
+            "through_crop_ms": 0.05190400034189224
+          },
+          "native": {
+            "gemm": 0.2290239930152893,
+            "slice_contiguous": 0.002848000032827258,
+            "through_crop_ms": 0.2381719946861267
+          },
+          "pad64": {
+            "gemm": 0.03232000023126602,
+            "slice_contiguous": 0.011807999573647976,
+            "through_crop_ms": 0.051631998270750046
+          }
+        },
+        {
+          "order": [
+            "pad128",
+            "pad64",
+            "native"
+          ],
+          "pad128": {
+            "gemm": 0.03244800120592117,
+            "slice_contiguous": 0.011872000060975552,
+            "through_crop_ms": 0.05154800042510033
+          },
+          "pad64": {
+            "gemm": 0.032255999743938446,
+            "slice_contiguous": 0.01190400030463934,
+            "through_crop_ms": 0.0514880008995533
+          },
+          "native": {
+            "gemm": 0.22854399681091309,
+            "slice_contiguous": 0.0029120000544935465,
+            "through_crop_ms": 0.23849999904632568
+          }
+        }
+      ]
+    },
+    {
+      "layer_one_based": 16,
+      "original_width": 2835,
+      "rows": 2560,
+      "arms": {
+        "native": {
+          "projection_width": 2835,
+          "retained_width": 2827,
+          "repair_rows": 8,
+          "bytes": {
+            "derived_padding_only": 0,
+            "derived_weight_while_original_resident": 0,
+            "extra_gemm_output": 0,
+            "extra_contiguous_crop": 0
+          },
+          "retained_k": {
+            "elements": 7237120,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "repair_k": {
+            "elements": 20480,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "normalized_q": {
+            "elements": 10485760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "normalized_k": {
+            "elements": 10485760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "dispatched": [
+            {
+              "name": "Memset (Device)",
+              "device_us": 1.3129999999998745
+            },
+            {
+              "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+              "device_us": 670.5339999999999
+            }
+          ],
+          "median_ms": {
+            "gemm": 0.6714079976081848,
+            "slice_contiguous": 0.0028800000436604023,
+            "through_crop_ms": 0.7341360151767731
+          }
+        },
+        "pad64": {
+          "projection_width": 2880,
+          "retained_width": 2827,
+          "repair_rows": 8,
+          "bytes": {
+            "derived_padding_only": 368640,
+            "derived_weight_while_original_resident": 23592960,
+            "extra_gemm_output": 230400,
+            "extra_contiguous_crop": 14515200
+          },
+          "retained_k": {
+            "elements": 7237120,
+            "distinct_bf16": 2567813,
+            "max_abs_delta": 0.0625,
+            "mean_abs_delta": 0.0004962276434525847
+          },
+          "repair_k": {
+            "elements": 20480,
+            "distinct_bf16": 6744,
+            "max_abs_delta": 0.25,
+            "mean_abs_delta": 0.0009704261319711804
+          },
+          "normalized_q": {
+            "elements": 10485760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "normalized_k": {
+            "elements": 10485760,
+            "distinct_bf16": 2424579,
+            "max_abs_delta": 0.25,
+            "mean_abs_delta": 0.0008231254178099334
+          },
+          "dispatched": [
+            {
+              "name": "nvjet_sm90_tst_128x256_64x4_4x2_h_bz_coopA_TNN",
+              "device_us": 88.63999999999987
+            }
+          ],
+          "median_ms": {
+            "gemm": 0.08851200342178345,
+            "slice_contiguous": 0.025311999954283237,
+            "through_crop_ms": 0.12093400210142136
+          }
+        },
+        "pad128": {
+          "projection_width": 2944,
+          "retained_width": 2827,
+          "repair_rows": 8,
+          "bytes": {
+            "derived_padding_only": 892928,
+            "derived_weight_while_original_resident": 24117248,
+            "extra_gemm_output": 558080,
+            "extra_contiguous_crop": 14515200
+          },
+          "retained_k": {
+            "elements": 7237120,
+            "distinct_bf16": 2567813,
+            "max_abs_delta": 0.0625,
+            "mean_abs_delta": 0.0004962276434525847
+          },
+          "repair_k": {
+            "elements": 20480,
+            "distinct_bf16": 6744,
+            "max_abs_delta": 0.25,
+            "mean_abs_delta": 0.0009704261319711804
+          },
+          "normalized_q": {
+            "elements": 10485760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "normalized_k": {
+            "elements": 10485760,
+            "distinct_bf16": 2424579,
+            "max_abs_delta": 0.25,
+            "mean_abs_delta": 0.0008231254178099334
+          },
+          "dispatched": [
+            {
+              "name": "nvjet_sm90_tst_128x256_64x4_4x2_h_bz_coopA_TNN",
+              "device_us": 88.73700000000008
+            }
+          ],
+          "median_ms": {
+            "gemm": 0.08816000074148178,
+            "slice_contiguous": 0.025472000241279602,
+            "through_crop_ms": 0.12033199891448021
+          }
+        }
+      },
+      "rounds": [
+        {
+          "order": [
+            "native",
+            "pad64",
+            "pad128"
+          ],
+          "native": {
+            "gemm": 0.6715840101242065,
+            "slice_contiguous": 0.0028800000436604023,
+            "through_crop_ms": 1.321668028831482
+          },
+          "pad64": {
+            "gemm": 0.08924800157546997,
+            "slice_contiguous": 0.024768000468611717,
+            "through_crop_ms": 0.12094800174236298
+          },
+          "pad128": {
+            "gemm": 0.08851200342178345,
+            "slice_contiguous": 0.02518399991095066,
+            "through_crop_ms": 0.12064000219106674
+          }
+        },
+        {
+          "order": [
+            "native",
+            "pad128",
+            "pad64"
+          ],
+          "native": {
+            "gemm": 0.6710720062255859,
+            "slice_contiguous": 0.002848000032827258,
+            "through_crop_ms": 1.3203519582748413
+          },
+          "pad128": {
+            "gemm": 0.088128000497818,
+            "slice_contiguous": 0.025280000641942024,
+            "through_crop_ms": 0.12005200237035751
+          },
+          "pad64": {
+            "gemm": 0.08860799670219421,
+            "slice_contiguous": 0.025119999423623085,
+            "through_crop_ms": 0.12065999954938889
+          }
+        },
+        {
+          "order": [
+            "pad64",
+            "native",
+            "pad128"
+          ],
+          "pad64": {
+            "gemm": 0.0883840024471283,
+            "slice_contiguous": 0.024992000311613083,
+            "through_crop_ms": 0.12109600007534027
+          },
+          "native": {
+            "gemm": 0.6712960004806519,
+            "slice_contiguous": 0.003008000086992979,
+            "through_crop_ms": 0.7934319972991943
+          },
+          "pad128": {
+            "gemm": 0.08816000074148178,
+            "slice_contiguous": 0.02550400048494339,
+            "through_crop_ms": 0.12011600285768509
+          }
+        },
+        {
+          "order": [
+            "pad64",
+            "pad128",
+            "native"
+          ],
+          "pad64": {
+            "gemm": 0.08844800293445587,
+            "slice_contiguous": 0.025280000641942024,
+            "through_crop_ms": 0.12049199640750885
+          },
+          "pad128": {
+            "gemm": 0.08816000074148178,
+            "slice_contiguous": 0.025312000885605812,
+            "through_crop_ms": 0.12007199972867966
+          },
+          "native": {
+            "gemm": 0.6711040139198303,
+            "slice_contiguous": 0.002848000032827258,
+            "through_crop_ms": 0.6814879775047302
+          }
+        },
+        {
+          "order": [
+            "pad128",
+            "native",
+            "pad64"
+          ],
+          "pad128": {
+            "gemm": 0.08828800171613693,
+            "slice_contiguous": 0.02521600015461445,
+            "through_crop_ms": 0.12104000151157379
+          },
+          "native": {
+            "gemm": 0.6718720197677612,
+            "slice_contiguous": 0.0028800000436604023,
+            "through_crop_ms": 0.6813719868659973
+          },
+          "pad64": {
+            "gemm": 0.08915200084447861,
+            "slice_contiguous": 0.02537599951028824,
+            "through_crop_ms": 0.1216759979724884
+          }
+        },
+        {
+          "order": [
+            "pad128",
+            "pad64",
+            "native"
+          ],
+          "pad128": {
+            "gemm": 0.08828800171613693,
+            "slice_contiguous": 0.025439999997615814,
+            "through_crop_ms": 0.12035199999809265
+          },
+          "pad64": {
+            "gemm": 0.08844800293445587,
+            "slice_contiguous": 0.025407999753952026,
+            "through_crop_ms": 0.12092000246047974
+          },
+          "native": {
+            "gemm": 0.6697919964790344,
+            "slice_contiguous": 0.0028800000436604023,
+            "through_crop_ms": 0.6817759871482849
+          }
+        },
+        {
+          "order": [
+            "native",
+            "pad64",
+            "pad128"
+          ],
+          "native": {
+            "gemm": 0.6715199947357178,
+            "slice_contiguous": 0.002848000032827258,
+            "through_crop_ms": 0.6821320056915283
+          },
+          "pad64": {
+            "gemm": 0.08851200342178345,
+            "slice_contiguous": 0.02550400048494339,
+            "through_crop_ms": 0.12148399651050568
+          },
+          "pad128": {
+            "gemm": 0.0878399983048439,
+            "slice_contiguous": 0.025728000327944756,
+            "through_crop_ms": 0.12054000049829483
+          }
+        },
+        {
+          "order": [
+            "native",
+            "pad128",
+            "pad64"
+          ],
+          "native": {
+            "gemm": 0.6727679967880249,
+            "slice_contiguous": 0.0029120000544935465,
+            "through_crop_ms": 0.6815239787101746
+          },
+          "pad128": {
+            "gemm": 0.088128000497818,
+            "slice_contiguous": 0.025855999439954758,
+            "through_crop_ms": 0.1208840012550354
+          },
+          "pad64": {
+            "gemm": 0.08867199718952179,
+            "slice_contiguous": 0.02534399926662445,
+            "through_crop_ms": 0.12098000198602676
+          }
+        },
+        {
+          "order": [
+            "pad64",
+            "native",
+            "pad128"
+          ],
+          "pad64": {
+            "gemm": 0.08876799792051315,
+            "slice_contiguous": 0.025248000398278236,
+            "through_crop_ms": 0.12137600034475327
+          },
+          "native": {
+            "gemm": 0.6717439889907837,
+            "slice_contiguous": 0.0029440000653266907,
+            "through_crop_ms": 0.6811439990997314
+          },
+          "pad128": {
+            "gemm": 0.088639996945858,
+            "slice_contiguous": 0.025631999596953392,
+            "through_crop_ms": 0.12058000266551971
+          }
+        },
+        {
+          "order": [
+            "pad64",
+            "pad128",
+            "native"
+          ],
+          "pad64": {
+            "gemm": 0.08851200342178345,
+            "slice_contiguous": 0.025087999179959297,
+            "through_crop_ms": 0.12085200101137161
+          },
+          "pad128": {
+            "gemm": 0.08793599903583527,
+            "slice_contiguous": 0.025631999596953392,
+            "through_crop_ms": 0.12031199783086777
+          },
+          "native": {
+            "gemm": 0.6722559928894043,
+            "slice_contiguous": 0.002976000076159835,
+            "through_crop_ms": 1.00546395778656
+          }
+        },
+        {
+          "order": [
+            "pad128",
+            "native",
+            "pad64"
+          ],
+          "pad128": {
+            "gemm": 0.08844800293445587,
+            "slice_contiguous": 0.025407999753952026,
+            "through_crop_ms": 0.12003999948501587
+          },
+          "native": {
+            "gemm": 0.6701760292053223,
+            "slice_contiguous": 0.002816000021994114,
+            "through_crop_ms": 1.317944049835205
+          },
+          "pad64": {
+            "gemm": 0.08835200220346451,
+            "slice_contiguous": 0.025760000571608543,
+            "through_crop_ms": 0.12038800120353699
+          }
+        },
+        {
+          "order": [
+            "pad128",
+            "pad64",
+            "native"
+          ],
+          "pad128": {
+            "gemm": 0.0880960002541542,
+            "slice_contiguous": 0.025760000571608543,
+            "through_crop_ms": 0.12001200020313263
+          },
+          "pad64": {
+            "gemm": 0.08825600147247314,
+            "slice_contiguous": 0.025439999997615814,
+            "through_crop_ms": 0.12083200365304947
+          },
+          "native": {
+            "gemm": 0.6711360216140747,
+            "slice_contiguous": 0.0028800000436604023,
+            "through_crop_ms": 0.7861400246620178
+          }
+        }
+      ]
+    },
+    {
+      "layer_one_based": 32,
+      "original_width": 2279,
+      "rows": 2560,
+      "arms": {
+        "native": {
+          "projection_width": 2279,
+          "retained_width": 2271,
+          "repair_rows": 8,
+          "bytes": {
+            "derived_padding_only": 0,
+            "derived_weight_while_original_resident": 0,
+            "extra_gemm_output": 0,
+            "extra_contiguous_crop": 0
+          },
+          "retained_k": {
+            "elements": 5813760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "repair_k": {
+            "elements": 20480,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "normalized_q": {
+            "elements": 10485760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "normalized_k": {
+            "elements": 10485760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "dispatched": [
+            {
+              "name": "Memset (Device)",
+              "device_us": 1.1520000000000437
+            },
+            {
+              "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)",
+              "device_us": 512.8299999999999
+            }
+          ],
+          "median_ms": {
+            "gemm": 3.043295979499817,
+            "slice_contiguous": 0.002848000032827258,
+            "through_crop_ms": 1.1563360095024109
+          }
+        },
+        "pad64": {
+          "projection_width": 2304,
+          "retained_width": 2271,
+          "repair_rows": 8,
+          "bytes": {
+            "derived_padding_only": 204800,
+            "derived_weight_while_original_resident": 18874368,
+            "extra_gemm_output": 128000,
+            "extra_contiguous_crop": 11668480
+          },
+          "retained_k": {
+            "elements": 5813760,
+            "distinct_bf16": 1462308,
+            "max_abs_delta": 0.125,
+            "mean_abs_delta": 0.0011369086569175124
+          },
+          "repair_k": {
+            "elements": 20480,
+            "distinct_bf16": 4093,
+            "max_abs_delta": 0.125,
+            "mean_abs_delta": 0.0038516551721841097
+          },
+          "normalized_q": {
+            "elements": 10485760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "normalized_k": {
+            "elements": 10485760,
+            "distinct_bf16": 1429762,
+            "max_abs_delta": 0.25,
+            "mean_abs_delta": 0.00034275028156116605
+          },
+          "dispatched": [
+            {
+              "name": "nvjet_sm90_tst_192x128_64x5_2x4_h_bz_coopB_TNT",
+              "device_us": 67.29600000000005
+            }
+          ],
+          "median_ms": {
+            "gemm": 0.06801600009202957,
+            "slice_contiguous": 0.02167999930679798,
+            "through_crop_ms": 0.09637400135397911
+          }
+        },
+        "pad128": {
+          "projection_width": 2304,
+          "retained_width": 2271,
+          "repair_rows": 8,
+          "bytes": {
+            "derived_padding_only": 204800,
+            "derived_weight_while_original_resident": 18874368,
+            "extra_gemm_output": 128000,
+            "extra_contiguous_crop": 11668480
+          },
+          "retained_k": {
+            "elements": 5813760,
+            "distinct_bf16": 1462308,
+            "max_abs_delta": 0.125,
+            "mean_abs_delta": 0.0011369086569175124
+          },
+          "repair_k": {
+            "elements": 20480,
+            "distinct_bf16": 4093,
+            "max_abs_delta": 0.125,
+            "mean_abs_delta": 0.0038516551721841097
+          },
+          "normalized_q": {
+            "elements": 10485760,
+            "distinct_bf16": 0,
+            "max_abs_delta": 0.0,
+            "mean_abs_delta": 0.0
+          },
+          "normalized_k": {
+            "elements": 10485760,
+            "distinct_bf16": 1429762,
+            "max_abs_delta": 0.25,
+            "mean_abs_delta": 0.00034275028156116605
+          },
+          "dispatched": [
+            {
+              "name": "nvjet_sm90_tst_192x128_64x5_2x4_h_bz_coopB_TNT",
+              "device_us": 67.67999999999984
+            }
+          ],
+          "median_ms": {
+            "gemm": 0.06787200272083282,
+            "slice_contiguous": 0.021856000646948814,
+            "through_crop_ms": 0.09650000184774399
+          }
+        }
+      },
+      "rounds": [
+        {
+          "order": [
+            "native",
+            "pad64",
+            "pad128"
+          ],
+          "native": {
+            "gemm": 3.047840118408203,
+            "slice_contiguous": 0.002848000032827258,
+            "through_crop_ms": 1.1559360027313232
+          },
+          "pad64": {
+            "gemm": 0.06831999868154526,
+            "slice_contiguous": 0.021695999428629875,
+            "through_crop_ms": 0.09654399752616882
+          },
+          "pad128": {
+            "gemm": 0.06854400038719177,
+            "slice_contiguous": 0.02163200080394745,
+            "through_crop_ms": 0.09659600257873535
+          }
+        },
+        {
+          "order": [
+            "native",
+            "pad128",
+            "pad64"
+          ],
+          "native": {
+            "gemm": 3.045151948928833,
+            "slice_contiguous": 0.002816000021994114,
+            "through_crop_ms": 1.1588480472564697
+          },
+          "pad128": {
+            "gemm": 0.06803199648857117,
+            "slice_contiguous": 0.02175999991595745,
+            "through_crop_ms": 0.09668400138616562
+          },
+          "pad64": {
+            "gemm": 0.06831999868154526,
+            "slice_contiguous": 0.021663999184966087,
+            "through_crop_ms": 0.0967559963464737
+          }
+        },
+        {
+          "order": [
+            "pad64",
+            "native",
+            "pad128"
+          ],
+          "pad64": {
+            "gemm": 0.06809599697589874,
+            "slice_contiguous": 0.02163200080394745,
+            "through_crop_ms": 0.09661199897527695
+          },
+          "native": {
+            "gemm": 3.043776035308838,
+            "slice_contiguous": 0.002816000021994114,
+            "through_crop_ms": 1.1564199924468994
+          },
+          "pad128": {
+            "gemm": 0.06764800101518631,
+            "slice_contiguous": 0.022207999601960182,
+            "through_crop_ms": 0.09679599851369858
+          }
+        },
+        {
+          "order": [
+            "pad64",
+            "pad128",
+            "native"
+          ],
+          "pad64": {
+            "gemm": 0.06803199648857117,
+            "slice_contiguous": 0.021824000403285027,
+            "through_crop_ms": 0.0968639999628067
+          },
+          "pad128": {
+            "gemm": 0.06812799721956253,
+            "slice_contiguous": 0.021888000890612602,
+            "through_crop_ms": 0.09685199707746506
+          },
+          "native": {
+            "gemm": 3.04585599899292,
+            "slice_contiguous": 0.0028800000436604023,
+            "through_crop_ms": 1.1555360555648804
+          }
+        },
+        {
+          "order": [
+            "pad128",
+            "native",
+            "pad64"
+          ],
+          "pad128": {
+            "gemm": 0.06809599697589874,
+            "slice_contiguous": 0.021824000403285027,
+            "through_crop_ms": 0.09668400138616562
+          },
+          "native": {
+            "gemm": 3.0422399044036865,
+            "slice_contiguous": 0.002848000032827258,
+            "through_crop_ms": 1.1569080352783203
+          },
+          "pad64": {
+            "gemm": 0.06860800087451935,
+            "slice_contiguous": 0.021824000403285027,
+            "through_crop_ms": 0.09666000306606293
+          }
+        },
+        {
+          "order": [
+            "pad128",
+            "pad64",
+            "native"
+          ],
+          "pad128": {
+            "gemm": 0.06784000247716904,
+            "slice_contiguous": 0.02179200015962124,
+            "through_crop_ms": 0.09668800234794617
+          },
+          "pad64": {
+            "gemm": 0.06787200272083282,
+            "slice_contiguous": 0.02160000056028366,
+            "through_crop_ms": 0.0964760035276413
+          },
+          "native": {
+            "gemm": 3.042815923690796,
+            "slice_contiguous": 0.002816000021994114,
+            "through_crop_ms": 1.1574759483337402
+          }
+        },
+        {
+          "order": [
+            "native",
+            "pad64",
+            "pad128"
+          ],
+          "native": {
+            "gemm": 0.5096960067749023,
+            "slice_contiguous": 0.002848000032827258,
+            "through_crop_ms": 0.8261319994926453
+          },
+          "pad64": {
+            "gemm": 0.06800000369548798,
+            "slice_contiguous": 0.02191999927163124,
+            "through_crop_ms": 0.09625600278377533
+          },
+          "pad128": {
+            "gemm": 0.06790400296449661,
+            "slice_contiguous": 0.022112000733613968,
+            "through_crop_ms": 0.09623999893665314
+          }
+        },
+        {
+          "order": [
+            "native",
+            "pad128",
+            "pad64"
+          ],
+          "native": {
+            "gemm": 3.0550079345703125,
+            "slice_contiguous": 0.002976000076159835,
+            "through_crop_ms": 1.158511996269226
+          },
+          "pad128": {
+            "gemm": 0.06761600077152252,
+            "slice_contiguous": 0.022143999114632607,
+            "through_crop_ms": 0.09628400206565857
+          },
+          "pad64": {
+            "gemm": 0.06739199906587601,
+            "slice_contiguous": 0.021663999184966087,
+            "through_crop_ms": 0.09589599817991257
+          }
+        },
+        {
+          "order": [
+            "pad64",
+            "native",
+            "pad128"
+          ],
+          "pad64": {
+            "gemm": 0.06755200028419495,
+            "slice_contiguous": 0.021344000473618507,
+            "through_crop_ms": 0.09617999941110611
+          },
+          "native": {
+            "gemm": 0.5137280225753784,
+            "slice_contiguous": 0.002816000021994114,
+            "through_crop_ms": 0.8274040222167969
+          },
+          "pad128": {
+            "gemm": 0.06764800101518631,
+            "slice_contiguous": 0.021695999428629875,
+            "through_crop_ms": 0.09610400348901749
+          }
+        },
+        {
+          "order": [
+            "pad64",
+            "pad128",
+            "native"
+          ],
+          "pad64": {
+            "gemm": 0.06748799979686737,
+            "slice_contiguous": 0.021663999184966087,
+            "through_crop_ms": 0.09597200155258179
+          },
+          "pad128": {
+            "gemm": 0.06758400052785873,
+            "slice_contiguous": 0.02191999927163124,
+            "through_crop_ms": 0.09612800180912018
+          },
+          "native": {
+            "gemm": 3.0515201091766357,
+            "slice_contiguous": 0.0028800000436604023,
+            "through_crop_ms": 1.1581759452819824
+          }
+        },
+        {
+          "order": [
+            "pad128",
+            "native",
+            "pad64"
+          ],
+          "pad128": {
+            "gemm": 0.06784000247716904,
+            "slice_contiguous": 0.021983999758958817,
+            "through_crop_ms": 0.09640400111675262
+          },
+          "native": {
+            "gemm": 3.03987193107605,
+            "slice_contiguous": 0.0028800000436604023,
+            "through_crop_ms": 1.1562520265579224
+          },
+          "pad64": {
+            "gemm": 0.06806399673223495,
+            "slice_contiguous": 0.02191999927163124,
+            "through_crop_ms": 0.09627199918031693
+          }
+        },
+        {
+          "order": [
+            "pad128",
+            "pad64",
+            "native"
+          ],
+          "pad128": {
+            "gemm": 0.06790400296449661,
+            "slice_contiguous": 0.021824000403285027,
+            "through_crop_ms": 0.09636399894952774
+          },
+          "pad64": {
+            "gemm": 0.06774400174617767,
+            "slice_contiguous": 0.02195199951529503,
+            "through_crop_ms": 0.09626799821853638
+          },
+          "native": {
+            "gemm": 0.5172799825668335,
+            "slice_contiguous": 0.002976000076159835,
+            "through_crop_ms": 0.8292919993400574
+          }
+        }
+      ]
+    }
+  ],
+  "admission": {
+    "pad64": {
+      "bitwise_all": false,
+      "faster_all": true
+    },
+    "pad128": {
+      "bitwise_all": false,
+      "faster_all": true
+    }
+  },
+  "gpu_after": {
+    "timestamp": "2026/12/19 18:05:43.401",
+    "index": 3,
+    "uuid": "GPU-eac6e049-5af6-9eb7-c6df-e33b932685a7",
+    "name": "NVIDIA H100 80GB HBM3",
+    "memory.total": 81559,
+    "memory.used": 37523,
+    "memory.free": 43484,
+    "utilization.gpu": 100,
+    "utilization.memory": 10,
+    "power.draw": 450.03,
+    "clocks.sm": 1830,
+    "local_monotonic_seconds": 4682329.777778896
+  },
+  "processes_after": [
+    {
+      "pid": "1000797",
+      "process_name": "[Not Found]",
+      "used_gpu_memory": "22948"
+    },
+    {
+      "pid": "2651352",
+      "process_name": "[Not Found]",
+      "used_gpu_memory": "14560"
+    }
+  ]
+}

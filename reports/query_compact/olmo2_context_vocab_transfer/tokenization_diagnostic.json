@@ -1,0 +1,72 @@
+{
+  "scope": "Fixed independent evaluation corpora, after both ranking masks and weight bytes were frozen. This diagnostic is not an input to selection.",
+  "evaluation_sha256": "c0622c4371114614f664f0b420c43a998610956e45d3c18d96be4b30019b8944",
+  "cohorts": {
+    "wikitext2_test": {
+      "totals": {
+        "documents": 60,
+        "documents_differ_between_arms": 31,
+        "native_tokens": 54075,
+        "static_tokens": 54205,
+        "context_tokens": 54123
+      },
+      "swapped_and_shared_hidden": {
+        "hidden_in_both": {
+          "native_occurrences": 36,
+          "context_minus_static_tokens": 0
+        },
+        "restored_in_context": {
+          "native_occurrences": 93,
+          "context_minus_static_tokens": -94
+        },
+        "newly_hidden_in_context": {
+          "native_occurrences": 12,
+          "context_minus_static_tokens": 12
+        }
+      },
+      "paired_nll_descriptive_strata": {
+        "same_graph_sequence": {
+          "documents": 29,
+          "relative_nll_percent": 0.011394891927918316
+        },
+        "changed_graph_sequence": {
+          "documents": 31,
+          "relative_nll_percent": -1.0916326771607032
+        }
+      }
+    },
+    "c4_hosts": {
+      "totals": {
+        "documents": 512,
+        "documents_differ_between_arms": 334,
+        "native_tokens": 444056,
+        "static_tokens": 445257,
+        "context_tokens": 444557
+      },
+      "swapped_and_shared_hidden": {
+        "hidden_in_both": {
+          "native_occurrences": 414,
+          "context_minus_static_tokens": -1
+        },
+        "restored_in_context": {
+          "native_occurrences": 756,
+          "context_minus_static_tokens": -781
+        },
+        "newly_hidden_in_context": {
+          "native_occurrences": 82,
+          "context_minus_static_tokens": 82
+        }
+      },
+      "paired_nll_descriptive_strata": {
+        "same_graph_sequence": {
+          "documents": 178,
+          "relative_nll_percent": 0.023580252180033234
+        },
+        "changed_graph_sequence": {
+          "documents": 334,
+          "relative_nll_percent": -0.5729180898505604
+        }
+      }
+    }
+  }
+}

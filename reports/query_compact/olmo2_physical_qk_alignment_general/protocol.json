@@ -1,0 +1,184 @@
+{
+  "parameters": {
+    "teacher": 7298617344,
+    "physical-qk-aligned": 7006195712
+  },
+  "model_paths": {
+    "teacher": "data/models/olmo2-7b",
+    "physical-qk-aligned": "/tmp/dry_disutil_20261218/olmo2_7b/physical-qk-aligned"
+  },
+  "frozen_files": {
+    "teacher": {
+      "config.json": {
+        "sha256": "f1e210de0ba704c579768c154bf57e36e170868ffecb060a6e0d3f2e6b0b9710"
+      },
+      "tokenizer.json": {
+        "sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      },
+      "source.json": {
+        "sha256": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04"
+      }
+    },
+    "physical-qk-aligned": {
+      "config.json": {
+        "sha256": "8830723a3313bee04963ef20435a2016298bb98bdd4417935c6124da7d37d45c"
+      },
+      "tokenizer.json": {
+        "sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      },
+      "mapping.json": {
+        "sha256": "3e4d43c11f9f4ca8e1ee39d856d8ae8747525e978c3918a3f75abb6b7fd5e472"
+      },
+      "model.safetensors": {
+        "sha256": "a952211da39d3675b71767e69a39ce6c1fa5f3d382b563ef9b5eafb8983c69f2"
+      }
+    }
+  },
+  "settings": {
+    "context_length": 2048,
+    "tokens_per_batch": 8192,
+    "logits_chunk": 4096,
+    "precision": "BF16",
+    "cross_entropy": "FP32 fused",
+    "rope": "native OLMo 2 RoPE",
+    "choice_score": "log likelihood per Unicode code point, original repository protocol",
+    "paired_bootstrap": 10000,
+    "seed": 20261218
+  },
+  "datasets": {
+    "wiki_test": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/wiki_test.jsonl",
+        "sha256": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 60
+    },
+    "piqa": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/piqa.jsonl",
+        "sha256": "e1fbce1cb24def23191ca111d1d266332abb98860e0948b71dda41cddd07195f"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 1838
+    },
+    "arc_easy": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/arc_easy.jsonl",
+        "sha256": "4b7fd03ace8e5389f1dce63b632ea5b89d7871265ca21694233f075c0f559b84"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 2376
+    },
+    "hellaswag": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/hellaswag.jsonl",
+        "sha256": "3d34b737c1fe218c8b890cf71e26aff20dea7d8c6b83d0eea6780032535dfa78"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 10042
+    }
+  },
+  "scorer": {
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716",
+    "scripts/olmo2_plane_validation.py": "115c54a9744ba6f9f8a6034b728013a96b24ea8343581ffe3063cf0d56657e08",
+    "scripts/score_olmo2_quality.py": "e792fb32fc3b0fd187835349d1fc8998c2fe4339a0958d41cdd1fdc9910cd9f4",
+    "scripts/report_query_quality_gate.py": "d2525aa8a4a1b966ec96c7718ce5e927fb3b318fdb80e66111b89548cec1cb74",
+    "src/drydistill/olmo_rope.py": "native-olmo2",
+    "scripts/score_olmo2_diagonal_quality.py": "c443ab1af44f5495ba4c7d8236968ac257314a7c44755407ae96dcbc7b5d7043",
+    "scripts/score_olmo2_physical_alignment_quality.py": "301ecf841da9d2a6dbdab321b14b47918dc195995fe28e08d2a1f5f5d53441a2"
+  },
+  "gate": {
+    "wiki_test_ppl_upper_relative_percent": 5,
+    "macro_tasks": [
+      "piqa",
+      "arc_easy",
+      "hellaswag"
+    ],
+    "macro_accuracy_lower_pp": -1,
+    "each_core_task_lower_pp": -3,
+    "secondary_tasks": [
+      "boolq_validation",
+      "arc_challenge_test"
+    ]
+  },
+  "original_quality_protocol": {
+    "path": "reports/query_compact/olmo2_general_quality/protocol.json",
+    "sha256": "85494e674ec414e269452a6db05c4bd140af8cc666ffb05c184cf1582915bc07"
+  },
+  "independent_decision": {
+    "path": "reports/query_compact/olmo2_ffn_diagonal_propagation/holdout/decision.json",
+    "sha256": "e061728f872c4cd22e3255fc8005c1161bf31cb0793f1b5290337cae932851a3"
+  },
+  "reference_receipts": {
+    "reports/query_compact/olmo2_diagonal_general_quality/protocol.json": "1a0991650ea52d6795b5ea99c8c70aace8ad26241a135513182bd8f137473635",
+    "reports/query_compact/olmo2_diagonal_general_quality/quality_gate_decisions.json": "2db28ba86449809608c0e6948f7132d4283d77104b318a4198ac5efdbe4de6dc",
+    "reports/query_compact/olmo2_physical_qk_alignment/export.json": "3e4d43c11f9f4ca8e1ee39d856d8ae8747525e978c3918a3f75abb6b7fd5e472",
+    "reports/query_compact/olmo2_physical_qk_alignment/plan.json": "95cec52e0f50d76ef91c8514c9ef990d2fa0913b242a919cd4655f404fa22af6",
+    "reports/query_compact/olmo2_physical_qk_alignment/quality.json": "8ad91b8a07e3516273afdaf3214664fd5d04e16878c679da573629cfea77df24"
+  },
+  "old_student": "ffn_diagonal_propagation_4pct",
+  "cached_source": "results/olmo2_diagonal_general_quality",
+  "reference_cache_hashes": {
+    "wiki_test": {
+      "teacher": {
+        "collected.json": "a56a004e8acc5c973e496afbae93eaf0dc502875f41d81dd8b12644fd0f8ea14",
+        "wiki_test.jsonl": "9b9a61c29de59b0b1a723083677c3bc314ad4219bbb1133014093c976e44a97f"
+      },
+      "ffn_diagonal_propagation_4pct": {
+        "collected.json": "f7cc603051baf444cf6ac958bab158340c986f40cf058a739ca874394c53d7ec",
+        "wiki_test.jsonl": "27d571d27af467af22389b680bd78635851aa7a34a1653789b00922072e1d9d5"
+      }
+    },
+    "piqa": {
+      "teacher": {
+        "collected.json": "cb812f59abfc65aa4308162f6465ccbb83a0183e5233ab468768fa5e4a657c6b",
+        "piqa.jsonl": "771ae2c40ed395b91fea0507e90469a04dfcebb119ebee741e5318edaf96fc36"
+      },
+      "ffn_diagonal_propagation_4pct": {
+        "collected.json": "7b5e4039d5a48287b61baba70ad219fdd7929e30d05a9a6349274cde9cc3752d",
+        "piqa.jsonl": "cc5acda9d3fa0f88bcc8962d22dfd7fc8266445bf611960bb45cde6f33b0ccfc"
+      }
+    },
+    "arc_easy": {
+      "teacher": {
+        "collected.json": "62629d8b154ab061386ae2a59b4819cb2c1b85b1d0b4693e2306240f9fe484a2",
+        "arc_easy.jsonl": "cf667e7b0b2303d1f806e0e4ac67bdb690e6579f48303dea165de49e93b2e524"
+      },
+      "ffn_diagonal_propagation_4pct": {
+        "collected.json": "e86018783ad12ddc6bbddb7cdf65f5fd3e03d2d439a37ac06b6cdab804b3437b",
+        "arc_easy.jsonl": "7b3ba5a0e3e78dd13fb45c96a566dfedcc5a5b152962a4b7a052e02aee5a6f9c"
+      }
+    },
+    "hellaswag": {
+      "teacher": {
+        "collected.json": "59bc6f8efe9c85c729633ce5ff8e1c1a92d7d488e039eb97a9732413ae029708",
+        "hellaswag.jsonl": "0eaef74e204e9e11b90cb5f5a96b70187899da4eedcf8bafc7cd8d2af2aa4b62"
+      },
+      "ffn_diagonal_propagation_4pct": {
+        "collected.json": "3715d41fa1122f0bc86230767ee32ec06fed4602ab4ec7ecc470efe4bb5ace6a",
+        "hellaswag.jsonl": "4a0fce89346aece20ab25a25f5197978526a8976aca0ac3a8685054f6023b94b"
+      }
+    }
+  },
+  "selection_questions": 14256,
+  "device": "cuda:6",
+  "delta_comparison": "Compare new and old students on paired archived IDs and labels using the same 10,000-draw bootstrap. No secondary student-to-student gate."
+}

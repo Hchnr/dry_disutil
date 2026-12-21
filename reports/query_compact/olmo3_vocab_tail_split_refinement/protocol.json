@@ -1,0 +1,21 @@
+{
+  "rank": [
+    440,
+    441
+  ],
+  "group_rows": 10624,
+  "reassignments": 6,
+  "factor_elements": 12968320,
+  "fewer_elements_than_shared512": 7808,
+  "initial_partition": "Use same globally discarded axis, canonical orientation, stable row ID and median as prior.",
+  "rule": "For each of six iterations, use residual squared norm to each FP32 principal subspace and assign the 10,624 smallest (group0 residual minus group1 residual) rows to group0, remainder to group1. PyTorch stable ties retain ascending original token ID order. Refit both uncentered PCA subspaces.",
+  "endpoint": "FP32 PCA factors, BF16 storage/F32 product, and native BF16 product; no candidate, no forward, no data.",
+  "inputs_verified_in_previous_spectrum": "e68fbeaa3e5407ee27751c55c03c5b1cafe17c8b7a69d2f794b44d8e3b6a00eb",
+  "references": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo_split_tail_refinement.py": "fc9fffca115b41f67fc89e613d66abc6a7f7a916340fb5b4f71fd923d99760f0",
+    "scripts/audit_olmo_split_tail_spectrum.py": "bb4c299c0bffdf666c0fb95157a0c3043199efb61133f7de477e5d46e2860b9a",
+    "reports/query_compact/olmo3_vocab_tail_split_spectrum/protocol.json": "8339fe33d8e53a74d48e362c681a7045fa314b27873ea90ca24b6557a1b98530",
+    "reports/query_compact/olmo3_vocab_tail_split_spectrum/result.json": "ace008363880c66fe47cd6d250bb50310025c8c12743f9a674ab29ac5718cde3",
+    "reports/query_compact/olmo3_vocab_tail_split_spectrum/source_equivalence.json": "fa400e7a8a3bea2f05f57b683d9b9e74ccaf85457b4a5a52080390991099097b"
+  }
+}

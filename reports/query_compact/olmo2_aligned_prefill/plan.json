@@ -1,0 +1,147 @@
+{
+  "device": "cuda:6",
+  "models": {
+    "teacher": "data/models/olmo2-7b",
+    "student": "/tmp/dry_disutil_20261218/olmo2_7b/ffn_diagonal_propagation_4pct"
+  },
+  "parameters": {
+    "teacher": 7298617344,
+    "student": 7004286976
+  },
+  "student_weight_sha256": "420a071e3caa442a56ca9a4b09dcc976b8f754b2ed16a6baa15a9abf9f2bb21b",
+  "teacher_weight_shards": {
+    "model-00001-of-00006.safetensors": {
+      "oid": "880c0d9bd7311ca020584a7304504918dfcf17bfa35b464b1ab8dc01a06138d3",
+      "size": 4949546184,
+      "pointerSize": 135
+    },
+    "model-00002-of-00006.safetensors": {
+      "oid": "de0b6a357d03676c4986588aaf4dc96afc3f44a0498514961d2b2cfa1940655e",
+      "size": 4991622816,
+      "pointerSize": 135
+    },
+    "model-00003-of-00006.safetensors": {
+      "oid": "c1038a7d346a681a8fb6949e054c2246f3f3c80e826855c1cec6af1155cc607d",
+      "size": 4924546896,
+      "pointerSize": 135
+    },
+    "model-00004-of-00006.safetensors": {
+      "oid": "33c0a21146ace02d36928787ae7f34be868f7c81b894dea98ec7b0e5a3ea01b2",
+      "size": 4857404928,
+      "pointerSize": 135
+    },
+    "model-00005-of-00006.safetensors": {
+      "oid": "e7f82a3014ccfc0f67208f63785ae4bc71f09aba86db48bf6139d18178abbfed",
+      "size": 4857404928,
+      "pointerSize": 135
+    },
+    "model-00006-of-00006.safetensors": {
+      "oid": "2dda0bdc36c113e54909a798f8847f76f052b17a082ceaf1fa8b0fd30b0b3041",
+      "size": 4613984792,
+      "pointerSize": 135
+    }
+  },
+  "prompts": {
+    "c4": {
+      "path": "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl",
+      "sha256": "466382e112e233192b049a24d00ad04f956312a5e24fdc2386dbee375c1b127c",
+      "docs": [
+        {
+          "id": "c4-host-holdout-3-025973",
+          "input_token_sha256": "4582be66b6477e6598baa29d5a93ac0f0b4265cd18258759543eed1011f48331"
+        },
+        {
+          "id": "c4-host-holdout-3-011584",
+          "input_token_sha256": "d992c09823ac457ea77e6ccb08e38c38f0ba987f4ed342e7cd1e8f96216d1a9c"
+        },
+        {
+          "id": "c4-host-holdout-2-007495",
+          "input_token_sha256": "17df443b018313d2f39134e0e0d3c6477ec06be7ff5463c18ae741554814287b"
+        },
+        {
+          "id": "c4-host-holdout-2-026026",
+          "input_token_sha256": "84c4ae05dd763dabdbd79ca798007ad85aa651465efa28ef54771fe044203e5c"
+        }
+      ],
+      "prefix_tokens": 1024
+    },
+    "pg19": {
+      "path": "data/pg19_long/wiki_pg19_test.jsonl",
+      "sha256": "79835f81473637e08f266f1d1394dc2501985bd4a4c8884ed4a133ae05aebc79",
+      "docs": [
+        {
+          "id": "pg19-test-37006",
+          "input_token_sha256": "bb63f0e0e0f338b4456a46a24e0e2c767d297dcd59cba87b7aeddc1bb5465e42"
+        },
+        {
+          "id": "pg19-test-3247",
+          "input_token_sha256": "97d1028f293a88ace475b8540f01fcea991775b660c30447ae4524e6f2647bdb"
+        },
+        {
+          "id": "pg19-test-58598",
+          "input_token_sha256": "a3b24cd3c4fca0176d72e4f8eae95fcb3d396eb0bc80c3469f2a7419ca507872"
+        },
+        {
+          "id": "pg19-test-2544",
+          "input_token_sha256": "952ad699455516d36960a014cfe2417f4816dcc3d6efd75ef0d307530c5d6833"
+        }
+      ],
+      "prefix_tokens": 3968
+    }
+  },
+  "batch_sizes": [
+    1,
+    2
+  ],
+  "forced_decode_steps": 64,
+  "teacher_trial_sha256": "5c75b52350662c5b11ea7a88cb1717d3871ebb1afb7d8ef9df78c87af0267c2f",
+  "teacher_trial_results_sha256": "5eb011e2bbe76e131b676864c77f1d472195b95b8805b6568171a1f16feecc80",
+  "student_trial_sha256": "e32b93e54f4bff0af259b28bfd6dad9f746e80cf97dd1a883cb96802b0416de4",
+  "student_trial_results_sha256": "adb16d3c1c4b7b3e282cb63783c27cf8a602181f18ef9b6736303866b13bb77f",
+  "arms": [
+    "teacher_native",
+    "student_triton",
+    "student_aligned"
+  ],
+  "timed_rounds": 6,
+  "warmup_rounds": 1,
+  "comparison": "paired bootstrap ratio of arm medians over fully rotated real requests, on the same device",
+  "exactness": "record all forced full-vocabulary differences and every 64-step free-greedy ID, no assumption of exactness",
+  "dtype": "bfloat16",
+  "attention": "native OLMo 2 RoPE and SDPA",
+  "cache": "native dynamic KV cache",
+  "cublas_workspace_config": ":4096:8",
+  "deterministic_algorithms": true,
+  "code_sha256": {
+    "scripts/bench_olmo2_aligned_prefill.py": "73c28fb4d44f6e0e0e1b4d63f76fc589112e07577c226ee33f2588eeba62fab7",
+    "scripts/bench_olmo2_prefill_restore.py": "a047967e1c4d3d8cd2f21be04a30aec5b08b06744561c7cd041df7d3fd112e7d",
+    "scripts/bench_olmo2_qk_pair_graph.py": "727057eedb35693b9ae924666eb0b8dcf8b607a1c44e86341c5fd20f35ab03f3",
+    "scripts/bench_olmo2_qk_pair_teacher.py": "355fe9eafc12e7f5fad2034222242c5925e1c7341c4f57130215774aa910be8e",
+    "src/drydistill/compact_aligned_prefill.py": "42c3470ad984b2a29c1dcbe30302a3a3cea4448475368d5388df5be0a9e99e8e",
+    "src/drydistill/compact_pair_prefill.py": "a817eb5f1eab9331e45b49459eacd14848c11ee7c346c74a0cac0538cf0ee6cf",
+    "src/drydistill/compact_projection_prefill.py": "a57d34dad2197e243c959b886a71e2b15b9121741780c5aa7c24f78d7b0d960b",
+    "src/drydistill/compact_projection_pair_graph.py": "ca9b10887e522b063af768c4f443d936730887d4d51f490e7eb572ba02b49ca2",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498"
+  },
+  "source_namespace": "drydistill/olmo2-aligned-prefill-new-requests/v1/",
+  "excluded_prior_document_ids": {
+    "c4": [
+      "c4-host-holdout-2-033814",
+      "c4-host-holdout-3-026611"
+    ],
+    "pg19": [
+      "pg19-validation-34100",
+      "pg19-validation-51859"
+    ]
+  },
+  "source_profile_sha256": "aa9b97ea93f3fa30a68ce1fc7513faf37c8da542234cb3f406efcbd5e41eff7f",
+  "failed_bitwise_diagnostic_sha256": "94cfab615a6fbc57564c6f9cba55e3948041e7707a4b39ba5999e08fefd1dc0f",
+  "failed_bitwise_plan_sha256": "370191808a84a5a5bb95778eb469657bed5a39513a35df600ca3f4c8a39f2443",
+  "alignment": 128,
+  "numerical_dtype": "same BF16 weight and hidden storage and same torch F.linear/cuBLAS accumulation interface",
+  "allow_bf16_reduced_precision_reduction": true,
+  "precision_groups": 2,
+  "timing_uses_group": 0,
+  "precision_steps": 64,
+  "greedy": "independent greedy rollouts from each prefix, no forced IDs and no early EOS stop"
+}

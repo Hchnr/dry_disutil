@@ -1,0 +1,106 @@
+{
+  "decision": "Accept only when the relative PPL increase compared with the teacher has a document-paired 95% interval upper bound of at most 2% on every specified cohort.",
+  "selection": "Single joint candidate with a frozen FFN allocation and long-history cross-plane terms",
+  "paired_bootstrap": {
+    "replicates": 10000,
+    "seed": 20261218
+  },
+  "models": {
+    "teacher": "data/models/olmo-base",
+    "historycorrffn2048": "/tmp/dry_disutil_20261218/query_history_cross_ffn/historycorrffn2048"
+  },
+  "cohorts": {
+    "pg19_2048": {
+      "task": "wiki_pg19_test",
+      "data": "data/pg19",
+      "documents": 100,
+      "context": 2048,
+      "tokens_per_batch": 16384,
+      "logits_chunk": 4096,
+      "script": "scripts/compression_nll.py",
+      "fused_cross_entropy": true
+    },
+    "c4_2048": {
+      "task": "wiki_c4_confirmation",
+      "data": "data/query_frontier_confirmation",
+      "documents": 128,
+      "context": 2048,
+      "tokens_per_batch": 16384,
+      "logits_chunk": 4096,
+      "script": "scripts/compression_nll.py",
+      "fused_cross_entropy": true
+    },
+    "pg19_8192": {
+      "task": "wiki_pg19_test",
+      "data": "data/pg19_long",
+      "documents": 48,
+      "selection": "drydistill-long-ppl-v1/ plus book ID, sorted by SHA256 and take the first 48",
+      "context": 8192,
+      "tokens_per_batch": 8192,
+      "logits_chunk": 2048,
+      "script": "scripts/long_book_nll.py",
+      "fused_cross_entropy": true
+    }
+  },
+  "precision": "bfloat16",
+  "rotary": "plain RoPE on sliding layers and original YaRN on full layers",
+  "notes": "The 8K cohort uses different extracted spans from a subset of the PG-19 test books. It is a context stress test and is not an independent corpus.",
+  "development": {
+    "wiki_pg19_validation": {
+      "name": "historycorrffn2048",
+      "parameters": "6860128256",
+      "reduction": "0.06000030307435256",
+      "documents": "50",
+      "tokens": "97678",
+      "nll_per_token": "2.5173601154963285",
+      "ppl": "12.395829873143418",
+      "ppl_ratio": "1.0175338352758834",
+      "ppl_ratio_ci_lo": "1.0154262960767937",
+      "ppl_ratio_ci_hi": "1.0196383233361248"
+    },
+    "wiki_c4_validation": {
+      "name": "historycorrffn2048",
+      "parameters": "6860128256",
+      "reduction": "0.06000030307435256",
+      "documents": "128",
+      "tokens": "222399",
+      "nll_per_token": "2.499366497382301",
+      "ppl": "12.174778762946277",
+      "ppl_ratio": "1.0131289561771346",
+      "ppl_ratio_ci_lo": "1.0102364011593599",
+      "ppl_ratio_ci_hi": "1.0178420095316"
+    }
+  },
+  "sha256": {
+    "reports/query_compact/layered_ffn_holdout_protocol.json": "9b5af5f5f01e36bca495b100ec9ec263f7e05e568d887c64a543297741999943",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/report_query_history_confirmation.py": "56800c0a2241457f02cfc32fc1f61dd9463ee69e2a1ead31e3f94b61a9736314",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/long_book_nll.py": "3aa6a4b8f2f391547e18a24d1e3e47c003165f70b467b03e9ec05d54647e0652",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "data/models/olmo-base/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "data/models/olmo-base/config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+    "data/models/olmo-base/source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+    "data/models/olmo-base/model.safetensors.index.json": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95",
+    "/tmp/dry_disutil_20261218/query_history_cross_ffn/historycorrffn2048/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "/tmp/dry_disutil_20261218/query_history_cross_ffn/historycorrffn2048/config.json": "5bda75df0594126005905a5b3b838cac1e9cd4858d0318f943aa7d99bf475ace",
+    "/tmp/dry_disutil_20261218/query_history_cross_ffn/historycorrffn2048/mapping.json": "a22891b9b4950fb92aa969011e6d02529d111fe23b22f517d9ba2255a0089f62",
+    "/tmp/dry_disutil_20261218/query_history_cross_ffn/historycorrffn2048/model.safetensors": "d79bd3dac345e207b9814c1d8dc43b15b52b6d9908256e0f043a4f54b2f6db11",
+    "data/pg19/manifest.json": "6a9388ae049066a878dfec74d43f453cfe8dca5967ef0721a4439fa55f3c7607",
+    "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+    "data/query_frontier_confirmation/manifest.json": "ecb877b38c98c9873e296adc85b3be69ef5671e876c4539d273d2d94425c4c11",
+    "data/query_frontier_confirmation/wiki_c4_confirmation.jsonl": "c1fc0ae2ee6e026892b0a57a97c93da23381bda1925de9757c0face4a9e3e13f",
+    "data/pg19_long/manifest.json": "54574280ec8400816938ddc21ceeaf29312be5041570711145d50fb0a0cedd72",
+    "data/pg19_long/wiki_pg19_test.jsonl": "79835f81473637e08f266f1d1394dc2501985bd4a4c8884ed4a133ae05aebc79",
+    "results/query_history_cross_ffn/wiki_pg19_validation/summary.csv": "a5706b51bcf473e7f7f2491080035e983c8ba4ea872f699c9c219533345745c4",
+    "results/query_history_cross_ffn/wiki_pg19_validation/teacher/collected.json": "2e0c8b2ed7de69da064f6e188a53579d95c7bc11ad3f168d1925cea09a0a2cc8",
+    "results/query_history_cross_ffn/wiki_pg19_validation/teacher/wiki_pg19_validation.jsonl": "615a70294ff3e7534dc7acc85ec01d3f7c046773c7e4a2ac009ae6d5a98e3269",
+    "results/query_history_cross_ffn/wiki_pg19_validation/historycorrffn2048/collected.json": "0c32b390a3d1f94743ecfd3fb0d19e0b10053542596bc7ad1d9191415693afb4",
+    "results/query_history_cross_ffn/wiki_pg19_validation/historycorrffn2048/wiki_pg19_validation.jsonl": "b61fc4505c42d7f616d35dc33b90e8c134098a018c9b618d425fb151b135bd71",
+    "results/query_history_cross_ffn/wiki_c4_validation/summary.csv": "3300140bd82cccd9d2f74963756062faa3e0452f7308dd0e16a66f5c7c82d8ab",
+    "results/query_history_cross_ffn/wiki_c4_validation/teacher/collected.json": "96c0b7e200fc454178299114c64b406367ace6977bdb0e0b66503b5e93e43d25",
+    "results/query_history_cross_ffn/wiki_c4_validation/teacher/wiki_c4_validation.jsonl": "641f27d9ef755d58ea47667619d48fa9b3c6f2d035a55733c013beaca936520a",
+    "results/query_history_cross_ffn/wiki_c4_validation/historycorrffn2048/collected.json": "1709256ed9adb56e0386a8f2fe4df1730ba8de7fc3061fac4e86a36c2ece4055",
+    "results/query_history_cross_ffn/wiki_c4_validation/historycorrffn2048/wiki_c4_validation.jsonl": "95101abbc88fbc07d18cc64cfd81fc27ce32ed586ef0588a209b2c93854dcc63"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "278d1f8e40bb609b093f208c2af03542b35c2607f30d8639e956da0f1c9c1a88",
+  "omitted_payload_fields": {
+    "ids": 2
+  },
+  "public_evidence": {
+    "devices": [
+      "cuda:5",
+      "cuda:6"
+    ],
+    "split_after_layer": 32,
+    "precision": "BF16 native SDPA",
+    "paths": {
+      "rank1280": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280",
+      "rank1024_ffn": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank1024_ffn_reinvestment/native_reinvestment"
+    },
+    "parameters": {
+      "rank1280": 30805942528,
+      "rank1024_ffn": 30804500736
+    },
+    "ffn_widths_changed": {
+      "2": [
+        27344,
+        27360
+      ],
+      "14": [
+        26528,
+        26544
+      ],
+      "18": [
+        26528,
+        26544
+      ],
+      "24": [
+        27424,
+        27440
+      ],
+      "36": [
+        26528,
+        26544
+      ],
+      "45": [
+        26528,
+        26544
+      ],
+      "48": [
+        26528,
+        26544
+      ],
+      "62": [
+        26816,
+        26832
+      ]
+    },
+    "prompts": {
+      "pg19_b1_3584": {
+        "document": "pg19-test-10762",
+        "begin": 8245,
+        "end_exclusive": 24343,
+        "prior_intervals": [
+          [
+            205345,
+            213537
+          ],
+          [
+            205345,
+            250401
+          ]
+        ],
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/test/10762.txt",
+        "raw_sha256": "fcc71b161311d4854a078f8cdda6e4381542536167145f6dfdda84bcad256d5f",
+        "span_sha256": "0f148317db199524f127408ab472e30cde1c847897afbbdea2227335692a829b",
+        "ids_sha256": "72f0266e88078b0510af659b45d3075cab70ffd62eac15a5fa7b9a0d9ee7e413"
+      },
+      "c4_b1_1280": {
+        "document": "c4-host-holdout-2-018399",
+        "source": "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl"
+      }
+    },
+    "outputs": 24,
+    "orders": [
+      [
+        "rank1280_a",
+        "rank1280_b",
+        "rank1024_ffn"
+      ],
+      [
+        "rank1280_a",
+        "rank1024_ffn",
+        "rank1280_b"
+      ],
+      [
+        "rank1280_b",
+        "rank1280_a",
+        "rank1024_ffn"
+      ],
+      [
+        "rank1280_b",
+        "rank1024_ffn",
+        "rank1280_a"
+      ],
+      [
+        "rank1024_ffn",
+        "rank1280_a",
+        "rank1280_b"
+      ],
+      [
+        "rank1024_ffn",
+        "rank1280_b",
+        "rank1280_a"
+      ]
+    ],
+    "warmup_requests_per_arm": 1,
+    "draws": 20000,
+    "seed": 48290,
+    "timing_scope": "Both models resident on the same device pair. Fresh cache per request. Each greedy token is delivered to the host before the next call. Exactly 24 deliveries, recording EOS occurrences. Benchmark setup, model loading, and tokenization are outside timing. Only time the CUDA graph if both packages pass full same-weight BF16 logits, cache, actual IDs, and call-count parity on both fixed prompts.",
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_rank1024_ffn_reinvestment.py": "9b4567285c28602311f5855f4e93e2e08a0cac63bc047b7f08f517b05bb34e79",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_rank1515_b1_split_graph.py": "3321a67369513fb99087abc667397f40a73a2a9f71f4695b8c7c53e01b46dd86",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_quartet_resident.py": "ea0412b6561da0ac65d96c65af121e6a4e6fd43be23b67ed401afc98d5a902e5",
+      "scripts/olmo32b_single_split_decoder.py": "2538fb99a34caa9e08fbbb744678b83b60883877ab1a3e916f342c8e46f88ba4",
+      "scripts/olmo32b_split_decoder_graph.py": "3bf5c8aa84fa0fcd75a4d7667e30435ea9cb2e70f904405241657cd2977923fc",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/runtime_paired_b1/protocol.json": "bbaa2de68022d560c52a1116d35df8980d6dd6d1cca8cec2a91e17d21305bcd0",
+      "/tmp/dry_disutil_20261218/pg19_split_decoder_replication/10762.txt": "fcc71b161311d4854a078f8cdda6e4381542536167145f6dfdda84bcad256d5f",
+      "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/outcome.json": "16b98576cb2c3692ad4b20d2bca94e30907816fcbec2c97b1f0c2d63f8a6e3b5",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank1024_ffn_reinvestment/outcome.json": "3d0c90c2d1532d6885b1d120195391740d906dc93bfbad09e70f05f4068f0849",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/vocab_branch.json": "7be8ce124b28561ae51778f94d226816fd0617c9934b741e19cdd33e7e481d99",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank1024_ffn_reinvestment/native_reinvestment/vocab_branch.json": "3da5e4ea862f238c53ca6b3c354f98e4a5e87cb1e1164ccfd00cb09fe2e3122e",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/overlay.json": "23b81933fa4dbcaf1d9d3366c3ba6a4f4886cc7aab91120835521e3891257e13",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/model.safetensors.index.json": "d7da24843178808f16c89022acaf55397c507a9f0aa82a1a31004ff0e8054293",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank1024_ffn_reinvestment/native_reinvestment/overlay.json": "211e76a6cc38444d741b6307e80d4b6e05f73c6d6db9bd546c0dc01ffa983625",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank1024_ffn_reinvestment/native_reinvestment/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank1024_ffn_reinvestment/native_reinvestment/model.safetensors.index.json": "2beee6e70b138d5538b24fbd65bda85d482d0ba0cf95d3e9208d1a60037f0247"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_b2_odd_k_dispatch_family.py": "76a56daa64349af66ea662ae2a2f03e3554d86942032ea95b7b3a7d55f449bb9",
+    "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_odd_k_segment_replay/serial_cutlass_protocol.json": "3495e5baba865f06bccfdf9bf872bae830a873f8908a6a63ed11d52f0f9026a0",
+    "/tmp/dry_disutil_20261218/olmo_odd_k_segments/segment_replay.so": "8bff4337d855a51cdd0c402b6a80e14b0354b65328c7cdc0f0a6890de2f36a5f",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/probe_olmo_b2_odd_k_segments.py": "1166fed80c2f5b76aa52520b9b99e53e23414033b651f35869cee756fc7c5d28",
+    "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_odd_k_segment_replay/boundary_protocol.json": "f5214d28fdbbe15e173cdca903c712c344b077d1883e1cf49c6c079f3f55dcfe"
+  },
+  "exact_checkpoint": {
+    "path": "/tmp/dry_disutil_20261218/olmo3_vocab_paired_parent/real_attention_swap/rank384_real_attention/model.safetensors",
+    "sha256": "f1291ad272c501e0512942d7d0e0b6a49c87a43328d1a04c2c28af7ab10b8b91"
+  },
+  "shape": [
+    2,
+    1280,
+    4096
+  ],
+  "device": 5,
+  "dispatch_name": "cutlass_75_tensorop_bf16_s1688gemm_bf16_(128|256)x128_tn_align1",
+  "policy": "Run each odd K with its actual frozen executable weight on contiguous BF16 input and record the only native kernel's tile and split grid. The selection depends only on its dispatch family. Even widths and outside kernels remain native. The second lock reuses the compiled kernel and original fit-free cases."
+}

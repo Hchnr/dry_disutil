@@ -1,0 +1,34 @@
+{
+  "method": "one fixed weight-only fit for the full omitted Q Gram in the existing 16 linear plus one diagonal rows",
+  "target": "relative Frobenius error of D.T @ D for every omitted raw Q row of the pinned dense teacher",
+  "initialize": {
+    "rank": 16,
+    "subspace": 32,
+    "pca_power_iterations": 4,
+    "seed_plus_layer_index": 1240901
+  },
+  "refine": "subtract the initialized BF16 diagonal, perform four shifted PSD subspace iterations, then take the leading positive rank-16 Ritz approximation",
+  "diagonal": "fill each remaining column energy after linear quantization with the BF16 square root of the nonnegative residual",
+  "objective_selection": "one local fit with initialization and refinement. Keep the lowest physical BF16 Gram residual of the original, initialized and refined tails, tie in that order",
+  "invariants": "all keep indices, Q gain, K, FFN channels, row counts, energy slots and non-Q tensors match the preceding physical checkpoint",
+  "calibration_tokens": 0,
+  "model_forward_passes": 0,
+  "model_backward_passes": 0,
+  "expected_parameters": 30929622016,
+  "base_overlay_sha256": "2330313f4ec9d08faa2f3e8dfb24e51537d82ca78027e41d8d735155ea908f4c",
+  "base_result_sha256": "e75f8e20239b11bb8a572a8d6d5fe29e7851ec025d19c094d59c8944c7901140",
+  "source_sha256": "42989239726a58e42a28a2182996af65e04dcc8d13f9d8122aab2c08c818d4b8",
+  "original_32b_freeze_sha256": "bdf2dd6d51f2fafcad4c1ee897f05c64d81c5cbf0d31a2a7d0ccb23c8e4702e2",
+  "reference_sha256": "10875d71539042b05d6856bd81bed3d459eb562a906a3da321d0e0903e1a0115",
+  "previous_overlay_sha256": "3f6543ff8a590db8ea8cb66d41e6006c8b2be43c8f36b84621edbd3bba2513d3",
+  "previous_result_sha256": "9070a9b46cf434a0bc1f6728537c0cc7b70962f323e33641e0a51e71f7e66b66",
+  "mask_sha256": "3f5e8e4d5e824f619054c8109c355f9dc543c3b093b642f5bd62e0a6cd2f7ce0",
+  "q_mask_sha256": "445909a589ff99b0ab0b2ed862eb874b1a422eb4dfc589795ec9b1bd7112f40f",
+  "code_sha256": {
+    "scripts/olmo32b_refit_q_gram.py": "96a27a50d6a9178bf8dac41e40103c497956cb28c6db2b02b1acb75b79233c81",
+    "scripts/score_olmo32b_ffn.py": "d75bf2f6bd0a59d690051c9dcf2baf80501572a8d5f96e0b7e00fc030484890f",
+    "scripts/score_sharded_olmo_qk.py": "79f5e4944fb87c37578ef1d31a3601a5787006de4708c641c203914c5c916f07",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498"
+  },
+  "decision": "one same-parameter physical checkpoint; both original development PPL upper ratio bounds <=1.02 before the same three language holdouts and cached general quality"
+}

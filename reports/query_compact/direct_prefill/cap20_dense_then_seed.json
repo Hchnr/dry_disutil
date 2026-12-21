@@ -1,0 +1,25 @@
+{
+  "model": "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098",
+  "model_mapping_sha256": "43ac7ac025de4982339180b83ab491e3eedeb28a31c676e9d0a149d6a4ac5f10",
+  "parameters": 6925971456,
+  "device": "NVIDIA H100 80GB HBM3",
+  "conditioning_tokens": [
+    "pg19-validation-1022",
+    "pg19-validation-11155"
+  ],
+  "chunk_size": 512,
+  "dtype": "torch.bfloat16",
+  "method": "One prefill path and decode probe under an allocator cap",
+  "warm_allocator": false,
+  "results": [
+    {
+      "batch": 2,
+      "prompt_tokens": 8192,
+      "method": "dense_then_seed",
+      "cap_gib": 20.0,
+      "status": "cuda_oom",
+      "stage": "prefill",
+      "peak_allocated_bytes": 21311686144
+    }
+  ]
+}

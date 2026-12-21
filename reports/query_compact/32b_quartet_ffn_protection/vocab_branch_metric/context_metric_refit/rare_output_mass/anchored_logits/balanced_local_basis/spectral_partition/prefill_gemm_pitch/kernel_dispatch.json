@@ -1,0 +1,536 @@
+{
+  "package": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/balanced_local_basis/spectral_partition",
+  "alignment": 128,
+  "input": "fixed seeded synthetic BF16 with native shapes",
+  "cuda": 5,
+  "cases": [
+    {
+      "batch": 1,
+      "prefix": 4608,
+      "layer": 16,
+      "projection": "q",
+      "width": 3564,
+      "output_stride": 3584,
+      "elements": 16422912,
+      "changed_bits": 0,
+      "max_abs_difference": 0.0,
+      "native_us": 612.5333309173584,
+      "pitched_us": 610.6826861699423,
+      "replays_us": [
+        [
+          616.1866585413615,
+          613.3973201115926,
+          612.5173171361288,
+          612.5280062357584,
+          612.5333309173584
+        ],
+        [
+          611.5413506825765,
+          611.0879977544149,
+          610.6613477071127,
+          610.6826861699423,
+          610.6079816818237
+        ]
+      ],
+      "kernel_dispatch": {
+        "native": [
+          {
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+            "grid": [
+              144,
+              4,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ]
+          }
+        ],
+        "pitched": [
+          {
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+            "grid": [
+              144,
+              4,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batch": 1,
+      "prefix": 4608,
+      "layer": 16,
+      "projection": "k",
+      "width": 798,
+      "output_stride": 896,
+      "elements": 3677184,
+      "changed_bits": 0,
+      "max_abs_difference": 0.0,
+      "native_us": 158.51199626922607,
+      "pitched_us": 157.47732917467752,
+      "replays_us": [
+        [
+          160.24000446001688,
+          159.17866428693137,
+          158.51199626922607,
+          158.20266803105673,
+          158.49066774050394
+        ],
+        [
+          157.10933009783426,
+          156.6933294137319,
+          157.6586663722992,
+          157.47732917467752,
+          158.21866194407144
+        ]
+      ],
+      "kernel_dispatch": {
+        "native": [
+          {
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+            "grid": [
+              144,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ]
+          }
+        ],
+        "pitched": [
+          {
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+            "grid": [
+              144,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batch": 1,
+      "prefix": 4608,
+      "layer": 33,
+      "projection": "q",
+      "width": 3661,
+      "output_stride": 3712,
+      "elements": 16869888,
+      "changed_bits": 0,
+      "max_abs_difference": 0.0,
+      "native_us": 1776.9227027893066,
+      "pitched_us": 1776.2932777404785,
+      "replays_us": [
+        [
+          1781.3280423482258,
+          1776.085376739502,
+          1776.9227027893066,
+          1777.1466573079426,
+          1776.7839431762695
+        ],
+        [
+          1776.2932777404785,
+          1776.037375132243,
+          1776.1972745259602,
+          1776.2986818949382,
+          1778.447945912679
+        ]
+      ],
+      "kernel_dispatch": {
+        "native": [
+          {
+            "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+            "grid": [
+              288,
+              4,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ]
+          }
+        ],
+        "pitched": [
+          {
+            "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+            "grid": [
+              288,
+              4,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batch": 1,
+      "prefix": 4608,
+      "layer": 33,
+      "projection": "k",
+      "width": 786,
+      "output_stride": 896,
+      "elements": 3621888,
+      "changed_bits": 0,
+      "max_abs_difference": 0.0,
+      "native_us": 157.38667050997415,
+      "pitched_us": 156.9439967473348,
+      "replays_us": [
+        [
+          160.0213348865509,
+          158.8266690572103,
+          157.14133779207864,
+          157.2053333123525,
+          157.38667050997415
+        ],
+        [
+          157.4986676375071,
+          157.2213371594747,
+          156.7093332608541,
+          156.76800409952799,
+          156.9439967473348
+        ]
+      ],
+      "kernel_dispatch": {
+        "native": [
+          {
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+            "grid": [
+              144,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ]
+          }
+        ],
+        "pitched": [
+          {
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+            "grid": [
+              144,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "prefix": 1280,
+      "layer": 16,
+      "projection": "q",
+      "width": 3564,
+      "output_stride": 3584,
+      "elements": 9123840,
+      "changed_bits": 0,
+      "max_abs_difference": 0.0,
+      "native_us": 409.91465250651044,
+      "pitched_us": 407.52001603444415,
+      "replays_us": [
+        [
+          413.2426579793294,
+          410.645325978597,
+          409.91465250651044,
+          409.4719886779785,
+          408.59198570251465
+        ],
+        [
+          409.4719886779785,
+          408.9173475901286,
+          407.039999961853,
+          407.52001603444415,
+          407.47201442718506
+        ]
+      ],
+      "kernel_dispatch": {
+        "native": [
+          {
+            "name": "Memset (Device)",
+            "grid": null,
+            "block": null
+          },
+          {
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+            "grid": [
+              160,
+              2,
+              3
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ]
+          }
+        ],
+        "pitched": [
+          {
+            "name": "Memset (Device)",
+            "grid": null,
+            "block": null
+          },
+          {
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+            "grid": [
+              160,
+              2,
+              3
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "prefix": 1280,
+      "layer": 16,
+      "projection": "k",
+      "width": 798,
+      "output_stride": 896,
+      "elements": 2042880,
+      "changed_bits": 0,
+      "max_abs_difference": 0.0,
+      "native_us": 115.85600177447002,
+      "pitched_us": 114.847997824351,
+      "replays_us": [
+        [
+          117.41333206494649,
+          117.30666955312093,
+          115.47733346621196,
+          115.85600177447002,
+          115.28000235557556
+        ],
+        [
+          114.87467090288798,
+          114.59733049074809,
+          114.92799719174702,
+          114.47466413180034,
+          114.847997824351
+        ]
+      ],
+      "kernel_dispatch": {
+        "native": [
+          {
+            "name": "Memset (Device)",
+            "grid": null,
+            "block": null
+          },
+          {
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+            "grid": [
+              80,
+              1,
+              5
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ]
+          }
+        ],
+        "pitched": [
+          {
+            "name": "Memset (Device)",
+            "grid": null,
+            "block": null
+          },
+          {
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+            "grid": [
+              80,
+              1,
+              5
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "prefix": 1280,
+      "layer": 33,
+      "projection": "q",
+      "width": 3661,
+      "output_stride": 3712,
+      "elements": 9372160,
+      "changed_bits": 0,
+      "max_abs_difference": 0.0,
+      "native_us": 1062.8000100453694,
+      "pitched_us": 1060.863971710205,
+      "replays_us": [
+        [
+          1065.5253728230794,
+          1062.8000100453694,
+          1062.656005223592,
+          1062.7840360005696,
+          1062.9599889119465
+        ],
+        [
+          1061.4666938781738,
+          1060.863971710205,
+          1060.9172979990642,
+          1060.2186520894368,
+          1060.0213209788005
+        ]
+      ],
+      "kernel_dispatch": {
+        "native": [
+          {
+            "name": "Memset (Device)",
+            "grid": null,
+            "block": null
+          },
+          {
+            "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+            "grid": [
+              160,
+              4,
+              5
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ]
+          }
+        ],
+        "pitched": [
+          {
+            "name": "Memset (Device)",
+            "grid": null,
+            "block": null
+          },
+          {
+            "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+            "grid": [
+              160,
+              4,
+              5
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "prefix": 1280,
+      "layer": 33,
+      "projection": "k",
+      "width": 786,
+      "output_stride": 896,
+      "elements": 2012160,
+      "changed_bits": 0,
+      "max_abs_difference": 0.0,
+      "native_us": 115.00799655914307,
+      "pitched_us": 114.47466413180034,
+      "replays_us": [
+        [
+          116.75199866294861,
+          114.51733112335205,
+          115.00799655914307,
+          115.17332990964253,
+          114.98666803042094
+        ],
+        [
+          114.52266573905945,
+          114.1919990380605,
+          114.47466413180034,
+          114.4533356030782,
+          114.53333497047424
+        ]
+      ],
+      "kernel_dispatch": {
+        "native": [
+          {
+            "name": "Memset (Device)",
+            "grid": null,
+            "block": null
+          },
+          {
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+            "grid": [
+              80,
+              1,
+              5
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ]
+          }
+        ],
+        "pitched": [
+          {
+            "name": "Memset (Device)",
+            "grid": null,
+            "block": null
+          },
+          {
+            "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+            "grid": [
+              80,
+              1,
+              5
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

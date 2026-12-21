@@ -1,0 +1,1996 @@
+{
+  "protocol_sha256": "4e7a46232b393d254dc4c64ace3829d400869be7e29df17ddf29e3d072b48f9d",
+  "observations": [
+    {
+      "name": "model.layers.0.self_attn.q_proj.weight",
+      "shape": [
+        1,
+        4608,
+        5120
+      ],
+      "width": 1476,
+      "case": "pg19_b1_4608",
+      "cuda_dispatch": [
+        {
+          "name": "Memset (Device)",
+          "args": {
+            "External id": 8,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 21,
+            "bytes": 864,
+            "memory bandwidth (GB/s)": 0.5294117647058824
+          }
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "args": {
+            "External id": 8,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 22,
+            "registers per thread": 230,
+            "shared memory": 147456,
+            "blocks per SM": 6.545455,
+            "warps per SM": 52.363636,
+            "grid": [
+              288,
+              1,
+              3
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 0
+          }
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "model.layers.0.self_attn.q_proj.weight",
+      "shape": [
+        2,
+        1280,
+        5120
+      ],
+      "width": 1476,
+      "case": "c4_b2_1280",
+      "cuda_dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "args": {
+            "External id": 520,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 72,
+            "registers per thread": 230,
+            "shared memory": 147456,
+            "blocks per SM": 1.212121,
+            "warps per SM": 9.69697,
+            "grid": [
+              160,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 0
+          }
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "model.layers.0.self_attn.k_proj.weight",
+      "shape": [
+        1,
+        4608,
+        5120
+      ],
+      "width": 457,
+      "case": "pg19_b1_4608",
+      "cuda_dispatch": [
+        {
+          "name": "Memset (Device)",
+          "args": {
+            "External id": 1032,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 132,
+            "bytes": 576,
+            "memory bandwidth (GB/s)": 0.72
+          }
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "args": {
+            "External id": 1032,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 133,
+            "registers per thread": 254,
+            "shared memory": 32768,
+            "blocks per SM": 5.454545,
+            "warps per SM": 21.818182,
+            "grid": [
+              144,
+              1,
+              5
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 13
+          }
+        }
+      ],
+      "eligible": true,
+      "tile_m": 128,
+      "split_k": 5,
+      "coordinates": 2105856,
+      "actual_mismatches": 0,
+      "random_mismatches": 0,
+      "timing": {
+        "native_us": 290.78400880098343,
+        "fast_us": 118.83199959993362,
+        "local_relative_pct": -59.124824711908744,
+        "aa_relative_pct": 0.22141087407445983,
+        "samples": [
+          {
+            "native_a": 289.7599935531616,
+            "fast": 117.63200163841248,
+            "native_b": 289.72798585891724
+          },
+          {
+            "native_b": 290.1119887828827,
+            "fast": 117.0239970088005,
+            "native_a": 289.8240089416504
+          },
+          {
+            "native_a": 291.23198986053467,
+            "fast": 119.03999745845795,
+            "native_b": 289.5680069923401
+          },
+          {
+            "native_b": 290.0480031967163,
+            "fast": 118.27199906110764,
+            "native_a": 291.6159927845001
+          },
+          {
+            "native_a": 289.66400027275085,
+            "fast": 118.30399930477142,
+            "native_b": 288.4159982204437
+          },
+          {
+            "native_b": 289.8559868335724,
+            "fast": 116.83200299739838,
+            "native_a": 293.66400837898254
+          },
+          {
+            "native_a": 290.97598791122437,
+            "fast": 119.45600062608719,
+            "native_b": 291.51999950408936
+          },
+          {
+            "native_b": 291.6159927845001,
+            "fast": 120.44800072908401,
+            "native_a": 288.8000011444092
+          },
+          {
+            "native_a": 291.04000329971313,
+            "fast": 118.01599711179733,
+            "native_b": 289.5359992980957
+          },
+          {
+            "native_b": 290.8160090446472,
+            "fast": 119.45600062608719,
+            "native_a": 290.8160090446472
+          },
+          {
+            "native_a": 294.97599601745605,
+            "fast": 119.93599683046341,
+            "native_b": 290.52799940109253
+          },
+          {
+            "native_b": 291.3919985294342,
+            "fast": 119.71200257539749,
+            "native_a": 290.8160090446472
+          },
+          {
+            "native_a": 290.1119887828827,
+            "fast": 118.23999881744385,
+            "native_b": 291.6159927845001
+          },
+          {
+            "native_b": 295.26400566101074,
+            "fast": 117.95199662446976,
+            "native_a": 290.78400135040283
+          },
+          {
+            "native_a": 293.88800263404846,
+            "fast": 119.4240003824234,
+            "native_b": 291.5840148925781
+          },
+          {
+            "native_b": 291.1359965801239,
+            "fast": 119.61600184440613,
+            "native_a": 290.912002325058
+          },
+          {
+            "native_a": 290.8479869365692,
+            "fast": 119.45600062608719,
+            "native_b": 288.9919877052307
+          },
+          {
+            "native_b": 290.0480031967163,
+            "fast": 118.6240017414093,
+            "native_a": 291.456013917923
+          },
+          {
+            "native_a": 289.5359992980957,
+            "fast": 120.15999853610992,
+            "native_b": 291.5840148925781
+          },
+          {
+            "native_b": 289.08801078796387,
+            "fast": 118.46400052309036,
+            "native_a": 291.3280129432678
+          }
+        ]
+      }
+    },
+    {
+      "name": "model.layers.0.self_attn.k_proj.weight",
+      "shape": [
+        2,
+        1280,
+        5120
+      ],
+      "width": 457,
+      "case": "c4_b2_1280",
+      "cuda_dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "args": {
+            "External id": 1544,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 5071,
+            "registers per thread": 236,
+            "shared memory": 49152,
+            "blocks per SM": 0.909091,
+            "warps per SM": 7.272727,
+            "grid": [
+              40,
+              1,
+              3
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 11
+          }
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "args": {
+            "External id": 1544,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 5073,
+            "registers per thread": 32,
+            "shared memory": 0,
+            "blocks per SM": 4.545455,
+            "warps per SM": 72.727272,
+            "grid": [
+              15,
+              40,
+              1
+            ],
+            "block": [
+              32,
+              16,
+              1
+            ],
+            "est. achieved occupancy %": 100
+          }
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "model.layers.16.self_attn.q_proj.weight",
+      "shape": [
+        1,
+        4608,
+        5120
+      ],
+      "width": 3661,
+      "case": "pg19_b1_4608",
+      "cuda_dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "args": {
+            "External id": 2056,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 5146,
+            "registers per thread": 254,
+            "shared memory": 32768,
+            "blocks per SM": 8.727273,
+            "warps per SM": 34.909092,
+            "grid": [
+              288,
+              4,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 13
+          }
+        }
+      ],
+      "eligible": true,
+      "tile_m": 128,
+      "split_k": 1,
+      "coordinates": 16869888,
+      "actual_mismatches": 0,
+      "random_mismatches": 0,
+      "timing": {
+        "native_us": 1778.2799899578094,
+        "fast_us": 551.1199831962585,
+        "local_relative_pct": -69.02261424751006,
+        "aa_relative_pct": 0.016214096812194736,
+        "samples": [
+          {
+            "native_a": 1780.2879810333252,
+            "fast": 552.8320074081421,
+            "native_b": 1781.7920446395874
+          },
+          {
+            "native_b": 1785.1840257644653,
+            "fast": 551.1999726295471,
+            "native_a": 1777.7600288391113
+          },
+          {
+            "native_a": 1777.5039672851562,
+            "fast": 552.8320074081421,
+            "native_b": 1777.567982673645
+          },
+          {
+            "native_b": 1776.8959999084473,
+            "fast": 552.7359843254089,
+            "native_a": 1778.5279750823975
+          },
+          {
+            "native_a": 1778.39994430542,
+            "fast": 552.7039766311646,
+            "native_b": 1777.3120403289795
+          },
+          {
+            "native_b": 1780.1599502563477,
+            "fast": 551.7759919166565,
+            "native_a": 1777.2480249404907
+          },
+          {
+            "native_a": 1785.375952720642,
+            "fast": 552.3840188980103,
+            "native_b": 1781.0560464859009
+          },
+          {
+            "native_b": 1778.1440019607544,
+            "fast": 549.6640205383301,
+            "native_a": 1774.7520208358765
+          },
+          {
+            "native_a": 1775.3920555114746,
+            "fast": 550.6240129470825,
+            "native_b": 1779.5519828796387
+          },
+          {
+            "native_b": 1775.9360074996948,
+            "fast": 548.5439896583557,
+            "native_a": 1782.1120023727417
+          },
+          {
+            "native_a": 1775.7439613342285,
+            "fast": 550.0800013542175,
+            "native_b": 1777.0240306854248
+          },
+          {
+            "native_b": 1776.095986366272,
+            "fast": 547.9679703712463,
+            "native_a": 1776.7360210418701
+          },
+          {
+            "native_a": 1776.5120267868042,
+            "fast": 550.8800148963928,
+            "native_b": 1775.4559516906738
+          },
+          {
+            "native_b": 1776.0000228881836,
+            "fast": 546.3039875030518,
+            "native_a": 1777.0240306854248
+          },
+          {
+            "native_a": 1775.2000093460083,
+            "fast": 549.344003200531,
+            "native_b": 1776.6079902648926
+          },
+          {
+            "native_b": 1775.7439613342285,
+            "fast": 549.3119955062866,
+            "native_a": 1783.7120294570923
+          },
+          {
+            "native_a": 1783.0400466918945,
+            "fast": 552.1600246429443,
+            "native_b": 1779.2320251464844
+          },
+          {
+            "native_b": 1779.9040079116821,
+            "fast": 551.584005355835,
+            "native_a": 1782.4959754943848
+          },
+          {
+            "native_a": 1777.9200077056885,
+            "fast": 551.03999376297,
+            "native_b": 1779.6800136566162
+          },
+          {
+            "native_b": 1779.968023300171,
+            "fast": 553.2159805297852,
+            "native_a": 1778.7519693374634
+          }
+        ]
+      }
+    },
+    {
+      "name": "model.layers.16.self_attn.q_proj.weight",
+      "shape": [
+        2,
+        1280,
+        5120
+      ],
+      "width": 3661,
+      "case": "c4_b2_1280",
+      "cuda_dispatch": [
+        {
+          "name": "Memset (Device)",
+          "args": {
+            "External id": 2568,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 8591,
+            "bytes": 2320,
+            "memory bandwidth (GB/s)": 1.228813559322034
+          }
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "args": {
+            "External id": 2568,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 8592,
+            "registers per thread": 254,
+            "shared memory": 32768,
+            "blocks per SM": 24.242424,
+            "warps per SM": 96.969696,
+            "grid": [
+              160,
+              4,
+              5
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 13
+          }
+        }
+      ],
+      "eligible": true,
+      "tile_m": 128,
+      "split_k": 5,
+      "coordinates": 9372160,
+      "actual_mismatches": 0,
+      "random_mismatches": 0,
+      "timing": {
+        "native_us": 1118.1599795818329,
+        "fast_us": 415.8399999141693,
+        "local_relative_pct": -62.82714334659269,
+        "aa_relative_pct": 0.04279801636214134,
+        "samples": [
+          {
+            "native_a": 1070.304036140442,
+            "fast": 381.1199963092804,
+            "native_b": 1065.6960010528564
+          },
+          {
+            "native_b": 1064.9919509887695,
+            "fast": 382.07998871803284,
+            "native_a": 1066.3360357284546
+          },
+          {
+            "native_a": 1064.1599893569946,
+            "fast": 379.32801246643066,
+            "native_b": 1064.6079778671265
+          },
+          {
+            "native_b": 1064.352035522461,
+            "fast": 379.040002822876,
+            "native_a": 1062.0479583740234
+          },
+          {
+            "native_a": 1061.8879795074463,
+            "fast": 377.344012260437,
+            "native_b": 1061.344027519226
+          },
+          {
+            "native_b": 1062.880039215088,
+            "fast": 379.58401441574097,
+            "native_a": 1121.4720010757446
+          },
+          {
+            "native_a": 1114.2719984054565,
+            "fast": 417.4079895019531,
+            "native_b": 1120.9280490875244
+          },
+          {
+            "native_b": 1117.3759698867798,
+            "fast": 415.74400663375854,
+            "native_a": 1117.7599430084229
+          },
+          {
+            "native_a": 1115.1039600372314,
+            "fast": 417.31199622154236,
+            "native_b": 1122.2079992294312
+          },
+          {
+            "native_b": 1115.8080101013184,
+            "fast": 416.25601053237915,
+            "native_a": 1120.5439567565918
+          },
+          {
+            "native_a": 1114.4640445709229,
+            "fast": 415.9039855003357,
+            "native_b": 1127.6479959487915
+          },
+          {
+            "native_b": 1117.7279949188232,
+            "fast": 416.54399037361145,
+            "native_a": 1119.8079586029053
+          },
+          {
+            "native_a": 1117.408037185669,
+            "fast": 416.03198647499084,
+            "native_b": 1119.3280220031738
+          },
+          {
+            "native_b": 1116.1279678344727,
+            "fast": 415.4239892959595,
+            "native_a": 1120.7679510116577
+          },
+          {
+            "native_a": 1116.3519620895386,
+            "fast": 416.703999042511,
+            "native_b": 1119.8079586029053
+          },
+          {
+            "native_b": 1117.6320314407349,
+            "fast": 416.73600673675537,
+            "native_a": 1121.1520433425903
+          },
+          {
+            "native_a": 1116.9919967651367,
+            "fast": 417.02398657798767,
+            "native_b": 1119.6479797363281
+          },
+          {
+            "native_b": 1115.9039735794067,
+            "fast": 414.88000750541687,
+            "native_a": 1122.912049293518
+          },
+          {
+            "native_a": 1115.8080101013184,
+            "fast": 415.77601432800293,
+            "native_b": 1120.479941368103
+          },
+          {
+            "native_b": 1116.8960332870483,
+            "fast": 415.96800088882446,
+            "native_a": 1121.824026107788
+          }
+        ]
+      }
+    },
+    {
+      "name": "model.layers.16.self_attn.k_proj.weight",
+      "shape": [
+        1,
+        4608,
+        5120
+      ],
+      "width": 795,
+      "case": "pg19_b1_4608",
+      "cuda_dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "args": {
+            "External id": 3080,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 12114,
+            "registers per thread": 254,
+            "shared memory": 32768,
+            "blocks per SM": 2.181818,
+            "warps per SM": 8.727273,
+            "grid": [
+              288,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 13
+          }
+        }
+      ],
+      "eligible": true,
+      "tile_m": 128,
+      "split_k": 1,
+      "coordinates": 3663360,
+      "actual_mismatches": 0,
+      "random_mismatches": 0,
+      "timing": {
+        "native_us": 468.7119945883751,
+        "fast_us": 151.91999822854996,
+        "local_relative_pct": -67.3963980626948,
+        "aa_relative_pct": -0.24492401143605552,
+        "samples": [
+          {
+            "native_a": 530.239999294281,
+            "fast": 193.85600090026855,
+            "native_b": 504.7039985656738
+          },
+          {
+            "native_b": 525.8240103721619,
+            "fast": 192.00000166893005,
+            "native_a": 524.5440006256104
+          },
+          {
+            "native_a": 519.648015499115,
+            "fast": 191.83999300003052,
+            "native_b": 523.9999890327454
+          },
+          {
+            "native_b": 506.6879987716675,
+            "fast": 191.39200448989868,
+            "native_a": 526.6240239143372
+          },
+          {
+            "native_a": 523.8400101661682,
+            "fast": 189.4720047712326,
+            "native_b": 525.6959795951843
+          },
+          {
+            "native_b": 467.3599898815155,
+            "fast": 150.751993060112,
+            "native_a": 468.095988035202
+          },
+          {
+            "native_a": 451.9360065460205,
+            "fast": 151.0400027036667,
+            "native_b": 766.4960026741028
+          },
+          {
+            "native_b": 468.095988035202,
+            "fast": 188.63999843597412,
+            "native_a": 460.3840112686157
+          },
+          {
+            "native_a": 456.06398582458496,
+            "fast": 151.61600708961487,
+            "native_b": 469.31201219558716
+          },
+          {
+            "native_b": 467.8719937801361,
+            "fast": 151.42400562763214,
+            "native_a": 470.8479940891266
+          },
+          {
+            "native_a": 451.6479969024658,
+            "fast": 151.13599598407745,
+            "native_b": 469.02400255203247
+          },
+          {
+            "native_b": 468.639999628067,
+            "fast": 152.8320014476776,
+            "native_a": 467.48799085617065
+          },
+          {
+            "native_a": 467.9040014743805,
+            "fast": 151.67999267578125,
+            "native_b": 464.9919867515564
+          },
+          {
+            "native_b": 469.9519872665405,
+            "fast": 151.296004652977,
+            "native_a": 459.52001214027405
+          },
+          {
+            "native_a": 470.91200947761536,
+            "fast": 151.32799744606018,
+            "native_b": 468.7359929084778
+          },
+          {
+            "native_b": 465.503990650177,
+            "fast": 152.76800096035004,
+            "native_a": 469.2479968070984
+          },
+          {
+            "native_a": 466.592013835907,
+            "fast": 151.45599842071533,
+            "native_b": 464.60801362991333
+          },
+          {
+            "native_b": 470.40000557899475,
+            "fast": 151.7760008573532,
+            "native_a": 469.08798813819885
+          },
+          {
+            "native_a": 465.60001373291016,
+            "fast": 152.0639955997467,
+            "native_b": 469.63199973106384
+          },
+          {
+            "native_b": 469.8239862918854,
+            "fast": 152.92799472808838,
+            "native_a": 470.880001783371
+          }
+        ]
+      }
+    },
+    {
+      "name": "model.layers.16.self_attn.k_proj.weight",
+      "shape": [
+        2,
+        1280,
+        5120
+      ],
+      "width": 795,
+      "case": "c4_b2_1280",
+      "cuda_dispatch": [
+        {
+          "name": "Memset (Device)",
+          "args": {
+            "External id": 3592,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 15547,
+            "bytes": 560,
+            "memory bandwidth (GB/s)": 0.35714285714285715
+          }
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "args": {
+            "External id": 3592,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 15548,
+            "registers per thread": 254,
+            "shared memory": 32768,
+            "blocks per SM": 6.060606,
+            "warps per SM": 24.242424,
+            "grid": [
+              160,
+              1,
+              5
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 13
+          }
+        }
+      ],
+      "eligible": true,
+      "tile_m": 128,
+      "split_k": 5,
+      "coordinates": 2035200,
+      "actual_mismatches": 0,
+      "random_mismatches": 0,
+      "timing": {
+        "native_us": 289.63200002908707,
+        "fast_us": 119.93599683046341,
+        "local_relative_pct": -58.58680134087256,
+        "aa_relative_pct": 0.08278051514444294,
+        "samples": [
+          {
+            "native_a": 290.17600417137146,
+            "fast": 121.18399888277054,
+            "native_b": 289.69600796699524
+          },
+          {
+            "native_b": 290.75199365615845,
+            "fast": 117.85600334405899,
+            "native_a": 289.216011762619
+          },
+          {
+            "native_a": 289.15199637413025,
+            "fast": 119.99999731779099,
+            "native_b": 288.60801458358765
+          },
+          {
+            "native_b": 289.98398780822754,
+            "fast": 117.72800236940384,
+            "native_a": 290.46401381492615
+          },
+          {
+            "native_a": 288.57600688934326,
+            "fast": 120.86399644613266,
+            "native_b": 289.44000601768494
+          },
+          {
+            "native_b": 289.66400027275085,
+            "fast": 119.77600306272507,
+            "native_a": 289.8879945278168
+          },
+          {
+            "native_a": 289.72798585891724,
+            "fast": 119.87199634313583,
+            "native_b": 289.5680069923401
+          },
+          {
+            "native_b": 289.7599935531616,
+            "fast": 118.75200271606445,
+            "native_a": 289.4720137119293
+          },
+          {
+            "native_a": 289.8240089416504,
+            "fast": 120.06399780511856,
+            "native_b": 289.34401273727417
+          },
+          {
+            "native_b": 288.4800136089325,
+            "fast": 118.8800036907196,
+            "native_a": 289.3120050430298
+          },
+          {
+            "native_a": 290.1119887828827,
+            "fast": 120.67200243473053,
+            "native_b": 289.247989654541
+          },
+          {
+            "native_b": 289.5039916038513,
+            "fast": 118.30399930477142,
+            "native_a": 288.9919877052307
+          },
+          {
+            "native_a": 289.18400406837463,
+            "fast": 121.47200107574463,
+            "native_b": 290.20801186561584
+          },
+          {
+            "native_b": 289.3120050430298,
+            "fast": 119.52000111341476,
+            "native_a": 288.7359857559204
+          },
+          {
+            "native_a": 289.247989654541,
+            "fast": 119.58400160074234,
+            "native_b": 288.672000169754
+          },
+          {
+            "native_b": 289.92000222206116,
+            "fast": 120.15999853610992,
+            "native_a": 290.17600417137146
+          },
+          {
+            "native_a": 290.2719974517822,
+            "fast": 121.72800302505493,
+            "native_b": 290.8799946308136
+          },
+          {
+            "native_b": 289.08801078796387,
+            "fast": 119.71200257539749,
+            "native_a": 289.247989654541
+          },
+          {
+            "native_a": 290.71998596191406,
+            "fast": 120.7680031657219,
+            "native_b": 289.98398780822754
+          },
+          {
+            "native_b": 289.18400406837463,
+            "fast": 121.05599790811539,
+            "native_a": 289.8559868335724
+          }
+        ]
+      }
+    },
+    {
+      "name": "model.layers.32.self_attn.q_proj.weight",
+      "shape": [
+        1,
+        4608,
+        5120
+      ],
+      "width": 3661,
+      "case": "pg19_b1_4608",
+      "cuda_dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "args": {
+            "External id": 4104,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 19072,
+            "registers per thread": 254,
+            "shared memory": 32768,
+            "blocks per SM": 8.727273,
+            "warps per SM": 34.909092,
+            "grid": [
+              288,
+              4,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 13
+          }
+        }
+      ],
+      "eligible": true,
+      "tile_m": 128,
+      "split_k": 1,
+      "coordinates": 16869888,
+      "actual_mismatches": 0,
+      "random_mismatches": 0,
+      "timing": {
+        "native_us": 1776.7120003700256,
+        "fast_us": 550.7679879665375,
+        "local_relative_pct": -69.00107910046444,
+        "aa_relative_pct": 0.03152100068990378,
+        "samples": [
+          {
+            "native_a": 1775.5520343780518,
+            "fast": 548.416018486023,
+            "native_b": 1774.9119997024536
+          },
+          {
+            "native_b": 1779.0720462799072,
+            "fast": 550.6240129470825,
+            "native_a": 1779.8399925231934
+          },
+          {
+            "native_a": 1774.3040323257446,
+            "fast": 550.7199764251709,
+            "native_b": 1774.6880054473877
+          },
+          {
+            "native_b": 1776.095986366272,
+            "fast": 549.3760108947754,
+            "native_a": 1776.7679691314697
+          },
+          {
+            "native_a": 1777.3760557174683,
+            "fast": 549.3760108947754,
+            "native_b": 1775.5199670791626
+          },
+          {
+            "native_b": 1775.8400440216064,
+            "fast": 549.2799878120422,
+            "native_a": 1776.319980621338
+          },
+          {
+            "native_a": 1778.0159711837769,
+            "fast": 551.1040091514587,
+            "native_b": 1777.8240442276
+          },
+          {
+            "native_b": 1776.576042175293,
+            "fast": 548.416018486023,
+            "native_a": 1777.1519422531128
+          },
+          {
+            "native_a": 1772.8320360183716,
+            "fast": 552.3200035095215,
+            "native_b": 1777.0240306854248
+          },
+          {
+            "native_b": 1776.5439748764038,
+            "fast": 549.9200224876404,
+            "native_a": 1776.8640518188477
+          },
+          {
+            "native_a": 1776.7360210418701,
+            "fast": 551.7439842224121,
+            "native_b": 1776.703953742981
+          },
+          {
+            "native_b": 1775.7439613342285,
+            "fast": 551.1360168457031,
+            "native_a": 1776.352047920227
+          },
+          {
+            "native_a": 1776.2240171432495,
+            "fast": 551.1680245399475,
+            "native_b": 1779.6159982681274
+          },
+          {
+            "native_b": 1775.7439613342285,
+            "fast": 550.815999507904,
+            "native_a": 1775.4240036010742
+          },
+          {
+            "native_a": 1775.871992111206,
+            "fast": 551.8079996109009,
+            "native_b": 1778.4960269927979
+          },
+          {
+            "native_b": 1775.5520343780518,
+            "fast": 551.1999726295471,
+            "native_a": 1776.095986366272
+          },
+          {
+            "native_a": 1778.9440155029297,
+            "fast": 550.432026386261,
+            "native_b": 1776.2880325317383
+          },
+          {
+            "native_b": 1777.6639461517334,
+            "fast": 552.0319938659668,
+            "native_a": 1778.3039808273315
+          },
+          {
+            "native_a": 1778.9119482040405,
+            "fast": 552.191972732544,
+            "native_b": 1776.3839960098267
+          },
+          {
+            "native_b": 1777.184009552002,
+            "fast": 550.5599975585938,
+            "native_a": 1780.6719541549683
+          }
+        ]
+      }
+    },
+    {
+      "name": "model.layers.32.self_attn.q_proj.weight",
+      "shape": [
+        2,
+        1280,
+        5120
+      ],
+      "width": 3661,
+      "case": "c4_b2_1280",
+      "cuda_dispatch": [
+        {
+          "name": "Memset (Device)",
+          "args": {
+            "External id": 4616,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 22505,
+            "bytes": 2320,
+            "memory bandwidth (GB/s)": 1.228813559322034
+          }
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "args": {
+            "External id": 4616,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 22506,
+            "registers per thread": 254,
+            "shared memory": 32768,
+            "blocks per SM": 24.242424,
+            "warps per SM": 96.969696,
+            "grid": [
+              160,
+              4,
+              5
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 13
+          }
+        }
+      ],
+      "eligible": true,
+      "tile_m": 128,
+      "split_k": 5,
+      "coordinates": 9372160,
+      "actual_mismatches": 0,
+      "random_mismatches": 0,
+      "timing": {
+        "native_us": 1065.2559995651245,
+        "fast_us": 380.46400249004364,
+        "local_relative_pct": -64.28051491663857,
+        "aa_relative_pct": 0.007513761327188425,
+        "samples": [
+          {
+            "native_a": 1066.912055015564,
+            "fast": 381.18401169776917,
+            "native_b": 1067.296028137207
+          },
+          {
+            "native_b": 1067.5840377807617,
+            "fast": 380.6079924106598,
+            "native_a": 1068.0639743804932
+          },
+          {
+            "native_a": 1066.4960145950317,
+            "fast": 380.19201159477234,
+            "native_b": 1066.655993461609
+          },
+          {
+            "native_b": 1064.8319721221924,
+            "fast": 380.6400001049042,
+            "native_a": 1067.2639608383179
+          },
+          {
+            "native_a": 1066.912055015564,
+            "fast": 380.7680010795593,
+            "native_b": 1064.8000240325928
+          },
+          {
+            "native_b": 1064.6079778671265,
+            "fast": 379.39199805259705,
+            "native_a": 1064.3839836120605
+          },
+          {
+            "native_a": 1065.824031829834,
+            "fast": 379.87199425697327,
+            "native_b": 1064.5439624786377
+          },
+          {
+            "native_b": 1066.7840242385864,
+            "fast": 381.6640079021454,
+            "native_a": 1065.5360221862793
+          },
+          {
+            "native_a": 1064.6079778671265,
+            "fast": 380.95998764038086,
+            "native_b": 1067.3600435256958
+          },
+          {
+            "native_b": 1065.440058708191,
+            "fast": 379.10398840904236,
+            "native_a": 1065.951943397522
+          },
+          {
+            "native_a": 1064.0640258789062,
+            "fast": 380.92800974845886,
+            "native_b": 1065.1520490646362
+          },
+          {
+            "native_b": 1065.600037574768,
+            "fast": 380.47999143600464,
+            "native_a": 1064.1920566558838
+          },
+          {
+            "native_a": 1066.815972328186,
+            "fast": 381.72799348831177,
+            "native_b": 1063.8400316238403
+          },
+          {
+            "native_b": 1063.5520219802856,
+            "fast": 380.44801354408264,
+            "native_a": 1065.1839971542358
+          },
+          {
+            "native_a": 1065.727949142456,
+            "fast": 377.6639997959137,
+            "native_b": 1065.1839971542358
+          },
+          {
+            "native_b": 1065.440058708191,
+            "fast": 381.21598958969116,
+            "native_a": 1064.0959739685059
+          },
+          {
+            "native_a": 1063.9359951019287,
+            "fast": 380.0640106201172,
+            "native_b": 1063.904047012329
+          },
+          {
+            "native_b": 1065.600037574768,
+            "fast": 379.32801246643066,
+            "native_a": 1063.2959604263306
+          },
+          {
+            "native_a": 1064.1599893569946,
+            "fast": 380.0640106201172,
+            "native_b": 1064.0000104904175
+          },
+          {
+            "native_b": 1063.6800527572632,
+            "fast": 379.8399865627289,
+            "native_a": 1063.8079643249512
+          }
+        ]
+      }
+    },
+    {
+      "name": "model.layers.32.self_attn.k_proj.weight",
+      "shape": [
+        1,
+        4608,
+        5120
+      ],
+      "width": 786,
+      "case": "pg19_b1_4608",
+      "cuda_dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "args": {
+            "External id": 5128,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 26032,
+            "registers per thread": 232,
+            "shared memory": 147456,
+            "blocks per SM": 1.090909,
+            "warps per SM": 8.727273,
+            "grid": [
+              144,
+              1,
+              1
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 0
+          }
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "model.layers.32.self_attn.k_proj.weight",
+      "shape": [
+        2,
+        1280,
+        5120
+      ],
+      "width": 786,
+      "case": "c4_b2_1280",
+      "cuda_dispatch": [
+        {
+          "name": "Memset (Device)",
+          "args": {
+            "External id": 5640,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 26074,
+            "bytes": 280,
+            "memory bandwidth (GB/s)": 0.17857142857142858
+          }
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "args": {
+            "External id": 5640,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 26075,
+            "registers per thread": 232,
+            "shared memory": 147456,
+            "blocks per SM": 3.030303,
+            "warps per SM": 24.242424,
+            "grid": [
+              80,
+              1,
+              5
+            ],
+            "block": [
+              256,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 0
+          }
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "name": "model.layers.63.self_attn.q_proj.weight",
+      "shape": [
+        1,
+        4608,
+        5120
+      ],
+      "width": 3297,
+      "case": "pg19_b1_4608",
+      "cuda_dispatch": [
+        {
+          "name": "Memset (Device)",
+          "args": {
+            "External id": 6152,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 26136,
+            "bytes": 3744,
+            "memory bandwidth (GB/s)": 2.925
+          }
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "args": {
+            "External id": 6152,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 26137,
+            "registers per thread": 254,
+            "shared memory": 32768,
+            "blocks per SM": 26.181818,
+            "warps per SM": 104.727272,
+            "grid": [
+              288,
+              4,
+              3
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 13
+          }
+        }
+      ],
+      "eligible": true,
+      "tile_m": 128,
+      "split_k": 3,
+      "coordinates": 15192576,
+      "actual_mismatches": 0,
+      "random_mismatches": 0,
+      "timing": {
+        "native_us": 1689.3440186977386,
+        "fast_us": 564.7839903831482,
+        "local_relative_pct": -66.59359201560486,
+        "aa_relative_pct": -0.017066783527525876,
+        "samples": [
+          {
+            "native_a": 1691.1360025405884,
+            "fast": 564.6399855613708,
+            "native_b": 1688.6080503463745
+          },
+          {
+            "native_b": 1683.9359998703003,
+            "fast": 565.4079914093018,
+            "native_a": 1690.1119947433472
+          },
+          {
+            "native_a": 1687.3600482940674,
+            "fast": 564.191997051239,
+            "native_b": 1691.0719871520996
+          },
+          {
+            "native_b": 1696.2560415267944,
+            "fast": 563.1359815597534,
+            "native_a": 1691.9360160827637
+          },
+          {
+            "native_a": 1688.223958015442,
+            "fast": 561.2159967422485,
+            "native_b": 1688.256025314331
+          },
+          {
+            "native_b": 1699.5199918746948,
+            "fast": 564.9600028991699,
+            "native_a": 1687.1360540390015
+          },
+          {
+            "native_a": 1688.9920234680176,
+            "fast": 563.103973865509,
+            "native_b": 1686.8159770965576
+          },
+          {
+            "native_b": 1696.0320472717285,
+            "fast": 564.3200278282166,
+            "native_a": 1689.344048500061
+          },
+          {
+            "native_a": 1688.223958015442,
+            "fast": 562.9760026931763,
+            "native_b": 1686.1120462417603
+          },
+          {
+            "native_b": 1686.3679885864258,
+            "fast": 566.5919780731201,
+            "native_a": 1695.039987564087
+          },
+          {
+            "native_a": 1690.0800466537476,
+            "fast": 564.9279952049255,
+            "native_b": 1683.2640171051025
+          },
+          {
+            "native_b": 1687.77596950531,
+            "fast": 562.1439814567566,
+            "native_a": 1686.303973197937
+          },
+          {
+            "native_a": 1690.0160312652588,
+            "fast": 563.4559988975525,
+            "native_b": 1695.0080394744873
+          },
+          {
+            "native_b": 1684.224009513855,
+            "fast": 565.3120279312134,
+            "native_a": 1685.0240230560303
+          },
+          {
+            "native_a": 1693.727970123291,
+            "fast": 566.2720203399658,
+            "native_b": 1689.3119812011719
+          },
+          {
+            "native_b": 1693.3759450912476,
+            "fast": 565.7280087471008,
+            "native_a": 1692.1919584274292
+          },
+          {
+            "native_a": 1687.2320175170898,
+            "fast": 566.3359761238098,
+            "native_b": 1687.77596950531
+          },
+          {
+            "native_b": 1692.1600103378296,
+            "fast": 568.1279897689819,
+            "native_a": 1691.2959814071655
+          },
+          {
+            "native_a": 1690.8479928970337,
+            "fast": 563.3599758148193,
+            "native_b": 1687.6800060272217
+          },
+          {
+            "native_b": 1690.0800466537476,
+            "fast": 567.8399801254272,
+            "native_a": 1688.7680292129517
+          }
+        ]
+      }
+    },
+    {
+      "name": "model.layers.63.self_attn.q_proj.weight",
+      "shape": [
+        2,
+        1280,
+        5120
+      ],
+      "width": 3297,
+      "case": "c4_b2_1280",
+      "cuda_dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "args": {
+            "External id": 6664,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 29644,
+            "registers per thread": 254,
+            "shared memory": 32768,
+            "blocks per SM": 4.848485,
+            "warps per SM": 19.39394,
+            "grid": [
+              160,
+              4,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 13
+          }
+        }
+      ],
+      "eligible": true,
+      "tile_m": 128,
+      "split_k": 1,
+      "coordinates": 8440320,
+      "actual_mismatches": 0,
+      "random_mismatches": 0,
+      "timing": {
+        "native_us": 900.6080031394958,
+        "fast_us": 288.5439991950989,
+        "local_relative_pct": -67.91848058590934,
+        "aa_relative_pct": 0.06767382896911399,
+        "samples": [
+          {
+            "native_a": 889.4079923629761,
+            "fast": 287.3600125312805,
+            "native_b": 912.992000579834
+          },
+          {
+            "native_b": 893.3759927749634,
+            "fast": 285.8879864215851,
+            "native_a": 908.8000059127808
+          },
+          {
+            "native_a": 891.264021396637,
+            "fast": 286.46400570869446,
+            "native_b": 911.0080003738403
+          },
+          {
+            "native_b": 890.1439905166626,
+            "fast": 287.1359884738922,
+            "native_a": 912.2239947319031
+          },
+          {
+            "native_a": 890.9440040588379,
+            "fast": 288.1920039653778,
+            "native_b": 890.175998210907
+          },
+          {
+            "native_b": 888.0959749221802,
+            "fast": 286.8799865245819,
+            "native_a": 910.3360176086426
+          },
+          {
+            "native_a": 890.496015548706,
+            "fast": 289.69600796699524,
+            "native_b": 911.6160273551941
+          },
+          {
+            "native_b": 911.0400080680847,
+            "fast": 287.84000873565674,
+            "native_a": 902.5920033454895
+          },
+          {
+            "native_a": 911.5840196609497,
+            "fast": 290.0800108909607,
+            "native_b": 913.8879776000977
+          },
+          {
+            "native_b": 889.087975025177,
+            "fast": 289.08801078796387,
+            "native_a": 890.9119963645935
+          },
+          {
+            "native_a": 906.2719941139221,
+            "fast": 289.247989654541,
+            "native_b": 894.0479755401611
+          },
+          {
+            "native_b": 912.1279716491699,
+            "fast": 289.5680069923401,
+            "native_a": 912.5760197639465
+          },
+          {
+            "native_a": 893.8239812850952,
+            "fast": 290.17600417137146,
+            "native_b": 890.5280232429504
+          },
+          {
+            "native_b": 889.631986618042,
+            "fast": 288.89599442481995,
+            "native_a": 914.2720103263855
+          },
+          {
+            "native_a": 889.8239731788635,
+            "fast": 289.792001247406,
+            "native_b": 891.1679983139038
+          },
+          {
+            "native_b": 890.720009803772,
+            "fast": 288.1599962711334,
+            "native_a": 889.8239731788635
+          },
+          {
+            "native_a": 892.2240138053894,
+            "fast": 289.2799973487854,
+            "native_b": 893.7919735908508
+          },
+          {
+            "native_b": 889.2800211906433,
+            "fast": 288.09601068496704,
+            "native_a": 891.040027141571
+          },
+          {
+            "native_a": 898.9760279655457,
+            "fast": 289.34401273727417,
+            "native_b": 890.9119963645935
+          },
+          {
+            "native_b": 916.2880182266235,
+            "fast": 287.1359884738922,
+            "native_a": 891.2000060081482
+          }
+        ]
+      }
+    },
+    {
+      "name": "model.layers.63.self_attn.k_proj.weight",
+      "shape": [
+        1,
+        4608,
+        5120
+      ],
+      "width": 773,
+      "case": "pg19_b1_4608",
+      "cuda_dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "args": {
+            "External id": 7176,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 33095,
+            "registers per thread": 254,
+            "shared memory": 32768,
+            "blocks per SM": 2.181818,
+            "warps per SM": 8.727273,
+            "grid": [
+              288,
+              1,
+              1
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 13
+          }
+        }
+      ],
+      "eligible": true,
+      "tile_m": 128,
+      "split_k": 1,
+      "coordinates": 3561984,
+      "actual_mismatches": 0,
+      "random_mismatches": 0,
+      "timing": {
+        "native_us": 463.6640027165413,
+        "fast_us": 151.96800231933594,
+        "local_relative_pct": -67.21978108998701,
+        "aa_relative_pct": -0.04441529234011781,
+        "samples": [
+          {
+            "native_a": 468.4799909591675,
+            "fast": 153.4080058336258,
+            "native_b": 451.4879882335663
+          },
+          {
+            "native_b": 464.7360146045685,
+            "fast": 150.751993060112,
+            "native_a": 469.4400131702423
+          },
+          {
+            "native_a": 450.81600546836853,
+            "fast": 151.67999267578125,
+            "native_b": 447.61601090431213
+          },
+          {
+            "native_b": 468.639999628067,
+            "fast": 151.96800231933594,
+            "native_a": 468.1920111179352
+          },
+          {
+            "native_a": 468.6720073223114,
+            "fast": 152.73599326610565,
+            "native_b": 470.5600142478943
+          },
+          {
+            "native_b": 447.55199551582336,
+            "fast": 151.5520066022873,
+            "native_a": 469.37599778175354
+          },
+          {
+            "native_a": 467.0400023460388,
+            "fast": 152.70400047302246,
+            "native_b": 469.63199973106384
+          },
+          {
+            "native_b": 452.60798931121826,
+            "fast": 152.28800475597382,
+            "native_a": 467.16800332069397
+          },
+          {
+            "native_a": 467.77600049972534,
+            "fast": 151.96800231933594,
+            "native_b": 448.2240080833435
+          },
+          {
+            "native_b": 467.8719937801361,
+            "fast": 151.19999647140503,
+            "native_a": 464.4800126552582
+          },
+          {
+            "native_a": 468.9599871635437,
+            "fast": 151.58399939537048,
+            "native_b": 470.20798921585083
+          },
+          {
+            "native_b": 468.9280092716217,
+            "fast": 152.99199521541595,
+            "native_a": 470.2399969100952
+          },
+          {
+            "native_a": 469.6959853172302,
+            "fast": 152.5759994983673,
+            "native_b": 469.6640074253082
+          },
+          {
+            "native_b": 468.4799909591675,
+            "fast": 152.28800475597382,
+            "native_a": 447.6799964904785
+          },
+          {
+            "native_a": 469.7920083999634,
+            "fast": 150.81599354743958,
+            "native_b": 449.40799474716187
+          },
+          {
+            "native_b": 472.57599234580994,
+            "fast": 152.8320014476776,
+            "native_a": 468.1279957294464
+          },
+          {
+            "native_a": 447.58400321006775,
+            "fast": 150.43200552463531,
+            "native_b": 460.9279930591583
+          },
+          {
+            "native_b": 452.8000056743622,
+            "fast": 151.0079950094223,
+            "native_a": 469.5039987564087
+          },
+          {
+            "native_a": 447.00801372528076,
+            "fast": 151.58399939537048,
+            "native_b": 471.1039960384369
+          },
+          {
+            "native_b": 470.4959988594055,
+            "fast": 153.31199765205383,
+            "native_a": 462.7839922904968
+          }
+        ]
+      }
+    },
+    {
+      "name": "model.layers.63.self_attn.k_proj.weight",
+      "shape": [
+        2,
+        1280,
+        5120
+      ],
+      "width": 773,
+      "case": "c4_b2_1280",
+      "cuda_dispatch": [
+        {
+          "name": "Memset (Device)",
+          "args": {
+            "External id": 7688,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 36528,
+            "bytes": 560,
+            "memory bandwidth (GB/s)": 0.6730769230769231
+          }
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "args": {
+            "External id": 7688,
+            "queued": 0,
+            "device": 3,
+            "context": 1,
+            "stream": 7,
+            "correlation": 36529,
+            "registers per thread": 254,
+            "shared memory": 32768,
+            "blocks per SM": 6.060606,
+            "warps per SM": 24.242424,
+            "grid": [
+              160,
+              1,
+              5
+            ],
+            "block": [
+              128,
+              1,
+              1
+            ],
+            "est. achieved occupancy %": 13
+          }
+        }
+      ],
+      "eligible": true,
+      "tile_m": 128,
+      "split_k": 5,
+      "coordinates": 1978880,
+      "actual_mismatches": 0,
+      "random_mismatches": 0,
+      "timing": {
+        "native_us": 344.4399982690811,
+        "fast_us": 159.85599905252457,
+        "local_relative_pct": -53.55395460275389,
+        "aa_relative_pct": -0.29215800252012764,
+        "samples": [
+          {
+            "native_a": 347.9360044002533,
+            "fast": 163.2319986820221,
+            "native_b": 347.6159870624542
+          },
+          {
+            "native_b": 344.2560136318207,
+            "fast": 162.30399906635284,
+            "native_a": 346.3999927043915
+          },
+          {
+            "native_a": 343.51998567581177,
+            "fast": 159.71200168132782,
+            "native_b": 343.80799531936646
+          },
+          {
+            "native_b": 343.1360125541687,
+            "fast": 159.0079963207245,
+            "native_a": 344.89598870277405
+          },
+          {
+            "native_a": 346.3999927043915,
+            "fast": 162.81600296497345,
+            "native_b": 349.1840064525604
+          },
+          {
+            "native_b": 343.1040048599243,
+            "fast": 159.55199301242828,
+            "native_a": 344.7360098361969
+          },
+          {
+            "native_a": 342.24000573158264,
+            "fast": 163.29599916934967,
+            "native_b": 344.67199444770813
+          },
+          {
+            "native_b": 343.392014503479,
+            "fast": 162.7199947834015,
+            "native_a": 345.2160060405731
+          },
+          {
+            "native_a": 343.32799911499023,
+            "fast": 161.95200383663177,
+            "native_b": 347.9999899864197
+          },
+          {
+            "native_b": 342.78398752212524,
+            "fast": 160.22400557994843,
+            "native_a": 346.20800614356995
+          },
+          {
+            "native_a": 343.6479866504669,
+            "fast": 158.9439958333969,
+            "native_b": 344.7999954223633
+          },
+          {
+            "native_b": 347.135990858078,
+            "fast": 169.08800601959229,
+            "native_a": 345.8240032196045
+          },
+          {
+            "native_a": 343.55199337005615,
+            "fast": 159.9999964237213,
+            "native_b": 345.8240032196045
+          },
+          {
+            "native_b": 346.3039994239807,
+            "fast": 159.0079963207245,
+            "native_a": 345.44000029563904
+          },
+          {
+            "native_a": 343.55199337005615,
+            "fast": 157.3439985513687,
+            "native_b": 344.9600040912628
+          },
+          {
+            "native_b": 350.20801424980164,
+            "fast": 159.07199680805206,
+            "native_a": 344.9920117855072
+          },
+          {
+            "native_a": 344.0000116825104,
+            "fast": 167.84000396728516,
+            "native_b": 346.43200039863586
+          },
+          {
+            "native_b": 343.7440097332001,
+            "fast": 158.55999290943146,
+            "native_a": 345.0239896774292
+          },
+          {
+            "native_a": 343.80799531936646,
+            "fast": 157.56799280643463,
+            "native_b": 344.9600040912628
+          },
+          {
+            "native_b": 343.968003988266,
+            "fast": 157.47199952602386,
+            "native_a": 344.67199444770813
+          }
+        ]
+      }
+    }
+  ],
+  "complete": true,
+  "runner": "cuda:3"
+}

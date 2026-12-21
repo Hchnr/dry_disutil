@@ -1,0 +1,33 @@
+{
+  "previous_timing_protocol_sha256": "d221ad7a0cf9d3c3954f972c2c7d2eabc4647f61d382607cd4cc19b04d09b8ee",
+  "code_sha256": {
+    "src/drydistill/compact_pair_prefill.py": "a817eb5f1eab9331e45b49459eacd14848c11ee7c346c74a0cac0538cf0ee6cf",
+    "src/drydistill/compact_projection_prefill.py": "a57d34dad2197e243c959b886a71e2b15b9121741780c5aa7c24f78d7b0d960b",
+    "src/drydistill/compact_projection_pair_graph.py": "ca9b10887e522b063af768c4f443d936730887d4d51f490e7eb572ba02b49ca2",
+    "scripts/bench_olmo2_qk_pair_graph.py": "727057eedb35693b9ae924666eb0b8dcf8b607a1c44e86341c5fd20f35ab03f3",
+    "scripts/olmo2_plane_validation.py": "115c54a9744ba6f9f8a6034b728013a96b24ea8343581ffe3063cf0d56657e08",
+    "scripts/bench_olmo2_physical_qk_request.py": "a4f8e762c14d825ecf604fbf9a7098f407a87c02f4745f1bde0da9813dd59763"
+  },
+  "checkpoints": {
+    "teacher": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+    "control": "0faf7a52f47405b6dec9034121f3c7465bbec4e7c9849527555350b8c3c85999",
+    "physical": "3e4d43c11f9f4ca8e1ee39d856d8ae8747525e978c3918a3f75abb6b7fd5e472"
+  },
+  "prompt_and_suffix_sha256": {
+    "c4": [
+      "3018fcd8d5735a1a0b8ab8e0ad1bb7678f608d0919e6abdb91d0c1ab9b8539a2",
+      "d1c1f5a72bcaadeaafb929ab26079767622bab9f2f239bf966c4726e9a9145ca"
+    ],
+    "pg19": [
+      "8340d382ce68e98270820be029810ae9fa2e960c2c892467260d8c77ea6143c1",
+      "f27c60859cdbb2c6865609d0bc45a471351dcc2dcd357f8c96313d39ef8d3a9b"
+    ]
+  },
+  "gate": "Require the original PPL upper bounds in both domains and at least two of six pure-GEMM physical-vs-control timing upper endpoints below minus five percent.",
+  "batch": 1,
+  "decode": 64,
+  "rounds": 5,
+  "prefill": "Triton restoration for both students and original native teacher",
+  "decode_runtime": "Same paired Q/K CUDA Graph implementation for both students; native teacher",
+  "cublas_workspace_config": ":4096:8"
+}

@@ -1,0 +1,134 @@
+{
+  "method": "equal-budget Q/FFN allocation by signed end-to-end empirical output sensitivities on verified 3.313229% anchor",
+  "sensitivity": "each candidate channel's signed gate derivative through the actual BF16 anchor and full vocabulary next-token cross entropy, summed over positions before squaring",
+  "compact_zero_subgradient": "use the exact deployed compact forward and a zero subgradient at zero sketch energy during the VJP",
+  "sign_namespace": "drydistill/olmo32b/output-budget-rademacher/v1/",
+  "probes_per_document": 2,
+  "tokens_per_document": 256,
+  "fit_document_groups": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      3,
+      4,
+      5
+    ]
+  ],
+  "training_probe_document_group": [
+    6,
+    7
+  ],
+  "calibration_tokens": 1536,
+  "training_probe_tokens": 512,
+  "labeled_predictions_per_document": 255,
+  "native_forwards": 8,
+  "loss_vector_backwards": 16,
+  "optimizer_steps": 0,
+  "training_probe_used_for_selection": false,
+  "training": {
+    "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "source_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "items": 600,
+    "sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4"
+  },
+  "training_namespace": "drydistill/olmo32b/ffn-newly-removed-ridge/v1/",
+  "training_manifest_sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+  "training_receipt_sha256": "eb8094d040851914eefa7f523f1aab7464e5c004b74f2cd9fa607de9fc55c0ac",
+  "snippets": [
+    {
+      "id": "train-0375",
+      "offset": 2495,
+      "sha256": "f1f9ae27c9eca3cf95be2b9b0319e0041e8a6cbe16feaf166a95bcdb94dfdfc6",
+      "role": "fit",
+      "prefix_sha256": "9ef8910edab9c2a2673ead991697764aabd7ca2ba39dcc5a9bebe3177d601a83"
+    },
+    {
+      "id": "train-0513",
+      "offset": 4332,
+      "sha256": "1d128df54b6a49d32e8b548bd8a461eeb39156568abceccccfabe9e9397c764f",
+      "role": "fit",
+      "prefix_sha256": "3b7974377aa52e307e78dae61fc5d524f18da44757fc93fb752fa26a5b972ea4"
+    },
+    {
+      "id": "train-0228",
+      "offset": 1439,
+      "sha256": "08be68c9d55c65866a8538ed815c604fbb8f82f9a0275eab4809bf0104c7a929",
+      "role": "fit",
+      "prefix_sha256": "8c69e01b0a73188ff27142328c5bcb400063108a641478d76f773912401890b0"
+    },
+    {
+      "id": "train-0137",
+      "offset": 1467,
+      "sha256": "ee47edff66bd1dee01dea5627cf04c177acd33b97221ffc39370f9db50f4fdc9",
+      "role": "fit",
+      "prefix_sha256": "893464aa193b719a52087e075c6369a7a7ffef7fb58ef182f5fefa98a9eb5725"
+    },
+    {
+      "id": "train-0227",
+      "offset": 7108,
+      "sha256": "6a1dcbdb68f03fc10b0181f1cbef24a477d3e88313075b44e7335cd13cd6dfd7",
+      "role": "fit",
+      "prefix_sha256": "923f36dcd382403953e35c56efecb846fe310b1e58f647286264ecc0b409c184"
+    },
+    {
+      "id": "train-0410",
+      "offset": 2275,
+      "sha256": "dc52c38d0218962d81208f45ae1a6e8d25411d888663b4eac882ecc205052ca8",
+      "role": "fit",
+      "prefix_sha256": "1b5a177778ee68f9bfe1a6d387d182c514746f6c1cb57a2fc721a92fcdfef920"
+    },
+    {
+      "id": "train-0341",
+      "offset": 894,
+      "sha256": "5a51c1de47695557b89eef850d6197226e2b811338194197728006f54b9c1f62",
+      "role": "training_partition_probe",
+      "prefix_sha256": "850dc8e9968d5f100c63e07e4597ad9336467af53364699ad4b83c2abf5bea0e"
+    },
+    {
+      "id": "train-0589",
+      "offset": 1755,
+      "sha256": "7e74545b6568fe6fbac1cd593309cac9edc3b6c223f094e0dfd7767aa9ef7334",
+      "role": "training_partition_probe",
+      "prefix_sha256": "197a04f42589cd9ceb2a82bdbabd815b709dd7b4a14e3daaf346ca30e02a8ef9"
+    }
+  ],
+  "criterion": "max of two document groups' mean squared channel-wide output derivatives; minimize additive physical tile sum once",
+  "ffn_tile": 16,
+  "q_budget_tile": 48,
+  "q_rank_delta_cost_rows": 64,
+  "q_removed_axis_guard": "any subset of the existing 18,976 Gram extra Q deletions. Keep all mandatory base omissions and K/cache.",
+  "ffn_guard": "nested valid 3.313229% FFN mask. Inherit 480 maximum new and 1152 total FFN channel loss per layer.",
+  "expected_parameters": 30929622016,
+  "maximum_ffn_added_per_layer": 480,
+  "maximum_ffn_total_per_layer": 1152,
+  "anchor_parameters": 31165551616,
+  "base_overlay_sha256": "2330313f4ec9d08faa2f3e8dfb24e51537d82ca78027e41d8d735155ea908f4c",
+  "base_result_sha256": "e75f8e20239b11bb8a572a8d6d5fe29e7851ec025d19c094d59c8944c7901140",
+  "source_sha256": "42989239726a58e42a28a2182996af65e04dcc8d13f9d8122aab2c08c818d4b8",
+  "original_32b_freeze_sha256": "bdf2dd6d51f2fafcad4c1ee897f05c64d81c5cbf0d31a2a7d0ccb23c8e4702e2",
+  "reference_sha256": "10875d71539042b05d6856bd81bed3d459eb562a906a3da321d0e0903e1a0115",
+  "anchor_overlay_sha256": "d084ce5a032b16010ecfd2c364d8455abe865e4ad135320191a4092abcfd12e0",
+  "anchor_ffn_mask_sha256": "c8dd3a32a3f4b07beacbf1a66da2b84439d0df5c9fe00569d25b8b0157b1db6e",
+  "anchor_result_sha256": "3faf835b1b2a6c62f816a7e39cacb8bb16767908524259be6892d1e1b30693eb",
+  "previous_overlay_sha256": "7d1a2b3fcedec368a33d7f263e44964a5928f75d0a95a17650fa5fc09db38bf4",
+  "previous_result_sha256": "01ec6e7772351e65894374ce442dc1be04727a2e05f97d6f8eb292cf4f9b5cd3",
+  "previous_ffn_mask_sha256": "3f5e8e4d5e824f619054c8109c355f9dc543c3b093b642f5bd62e0a6cd2f7ce0",
+  "previous_q_mask_sha256": "445909a589ff99b0ab0b2ed862eb874b1a422eb4dfc589795ec9b1bd7112f40f",
+  "deterministic_algorithms": true,
+  "cublas_workspace_config": ":4096:8",
+  "code_sha256": {
+    "scripts/olmo32b_end_to_end_budget.py": "a4d33c7d555c9c617178a0bed9bcf9dc97e012ebd14e3b3f4eae794e2f0c7e39",
+    "scripts/olmo32b_refit_q_gram.py": "96a27a50d6a9178bf8dac41e40103c497956cb28c6db2b02b1acb75b79233c81",
+    "scripts/olmo32b_q_replay_swaps.py": "7850257f79c6b516f236642fcc85560b2e99b93e74cc8c4e8e2a1df2d3322636",
+    "scripts/olmo32b_ffn_balanced_pressure.py": "fbe5d30fe63e8e6d1b4ccfbeaf21aaef7d2de42dad111e3bb50911d28b8201e1",
+    "scripts/olmo32b_ffn_residual_fold.py": "fc1478271ec595e30e5d33192d90d504ba7b0d433dd1cc7a146ac33cd6a5103f",
+    "scripts/score_olmo32b_ffn.py": "d75bf2f6bd0a59d690051c9dcf2baf80501572a8d5f96e0b7e00fc030484890f",
+    "scripts/score_sharded_olmo_qk.py": "79f5e4944fb87c37578ef1d31a3601a5787006de4708c641c203914c5c916f07",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0"
+  },
+  "decision": "one physical candidate at 4.045168%; both original upper PPL development ratio bounds <=1.02 before the three original holdouts and cached general quality"
+}

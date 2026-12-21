@@ -1,0 +1,25 @@
+{
+  "whole_graph_protocol_sha256": "ea4c854575f6ef98f4fecea03edc5c8e1d78fed1496cfc102ea92ad1d8cacaba",
+  "profile_sha256": "2e2aa0041e9ae63aed44e5b7541c97a972ba96afd8381f1c07b29c2f46edfb83",
+  "files": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo2_decode_fusion.py": "3f775df3c2696431063f7861169e41427f32fd256f9d067aa54bdbc314246280",
+    "src/drydistill/compact_decode_fusion.py": "55e57b1f398d2627c57226d447938e8bd8ac3f08e4c165560a4e6efb68194847"
+  },
+  "method": "One Triton launch restores both Q/K from their original separate BF16 GEMVs. Original FP32 rank sum, individual diagonal dot, sqrt, BF16 casting and stock RMS normalization. Static inverse maps and squared diagonal coefficients, one shared square of each hidden token.",
+  "gate": "Both prefixes must reproduce all 64 layer Q/K output tensors on the real first B1 input, all 65 forced logits vectors bitwise and all 64 free output IDs. Only then run identical-prefix timing, including the optimized dense teacher.",
+  "timing": "Six rotated paired rounds. Same fixed KV and prefill, same teacher and physical model checkpoints, same 64 corpus tokens. Separate isolated Q/K captured loops have original projection inputs and omit subsequent normalization.",
+  "physical_checkpoints": {
+    "teacher": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+    "physical": "3e4d43c11f9f4ca8e1ee39d856d8ae8747525e978c3918a3f75abb6b7fd5e472"
+  },
+  "prefixes": {
+    "c4": [
+      "3018fcd8d5735a1a0b8ab8e0ad1bb7678f608d0919e6abdb91d0c1ab9b8539a2",
+      "d1c1f5a72bcaadeaafb929ab26079767622bab9f2f239bf966c4726e9a9145ca"
+    ],
+    "pg19": [
+      "8340d382ce68e98270820be029810ae9fa2e960c2c892467260d8c77ea6143c1",
+      "f27c60859cdbb2c6865609d0bc45a471351dcc2dcd357f8c96313d39ef8d3a9b"
+    ]
+  }
+}

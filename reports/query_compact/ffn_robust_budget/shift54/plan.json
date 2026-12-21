@@ -1,0 +1,37 @@
+{
+  "anchor": "/tmp/dry_disutil_20261218/query_ffn_robust_anchor54/tailrankfisher512",
+  "anchor_parameters": 6903922688,
+  "anchor_net_qk_rows": 96213,
+  "anchor_score_cache": "/tmp/dry_disutil_20261218/query_calibration_context/plane_scores.safetensors",
+  "anchor_score_sha256": "050d5fbcf25418e4beafc1cc222fe05332c2fa3284d118f786915c4ce10e201c",
+  "published_tail_anchor": "/tmp/dry_disutil_20261218/query_calibration_tail57/tailrankfisher512",
+  "published_tail_anchor_mapping_sha256": "e15bd10a214fa5904cdce03de8598532f2d8673e77a7362f9b083cb83b50ef41",
+  "cross6_reference": "/tmp/dry_disutil_20261218/query_layered_frontier/cross6",
+  "target_parameters": 6860128256,
+  "channels_to_remove": 3564,
+  "regular_group": 16,
+  "regular_maximum": 224,
+  "single_layer_remainder": 12,
+  "training_doc": "train-0000",
+  "token_ids_sha256": "86ad800d071020e8086da4471ebc0db30bd0066a9730958389784d1b016dc6db",
+  "context": 2048,
+  "calibration_group_boundaries": [1, 128, 256, 384, 512],
+  "weight_prior": "Use the same weight order and transported joint second-moment cost as the 5.6% Q/K anchor. Round the regular length cap up to the closest tile at twice mean per-layer deletion.",
+  "calibration_risk": "One forward through the 5.4% Q/K anchor on the same 512 token prefix. Hold all choices from the 5.6% reference fixed except the width budget and necessarily larger cut grid.",
+  "blend": "Same calibration-to-prior ratio bound and one-remainder-tile budget solver as the 5.6% candidate.",
+  "cross_transfer": {
+    "args": {
+      "tail_reference": "/tmp/dry_disutil_20261218/query_calibration_context",
+      "gram_reference": "/tmp/dry_disutil_20261218/query_history_correlated",
+      "prior_scores": "/tmp/dry_disutil_20261218/query_body_fisher/plane_scores.safetensors",
+      "template_output": "/tmp/dry_disutil_20261218/query_ffn_robust_budget_shift54",
+      "output": "/tmp/dry_disutil_20261218/query_history_cross_ffn_shift54"
+    },
+    "covariance_sha256": "c2788267dd6629f43e55c88fd9f4739c31b91c913b13520d89ec6faff384aca8",
+    "prior_scores_sha256": "bc83345244f6eb247066bc4d259def0bca7e6f10d292f0db13640529a6b29cd0",
+    "correlation_weight": 0.5,
+    "reference_56": "/tmp/dry_disutil_20261218/query_history_cross_ffn/historycorrffn2048",
+    "reference_56_mapping_sha256": "a22891b9b4950fb92aa969011e6d02529d111fe23b22f517d9ba2255a0089f62"
+  },
+  "evaluation": "Only the 5.4% Q/K plus 0.6% FFN history-covariance model is newly scored. Use PG-19 and first-shard C4 development data. Compare to the frozen 5.6% Q/K history-covariance model and 6% Q/K-only TailRank512. This plan permits no independent holdout scoring."
+}

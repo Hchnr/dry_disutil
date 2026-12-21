@@ -1,0 +1,106 @@
+{
+  "device": "cuda:6",
+  "scope": "Actual CUDA kernel launches of one update on deterministic synthetic input with strict physical layer gain mask",
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo32b_fused_key_dispatch.py": "e3d1fe462747373f1cf6c1fb4bc3a0011e8481f95d5a3f0e38b715189aee1181",
+    "scripts/olmo32b_fused_signed_key_cache.py": "acd68f2615f7fd8f63cb964f33f7be1cec799fd4a461d0cc39f79dc2c5820aa2"
+  },
+  "cases": {
+    "b1_3584": {
+      "source": {
+        "file": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_shared_output_rows/rank128_4096_exact_shared_output_rows/model-00001-of-00014.safetensors",
+        "sha256": "11f2a65a55208a80416cd4e1c7cfe33627934471472754c6774cccd77dbd2b70",
+        "tensor": "model.layers.0.self_attn.k_norm.weight"
+      },
+      "reference": [
+        {
+          "name": "_pack_key",
+          "duration_us": 3.3599999999996726
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 128, 1, 16, 8>(char*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "duration_us": 4.0
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 128, 1, 16, 8>(char*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "duration_us": 7.008000000000266
+        },
+        {
+          "name": "_unpack_key",
+          "duration_us": 4.735999999999876
+        }
+      ],
+      "fused": [
+        {
+          "name": "_append_and_restore",
+          "duration_us": 4.83199999999988
+        }
+      ],
+      "key_value_bits_equal": true
+    },
+    "b2_1280": {
+      "source": {
+        "file": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_shared_output_rows/rank128_4096_exact_shared_output_rows/model-00001-of-00014.safetensors",
+        "sha256": "11f2a65a55208a80416cd4e1c7cfe33627934471472754c6774cccd77dbd2b70",
+        "tensor": "model.layers.0.self_attn.k_norm.weight"
+      },
+      "reference": [
+        {
+          "name": "_pack_key",
+          "duration_us": 3.16800000000012
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 128, 1, 16, 8>(char*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "duration_us": 3.0399999999999636
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 128, 1, 16, 8>(char*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "duration_us": 5.119999999999891
+        },
+        {
+          "name": "_unpack_key",
+          "duration_us": 3.8719999999998436
+        }
+      ],
+      "fused": [
+        {
+          "name": "_append_and_restore",
+          "duration_us": 3.9049999999997453
+        }
+      ],
+      "key_value_bits_equal": true
+    },
+    "b1_4608": {
+      "source": {
+        "file": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_shared_output_rows/rank128_4096_exact_shared_output_rows/model-00001-of-00014.safetensors",
+        "sha256": "11f2a65a55208a80416cd4e1c7cfe33627934471472754c6774cccd77dbd2b70",
+        "tensor": "model.layers.0.self_attn.k_norm.weight"
+      },
+      "reference": [
+        {
+          "name": "_pack_key",
+          "duration_us": 3.2000000000000455
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 128, 1, 16, 8>(char*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "duration_us": 4.510999999999967
+        },
+        {
+          "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 64, 64>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "duration_us": 30.463999999999942
+        },
+        {
+          "name": "_unpack_key",
+          "duration_us": 5.05600000000004
+        }
+      ],
+      "fused": [
+        {
+          "name": "_append_and_restore",
+          "duration_us": 5.697000000000003
+        }
+      ],
+      "key_value_bits_equal": true
+    }
+  }
+}

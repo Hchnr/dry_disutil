@@ -1,0 +1,40 @@
+{
+  "timing_script_sha256": "489cf85718c99905d551b91d750daf43da93e87b5d680da591c979403101ad11",
+  "plan_sha256": "95cec52e0f50d76ef91c8514c9ef990d2fa0913b242a919cd4655f404fa22af6",
+  "runtime_source_sha256": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+  "checkpoint_receipts": {
+    "teacher": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+    "control": "0faf7a52f47405b6dec9034121f3c7465bbec4e7c9849527555350b8c3c85999",
+    "physical": "3e4d43c11f9f4ca8e1ee39d856d8ae8747525e978c3918a3f75abb6b7fd5e472"
+  },
+  "normalization_denominator_excluded_from_isolated_gemm": true,
+  "physical_multiple": 16,
+  "fixed_real_prefixes": {
+    "c4": {
+      "id": "c4-host-holdout-2-028449",
+      "length": 1024,
+      "corpus_sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "prompt_sha256": "3018fcd8d5735a1a0b8ab8e0ad1bb7678f608d0919e6abdb91d0c1ab9b8539a2"
+    },
+    "pg19": {
+      "id": "pg19-validation-6404",
+      "length": 2048,
+      "corpus_sha256": "3658731d0f69813317d161a4eac249f157ab50d790d16d78f1a861aed57aed79",
+      "prompt_sha256": "8340d382ce68e98270820be029810ae9fa2e960c2c892467260d8c77ea6143c1"
+    }
+  },
+  "layers_one_based": [
+    1,
+    16,
+    32
+  ],
+  "runs": {
+    "rounds": 7,
+    "warmups": 2,
+    "inner_gemm_repeats": 3
+  },
+  "order": "Rotate all three native arms on the same device in each round.",
+  "runtime": "Native compact students and full teacher use BF16 and original SDPA, batch 1. If less than 47 GiB free, keep weights on host and exclude transfers before and after each measured call.",
+  "allow_bf16_reduced_precision_reduction": true,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+}

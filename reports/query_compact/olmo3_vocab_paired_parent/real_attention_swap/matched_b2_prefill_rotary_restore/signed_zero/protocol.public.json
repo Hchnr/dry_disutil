@@ -1,0 +1,450 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "671722b8afe882db4092bd2f1a2bcc911ba7d0d367b6e5be6560b4e67ba7b163",
+  "omitted_payload_fields": {
+    "ids": 4
+  },
+  "public_evidence": {
+    "readiness": {
+      "samples": 24,
+      "period_seconds": 1,
+      "minimum_free_mib": 34816,
+      "maximum_median_gpu_percent": 10,
+      "maximum_p90_gpu_percent": 20
+    },
+    "cases": {
+      "c4": {
+        "length": 1280,
+        "requests": [
+          {
+            "id": "olmo-crossplane-c4-02-027149",
+            "prefix_tail_positions": [
+              69,
+              344,
+              1011
+            ],
+            "suffix_tail_positions": [
+              1308
+            ],
+            "source": {
+              "host": "blog.fringewood.com",
+              "text_sha256": "23c118ed2eff093bc390125022faa59d09d8272042079a7957b586343afa2ea5"
+            }
+          },
+          {
+            "id": "c4-activation-heldout-07-025652",
+            "prefix_tail_positions": [
+              695,
+              762,
+              910,
+              945,
+              999,
+              1049,
+              1083
+            ],
+            "suffix_tail_positions": [
+              1281
+            ],
+            "source": {
+              "host": "support.rezdy.com",
+              "text_sha256": "f948872cc02981c02341e83d4c0c86e1be22cd175424920d0b9ce41197224cce"
+            }
+          }
+        ]
+      },
+      "pg19": {
+        "length": 1280,
+        "requests": [
+          {
+            "id": "pg19-test-30981",
+            "prefix_tail_positions": [
+              82,
+              234,
+              612
+            ],
+            "suffix_tail_positions": [
+              1297
+            ],
+            "source": {
+              "source": "https://storage.googleapis.com/deepmind-gutenberg/test/30981.txt",
+              "sha256": "c77512286586b2c9367f8ad0e493e947c42f03fb5cb4d20f84db78c1eaac4dfe",
+              "character_offset": 103451
+            }
+          },
+          {
+            "id": "pg19-test-42655",
+            "prefix_tail_positions": [
+              413,
+              452,
+              557,
+              691,
+              744,
+              1194,
+              1201,
+              1230,
+              1259,
+              1271
+            ],
+            "suffix_tail_positions": [
+              1308
+            ],
+            "source": {
+              "source": "https://storage.googleapis.com/deepmind-gutenberg/test/42655.txt",
+              "sha256": "06b9d5036c9191b9ab7008931096f40ddcf467f98b1dd03accea1617aca495e6",
+              "character_offset": 689789
+            }
+          }
+        ]
+      }
+    },
+    "models": {
+      "teacher": {
+        "path": "data/models/olmo-base",
+        "params": 7298011136,
+        "sha256": {
+          "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+          "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+          "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+          "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70",
+          "source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+          "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+        }
+      },
+      "rank384_real_attention": {
+        "path": "/tmp/dry_disutil_20261218/olmo3_vocab_paired_parent/real_attention_swap/rank384_real_attention",
+        "params": 6849500672,
+        "sha256": {
+          "model.safetensors": "f1291ad272c501e0512942d7d0e0b6a49c87a43328d1a04c2c28af7ab10b8b91",
+          "embedding_parent.safetensors": "4dc5f0a4026913ba02d8193c53ccbf4a10e5abd2d4a7ef4c2521d9515cf2932b",
+          "embedding_second_parent.safetensors": "ef476d13b83d24123a08a7b19c28f6d3e4189c9799ff70f16cc7fe150c2d350a",
+          "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+          "config.json": "f2095ec0af74be5dbcc73d0ee448debccd1b784f4a73fcdf981cdb50cf5abd99",
+          "mapping.json": "298391f0d74c54da0cb8cc7022a8305db50bc2c21add695140ea2b45344654b2"
+        }
+      }
+    },
+    "policy": "short_rank_b2",
+    "precision": "Check a real forced trace, the same prefix rows flipped, and the original free trace after reentry. Every full vocabulary BF16 vector, actual token ID, actual occupied 32-layer K/V prefix and continuation must be identical to each weight's own stock eager SDPA trace for both rows. First exact policy for both same-card weights enters timing.",
+    "delivery": "Synchronized two first IDs, then bulk delivery of both 31-step forced continuations",
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_b2_prefill_rotary_restore.py": "d083c2118a8702d744060dd352c9c5c26f6e39a7427328d70e786cfd77461228",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_rms_long_requests/protocol.json": "5d44a31688539b40a7a7df76a4a4838e01130b4fe4450561d6e4df024bd66fad",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_b2_prefill_short_terms.py": "4b99c9d656a793da9d6ce5735d670f5573662adb14b1687c23af3f60de06a90a",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_b2_shared_prefix_storage.py": "7c815210fe6c22f4e0ccf68b4a7f206a65ac839d0c2aa235dc9d381fd7cda496",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py": "4b3304ab48b9a96c8a1512cfd9a67bdc9d4b32edc37a2252b3c81a246ef1c034",
+      "src/drydistill/olmo3_b2_prefill_rotary_restore.py": "85f3fe47fefd65474204def5e423a7b8db61c4e02611e8428eea9ba2669f3841",
+      "src/drydistill/olmo3_b2_rms_scalar_write.py": "56466fb66529141cd96b18b3726a2b6d4bc0897f6290b48fa994501724c157cb",
+      "src/drydistill/olmo3_b2_shared_prefix_storage.py": "777025684d8d3571edf8aa498d49b92f5b0658cbc79d59da073d4c146bd24368",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_b2_prefill_rotary_signed_zero.py": "aa6d5aa0081c1aa2f46cf3e8da2b3f56b094fe30bbedf335778fb9bdf9a5982d",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_prefill_rotary_restore/protocol.json": "b386055ced9466dc4fac78949e488237b35e250f7630a3c7dae1940712afa1a8",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/src/drydistill/olmo3_b2_prefill_rotary_signed_zero.py": "0059db880f0114b70a03e701ce25cdcdc83ab6701fa4cb2fa6a6bbf453dcdd3e",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_prefill_rotary_restore/c4_gpu3/result.json": "de842de2ada9717f6175325bdec46396219a6e0534221dfbadff07f3a0c41800",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_prefill_rotary_restore/pg19_gpu5/result.json": "bebea53808f9543ade7c736750277cb89c73dc40b9a4cd60153c9f237cfb4128"
+    },
+    "unchanged_input_protocol": "5d44a31688539b40a7a7df76a4a4838e01130b4fe4450561d6e4df024bd66fad",
+    "rounds": [
+      {
+        "kind": "sham",
+        "order": [
+          "B",
+          "A",
+          "A",
+          "B"
+        ]
+      },
+      {
+        "kind": "sham",
+        "order": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "teacher",
+          "grouped",
+          "original",
+          "original",
+          "grouped",
+          "teacher"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "teacher",
+          "original",
+          "grouped",
+          "grouped",
+          "original",
+          "teacher"
+        ]
+      },
+      {
+        "kind": "sham",
+        "order": [
+          "B",
+          "A",
+          "A",
+          "B"
+        ]
+      },
+      {
+        "kind": "sham",
+        "order": [
+          "B",
+          "A",
+          "A",
+          "B"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "original",
+          "grouped",
+          "teacher",
+          "teacher",
+          "grouped",
+          "original"
+        ]
+      },
+      {
+        "kind": "sham",
+        "order": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "grouped",
+          "teacher",
+          "original",
+          "original",
+          "teacher",
+          "grouped"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "original",
+          "grouped",
+          "teacher",
+          "teacher",
+          "grouped",
+          "original"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "grouped",
+          "original",
+          "teacher",
+          "teacher",
+          "original",
+          "grouped"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "teacher",
+          "grouped",
+          "original",
+          "original",
+          "grouped",
+          "teacher"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "grouped",
+          "original",
+          "teacher",
+          "teacher",
+          "original",
+          "grouped"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "grouped",
+          "original",
+          "teacher",
+          "teacher",
+          "original",
+          "grouped"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "original",
+          "teacher",
+          "grouped",
+          "grouped",
+          "teacher",
+          "original"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "original",
+          "teacher",
+          "grouped",
+          "grouped",
+          "teacher",
+          "original"
+        ]
+      },
+      {
+        "kind": "sham",
+        "order": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "original",
+          "teacher",
+          "grouped",
+          "grouped",
+          "teacher",
+          "original"
+        ]
+      },
+      {
+        "kind": "sham",
+        "order": [
+          "B",
+          "A",
+          "A",
+          "B"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "teacher",
+          "original",
+          "grouped",
+          "grouped",
+          "original",
+          "teacher"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "grouped",
+          "teacher",
+          "original",
+          "original",
+          "teacher",
+          "grouped"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "teacher",
+          "original",
+          "grouped",
+          "grouped",
+          "original",
+          "teacher"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "teacher",
+          "grouped",
+          "original",
+          "original",
+          "grouped",
+          "teacher"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "grouped",
+          "teacher",
+          "original",
+          "original",
+          "teacher",
+          "grouped"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "original",
+          "grouped",
+          "teacher",
+          "teacher",
+          "grouped",
+          "original"
+        ]
+      },
+      {
+        "kind": "sham",
+        "order": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ]
+      }
+    ],
+    "warmup": [
+      {
+        "kind": "real",
+        "order": [
+          "teacher",
+          "original",
+          "grouped",
+          "grouped",
+          "original",
+          "teacher"
+        ]
+      },
+      {
+        "kind": "real",
+        "order": [
+          "teacher",
+          "grouped",
+          "original",
+          "original",
+          "grouped",
+          "teacher"
+        ]
+      }
+    ],
+    "bootstrap_seed": 202612192013,
+    "bootstrap_replicates": 10000,
+    "request_upper_limit_percent": 5.0,
+    "student_request_speedup_upper_pp": 0.0,
+    "timing": "18 counterbalanced matched triple blocks and eight same-teacher sham blocks. If the original held-lease screening or exact gate fails, do not run latency comparisons. Require a strictly negative complete-request wall-time upper 95% versus the unchanged student, and separately require a +5% or lower upper 95% versus the same-graph teacher.",
+    "scope": "Reuse development C4/PG19 B2×1280 inputs with forced, row-swapped, and free 31-step replay. Fuse only final compact RMS restoration and native BF16 RoPE. Both GEMMs, FP32 reduction, V/O, native SDPA, RoPE tables, valid prefix/continuation KV and decode are unchanged. Require all 32 layers' actual rotated BF16 Q/K and strides, all full logits and IDs and complete valid cache exact. Structural operation counts are not timing.",
+    "initial_attempt_sha256": "b386055ced9466dc4fac78949e488237b35e250f7630a3c7dae1940712afa1a8",
+    "only_runtime_change": "The initial fused kernel uses arithmetic negation for the high RoPE coordinate. This candidate flips the FP32 sign bit instead to reproduce native signed zero when that coordinate is zero."
+  }
+}

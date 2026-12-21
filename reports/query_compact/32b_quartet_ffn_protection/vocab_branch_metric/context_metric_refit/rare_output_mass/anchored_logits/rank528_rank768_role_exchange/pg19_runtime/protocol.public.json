@@ -1,0 +1,86 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "eb6262cf19f7c3f0c6cecabd67a65a7a235c12fa7e5de0aa58c35db2be13de42",
+  "omitted_payload_fields": {
+    "ids": 1
+  },
+  "public_evidence": {
+    "devices": [
+      "cuda:5",
+      "cuda:6"
+    ],
+    "split_after_layer": 32,
+    "precision": "BF16 native SDPA",
+    "paths": {
+      "rank1024": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank1024_ffn_reinvestment/native_reinvestment",
+      "rank528": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank528_rank768_role_exchange/rank528"
+    },
+    "parameters": {
+      "rank1024": 30804500736,
+      "rank528": 30797897984
+    },
+    "prompts": {
+      "pg19_b1_3584": {
+        "document": "pg19-test-10762",
+        "begin": 8245,
+        "end_exclusive": 24343,
+        "prior_intervals": [
+          [
+            205345,
+            213537
+          ],
+          [
+            205345,
+            250401
+          ]
+        ],
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/test/10762.txt",
+        "raw_sha256": "fcc71b161311d4854a078f8cdda6e4381542536167145f6dfdda84bcad256d5f",
+        "span_sha256": "0f148317db199524f127408ab472e30cde1c847897afbbdea2227335692a829b",
+        "ids_sha256": "72f0266e88078b0510af659b45d3075cab70ffd62eac15a5fa7b9a0d9ee7e413"
+      }
+    },
+    "outputs": 24,
+    "orders": [
+      [
+        "rank1024_a",
+        "rank528",
+        "rank1024_b"
+      ],
+      [
+        "rank528",
+        "rank1024_b",
+        "rank1024_a"
+      ],
+      [
+        "rank1024_b",
+        "rank1024_a",
+        "rank528"
+      ]
+    ],
+    "warmup_requests_per_arm": 1,
+    "draws": 20000,
+    "seed": 48290,
+    "scope": "One frozen real PG-19 B1 input, 24 actual greedy host deliveries, three counterbalanced rounds and duplicate old arm. Full same-weight native/cache/graph parity before timing. No model loading, capture or tokenization in request time.",
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_rank528_pg19.py": "959409674918e9c0b9d78ea99c5ffc8b55556226398fc0e6ec44c69f1d724fd2",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_rank1024_ffn_reinvestment.py": "9b4567285c28602311f5855f4e93e2e08a0cac63bc047b7f08f517b05bb34e79",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_rank1515_b1_split_graph.py": "3321a67369513fb99087abc667397f40a73a2a9f71f4695b8c7c53e01b46dd86",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_quartet_resident.py": "ea0412b6561da0ac65d96c65af121e6a4e6fd43be23b67ed401afc98d5a902e5",
+      "scripts/olmo32b_single_split_decoder.py": "2538fb99a34caa9e08fbbb744678b83b60883877ab1a3e916f342c8e46f88ba4",
+      "scripts/olmo32b_split_decoder_graph.py": "3bf5c8aa84fa0fcd75a4d7667e30435ea9cb2e70f904405241657cd2977923fc",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/runtime_paired_b1/protocol.json": "bbaa2de68022d560c52a1116d35df8980d6dd6d1cca8cec2a91e17d21305bcd0",
+      "/tmp/dry_disutil_20261218/pg19_split_decoder_replication/10762.txt": "fcc71b161311d4854a078f8cdda6e4381542536167145f6dfdda84bcad256d5f",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank1024_ffn_reinvestment/outcome.json": "3d0c90c2d1532d6885b1d120195391740d906dc93bfbad09e70f05f4068f0849",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank528_rank768_role_exchange/outcome.json": "1152102ba772f011b576ce252d826c25c5a386933089687e0c2258d09d13ba8f",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank1024_ffn_reinvestment/native_reinvestment/vocab_branch.json": "3da5e4ea862f238c53ca6b3c354f98e4a5e87cb1e1164ccfd00cb09fe2e3122e",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank528_rank768_role_exchange/rank528/vocab_branch.json": "af960de5ff1ba21583bf13889e56e8d89c5fcaf1e56d4898540fee8d0544f3e4",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank1024_ffn_reinvestment/native_reinvestment/overlay.json": "211e76a6cc38444d741b6307e80d4b6e05f73c6d6db9bd546c0dc01ffa983625",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank1024_ffn_reinvestment/native_reinvestment/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank1024_ffn_reinvestment/native_reinvestment/model.safetensors.index.json": "2beee6e70b138d5538b24fbd65bda85d482d0ba0cf95d3e9208d1a60037f0247",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank528_rank768_role_exchange/rank528/overlay.json": "d2cdb155a47d9b44ea6def8842bd6f7c20807d44aaa9fe95f67ddfc6faa9aa7c",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank528_rank768_role_exchange/rank528/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank528_rank768_role_exchange/rank528/model.safetensors.index.json": "68055cc38ed3320800de98b5452001821971205a21da9eff7c98055fefc2939e"
+    }
+  }
+}

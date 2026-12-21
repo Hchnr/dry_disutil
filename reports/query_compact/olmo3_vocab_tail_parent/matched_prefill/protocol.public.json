@@ -1,0 +1,176 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "88c876aafba8c4a8958bae5ee7a3c233c9d51b76b54c7066161832c5f13ff6d4",
+  "omitted_payload_fields": {
+    "ids": 4
+  },
+  "public_evidence": {
+    "teacher": {
+      "path": "data/models/olmo-base",
+      "params": 7298011136,
+      "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+      "sha256": {
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      }
+    },
+    "student": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_vocab_tail_parent/input",
+      "params": 6851911680,
+      "sha256": {
+        "model.safetensors": "254921df9b67cd90292818591aa0a56389db1f81c413eb31f942d38ec912624c",
+        "embedding_parent.safetensors": "4dc5f0a4026913ba02d8193c53ccbf4a10e5abd2d4a7ef4c2521d9515cf2932b",
+        "mapping.json": "9fc4b6d9e3321907444bb92eb4d865721ef83f0ecd1fe001c6f1e7f55bfa5ca0",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      }
+    },
+    "steps_including_first": 32,
+    "bootstrap": {
+      "seed": 2026121939,
+      "replicates": 10000
+    },
+    "warmup": 2,
+    "cases": {
+      "c4": {
+        "length": 128,
+        "measured": {
+          "id": "olmo-parent-metric-c4-validation07-020088",
+          "tail_suffix_positions": [
+            131,
+            151
+          ]
+        },
+        "seed": {
+          "id": "olmo-parent-metric-c4-validation07-005734",
+          "tail_suffix_positions": []
+        }
+      },
+      "pg19": {
+        "length": 384,
+        "measured": {
+          "id": "pg19-test-5962",
+          "tail_suffix_positions": [
+            408
+          ]
+        },
+        "seed": {
+          "id": "pg19-test-47676",
+          "tail_suffix_positions": []
+        }
+      }
+    },
+    "orders": [
+      [
+        "teacher_eager",
+        "teacher_graph",
+        "student_eager",
+        "student_graph"
+      ],
+      [
+        "student_graph",
+        "student_eager",
+        "teacher_graph",
+        "teacher_eager"
+      ],
+      [
+        "teacher_graph",
+        "student_eager",
+        "student_graph",
+        "teacher_eager"
+      ],
+      [
+        "teacher_eager",
+        "student_graph",
+        "student_eager",
+        "teacher_graph"
+      ],
+      [
+        "student_eager",
+        "student_graph",
+        "teacher_eager",
+        "teacher_graph"
+      ],
+      [
+        "teacher_graph",
+        "teacher_eager",
+        "student_graph",
+        "student_eager"
+      ],
+      [
+        "student_graph",
+        "teacher_eager",
+        "teacher_graph",
+        "student_eager"
+      ],
+      [
+        "student_eager",
+        "teacher_graph",
+        "teacher_eager",
+        "student_graph"
+      ],
+      [
+        "teacher_eager",
+        "teacher_graph",
+        "student_eager",
+        "student_graph"
+      ],
+      [
+        "student_graph",
+        "student_eager",
+        "teacher_graph",
+        "teacher_eager"
+      ],
+      [
+        "teacher_graph",
+        "student_eager",
+        "student_graph",
+        "teacher_eager"
+      ],
+      [
+        "teacher_eager",
+        "student_graph",
+        "student_eager",
+        "teacher_graph"
+      ],
+      [
+        "student_eager",
+        "student_graph",
+        "teacher_eager",
+        "teacher_graph"
+      ],
+      [
+        "teacher_graph",
+        "teacher_eager",
+        "student_graph",
+        "student_eager"
+      ],
+      [
+        "student_graph",
+        "teacher_eager",
+        "teacher_graph",
+        "student_eager"
+      ],
+      [
+        "student_eager",
+        "teacher_graph",
+        "teacher_eager",
+        "student_graph"
+      ]
+    ],
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_vocab_tail_parent_prefill.py": "283471e4a914caf8718c1f6ae3c476396a3bf4d1d688290deeb4833a09313cbc",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_vocab_tail_embedded_prefill.py": "d409261c1889edbb4383cd158f852392b7331f50461478d8df95554149d5c8ce",
+      "reports/query_compact/olmo3_vocab_tail_parent/matched_graph/protocol.json": "60ee0b10698ffcde05f64b1df1507a2284ede40743861d40d8f6f8169f652c9f",
+      "reports/query_compact/olmo3_vocab_tail_parent/matched_graph/result.json": "779eee935acfca4105daf89dfdcb70bac1e653ab24cdd0c032bd9bf34efbbe75",
+      "reports/query_compact/olmo3_vocab_tail_parent_metric/plan.json": "49198d3ebea8f52b4973d1c86bcd14677693d3ef1e9710a778c09676e3da83bd",
+      "reports/query_compact/olmo3_vocab_tail_fused_decode/protocol.json": "067bf6acebd44cf31dfdc03618ef297ffbd0751a444448913774d17316f02aca",
+      "reports/query_compact/olmo3_vocab_tail_embedded_prefill/protocol.json": "4bd2c701d0d718dfb3281a1bc0327871b99ba76c5cb7edf4ad035531762f6e5f",
+      "src/drydistill/olmo3_embedded_prefill_graph.py": "f8a8e33b7c5b3e4259603821e4bfe29e624424dfa6ef28bb0223c441accf79a9",
+      "src/drydistill/olmo_vocab_parent_runtime.py": "7aa42be09af26cc4cb473965517572e30c5c9e0f2ebfd539f490a7145c419bdb"
+    },
+    "method": "Compare native-to-graph prefill for each weight. Decode always uses the accepted native-mask entire continuation graph. Match opt-in two-graph arms on one device and new actual documents with at least one predictive token in each forced suffix. Replay from a distinct seed.",
+    "precision": "Require identical BF16 logits, first and subsequent IDs, prefill and continuation cache for every original, foreign and reentered free trajectory.",
+    "latency_gate": "Each matched full-request 95% upper bound at most +5% relative to dense."
+  }
+}

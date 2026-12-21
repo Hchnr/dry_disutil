@@ -1,0 +1,134 @@
+{
+  "teacher_parameters": 7298011136,
+  "student_parameters": 6860128256,
+  "calibration": {
+    "task": "wiki_train",
+    "corpus_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "tokenizer_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "document": {
+      "id": "train-0000",
+      "tokens": 512,
+      "token_ids_sha256": "86ad800d071020e8086da4471ebc0db30bd0066a9730958389784d1b016dc6db"
+    },
+    "unique_calibration_tokens": 512,
+    "new_teacher_backbone_forwards": 1,
+    "new_teacher_backward_passes": 0,
+    "optimizer_steps": 0,
+    "rope_adapter_sha256": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "transform": "raw BF16 h and raw down output from teacher; FP32 RMS Jacobian and per-column energy",
+    "score_sha256": "712dadf9e0084a26fc2753b55b0bddc85db984c2ec644639538f47c55885dfcf"
+  },
+  "prior_qk_calibration": {
+    "dataset": "data/eval/wiki_train.jsonl",
+    "dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "doc_id": "train-0000",
+    "selection": "first frozen WikiText-2 train document, prefix only",
+    "teacher_forward_tokens": 512,
+    "token_ids_sha256": {
+      "128": "8456b19816ea9dae4e260528c554696a8ac11ed4edf3266a25d721b5d0d47299",
+      "512": "86ad800d071020e8086da4471ebc0db30bd0066a9730958389784d1b016dc6db"
+    },
+    "analytic_score_seconds": 2.3118415530771017,
+    "weight_prior_seconds": 8.236464392393827
+  },
+  "shared_unique_tokens": 512,
+  "total_model_construction_forwards": 2,
+  "new_forwards": 1,
+  "backwards": 0,
+  "export_code_sha256": "ae22f1e55b9723583f179c215c615adc771deae59112b216ec4001b7bcd45c07",
+  "baseline": {
+    "model_sha256": "32e31c23c8885df1301694a7b6c334ff70a956ba0f76530682f6358ee56fac7d",
+    "mapping_sha256": "796d31853ed533d856bd5b89decdb44f44ee0314638767c1c9b85507edf4ae27",
+    "config_sha256": "557b6bfe1ad1182be01811da10ac4032506f6a6b07f97096d2bd6b878da6e2c3",
+    "widths": [
+      11008,
+      11008,
+      11008,
+      11008,
+      11008,
+      11008,
+      11008,
+      10992,
+      10800,
+      10624,
+      10624,
+      10624,
+      10624,
+      10624,
+      10624,
+      10624,
+      10624,
+      10624,
+      10624,
+      10688,
+      10880,
+      10896,
+      10960,
+      10880,
+      10896,
+      10784,
+      10912,
+      10736,
+      10832,
+      10656,
+      10896,
+      11008
+    ]
+  },
+  "models": {
+    "jacobian": {
+      "model_sha256": "35d0136e32e21c9dee39e1bb874f813a28f1c4559dc3a9ff2461953eb6e7349a",
+      "mapping_sha256": "ce3a26768f9e59aa5a80f93c98b8fdeebfa3f0f179b222d3081a270eb41f62ae",
+      "config_sha256": "557b6bfe1ad1182be01811da10ac4032506f6a6b07f97096d2bd6b878da6e2c3",
+      "ffn_keep_sha256": "abc1fa0beeb8e3f8c0276a8fec0ab0f546e180f69b3f23c1027ed158b2ecc27f"
+    },
+    "magnitude": {
+      "model_sha256": "5051324b9ecddf9ac03ace6b1566db78fda5b16f20024cdf4d524671e86407e1",
+      "mapping_sha256": "8f65cfbef8106d7eb1e124cb0f37feb8ee1e8898ad67a288d1ec4b54573bfa03",
+      "config_sha256": "557b6bfe1ad1182be01811da10ac4032506f6a6b07f97096d2bd6b878da6e2c3",
+      "ffn_keep_sha256": "6425aa1dbcab806b331d1041b7d41b96f5c144b144ff34beb81dbbde08e43625"
+    }
+  },
+  "evaluation": {
+    "wiki_pg19_validation": {
+      "input_sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+      "protocol": {
+        "task": "wiki_pg19_validation",
+        "context_length": 2048,
+        "tokens_per_batch": 16384,
+        "logits_chunk": 4096,
+        "fused_cross_entropy": true,
+        "precision": "bfloat16",
+        "scorer": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+        "olmo_layer_rope": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0"
+      },
+      "tokenizer_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "raw_sha256": {
+        "teacher": "615a70294ff3e7534dc7acc85ec01d3f7c046773c7e4a2ac009ae6d5a98e3269",
+        "ffn192_fisher512": "ab9dffb2bc08a026a98159fe00c01a7277f99b387a306060ac561329eef2ccf3",
+        "jacobian": "d8bed503a5d42ec122e7cef712ba0c6d51e1540a5205501d7664a960da75726d",
+        "magnitude": "48f09326402521bd763382cfcee1d566ce752ed183b62bde1af742ec1661481a"
+      }
+    },
+    "wiki_c4_validation": {
+      "input_sha256": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0",
+      "protocol": {
+        "task": "wiki_c4_validation",
+        "context_length": 2048,
+        "tokens_per_batch": 16384,
+        "logits_chunk": 4096,
+        "fused_cross_entropy": true,
+        "precision": "bfloat16",
+        "scorer": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+        "olmo_layer_rope": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0"
+      },
+      "tokenizer_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "raw_sha256": {
+        "teacher": "641f27d9ef755d58ea47667619d48fa9b3c6f2d035a55733c013beaca936520a",
+        "ffn192_fisher512": "e61d1d6dc6a6e6abfff339e063a6b0b2c9217fb53771250aeeaea45efa9a6486",
+        "jacobian": "ebd2fc87b94a0eafeb06b87fe270bd52c7a0cd7463c572b78e4f12df6e5ff7d1",
+        "magnitude": "539a30f98c829393221a8f636739f1b4a8849003967449393d8c3b7c7ced8b30"
+      }
+    }
+  }
+}

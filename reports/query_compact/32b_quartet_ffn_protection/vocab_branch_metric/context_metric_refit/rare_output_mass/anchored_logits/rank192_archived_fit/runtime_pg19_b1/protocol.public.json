@@ -1,0 +1,120 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "fdf3563ac10b8a8f202b48854ff57089fa076b1644c03c7639c9857804a95d7c",
+  "omitted_payload_fields": {
+    "ids": 1
+  },
+  "public_evidence": {
+    "device": "cuda:7",
+    "accelerator": "NVIDIA H100 80GB HBM3",
+    "scope": "One frozen 3,584-token PG-19 B1 request, stock native BF16 SDPA cached decode, 24 actual greedy host deliveries, one common resident physical body and three resident readouts on a single H100. Full per-arm A/A logits/KV/ID parity, then counterbalanced blocks with duplicate rank256 control. Model readout switching, loading, audit and tokenization are outside timed request. No corpus training inputs are used by this measurement.",
+    "prompt": {
+      "document": "pg19-test-10762",
+      "begin": 8245,
+      "end_exclusive": 24343,
+      "prior_intervals": [
+        [
+          205345,
+          213537
+        ],
+        [
+          205345,
+          250401
+        ]
+      ],
+      "source": "https://storage.googleapis.com/deepmind-gutenberg/test/10762.txt",
+      "raw_sha256": "fcc71b161311d4854a078f8cdda6e4381542536167145f6dfdda84bcad256d5f",
+      "span_sha256": "0f148317db199524f127408ab472e30cde1c847897afbbdea2227335692a829b",
+      "ids_sha256": "72f0266e88078b0510af659b45d3075cab70ffd62eac15a5fa7b9a0d9ee7e413"
+    },
+    "steps": 24,
+    "orders": [
+      [
+        "rank256_a",
+        "rank192",
+        "rank128",
+        "rank256_b"
+      ],
+      [
+        "rank192",
+        "rank256_b",
+        "rank256_a",
+        "rank128"
+      ],
+      [
+        "rank128",
+        "rank256_a",
+        "rank256_b",
+        "rank192"
+      ],
+      [
+        "rank256_b",
+        "rank128",
+        "rank192",
+        "rank256_a"
+      ],
+      [
+        "rank256_b",
+        "rank128",
+        "rank192",
+        "rank256_a"
+      ],
+      [
+        "rank128",
+        "rank256_a",
+        "rank256_b",
+        "rank192"
+      ],
+      [
+        "rank192",
+        "rank256_b",
+        "rank256_a",
+        "rank128"
+      ],
+      [
+        "rank256_a",
+        "rank192",
+        "rank128",
+        "rank256_b"
+      ]
+    ],
+    "paths": {
+      "rank256": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank256_context_risk/rank256_risk",
+      "rank128": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank128_c4_fit_risk_4096/rank128_c4_fit_risk_4096",
+      "rank192": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional"
+    },
+    "parameters": {
+      "rank256": 30794277120,
+      "rank128": 30792573184,
+      "rank192": 30793425152
+    },
+    "checkpoint_sha256": {
+      "rank256": {
+        "manifest_sha256": "9809d12a2ac402eef3ed68a503b492332ef42e1894d4f8e2bb3099bc226c485a",
+        "readout_shard_sha256": "993bc555ac7cf3f561c438de3b8221a263619a91699b41c665c937dee1c062a2"
+      },
+      "rank128": {
+        "manifest_sha256": "16dc2cc2c5b9148184ff32df5df59fb72cd733aa9c109ba736ce96b0a0c0f5ad",
+        "readout_shard_sha256": "bb023a44242b57414113e22e2457524c97c240deb01e24a9cbbbc548742e9739"
+      },
+      "rank192": {
+        "manifest_sha256": "0d4f9f1f099fec1f4d66eb088090d8d5725159eb7189c16f837f4c786358e7c1",
+        "readout_shard_sha256": "cd70b8356e371b461f23d0745aa93e2f7443ab1bd4808b66e21c4eb8facdbe77"
+      }
+    },
+    "seed": 192128,
+    "draws": 20000,
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_rank192_archived_fit.py": "451f9e2b4fd609b90f32fa997b888a4ae8ce00191f8491ae61744517c65021d8",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_quartet_resident.py": "ea0412b6561da0ac65d96c65af121e6a4e6fd43be23b67ed401afc98d5a902e5",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/runtime_paired_b1/protocol.json": "bbaa2de68022d560c52a1116d35df8980d6dd6d1cca8cec2a91e17d21305bcd0",
+      "/tmp/dry_disutil_20261218/pg19_split_decoder_replication/10762.txt": "fcc71b161311d4854a078f8cdda6e4381542536167145f6dfdda84bcad256d5f",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/selection.json": "1e7241a8d61c979b110f73a528eaf4a62d7b8b6ce0907fff4cc760a5388aa33f",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/admission.json": "2bee4059824aa07d89305f1e4d7238bfdae9e2bc91aaa4fe57e63ebd329ac19e",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/physical_axis_audit.json": "b8010c9d9b4e6b462c7f3a448bfd75061da9cd39d9871f4247f09515f50e629d",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank256_context_risk/rank256_risk/vocab_branch.json": "9809d12a2ac402eef3ed68a503b492332ef42e1894d4f8e2bb3099bc226c485a",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank128_c4_fit_risk_4096/rank128_c4_fit_risk_4096/vocab_branch.json": "16dc2cc2c5b9148184ff32df5df59fb72cd733aa9c109ba736ce96b0a0c0f5ad",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/vocab_branch.json": "0d4f9f1f099fec1f4d66eb088090d8d5725159eb7189c16f837f4c786358e7c1"
+    }
+  }
+}

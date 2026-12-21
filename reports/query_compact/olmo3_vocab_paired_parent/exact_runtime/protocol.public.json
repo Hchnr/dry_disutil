@@ -1,0 +1,173 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "97528de855ddd4467056568775d823e44ab06a10da885878c8f436606af208dc",
+  "omitted_payload_fields": {
+    "ids": 4
+  },
+  "public_evidence": {
+    "teacher": {
+      "path": "data/models/olmo-base",
+      "params": 7298011136,
+      "sha256": {
+        "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70",
+        "source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      }
+    },
+    "student": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_vocab_paired_parent/rank384_paired",
+      "params": 6849500672,
+      "sha256": {
+        "model.safetensors": "e79f8c17944cf75d28838235644099ee7dde4a8076964d37f66e4e20082c8c7f",
+        "embedding_parent.safetensors": "4dc5f0a4026913ba02d8193c53ccbf4a10e5abd2d4a7ef4c2521d9515cf2932b",
+        "embedding_second_parent.safetensors": "ef476d13b83d24123a08a7b19c28f6d3e4189c9799ff70f16cc7fe150c2d350a",
+        "config.json": "419d3ff71a0e3ce554c87df66056e63ee8a5ed94c493341d87fae785163e2ab4",
+        "mapping.json": "4abe2b193ed0c806b1735aea15ac1f9f91ae7e5839674642cc260b5d6ca2369d",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      }
+    },
+    "cases": {
+      "c4": {
+        "length": 128,
+        "micro_lengths": [
+          128,
+          256
+        ],
+        "sample": {
+          "id": "olmo-vocab-paired-parent-017233",
+          "tail_counts": {
+            "128": 1,
+            "256": 4
+          },
+          "tail_suffix_positions": [
+            139
+          ]
+        },
+        "seed": {
+          "id": "olmo-vocab-paired-parent-035041",
+          "tail_counts": {
+            "128": 1,
+            "256": 2
+          },
+          "tail_suffix_positions": [
+            133
+          ]
+        }
+      },
+      "pg19": {
+        "length": 384,
+        "micro_lengths": [
+          384,
+          768
+        ],
+        "sample": {
+          "id": "pg19-test-6941",
+          "tail_counts": {
+            "384": 1,
+            "768": 2
+          },
+          "tail_suffix_positions": [
+            391
+          ]
+        },
+        "seed": {
+          "id": "pg19-test-29594",
+          "tail_counts": {
+            "384": 2,
+            "768": 5
+          },
+          "tail_suffix_positions": [
+            396
+          ]
+        }
+      }
+    },
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_paired_parent_runtime.py": "9df0a3e31505f2942bf324d1b77d48a5b0faf696a86eedc7194b211f548357bd",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_parent_sparse_prefill.py": "ac03acc14d511e05376b138554891628842a480b95db6d34753f32235ce82ec4",
+      "reports/query_compact/olmo3_parent_sparse_prefill/protocol.json": "9c0f33ec15f7947622c70635d2191295f92552f27800b99adf753821c1927dc8",
+      "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+      "reports/query_compact/olmo3_vocab_paired_parent/original_utility/protocol.json": "65319bee41a699ea59d7e9b05241cadb4177fef020c6d28447fca3705fea9daf",
+      "reports/query_compact/olmo3_vocab_paired_parent/original_utility/quality_gate_decisions.json": "26a148ddf233c5f76803a82912f6d8efe83ed8eded321ea666e710485174b072",
+      "reports/query_compact/olmo3_vocab_paired_parent/plan.json": "b0d893e838fa903e65c605802e6aca4d70438cce7f040a87d7a2fd13eeeb0113",
+      "reports/query_compact/olmo3_vocab_paired_parent/construction.json": "8e094658fc931961202707668201b3240fe884f9d5f71b83f94693380e6d59ab",
+      "src/drydistill/olmo_paired_parent_runtime.py": "41282e0a2c04645a2d2ec15e09b333a71cd42ef4f150db39b4ee543d397f117a",
+      "src/drydistill/olmo_vocab_paired_parent.py": "266814d9e57d52df044634a55bc1017a72429f65f687b01fb15135a869337080",
+      "src/drydistill/olmo_parent_sparse_prefill.py": "bf9e05694418a8d7ea068216860db7f3233d5390d1d2dfdbdd3703dad7521d88",
+      "src/drydistill/olmo3_fused_dynamic_rollout.py": "4c7ef537a761734d89ccc633c037d9e2fa8a1f682fb16030ca4ac1bd7c1f23a8",
+      "src/drydistill/olmo3_embedded_prefill_graph.py": "f8a8e33b7c5b3e4259603821e4bfe29e624424dfa6ef28bb0223c441accf79a9"
+    },
+    "bootstrap": {
+      "seed": 2026121939,
+      "replicates": 10000
+    },
+    "steps": 32,
+    "orders": [
+      [
+        "teacher",
+        "parent_native",
+        "parent_sparse"
+      ],
+      [
+        "teacher",
+        "parent_sparse",
+        "parent_native"
+      ],
+      [
+        "parent_native",
+        "teacher",
+        "parent_sparse"
+      ],
+      [
+        "parent_native",
+        "parent_sparse",
+        "teacher"
+      ],
+      [
+        "parent_sparse",
+        "teacher",
+        "parent_native"
+      ],
+      [
+        "parent_sparse",
+        "parent_native",
+        "teacher"
+      ],
+      [
+        "teacher",
+        "parent_native",
+        "parent_sparse"
+      ],
+      [
+        "teacher",
+        "parent_sparse",
+        "parent_native"
+      ],
+      [
+        "parent_native",
+        "teacher",
+        "parent_sparse"
+      ],
+      [
+        "parent_native",
+        "parent_sparse",
+        "teacher"
+      ],
+      [
+        "parent_sparse",
+        "teacher",
+        "parent_native"
+      ],
+      [
+        "parent_sparse",
+        "parent_native",
+        "teacher"
+      ]
+    ],
+    "precision": "Native BF16 versus same-rank exact two-parent at true tail IDs. Keep the BF16 GEMM and the two FP32 multiply/add steps uncontracted. Verify native dense/paired full logits, IDs, and all prefix and effective final K/V. B2 runs are eager and both lengths unpadded.",
+    "timing": "Both vocab B1/B2 microbench paths take the same available CPU data or same resident GPU IDs, respectively. Full B1 measures teacher in complete matched graph and native/sparse two-parent lookups in identical per-weight body and decode graphs. First ID sync, then bulk return."
+  }
+}

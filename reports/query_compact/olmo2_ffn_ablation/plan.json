@@ -1,0 +1,17 @@
+{
+  "reference_study": "reports/query_compact/olmo2_ffn_gaussian_fold/plan.json",
+  "reference_study_sha256": "c75d557c6e2f5d4781197738dbb2079a9d14905d236518116b079beeec8d13b3",
+  "reference_fold_mapping_sha256": "804fe4af1d0a487197f7b66e023157ef55c2e90517a17d71d0ede82eecaf90e1",
+  "reference_archive": "results/olmo2_ffn_gaussian_fold",
+  "results": "results/olmo2_ffn_ablation",
+  "controls": {
+    "ffn_moment_nofold": "Reuse the identical frozen per-layer removed indices from the verified folded model. Keep the original retained down columns.",
+    "ffn_raw_norm_nofold": "Remove the 128 channels with the smallest raw gate row, up row, and down column squared L2 norms summed, independently per layer. Break ties by original channel index. Keep the original retained down columns."
+  },
+  "paired": [
+    ["ffn_gaussian_fold", "ffn_moment_nofold"],
+    ["ffn_moment_nofold", "ffn_raw_norm_nofold"],
+    ["ffn_raw_norm_nofold", "bounded_axes"]
+  ],
+  "ppl_criteria": "A paired ratio below 1 favors the model listed first. Each contrast uses the unchanged documents and seed from the original BF16 OLMo 2 study, with no additional selection or confirmatory cohorts for these controls."
+}

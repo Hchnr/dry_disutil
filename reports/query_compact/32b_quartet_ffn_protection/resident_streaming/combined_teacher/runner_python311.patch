@@ -1,0 +1,12 @@
+--- a/scripts/bench_olmo32b_combined_teacher.py
++++ b/scripts/bench_olmo32b_combined_teacher.py
+@@ -60,7 +60,8 @@
+             raise ValueError(f"Not enough distinct continuation prompts in {source}")
+         groups = [{"documents": case["documents"], "ids": case["ids"]}]
+         groups.extend({"documents": [q["document"] for q in block], "ids": [q["tokens"] for q in block]}
+-                      for block in itertools.batched(extras, batch))
++                      for start in range(0, len(extras), batch)
++                      for block in (extras[start:start + batch],))
+         requests[case["name"]] = {"source": str(source), "source_sha256": case["sha256"],
+                                   "batch": batch, "context": length, "prompts": groups}
+     plan = {"original_protocol_sha256": sha256(original), "same_weight_runtime_sha256": sha256(exact),

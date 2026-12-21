@@ -1,0 +1,55 @@
+{
+  "teacher": "data/models/olmo-base",
+  "teacher_config_sha256": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+  "anchor": "/tmp/dry_disutil_20261218/query_gain_residual_fit/historycorrffn2048",
+  "anchor_config_sha256": "fbe5f184f965690ff1123725c432318e00f904a3b4d0b82ce7c8f7fc0c8212a8",
+  "anchor_mapping_sha256": "c2e24ae9e8ebf42b7ba5f3d97a2d06ff72afddc62a979c96c6919ccb59697aa8",
+  "anchor_model_sha256": "3eee04360990e4b6b2934761be8a6a098403ceb71eb4e691e273c6fe033dc4b8",
+  "training_corpus": "data/query_folded_kl_training/training.jsonl",
+  "training_manifest": "data/query_folded_kl_training/manifest.json",
+  "training_manifest_sha256": "603a69d8ff93d6982c379c0b7db18a6e5700907dc8ee2508557a2b641f16c60c",
+  "training_dataset_sha256": "a8e19ce553265099e846ecc20c4f759df1ef9e39a99087ea9ca345c17ce2c9b5",
+  "documents": {
+    "train-0000": "1d1e32364949ddf85edd7f08b4998392432e086a6e0bbfe1c7509a775ed8e043",
+    "train-0001": "b88565357206d603125ee99e3f0b4db587ed8c052ad00396162e9f981233e64d",
+    "train-0002": "17d6c748e32fc5c31f9bb169126ff8050adb97995d5524b5d366b7cdd6ea5be6",
+    "c4-train-00000-000015": "534fb8c0bf6bf29da51dba0c74d21038af0ec564c31c102cde4fc927eb169160",
+    "c4-train-00000-000063": "3ee4f6df17f9588e6c0d0b6d186139d729ca8879d90374aa2363fdf187419358",
+    "c4-train-00000-000133": "71f53def891721448bb30a22d3b8d1fb534ea304681abfc5912e1064142156e1",
+    "train-0005": "e3db883eaeb813411363c802f92cb35fd90feee6673189aa3a01d099cb7eeb89",
+    "c4-train-00000-000187": "6f6b98cac4936e42842d106947f38dcd8ec9a0e7fe2f5180aeb3aa5fd667f291"
+  },
+  "fit_documents": [
+    "train-0000",
+    "c4-train-00000-000015",
+    "train-0001",
+    "c4-train-00000-000063",
+    "train-0002",
+    "c4-train-00000-000133"
+  ],
+  "probe_documents": [
+    "train-0005",
+    "c4-train-00000-000187"
+  ],
+  "length": 2048,
+  "seed": 20261218,
+  "holdout_gate": {
+    "maximum_teacher_relative_ppl_95_upper_percent_both_dev": 2.0,
+    "maximum_anchor_relative_ppl_95_upper_percent_pg19_dev": 0.0,
+    "strict_anchor_relative_ppl_95_upper_percent_c4_dev": 0.0
+  },
+  "artifact": "/tmp/dry_disutil_20261218/query_output_trust_transport",
+  "target_tokens": 1024,
+  "teacher_top": 32,
+  "chunk": 128,
+  "rank": 24,
+  "hidden_ridge": 0.05,
+  "confidence_strength": 0.6,
+  "fisher_ridge": 0.35,
+  "max_operator_norm": 0.08,
+  "max_head_relative_norm": 0.008,
+  "confidence_probe_gate": 0.5,
+  "minimum_probe_kl_gain": 0.03,
+  "maximum_probe_nll_increase": 0.0005,
+  "rule": "After the previously frozen unconstrained Fisher fit hit its post hoc trust caps, freeze a single norm-constrained minimax variant. The data, subspace, model, top events, caps and gates are identical to the first output Fisher pilot. Use orthonormal input/output bases, and solve each exact quadratic inside a single ellipsoid. The ellipsoid implies both the 0.08 operator-norm cap and 0.008 relative-head-Frobenius cap. Optimize the smaller expected relative pooled-KL reduction of WikiText and C4 in the fitting texts. Compare the fixed equal-domain mixture on the probes. Only the minimax candidate can enter development, and only if it satisfies both frozen probe gates. No calibration probe contributes derivatives or selections."
+}

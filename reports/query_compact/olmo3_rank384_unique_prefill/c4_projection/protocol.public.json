@@ -1,0 +1,130 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "f5290ee84cec8990c84cc07ad0457c74af66a7da0868b4f373de52bc2dca7019",
+  "omitted_payload_fields": {
+    "continuation": 1,
+    "prompt": 2
+  },
+  "public_evidence": {
+    "domain": "c4",
+    "gpu": 7,
+    "rows": 1183,
+    "qualification": {
+      "id": "c4-host-holdout-3-003927"
+    },
+    "held": {
+      "id": "c4-host-holdout-2-027619",
+      "host": "documentjournal.com",
+      "tail_positions": [
+        157,
+        196,
+        407,
+        955,
+        1139,
+        1210
+      ]
+    },
+    "models": {
+      "teacher": {
+        "path": "data/models/olmo-base",
+        "params": 7298011136,
+        "sha256": {
+          "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+          "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+          "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+          "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70",
+          "source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+          "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+        }
+      },
+      "student": {
+        "path": "/tmp/dry_disutil_20261218/olmo3_vocab_paired_parent/real_attention_swap/rank384_real_attention",
+        "params": 6849500672,
+        "sha256": {
+          "model.safetensors": "f1291ad272c501e0512942d7d0e0b6a49c87a43328d1a04c2c28af7ab10b8b91",
+          "embedding_parent.safetensors": "4dc5f0a4026913ba02d8193c53ccbf4a10e5abd2d4a7ef4c2521d9515cf2932b",
+          "embedding_second_parent.safetensors": "ef476d13b83d24123a08a7b19c28f6d3e4189c9799ff70f16cc7fe150c2d350a",
+          "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+          "config.json": "f2095ec0af74be5dbcc73d0ee448debccd1b784f4a73fcdf981cdb50cf5abd99",
+          "mapping.json": "298391f0d74c54da0cb8cc7022a8305db50bc2c21add695140ea2b45344654b2"
+        }
+      }
+    },
+    "workspace_bytes": 67108864,
+    "orders": [
+      [
+        "teacher_cta",
+        "student_rank8",
+        "student_dispatch"
+      ],
+      [
+        "teacher_cta",
+        "student_dispatch",
+        "student_rank8"
+      ],
+      [
+        "student_rank8",
+        "teacher_cta",
+        "student_dispatch"
+      ],
+      [
+        "student_rank8",
+        "student_dispatch",
+        "teacher_cta"
+      ],
+      [
+        "student_dispatch",
+        "teacher_cta",
+        "student_rank8"
+      ],
+      [
+        "student_dispatch",
+        "student_rank8",
+        "teacher_cta"
+      ],
+      [
+        "teacher_cta",
+        "student_rank8",
+        "student_dispatch"
+      ],
+      [
+        "teacher_cta",
+        "student_dispatch",
+        "student_rank8"
+      ],
+      [
+        "student_rank8",
+        "teacher_cta",
+        "student_dispatch"
+      ],
+      [
+        "student_rank8",
+        "student_dispatch",
+        "teacher_cta"
+      ],
+      [
+        "student_dispatch",
+        "teacher_cta",
+        "student_rank8"
+      ],
+      [
+        "student_dispatch",
+        "student_rank8",
+        "teacher_cta"
+      ]
+    ],
+    "sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo3_rank384_projection_transfer.py": "c89242ff772409173f29cf2602460ed27a62eee53da5fd27e4fc8d277e33b572",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo3_slot_projection_dispatch.py": "3962c688d16ac5f12744dd9424967fca9d27d5813b5b8b883ee6bc65917a477b",
+      "/tmp/dry_disutil_20261218/rank384_unique_prefill_c4/protocol.json": "94be03e38e63aeceff83684db7b817e33aa55270279cd15a36373b06cb2674dd",
+      "/tmp/dry_disutil_20261218/rank384_unique_prefill_c4/outcome.json": "e3e160e8a882b4facf9e14cb1df46c2cafc5649ba99a50b7f0db50edf86b967f",
+      "/tmp/dry_disutil_20261218/rank384_unique_prefill_c4/1183/outcome.json": "6a7db135fcaa704bb8aee91d643dbd6d2db7b104070525442ebb43b4705493a4",
+      "reports/query_compact/olmo3_exact_prompt_cache/c4/protocol.json": "d1498a564bdc69ac61703f1917ad9a3fdbe8990b5f18828d39bb323289f5bce1",
+      "/tmp/dry_disutil_20261218/olmo3_slot_projection_build/slot_projection_pitched.so": "1e4d0a2f46fcbfc0a668045d9c2d00a36c14e003dc8331a9a8e57b2f44a15f35",
+      "/tmp/dry_disutil_20261218/slot_shared_rms_rope/shared_rms_rope_cta.so": "4d1d10c2dc0f33c5d52cc91a8c3b1aeb98f7900c5c36200c35101140f088d2cd",
+      "src/drydistill/olmo3_bounded_slot_projection.py": "465d3a16e78862cced931fd07a424cf5b1aabb6d8deb2540099893bbcd1a9d1b",
+      "src/drydistill/olmo3_rank8_slot_prefill.py": "aa836506e8b02b3fe0cc790f052a828505ad54433cb7532f3062259b7ee0db7f"
+    },
+    "scope": "Native dispatch and split-K order qualification with one independent premise and seeded wide-exponent BF16. Measure a distinct held true input at the same length with native full logits and cache proof. Fit no weights; reuse at most 64 MiB scratch."
+  }
+}

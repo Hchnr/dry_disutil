@@ -1,0 +1,73 @@
+{
+  "corpora": {
+    "pg19": {
+      "path": "data/pg19/wiki_pg19_test.jsonl",
+      "documents": 100
+    },
+    "c4": {
+      "path": "data/query_frontier_confirmation/wiki_c4_confirmation.jsonl",
+      "documents": 128
+    }
+  },
+  "byte_limit": 4096,
+  "context": 2048,
+  "tokens_per_batch": 8192,
+  "models": {
+    "teacher": {
+      "path": "data/models/olmo-base",
+      "files": {
+        "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      },
+      "encoding": "native",
+      "parameters": 7298011136,
+      "reindexed": false
+    },
+    "ascii": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/vocab_body_swap_sliced",
+      "files": {
+        "config.json": "334ce9619df8b6ee7903994f2c0be9b66d918e5889779d05827ba4662e8bc6bd",
+        "generation_config.json": "52e8c2bef1d50a9aa99ce1da2a586ec40f524c1eded9c9ece289f3146b909ded",
+        "mapping.json": "bc82953ed0642526d785c3f577bb13b1a12fc8be70ca36d1ab122e13ec7ba453",
+        "merge_graph.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "visibility.json": "8da81b407f4131224dc4a29d038b2e30f5bcc4cb3f0b912d0a23fd675a149c07",
+        "model.safetensors": "c4282737f122d7bb1451b410fff619be43a346cd8ff7b2c9aab36dd9d34b2bc4"
+      },
+      "parameters": 6758199296,
+      "encoding": "visibility",
+      "reindexed": true
+    }
+  },
+  "pairs": [
+    [
+      "ascii",
+      "teacher"
+    ],
+    [
+      "ascii",
+      "anchor"
+    ]
+  ],
+  "cached_scores": {
+    "teacher": {
+      "path": "reports/query_compact/olmo3_bpe_weight_trim/holdout_per_document.csv",
+      "name": "teacher"
+    },
+    "anchor": {
+      "path": "reports/query_compact/olmo3_bpe_visibility/context_rebalanced/english_holdout/per_document.csv",
+      "name": "ascii"
+    }
+  },
+  "checksums": {
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/wiki40b_mask_only/plan.json": "47c7d821cc0a0d81d5ac8fa6e1394d88e418feb4dc395c55a165e70e3eec39ae",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/wiki40b_mask_only/selection.json": "64c929e2617bbd0a59562fbfe68a6904b311ce4271220019515db76d4082b8f0",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo_bpe_vocab_body_mask_choices.py": "09291e5822a2c23cc8240afbda87ba0480951cfe03dd4487e5f48d9f773954a1",
+    "reports/query_compact/olmo3_bpe_visibility/context_rebalanced/english_holdout/plan.json": "4ab39c9f11092db0c92fd0b34f98cdbe21067b679e533f2072f1d85fb78f4e4a",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/restore_wiki40b_exchange_text.py": "2bd1c3145508c87d3885406369c9f5c969116312684bc1b83cb3f2933ee7cfce",
+    "reports/query_compact/olmo3_bpe_weight_trim/holdout_per_document.csv": "e13510ab9e3f5c050d25c17dfd75f6b90b4125b027e27e8b290bcad9983ec1c1",
+    "reports/query_compact/olmo3_bpe_visibility/context_rebalanced/english_holdout/per_document.csv": "052e05058e156f05590f6ab716d1c8a027dda5e8ba77a32fef4756ecf8463b84"
+  }
+}

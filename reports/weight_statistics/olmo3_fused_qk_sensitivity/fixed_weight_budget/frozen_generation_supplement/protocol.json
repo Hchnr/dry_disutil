@@ -1,0 +1,90 @@
+{
+  "case_sha256": "a45de08044893c1faa6ef1f30a871e7ee9352ff8fdd039de07521465d9d562a8",
+  "batch": 8,
+  "stops": [
+    100257,
+    100265
+  ],
+  "caps": {
+    "math": 2048,
+    "code": 1536
+  },
+  "graph": false,
+  "context": {
+    "math": 2304,
+    "code": 1792
+  },
+  "sizes": {
+    "math": 64,
+    "code": 36
+  },
+  "ids_sha256": {
+    "math": "19953c52770ef2d016201b77464c0a467033b87baf1711b2e29e1d156c03c706",
+    "code": "007b6bdd4b77df0fe901544717b605890d8be2d527b4e1e6a40241356d318b17"
+  },
+  "input_ids_sha256": {
+    "math": "041b17edc6b54ca25fb569cd1c093f849ee9e1622bf71b037c5597155f75a516",
+    "code": "8d43a116321d158cd9b7599fca5e1a6a6f964856a9e7ccd8d584559af9e4a9dd"
+  },
+  "decoder": "Identical native Decoder(graph=False), BF16, split RoPE, existing ragged batch-8 generation",
+  "inference": {
+    "seed": 202612204920,
+    "draws": 20000,
+    "interval": "two-sided percentile 95%, matched item sampling independently within domains",
+    "exploratory_subgroups": "paired strict per predeclared math subject and program family without multiplicity correction",
+    "subgroup_seed": 202612204921
+  },
+  "models": {
+    "kl_budget": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_readout_budget/kl_budget",
+      "receipt": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_readout_budget/kl_budget.json",
+      "shards": {
+        "model.safetensors": "ad950c6dcb799702d8b1fc66045fbb6c20afa4c5d2d7a44236019b6a2fe1a6b5",
+        "embedding_parent.safetensors": "7b4b5472f0223583c181b899b57bb476e699581e34bd8019742e4f2ce6a125de",
+        "embedding_second_parent.safetensors": "8d7aa8e2999ca8475896b068d12778283faf69d2a33db79d56f4e7b8451a9255"
+      }
+    },
+    "interp75": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/weight_only_row_transport/interpolate_75",
+      "shards": {
+        "model-00001-of-00003.safetensors": "441287310557cbd39bc1ccd577a48421495f7bdd7b1f1f6e885a9ddac11c9c81",
+        "model-00002-of-00003.safetensors": "89d1f8d7514a33933e35951bd8462c9b3722d0422923ed3fe89b3f0a2ef7aee0",
+        "model-00003-of-00003.safetensors": "f0e3c26548797842b86b8f57e15906885670b98af6e51fc4cc89b22ba4b51b24"
+      },
+      "receipt": "reports/delta_geometry/olmo3_think_complementarity/weight_only_row_transport/anchor_alias_rows/interpolate_75.json"
+    },
+    "gain_weighted_20480": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_gain_weighted/gain_weighted_20480",
+      "receipt": "reports/weight_statistics/olmo3_fused_qk_sensitivity/fixed_weight_budget/gain_weighted_20480.json",
+      "shards": {
+        "model.safetensors": "f0957ae12ba72c0a7abd4da7380490b6e264689ed8f552d91c030857ce9fcef5",
+        "embedding_parent.safetensors": "7b4b5472f0223583c181b899b57bb476e699581e34bd8019742e4f2ce6a125de",
+        "embedding_second_parent.safetensors": "8d7aa8e2999ca8475896b068d12778283faf69d2a33db79d56f4e7b8451a9255"
+      }
+    }
+  },
+  "parameters": {
+    "kl_budget": 6933386752,
+    "interp75": 7298011136,
+    "gain_weighted_20480": 6933386752
+  },
+  "references": {
+    "interp75": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_kl_budget_fresh_holdout",
+    "kl_budget": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_kl_budget_fresh_holdout"
+  },
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_gain_weighted_panel.py": "03cbce520bceec081867a0d5665d160348b273f292b8ec706f94ad667421ef31",
+    "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_kl_budget_fresh_holdout/protocol.json": "27bc9d34b587567dd7a129c9a1b30fe4c4e7ee811a122c7c18c61c984306076c",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_kl_budget_fresh_holdout/cases.json": "a45de08044893c1faa6ef1f30a871e7ee9352ff8fdd039de07521465d9d562a8",
+    "reports/weight_statistics/olmo3_fused_qk_sensitivity/fixed_weight_budget/protocol.json": "2a0818e4928501b0b53426a022f5a94de7ff385d07cf0cfe9f985cf2701a3d2a",
+    "reports/weight_statistics/olmo3_fused_qk_sensitivity/fixed_weight_budget/mask.json": "4048beab72d676bd0be20b82e71aaf69b21c3087c640bd967052c7fb3d290d54",
+    "reports/weight_statistics/olmo3_fused_qk_sensitivity/fixed_weight_budget/gain_weighted_20480.json": "286394b73f7e2ed1ae8930ec634ab4d92afc405e3ac76abd330913744f7cd5c8",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_kl_budget_fresh_holdout.py": "693cd0a2d6c2dab0cc8ff7dd47f88ad711d59b811ac9431c9ea1e2d2c179825b",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_qk_restore_holdout.py": "ad978b5bbc29c7869961c7fab0a77999bb2b25c6c21efdaf45e1758fa2220a36",
+    "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_gain_weighted/gain_weighted_20480/config.json": "8c707044484daab542e54d63b473de9394e5d876fb5f52c1883bbdea43f01867",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_gain_weighted/gain_weighted_20480/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+  },
+  "scope": "One already written weights-only model. Identical original 64+36 prompts, order, decoder and strict scoring. Prior teacher and real-state KL raw receipts are read only for paired analysis after this model finishes. Supplementary exploratory intervals on a reused panel whose original aggregates were already published."
+}

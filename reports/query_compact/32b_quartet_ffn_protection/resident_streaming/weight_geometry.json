@@ -1,0 +1,88 @@
+{
+  "weight_shapes": {
+    "other": {
+      "tensors": 259,
+      "changed_shapes": 0,
+      "teacher_parameters": 1027900416,
+      "student_parameters": 1027900416,
+      "saved_parameters": 0
+    },
+    "ffn": {
+      "tensors": 192,
+      "changed_shapes": 192,
+      "teacher_parameters": 27179089920,
+      "student_parameters": 26520944640,
+      "saved_parameters": 658145280
+    },
+    "k_projection": {
+      "tensors": 64,
+      "changed_shapes": 64,
+      "teacher_parameters": 335544320,
+      "student_parameters": 249103360,
+      "saved_parameters": 86440960
+    },
+    "o_projection": {
+      "tensors": 64,
+      "changed_shapes": 0,
+      "teacher_parameters": 1677721600,
+      "student_parameters": 1677721600,
+      "saved_parameters": 0
+    },
+    "q_projection": {
+      "tensors": 64,
+      "changed_shapes": 64,
+      "teacher_parameters": 1677721600,
+      "student_parameters": 1118407680,
+      "saved_parameters": 559313920
+    },
+    "v_projection": {
+      "tensors": 64,
+      "changed_shapes": 0,
+      "teacher_parameters": 335544320,
+      "student_parameters": 335544320,
+      "saved_parameters": 0
+    }
+  },
+  "native_fused_linear_output_width": {
+    "ffn": {
+      "minimum": 26528,
+      "maximum": 27552,
+      "layers_multiple_of": {
+        "8": 64,
+        "16": 64,
+        "32": 40,
+        "64": 11,
+        "128": 7,
+        "256": 3
+      }
+    },
+    "q": {
+      "minimum": 1476,
+      "maximum": 4367,
+      "layers_multiple_of": {
+        "8": 4,
+        "16": 2,
+        "32": 1,
+        "64": 1,
+        "128": 1,
+        "256": 1
+      }
+    },
+    "k": {
+      "minimum": 457,
+      "maximum": 943,
+      "layers_multiple_of": {
+        "8": 4,
+        "16": 2,
+        "32": 1,
+        "64": 0,
+        "128": 0,
+        "256": 0
+      }
+    }
+  },
+  "package_index_sha256": "1ef22124042d010f5fee9f8df47866b5d8f4e770f3f57f6964e10a6b1ef35b15",
+  "teacher_index_sha256": "3205da1ac0415defc36d21c9d3bbaea984a6697f34a229659ed069b3eea8958b",
+  "ideal_multiply_add_flops_removed_per_unmasked_token": 2607800320,
+  "note": "Ideal dense linear FLOPs under the same token count. Excludes attention/softmax, Q/K restoration, full context caches, data transfers and GPU launch overhead."
+}

@@ -1,0 +1,19 @@
+{
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_ffn_input_balanced.py": "79f5d74dd737e7252c69a17647da3967d982f53919d5ce352e974f5f7f1cab80",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_ffn_input_transport.py": "db662a5646dcc85931fbaea08f58452c46e1a3494aa951547d480eea03203b9c",
+    "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/ffn_input_transport_120/protocol.json": "fd7c02b8efb652d409792a2377a6fa5cd539b719f3b3853d1b7676a798889485",
+    "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/ffn_input_transport_120/construction.json": "e40a5822981ce3f19c495c46d9bc492e528849c6bc750e7300cc9e0882468ebf"
+  },
+  "devices": [
+    "cuda:1",
+    "cuda:5"
+  ],
+  "split": 32,
+  "parameters": 30834666496,
+  "removed_from_parent": 94955520,
+  "base_blocks_per_local_layer": 2,
+  "max_blocks_per_local_layer": 3,
+  "selection": "Reuse the original calibration and per-layer coordinate rank. Give each local layer exactly 32 removals first. Spending one more 16-input block per chosen layer must exactly match the total real parameter count. Minimize relative marginal risk divided by the mean of the first two blocks within the same layer, with layer index as the deterministic tie break. No development scores are read by the constructor.",
+  "evaluation": "Same two physical variants, same frozen development and holdout gates as the original run, no extra train positions, and the original independent branch probes."
+}

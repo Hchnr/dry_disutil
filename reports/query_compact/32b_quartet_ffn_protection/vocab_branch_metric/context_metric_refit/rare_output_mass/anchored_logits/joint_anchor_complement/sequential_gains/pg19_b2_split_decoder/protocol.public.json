@@ -1,0 +1,169 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "9e5307f20566eed2431ec8bdcd5df6c51ea5cd273e538fc4bca1832e7932cf24",
+  "omitted_payload_fields": {
+    "ids": 2
+  },
+  "public_evidence": {
+    "role": "sequential_gains",
+    "rank": 1515,
+    "student_parameters": 30809070848,
+    "teacher_parameters": 32233522176,
+    "devices": [
+      "cuda:5",
+      "cuda:6"
+    ],
+    "split_after_layer": 32,
+    "precision": "BF16",
+    "attention": "SDPA, layer-specific RoPE, dynamic KV",
+    "requests": [
+      {
+        "document": "pg19-test-10321",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/test/10321.txt",
+        "book_sha256": "fedcb2723c2ad091f76d45eb98efd810977e7b906f6fd8cbd815734d1e90c456",
+        "character_start": 8217,
+        "character_end_exclusive": 20866,
+        "old_scoring_intervals": [
+          [
+            93095,
+            101287
+          ],
+          [
+            93095,
+            138151
+          ]
+        ],
+        "prefix_text_sha256": "7afe52bc6fbe428de68cf0579590032d78ef60d44a58113561cbd7ad56bc012f",
+        "token_ids_sha256": "61abd5d280cc6c08317ed0762919bd23912435d712d79303b0da8c59956cd97a"
+      },
+      {
+        "document": "pg19-test-10356",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/test/10356.txt",
+        "book_sha256": "af4b57d358448588adbc6da962cad655bf586ae746dba21f62e956d36d97c88e",
+        "character_start": 8195,
+        "character_end_exclusive": 21366,
+        "old_scoring_intervals": [
+          [
+            181537,
+            226593
+          ],
+          [
+            285388,
+            293580
+          ]
+        ],
+        "prefix_text_sha256": "51b10773044602b939b9df617a2cd3b389538a76a1efba868526f4d993e34b51",
+        "token_ids_sha256": "78a2ccac3b01621e229ebcec79ace1f2d4b2dad93f650b9ce09216a31ea4547f"
+      }
+    ],
+    "context": 3072,
+    "delivered_steps": 24,
+    "request_orders": [
+      [
+        "teacher_a",
+        "teacher_b",
+        "student_a",
+        "student_b",
+        "student_split"
+      ],
+      [
+        "teacher_b",
+        "student_a",
+        "student_b",
+        "student_split",
+        "teacher_a"
+      ],
+      [
+        "student_a",
+        "student_b",
+        "student_split",
+        "teacher_a",
+        "teacher_b"
+      ],
+      [
+        "student_b",
+        "student_split",
+        "teacher_a",
+        "teacher_b",
+        "student_a"
+      ],
+      [
+        "student_split",
+        "teacher_a",
+        "teacher_b",
+        "student_a",
+        "student_b"
+      ],
+      [
+        "student_split",
+        "student_b",
+        "student_a",
+        "teacher_b",
+        "teacher_a"
+      ],
+      [
+        "teacher_a",
+        "student_split",
+        "student_b",
+        "student_a",
+        "teacher_b"
+      ],
+      [
+        "teacher_b",
+        "teacher_a",
+        "student_split",
+        "student_b",
+        "student_a"
+      ],
+      [
+        "student_a",
+        "teacher_b",
+        "teacher_a",
+        "student_split",
+        "student_b"
+      ],
+      [
+        "student_b",
+        "student_a",
+        "teacher_b",
+        "teacher_a",
+        "student_split"
+      ]
+    ],
+    "bootstrap_seed": 100278,
+    "draws": 10000,
+    "aa_bound_pct": 5,
+    "source_sha256": {
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/balanced_local_basis/spectral_partition/parallel_split_reduction/protocol.json": "2e8f63c7ae64177ff86c2bbcf0cd4ab67dee2d74e46e49fbddb30beeaf3e18dc",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/balanced_local_basis/spectral_partition/vocab_branch.json": "001ce38d042614ad62dede374338a1e0077d91538661d70ed5dade4179afac64",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/balanced_local_basis/spectral_partition/original_utility/quality_gate_decisions.json": "a68183cf96a68a06092b07b0a7b8ad4e816aeb95af25429ae55cee9d62ae5a2e",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo32b_spectral_decode.py": "e50f7d633eac1a96faca8a495488cfb2b060c9ed8f610db6f536d3bbf51c957f",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_spectral_partition_runtime.py": "3746eb57b9f70c3dee8982fa8d314251b3d64f53e5ff2d86eb35ee74e779e7ca",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_quartet_resident.py": "ea0412b6561da0ac65d96c65af121e6a4e6fd43be23b67ed401afc98d5a902e5",
+      "src/drydistill/compact_projection_pair_graph.py": "9d9a7f178a49e7d2ad8abbdcdff3dee6775d8296d37bc83cfd94abaf84dcafd9",
+      "src/drydistill/compact_gqa_prefill_epilogue.py": "da7deba8d6be70b97575cc86f0758dcbb39c6ab058fec62c8d6aedd5d23a1e8f",
+      "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/balanced_local_basis/spectral_partition/hot_decode_attribution/protocol.json": "42fd42601e3b9c65bbaf602fb7f39e7ae5924e0448954422ccc928ad30115d9c",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_static_gather_decode.py": "87bef0aea2f5901b10f7fe71093de7df185a4b11e826219bd584560341e53ba8",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/summarize_olmo32b_decode_trace.py": "9d2282643423e7a1cece1b7c7f7b60a8fbefd7ab74274f5a66cbb328d2cd0e0a",
+      "src/drydistill/compact_projection_prefill.py": "d46a1735704d3aac5838f678d3c77ae04710714ff8e06da78e61fb12d2409b90",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/balanced_local_basis/spectral_partition/static_gather_decode/protocol.json": "f76287722f1f8498080ea72e0d95ee56ef70f8ed55ea71c21b5914dc0413c302",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_split_decoder_graph.py": "a61ba80441953fd6431c0aa4a23a0724bfbfd504f3e0e7f9b86e72d4e87e46c9",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_split_decoder_graph.py": "3bf5c8aa84fa0fcd75a4d7667e30435ea9cb2e70f904405241657cd2977923fc",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py": "4b3304ab48b9a96c8a1512cfd9a67bdc9d4b32edc37a2252b3c81a246ef1c034",
+      "data/pg19/manifest.json": "6a9388ae049066a878dfec74d43f453cfe8dca5967ef0721a4439fa55f3c7607",
+      "data/pg19_long/manifest.json": "54574280ec8400816938ddc21ceeaf29312be5041570711145d50fb0a0cedd72",
+      "reports/query_compact/32b_quartet_ffn_protection/resident_streaming/protocol.json": "380862f47b474b55fb98b043826dc9f35c23ebc2319e3a28724cef7f054c11fb",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/balanced_local_basis/spectral_partition/split_decoder_graph/protocol.json": "217bc8d979e1d6f9e4540ef3cdbe2a8b5f27598824ce059572417a6d9faf5c5d",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/joint_anchor_complement/protocol.json": "669229d6ca9b705ee0dcfe1c3ca4d5473b5575871f90252cdfc8310a9159a3c0",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/joint_anchor_complement/sequential_gains/original_utility/quality_gate_decisions.json": "d1278b0fa93a20bafaafd41b3b3b9b9867c34d5d5dccbcfddbb8fcc251a29ef3",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/joint_anchor_complement/sequential_gains/vocab_branch.json": "bb98b58483c4bbf67f4707d49707dcbd3a879f6f4e1f865632f0214cfd17ef64",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/joint_anchor_complement/sequential_gains/overlay.json": "623a2e9d707feb8fb758f3c8dfe382c5de215ed1f0d7f58fc8756e67d89309be",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/joint_anchor_complement/sequential_gains/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "/tmp/dry_disutil_20261218/olmo32b/source/source.json": "42989239726a58e42a28a2182996af65e04dcc8d13f9d8122aab2c08c818d4b8",
+      "/tmp/dry_disutil_20261218/olmo32b/source/model.safetensors.index.json": "3205da1ac0415defc36d21c9d3bbaea984a6697f34a229659ed069b3eea8958b",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_rank1515_pg19_split_graph.py": "d0bca9a334354c1d3a71034429d48ed65cde394450dbc0fe20db92eacf75ca70",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_rare_output_anchors.py": "b8be86556f54bb2f81497244691dde6368ab10993c0af58fbaebb637381fc74b"
+    }
+  }
+}

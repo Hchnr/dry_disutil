@@ -1,0 +1,138 @@
+[
+  {
+    "batch": 1,
+    "length": 4096,
+    "mask": "visible",
+    "exact_bf16_values": 5120
+  },
+  {
+    "batch": 1,
+    "length": 4096,
+    "mask": "patterned",
+    "exact_bf16_values": 5120,
+    "folded_dispatch": {
+      "cuda_kernels": 9,
+      "gpu_sum_us": 169.88799999999947,
+      "cuda_graph_replays": 0,
+      "kernel_groups": {
+        "efficient_attention": {
+          "calls": 1,
+          "duration_us": 160.096
+        },
+        "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, ": {
+          "calls": 7,
+          "duration_us": 7.198999999999614
+        },
+        "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambd": {
+          "calls": 1,
+          "duration_us": 2.592999999999847
+        }
+      },
+      "efficient_attention_symbols": {
+        "fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, true>::Params)": 1
+      }
+    },
+    "shared_bias_dispatch": {
+      "cuda_kernels": 2,
+      "gpu_sum_us": 160.64000000000033,
+      "cuda_graph_replays": 0,
+      "kernel_groups": {
+        "efficient_attention": {
+          "calls": 1,
+          "duration_us": 159.64800000000014
+        },
+        "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, ": {
+          "calls": 1,
+          "duration_us": 0.9920000000001892
+        }
+      },
+      "efficient_attention_symbols": {
+        "fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, true>::Params)": 1
+      }
+    }
+  },
+  {
+    "batch": 1,
+    "length": 4096,
+    "mask": "zero_row",
+    "exact_bf16_values": 5120
+  },
+  {
+    "batch": 1,
+    "length": 4096,
+    "mask": "broadcast",
+    "exact_bf16_values": 5120
+  },
+  {
+    "batch": 2,
+    "length": 4096,
+    "mask": "visible",
+    "exact_bf16_values": 10240
+  },
+  {
+    "batch": 2,
+    "length": 4096,
+    "mask": "patterned",
+    "exact_bf16_values": 10240
+  },
+  {
+    "batch": 2,
+    "length": 4096,
+    "mask": "zero_row",
+    "exact_bf16_values": 10240
+  },
+  {
+    "batch": 2,
+    "length": 4096,
+    "mask": "broadcast",
+    "exact_bf16_values": 10240
+  },
+  {
+    "batch": 1,
+    "length": 1303,
+    "mask": "visible",
+    "exact_bf16_values": 5120
+  },
+  {
+    "batch": 1,
+    "length": 1303,
+    "mask": "patterned",
+    "exact_bf16_values": 5120
+  },
+  {
+    "batch": 1,
+    "length": 1303,
+    "mask": "zero_row",
+    "exact_bf16_values": 5120
+  },
+  {
+    "batch": 1,
+    "length": 1303,
+    "mask": "broadcast",
+    "exact_bf16_values": 5120
+  },
+  {
+    "batch": 2,
+    "length": 1303,
+    "mask": "visible",
+    "exact_bf16_values": 10240
+  },
+  {
+    "batch": 2,
+    "length": 1303,
+    "mask": "patterned",
+    "exact_bf16_values": 10240
+  },
+  {
+    "batch": 2,
+    "length": 1303,
+    "mask": "zero_row",
+    "exact_bf16_values": 10240
+  },
+  {
+    "batch": 2,
+    "length": 1303,
+    "mask": "broadcast",
+    "exact_bf16_values": 10240
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "teacher": "/tmp/dry_disutil_20261218/olmo3_position_budget_transfer/transfer",
+  "removed": 12544,
+  "first_rank": 45000,
+  "self_mass": 0.25,
+  "other_positions": 8,
+  "byte_limit": 4096,
+  "context": 2048,
+  "tokens_per_batch": 8192,
+  "development": {
+    "pg19": "data/pg19/wiki_pg19_validation.jsonl",
+    "c4": "data/compression_cross_domain/wiki_c4_validation.jsonl"
+  },
+  "holdout": {
+    "pg19": "data/pg19/wiki_pg19_test.jsonl",
+    "c4": "data/query_frontier_confirmation/wiki_c4_confirmation.jsonl"
+  },
+  "input_rule": "The same first 4096 original UTF-8 bytes per document, truncating any partial UTF-8 character; prepend the shared original EOS as a start marker and score all subsequent UTF-8 text tokens, no final EOS.",
+  "candidates": {
+    "flexible": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/ascii_rebalanced"
+  },
+  "fixed_checkpoint": "/tmp/dry_disutil_20261218/olmo3_bpe_joint_trim/weight",
+  "fixed_graph": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/fixed_graph",
+  "old_plan": "reports/query_compact/olmo3_bpe_joint_trim/plan.json",
+  "dense_reference_plan": "reports/query_compact/olmo3_bpe_weight_trim/plan.json",
+  "dense_teacher_parameters": 7298011136,
+  "expected_student_parameters": 6791753728,
+  "graph_vocab_size": 100278,
+  "old_weight_sha256": "f4e78667754a24c7ae78d10b662893973a0a7ac03f73aa18022bdcfbd9aa503c",
+  "anchor_weights_sha256": "e0edaab8214b535c75f6e5bf33ddc36405daab53d2ef688c2e16a194d8205b01",
+  "selection_order": [
+    "broad_visibility",
+    "flexible_visibility",
+    "fixed_visibility"
+  ],
+  "admission": "Both frozen English development BPB upper bounds against dense and the original 5.098% decoder reference must be at most 2%. The OPUS100 diagnostic is independent input not used for selecting the per-token weights.",
+  "design": "Same 6.936923% whole-model budget and exact same graph and ASCII restriction. Use the frozen 5.529% decoder anchor and keep 3840 more vocabulary rows than the failed first ASCII checkpoint; additional decoder savings balance the output-row savings exactly. The weight prior is recomputed from that frozen anchor, without data. English previously used texts are development evidence; independent OPUS100 is untouched for this model, interpreted as a paired replication.",
+  "checksums": {
+    "reports/query_compact/olmo3_bpe_visibility/ascii_rebalanced/ascii_holdout/decision.json": "100b85660d6ca3aca4f660de2d8d87782619adae81dd12012ea52b49b49edc65",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_rebalanced/ascii_holdout/plan.json": "cf6382132c97ec91ae725a87782267bcb76cca080e532a21f30272b96ca97a44",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_rebalanced_plan.json": "80796cf671a65d30d181104c709044acb99ca368e2a3761cac9680ef65ed77af",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_rebalanced/ascii_holdout/summary.csv": "0c99c1cdd00f13414947338b288c791a359acaec214740e19e63a220685e2129",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_rebalanced/english_general_gate/evaluation_freeze.json": "ceb522d57f34a9b3c71d3760379e972c08a4b761e886f7102be3e932588912c1"
+  },
+  "protect_non_ascii_bytes": true
+}

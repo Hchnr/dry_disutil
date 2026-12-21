@@ -1,0 +1,86 @@
+{
+  "checkpoint": "/tmp/dry_disutil_20261218/olmo2_7b/ffn_diagonal_propagation_4pct",
+  "parameters": 7004286976,
+  "weights": {
+    "config.json": {
+      "sha256": "e7ec0cfbbf21f5ac6e8e52e182e46f614af2fe6543619fae8a13d08a7119e719"
+    },
+    "tokenizer.json": {
+      "sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+    },
+    "mapping.json": {
+      "sha256": "0faf7a52f47405b6dec9034121f3c7465bbec4e7c9849527555350b8c3c85999"
+    },
+    "model.safetensors": {
+      "sha256": "420a071e3caa442a56ca9a4b09dcc976b8f754b2ed16a6baa15a9abf9f2bb21b"
+    }
+  },
+  "quality_protocol_sha256": "1a0991650ea52d6795b5ea99c8c70aace8ad26241a135513182bd8f137473635",
+  "device": "cuda:6",
+  "dtype": "bfloat16",
+  "attention": "native OLMo 2 RoPE and SDPA",
+  "cache": "native dynamic KV cache",
+  "prompt_namespace": "drydistill/olmo2-qk-pair-graph/v1/",
+  "prompts": {
+    "c4": {
+      "path": "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl",
+      "sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "content": [
+        {
+          "id": "c4-host-holdout-2-033814",
+          "token_sha256": "6a136fb7ec5fa9eca6fb84865be8266573c80448cd6d44dc14ef8692abe2e72b"
+        },
+        {
+          "id": "c4-host-holdout-3-026611",
+          "token_sha256": "312041a4b0d2ba2510aa45a792a7a27fc25410922705a22a992fd29b96ff84b3"
+        }
+      ],
+      "prompt_tokens": 1024
+    },
+    "pg19": {
+      "path": "data/pg19_long/wiki_pg19_validation.jsonl",
+      "sha256": "3658731d0f69813317d161a4eac249f157ab50d790d16d78f1a861aed57aed79",
+      "content": [
+        {
+          "id": "pg19-validation-34100",
+          "token_sha256": "d9acafcc5f9c5eaf53bbfd9f1e6c48ad10d52cee00c99c9998e06d2e349d616c"
+        },
+        {
+          "id": "pg19-validation-51859",
+          "token_sha256": "7e48f91b0808c285274efa253f0744ec70bef7efe4e6c89dae8672c3f3b5f25e"
+        }
+      ],
+      "prompt_tokens": 3968
+    }
+  },
+  "batch_sizes": [
+    1,
+    2
+  ],
+  "forced_decode_steps": 64,
+  "greedy_audit_steps": 8,
+  "arms": [
+    "native",
+    "separate_graphs",
+    "paired_graph"
+  ],
+  "timed_rounds": 9,
+  "warmup_rounds": 1,
+  "micro_layers": [
+    1,
+    16,
+    32
+  ],
+  "micro_calls": 64,
+  "micro_rounds": 15,
+  "comparison": "paired bootstrap ratio of medians over interleaved whole requests or isolated projection loops",
+  "exactness": "all full-vocabulary requested logits and eight native greedy token IDs agree exactly before timing",
+  "cublas_workspace_config": ":4096:8",
+  "deterministic": true,
+  "code_sha256": {
+    "scripts/bench_olmo2_qk_pair_graph.py": "727057eedb35693b9ae924666eb0b8dcf8b607a1c44e86341c5fd20f35ab03f3",
+    "src/drydistill/compact_projection_pair_graph.py": "ca9b10887e522b063af768c4f443d936730887d4d51f490e7eb572ba02b49ca2",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "scripts/olmo2_plane_validation.py": "115c54a9744ba6f9f8a6034b728013a96b24ea8343581ffe3063cf0d56657e08"
+  }
+}

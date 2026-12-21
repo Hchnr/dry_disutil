@@ -1,0 +1,168 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "28b0c5f1ca0d2da8c854cecda86ef5641584b2b9708fedc51914ce90fb2cbad6",
+  "omitted_payload_fields": {
+    "ids": 4
+  },
+  "public_evidence": {
+    "sources_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_vocab_tail_dynamic_rollout.py": "53a8da387740a4ca7238cefb1b4372c44a2ecc0f52d93f21956ee06e1d314d97",
+      "reports/query_compact/olmo3_vocab_tail_qk_transfer/protocol.json": "125a68a652167247a847cc94fc2b66f977fa6c5778e0241365565bc93e43333b",
+      "reports/query_compact/olmo3_vocab_tail_qk_transfer/result.json": "53a1e4f0df5aa98038a4e059223782b47b8ee5682629e4bd1dfcdfe144f2098b",
+      "reports/query_compact/olmo3_vocab_tail_sides/plan.json": "5e606a8e90316ac502ea02f5f24c780426eff311693f3d9a312caf73aeaccb92",
+      "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+      "src/drydistill/qwen_vocab_subspace_runtime.py": "e403109bfaf8a272caf70bc0801547a665e87d6c3c2f84e169cf73ef311fee7b",
+      "src/drydistill/compact_projection_runtime.py": "85ea611d044928af9b0c18d8ff6153e62736f30818e8a5865154f4ed5353897b",
+      "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+      "scripts/bench_qwen15b_compiled_subspace.py": "d00d7d965220654a73397d6d94e6d9a66024c22147b788e364f2b9e29e98992c"
+    },
+    "student": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_vocab_tail_sides/input",
+      "params": 6851915776,
+      "sha256": {
+        "model.safetensors": "622034979e98f938365b374b4eee98793947e77a9ea13d6a3b13a733e19941e9",
+        "mapping.json": "ff00c295c75a8a0ac5e18813bfe6f0bf5042c587e850114ea17f8aa13999497e",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "config.json": "69bbb2305d9c44d8c0b292630366e1b1eaf5a404b144225a3991d073444289f0"
+      }
+    },
+    "teacher": {
+      "path": "data/models/olmo-base",
+      "params": 7298011136,
+      "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+      "sha256": {
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      }
+    },
+    "batch": 1,
+    "steps_including_first": 32,
+    "bootstrap": {
+      "seed": 2026121939,
+      "replicates": 10000
+    },
+    "cases": {
+      "c4": {
+        "length": 128,
+        "measured": {
+          "id": "olmo-tail-c4-validation07-020088"
+        },
+        "seed": {
+          "id": "olmo-tail-c4-validation07-010899"
+        }
+      },
+      "pg19": {
+        "length": 384,
+        "measured": {
+          "id": "pg19-test-38929"
+        },
+        "seed": {
+          "id": "pg19-test-46915"
+        }
+      }
+    },
+    "selection_namespace": "drydistill/olmo3-vocab-tail-dynamic-rollout-v1/",
+    "warmup": 2,
+    "orders": [
+      [
+        "teacher_native",
+        "teacher_graph",
+        "student_native",
+        "student_graph"
+      ],
+      [
+        "student_graph",
+        "student_native",
+        "teacher_graph",
+        "teacher_native"
+      ],
+      [
+        "teacher_graph",
+        "student_native",
+        "student_graph",
+        "teacher_native"
+      ],
+      [
+        "teacher_native",
+        "student_graph",
+        "student_native",
+        "teacher_graph"
+      ],
+      [
+        "student_native",
+        "student_graph",
+        "teacher_native",
+        "teacher_graph"
+      ],
+      [
+        "teacher_graph",
+        "teacher_native",
+        "student_graph",
+        "student_native"
+      ],
+      [
+        "student_graph",
+        "teacher_native",
+        "teacher_graph",
+        "student_native"
+      ],
+      [
+        "student_native",
+        "teacher_graph",
+        "teacher_native",
+        "student_graph"
+      ],
+      [
+        "teacher_native",
+        "teacher_graph",
+        "student_native",
+        "student_graph"
+      ],
+      [
+        "student_graph",
+        "student_native",
+        "teacher_graph",
+        "teacher_native"
+      ],
+      [
+        "teacher_graph",
+        "student_native",
+        "student_graph",
+        "teacher_native"
+      ],
+      [
+        "teacher_native",
+        "student_graph",
+        "student_native",
+        "teacher_graph"
+      ],
+      [
+        "student_native",
+        "student_graph",
+        "teacher_native",
+        "teacher_graph"
+      ],
+      [
+        "teacher_graph",
+        "teacher_native",
+        "student_graph",
+        "student_native"
+      ],
+      [
+        "student_graph",
+        "teacher_native",
+        "teacher_graph",
+        "student_native"
+      ],
+      [
+        "student_native",
+        "teacher_graph",
+        "teacher_native",
+        "student_graph"
+      ]
+    ],
+    "precision": "Both weights must match their established native DynamicCache path for every full-vocabulary BF16 vector, greedy IDs and final K/V in independent forced and free runs. Use a different real prefix of identical length to initialize each graph, then replay the measured prefix.",
+    "timing": "Native prefill remains unchanged per weight. Both graph arms capture the entire 31-step native DynamicCache continuation, including every original growing shape, original SDPA and actual positions. Student graph captures native compact arithmetic, removing all 64 nested launches from Python per step. Both graph arms retain diagnostic logits writes and copy new prefill KV into persistent seed buffers. First token is synchronized and remaining IDs delivered together in all four arms. Graph creation and priming are measured separately."
+  }
+}

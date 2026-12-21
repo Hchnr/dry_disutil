@@ -1,0 +1,4291 @@
+{
+  "freeze_sha256": "e32b93e54f4bff0af259b28bfd6dad9f746e80cf97dd1a883cb96802b0416de4",
+  "device": "cuda:6",
+  "gpu_start": {
+    "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+    "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 32421 MiB, 1830 MHz, 44",
+    "processes": [
+      "300032, [Not Found], 22654 MiB",
+      "3339783, [Not Found], 522 MiB"
+    ]
+  },
+  "resident_model_bytes": 14027480576,
+  "cases": [
+    {
+      "batch": 1,
+      "cohort": "c4",
+      "prompt_tokens": 1024,
+      "proof": {
+        "native": {
+          "full_logits_bitwise_equal": true,
+          "maximum_logit_absolute_difference": 0.0,
+          "greedy_exact": true,
+          "greedy_ids": [
+            [
+              374,
+              264,
+              4526,
+              315,
+              480,
+              2642,
+              7907,
+              753
+            ]
+          ]
+        },
+        "separate_graphs": {
+          "full_logits_bitwise_equal": true,
+          "maximum_logit_absolute_difference": 0.0,
+          "greedy_exact": true,
+          "greedy_ids": [
+            [
+              374,
+              264,
+              4526,
+              315,
+              480,
+              2642,
+              7907,
+              753
+            ]
+          ]
+        },
+        "paired_graph": {
+          "full_logits_bitwise_equal": true,
+          "maximum_logit_absolute_difference": 0.0,
+          "greedy_exact": true,
+          "greedy_ids": [
+            [
+              374,
+              264,
+              4526,
+              315,
+              480,
+              2642,
+              7907,
+              753
+            ]
+          ]
+        }
+      },
+      "rows": [
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "prefill_wall_ms": 263.0764488130808,
+              "prefill_cuda_ms": 261.87298583984375,
+              "decode_wall_ms_per_step": 42.06028710177634,
+              "decode_cuda_ms_per_step": 42.06037139892578,
+              "request_wall_ms": 2954.9348233267665,
+              "allocated_peak_delta": 632299520
+            },
+            "native": {
+              "prefill_wall_ms": 263.9723867177963,
+              "prefill_cuda_ms": 262.2083435058594,
+              "decode_wall_ms_per_step": 59.34031818469521,
+              "decode_cuda_ms_per_step": 59.340431213378906,
+              "request_wall_ms": 4061.7527505382895,
+              "allocated_peak_delta": 632299520
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 237.02483717352152,
+              "prefill_cuda_ms": 235.23692321777344,
+              "decode_wall_ms_per_step": 44.26462353148963,
+              "decode_cuda_ms_per_step": 44.26469421386719,
+              "request_wall_ms": 3069.960743188858,
+              "allocated_peak_delta": 632299520
+            }
+          },
+          "replays": {
+            "paired_graph": 2048,
+            "native": 0,
+            "separate_graphs": 4096
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "prefill_wall_ms": 243.94477624446154,
+              "prefill_cuda_ms": 242.16627502441406,
+              "decode_wall_ms_per_step": 59.49489781050943,
+              "decode_cuda_ms_per_step": 59.495208740234375,
+              "request_wall_ms": 4051.618236117065,
+              "allocated_peak_delta": 632299520
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 236.86592932790518,
+              "prefill_cuda_ms": 235.1334991455078,
+              "decode_wall_ms_per_step": 43.60464040655643,
+              "decode_cuda_ms_per_step": 43.60481262207031,
+              "request_wall_ms": 3027.5629153475165,
+              "allocated_peak_delta": 632299520
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 258.8130719959736,
+              "prefill_cuda_ms": 257.2102966308594,
+              "decode_wall_ms_per_step": 43.09865961840842,
+              "decode_cuda_ms_per_step": 43.098854064941406,
+              "request_wall_ms": 3017.1272875741124,
+              "allocated_peak_delta": 632299520
+            }
+          },
+          "replays": {
+            "native": 0,
+            "separate_graphs": 4096,
+            "paired_graph": 2048
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "prefill_wall_ms": 249.2241384461522,
+              "prefill_cuda_ms": 247.60421752929688,
+              "decode_wall_ms_per_step": 44.23013645282481,
+              "decode_cuda_ms_per_step": 44.23036193847656,
+              "request_wall_ms": 3079.95287142694,
+              "allocated_peak_delta": 632299520
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 250.88529661297798,
+              "prefill_cuda_ms": 249.22752380371094,
+              "decode_wall_ms_per_step": 44.62439721100964,
+              "decode_cuda_ms_per_step": 44.62454605102539,
+              "request_wall_ms": 3106.8467181175947,
+              "allocated_peak_delta": 632299520
+            },
+            "native": {
+              "prefill_wall_ms": 255.3208777680993,
+              "prefill_cuda_ms": 253.4986572265625,
+              "decode_wall_ms_per_step": 60.14980164763983,
+              "decode_cuda_ms_per_step": 60.15007781982422,
+              "request_wall_ms": 4104.908183217049,
+              "allocated_peak_delta": 632299520
+            }
+          },
+          "replays": {
+            "separate_graphs": 4096,
+            "paired_graph": 2048,
+            "native": 0
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "prefill_wall_ms": 224.02837872505188,
+              "prefill_cuda_ms": 222.29283142089844,
+              "decode_wall_ms_per_step": 44.62415679881815,
+              "decode_cuda_ms_per_step": 44.62432861328125,
+              "request_wall_ms": 3079.9744138494134,
+              "allocated_peak_delta": 632299520
+            },
+            "native": {
+              "prefill_wall_ms": 202.8172230347991,
+              "prefill_cuda_ms": 200.78775024414062,
+              "decode_wall_ms_per_step": 60.67665993759874,
+              "decode_cuda_ms_per_step": 60.67695617675781,
+              "request_wall_ms": 4086.1234590411186,
+              "allocated_peak_delta": 632299520
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 262.9866637289524,
+              "prefill_cuda_ms": 261.2212219238281,
+              "decode_wall_ms_per_step": 44.6432410099078,
+              "decode_cuda_ms_per_step": 44.6434440612793,
+              "request_wall_ms": 3120.1540883630514,
+              "allocated_peak_delta": 632299520
+            }
+          },
+          "replays": {
+            "paired_graph": 2048,
+            "native": 0,
+            "separate_graphs": 4096
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "prefill_wall_ms": 233.61928015947342,
+              "prefill_cuda_ms": 231.8560333251953,
+              "decode_wall_ms_per_step": 60.161502493429,
+              "decode_cuda_ms_per_step": 60.161781311035156,
+              "request_wall_ms": 4083.9554397389293,
+              "allocated_peak_delta": 632299520
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 255.78386057168245,
+              "prefill_cuda_ms": 253.7899169921875,
+              "decode_wall_ms_per_step": 44.88214485172648,
+              "decode_cuda_ms_per_step": 44.882362365722656,
+              "request_wall_ms": 3128.241131082177,
+              "allocated_peak_delta": 632299520
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 239.97823800891638,
+              "prefill_cuda_ms": 235.37513732910156,
+              "decode_wall_ms_per_step": 42.76560431753751,
+              "decode_cuda_ms_per_step": 42.76579284667969,
+              "request_wall_ms": 2976.976914331317,
+              "allocated_peak_delta": 632299520
+            }
+          },
+          "replays": {
+            "native": 0,
+            "separate_graphs": 4096,
+            "paired_graph": 2048
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "prefill_wall_ms": 161.28544509410858,
+              "prefill_cuda_ms": 157.3131561279297,
+              "decode_wall_ms_per_step": 44.00218938826583,
+              "decode_cuda_ms_per_step": 44.002437591552734,
+              "request_wall_ms": 2977.425565943122,
+              "allocated_peak_delta": 632299520
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 153.32674048841,
+              "prefill_cuda_ms": 152.6297607421875,
+              "decode_wall_ms_per_step": 43.404570562415756,
+              "decode_cuda_ms_per_step": 43.404788970947266,
+              "request_wall_ms": 2931.2192564830184,
+              "allocated_peak_delta": 632299520
+            },
+            "native": {
+              "prefill_wall_ms": 156.38569928705692,
+              "prefill_cuda_ms": 156.37551879882812,
+              "decode_wall_ms_per_step": 59.62117777380627,
+              "decode_cuda_ms_per_step": 59.6214714050293,
+              "request_wall_ms": 3972.141076810658,
+              "allocated_peak_delta": 632299520
+            }
+          },
+          "replays": {
+            "separate_graphs": 4096,
+            "paired_graph": 2048,
+            "native": 0
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "prefill_wall_ms": 251.29898637533188,
+              "prefill_cuda_ms": 249.01199340820312,
+              "decode_wall_ms_per_step": 43.66296793159563,
+              "decode_cuda_ms_per_step": 43.663169860839844,
+              "request_wall_ms": 3045.7289339974523,
+              "allocated_peak_delta": 632299520
+            },
+            "native": {
+              "prefill_wall_ms": 262.7306552603841,
+              "prefill_cuda_ms": 260.61700439453125,
+              "decode_wall_ms_per_step": 60.38541412272025,
+              "decode_cuda_ms_per_step": 60.38570022583008,
+              "request_wall_ms": 4127.39715911448,
+              "allocated_peak_delta": 632299520
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 284.69313122332096,
+              "prefill_cuda_ms": 282.98785400390625,
+              "decode_wall_ms_per_step": 45.653515713638626,
+              "decode_cuda_ms_per_step": 45.65367889404297,
+              "request_wall_ms": 3206.518136896193,
+              "allocated_peak_delta": 632299520
+            }
+          },
+          "replays": {
+            "paired_graph": 2048,
+            "native": 0,
+            "separate_graphs": 4096
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "prefill_wall_ms": 269.8402972891927,
+              "prefill_cuda_ms": 268.1177978515625,
+              "decode_wall_ms_per_step": 61.13318767165765,
+              "decode_cuda_ms_per_step": 61.13348388671875,
+              "request_wall_ms": 4182.364308275282,
+              "allocated_peak_delta": 632299520
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 284.9673815071583,
+              "prefill_cuda_ms": 283.236572265625,
+              "decode_wall_ms_per_step": 45.96083122305572,
+              "decode_cuda_ms_per_step": 45.96106719970703,
+              "request_wall_ms": 3226.4605797827244,
+              "allocated_peak_delta": 632299520
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 243.60063951462507,
+              "prefill_cuda_ms": 242.05075073242188,
+              "decode_wall_ms_per_step": 44.294514576904476,
+              "decode_cuda_ms_per_step": 44.29448318481445,
+              "request_wall_ms": 3078.4495724365115,
+              "allocated_peak_delta": 632299520
+            }
+          },
+          "replays": {
+            "native": 0,
+            "separate_graphs": 4096,
+            "paired_graph": 2048
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "prefill_wall_ms": 285.2313630282879,
+              "prefill_cuda_ms": 280.6290283203125,
+              "decode_wall_ms_per_step": 45.46125073102303,
+              "decode_cuda_ms_per_step": 45.461429595947266,
+              "request_wall_ms": 3194.7514098137617,
+              "allocated_peak_delta": 632299520
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 272.1594888716936,
+              "prefill_cuda_ms": 270.5517578125,
+              "decode_wall_ms_per_step": 44.87819960922934,
+              "decode_cuda_ms_per_step": 44.87838363647461,
+              "request_wall_ms": 3144.3642638623714,
+              "allocated_peak_delta": 632299520
+            },
+            "native": {
+              "prefill_wall_ms": 263.1860440596938,
+              "prefill_cuda_ms": 261.4059143066406,
+              "decode_wall_ms_per_step": 60.90897815010976,
+              "decode_cuda_ms_per_step": 60.90924835205078,
+              "request_wall_ms": 4161.3606456667185,
+              "allocated_peak_delta": 632299520
+            }
+          },
+          "replays": {
+            "separate_graphs": 4096,
+            "paired_graph": 2048,
+            "native": 0
+          }
+        }
+      ],
+      "medians": {
+        "prefill_wall_ms": {
+          "native": 255.3208777680993,
+          "separate_graphs": 255.78386057168245,
+          "paired_graph": 250.88529661297798
+        },
+        "decode_wall_ms_per_step": {
+          "native": 60.161502493429,
+          "separate_graphs": 44.6432410099078,
+          "paired_graph": 43.66296793159563
+        },
+        "decode_cuda_ms_per_step": {
+          "native": 60.161781311035156,
+          "separate_graphs": 44.6434440612793,
+          "paired_graph": 43.663169860839844
+        },
+        "request_wall_ms": {
+          "native": 4086.1234590411186,
+          "separate_graphs": 3120.1540883630514,
+          "paired_graph": 3045.7289339974523
+        }
+      },
+      "relative_percent": {
+        "prefill_wall_ms": {
+          "native": {
+            "percent": -1.7372575223362774,
+            "paired_95ci": [
+              -7.441657712149253,
+              10.458261568157546
+            ]
+          },
+          "separate_graphs": {
+            "percent": -1.9151184706322266,
+            "paired_95ci": [
+              -14.516307716956756,
+              9.192384680978094
+            ]
+          }
+        },
+        "decode_wall_ms_per_step": {
+          "native": {
+            "percent": -27.423740894162975,
+            "paired_95ci": [
+              -28.361729956601778,
+              -25.81163100050037
+            ]
+          },
+          "separate_graphs": {
+            "percent": -2.1957928146269956,
+            "paired_95ci": [
+              -4.360119370715488,
+              0.8127792598621397
+            ]
+          }
+        },
+        "decode_cuda_ms_per_step": {
+          "native": {
+            "percent": -27.42374160249318,
+            "paired_95ci": [
+              -28.36173875550455,
+              -25.81168598492819
+            ]
+          },
+          "separate_graphs": {
+            "percent": -2.1957853410545347,
+            "paired_95ci": [
+              -4.360018910683783,
+              0.8129545308040775
+            ]
+          }
+        },
+        "request_wall_ms": {
+          "native": {
+            "percent": -25.461651745779935,
+            "paired_95ci": [
+              -27.105548572742922,
+              -24.623559598167798
+            ]
+          },
+          "separate_graphs": {
+            "percent": -2.385303810577044,
+            "paired_95ci": [
+              -4.835439801871422,
+              0.0006994400035598147
+            ]
+          }
+        }
+      },
+      "gpu_after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 47133 MiB, 1830 MHz, 43",
+        "processes": [
+          "300032, [Not Found], 22654 MiB",
+          "3339783, [Not Found], 15330 MiB"
+        ]
+      }
+    },
+    {
+      "batch": 1,
+      "cohort": "pg19",
+      "prompt_tokens": 3968,
+      "proof": {
+        "native": {
+          "full_logits_bitwise_equal": true,
+          "maximum_logit_absolute_difference": 0.0,
+          "greedy_exact": true,
+          "greedy_ids": [
+            [
+              21847,
+              11,
+              568,
+              1071,
+              33080,
+              1,
+              46864,
+              11
+            ]
+          ]
+        },
+        "separate_graphs": {
+          "full_logits_bitwise_equal": true,
+          "maximum_logit_absolute_difference": 0.0,
+          "greedy_exact": true,
+          "greedy_ids": [
+            [
+              21847,
+              11,
+              568,
+              1071,
+              33080,
+              1,
+              46864,
+              11
+            ]
+          ]
+        },
+        "paired_graph": {
+          "full_logits_bitwise_equal": true,
+          "maximum_logit_absolute_difference": 0.0,
+          "greedy_exact": true,
+          "greedy_ids": [
+            [
+              21847,
+              11,
+              568,
+              1071,
+              33080,
+              1,
+              46864,
+              11
+            ]
+          ]
+        }
+      },
+      "rows": [
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "prefill_wall_ms": 931.4379319548607,
+              "prefill_cuda_ms": 931.2891845703125,
+              "decode_wall_ms_per_step": 46.465735998936,
+              "decode_cuda_ms_per_step": 46.46593475341797,
+              "request_wall_ms": 3905.2450358867645,
+              "allocated_peak_delta": 2470345728
+            },
+            "native": {
+              "prefill_wall_ms": 718.8974721357226,
+              "prefill_cuda_ms": 717.0946044921875,
+              "decode_wall_ms_per_step": 61.12392201612238,
+              "decode_cuda_ms_per_step": 61.124324798583984,
+              "request_wall_ms": 4630.828481167555,
+              "allocated_peak_delta": 2470345728
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 771.1299564689398,
+              "prefill_cuda_ms": 770.7852783203125,
+              "decode_wall_ms_per_step": 46.37699041632004,
+              "decode_cuda_ms_per_step": 46.377201080322266,
+              "request_wall_ms": 3739.2573431134224,
+              "allocated_peak_delta": 2470345728
+            }
+          },
+          "replays": {
+            "paired_graph": 2048,
+            "native": 0,
+            "separate_graphs": 4096
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "prefill_wall_ms": 835.716737434268,
+              "prefill_cuda_ms": 833.933837890625,
+              "decode_wall_ms_per_step": 59.99542684003245,
+              "decode_cuda_ms_per_step": 59.99580764770508,
+              "request_wall_ms": 4675.424055196345,
+              "allocated_peak_delta": 2470345728
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 686.8645818904042,
+              "prefill_cuda_ms": 685.1510009765625,
+              "decode_wall_ms_per_step": 47.32981920824386,
+              "decode_cuda_ms_per_step": 47.32999038696289,
+              "request_wall_ms": 3715.9730112180114,
+              "allocated_peak_delta": 2470345728
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 935.2547889575362,
+              "prefill_cuda_ms": 933.6876220703125,
+              "decode_wall_ms_per_step": 46.12395216827281,
+              "decode_cuda_ms_per_step": 46.12424087524414,
+              "request_wall_ms": 3887.187727726996,
+              "allocated_peak_delta": 2470345728
+            }
+          },
+          "replays": {
+            "native": 0,
+            "separate_graphs": 4096,
+            "paired_graph": 2048
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "prefill_wall_ms": 765.1292271912098,
+              "prefill_cuda_ms": 764.9622802734375,
+              "decode_wall_ms_per_step": 46.14839238638524,
+              "decode_cuda_ms_per_step": 46.14857482910156,
+              "request_wall_ms": 3718.626339919865,
+              "allocated_peak_delta": 2470345728
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 793.8044397160411,
+              "prefill_cuda_ms": 792.191650390625,
+              "decode_wall_ms_per_step": 46.96500237332657,
+              "decode_cuda_ms_per_step": 46.96515655517578,
+              "request_wall_ms": 3799.5645916089416,
+              "allocated_peak_delta": 2470345728
+            },
+            "native": {
+              "prefill_wall_ms": 798.5242884606123,
+              "prefill_cuda_ms": 798.3743286132812,
+              "decode_wall_ms_per_step": 61.69478653464466,
+              "decode_cuda_ms_per_step": 61.69502258300781,
+              "request_wall_ms": 4746.990626677871,
+              "allocated_peak_delta": 2470345728
+            }
+          },
+          "replays": {
+            "separate_graphs": 4096,
+            "paired_graph": 2048,
+            "native": 0
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "prefill_wall_ms": 1083.7618792429566,
+              "prefill_cuda_ms": 1080.133056640625,
+              "decode_wall_ms_per_step": 46.692796910065226,
+              "decode_cuda_ms_per_step": 46.69304275512695,
+              "request_wall_ms": 4072.100881487131,
+              "allocated_peak_delta": 2470345728
+            },
+            "native": {
+              "prefill_wall_ms": 749.0076748654246,
+              "prefill_cuda_ms": 747.2195434570312,
+              "decode_wall_ms_per_step": 61.936816447996534,
+              "decode_cuda_ms_per_step": 61.937076568603516,
+              "request_wall_ms": 4712.963927537203,
+              "allocated_peak_delta": 2470345728
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 658.616004511714,
+              "prefill_cuda_ms": 656.8226928710938,
+              "decode_wall_ms_per_step": 48.47286141011864,
+              "decode_cuda_ms_per_step": 48.47309875488281,
+              "request_wall_ms": 3760.879134759307,
+              "allocated_peak_delta": 2470345728
+            }
+          },
+          "replays": {
+            "paired_graph": 2048,
+            "native": 0,
+            "separate_graphs": 4096
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "prefill_wall_ms": 894.9638595804572,
+              "prefill_cuda_ms": 892.5713500976562,
+              "decode_wall_ms_per_step": 62.00180544692557,
+              "decode_cuda_ms_per_step": 62.002052307128906,
+              "request_wall_ms": 4863.079408183694,
+              "allocated_peak_delta": 2470345728
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 740.4538542032242,
+              "prefill_cuda_ms": 737.0292358398438,
+              "decode_wall_ms_per_step": 47.9056328185834,
+              "decode_cuda_ms_per_step": 47.9058723449707,
+              "request_wall_ms": 3806.4143545925617,
+              "allocated_peak_delta": 2470345728
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 975.9033042937517,
+              "prefill_cuda_ms": 974.2973022460938,
+              "decode_wall_ms_per_step": 45.579081706819125,
+              "decode_cuda_ms_per_step": 45.57931137084961,
+              "request_wall_ms": 3892.9645335301757,
+              "allocated_peak_delta": 2470345728
+            }
+          },
+          "replays": {
+            "native": 0,
+            "separate_graphs": 4096,
+            "paired_graph": 2048
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "prefill_wall_ms": 662.0663153007627,
+              "prefill_cuda_ms": 660.4147338867188,
+              "decode_wall_ms_per_step": 47.00301619595848,
+              "decode_cuda_ms_per_step": 47.003292083740234,
+              "request_wall_ms": 3670.2593518421054,
+              "allocated_peak_delta": 2470345728
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 943.1712571531534,
+              "prefill_cuda_ms": 941.6260375976562,
+              "decode_wall_ms_per_step": 47.24806638841983,
+              "decode_cuda_ms_per_step": 47.24824142456055,
+              "request_wall_ms": 3967.0475060120225,
+              "allocated_peak_delta": 2470345728
+            },
+            "native": {
+              "prefill_wall_ms": 737.284529954195,
+              "prefill_cuda_ms": 734.5897827148438,
+              "decode_wall_ms_per_step": 63.20706436235923,
+              "decode_cuda_ms_per_step": 63.20732498168945,
+              "request_wall_ms": 4782.536649145186,
+              "allocated_peak_delta": 2470345728
+            }
+          },
+          "replays": {
+            "separate_graphs": 4096,
+            "paired_graph": 2048,
+            "native": 0
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "prefill_wall_ms": 848.3330188319087,
+              "prefill_cuda_ms": 848.1712646484375,
+              "decode_wall_ms_per_step": 47.174887207802385,
+              "decode_cuda_ms_per_step": 47.17509841918945,
+              "request_wall_ms": 3867.5258001312613,
+              "allocated_peak_delta": 2470345728
+            },
+            "native": {
+              "prefill_wall_ms": 728.7064846605062,
+              "prefill_cuda_ms": 724.9539794921875,
+              "decode_wall_ms_per_step": 61.198940078611486,
+              "decode_cuda_ms_per_step": 61.19915008544922,
+              "request_wall_ms": 4645.438649691641,
+              "allocated_peak_delta": 2470345728
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 666.4358396083117,
+              "prefill_cuda_ms": 664.007568359375,
+              "decode_wall_ms_per_step": 47.75635260739364,
+              "decode_cuda_ms_per_step": 47.75653839111328,
+              "request_wall_ms": 3722.8424064815044,
+              "allocated_peak_delta": 2470345728
+            }
+          },
+          "replays": {
+            "paired_graph": 2048,
+            "native": 0,
+            "separate_graphs": 4096
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "prefill_wall_ms": 949.9326488003135,
+              "prefill_cuda_ms": 946.8717041015625,
+              "decode_wall_ms_per_step": 61.60344947420526,
+              "decode_cuda_ms_per_step": 61.603668212890625,
+              "request_wall_ms": 4892.55341514945,
+              "allocated_peak_delta": 2470345728
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 711.134715937078,
+              "prefill_cuda_ms": 709.5216064453125,
+              "decode_wall_ms_per_step": 47.58709254383575,
+              "decode_cuda_ms_per_step": 47.58727264404297,
+              "request_wall_ms": 3756.708638742566,
+              "allocated_peak_delta": 2470345728
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 783.2260588183999,
+              "prefill_cuda_ms": 783.0750122070312,
+              "decode_wall_ms_per_step": 47.250276373233646,
+              "decode_cuda_ms_per_step": 47.2504768371582,
+              "request_wall_ms": 3807.2437467053533,
+              "allocated_peak_delta": 2470345728
+            }
+          },
+          "replays": {
+            "native": 0,
+            "separate_graphs": 4096,
+            "paired_graph": 2048
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "prefill_wall_ms": 835.2938890457153,
+              "prefill_cuda_ms": 833.6719970703125,
+              "decode_wall_ms_per_step": 47.62359654705506,
+              "decode_cuda_ms_per_step": 47.623809814453125,
+              "request_wall_ms": 3883.204068057239,
+              "allocated_peak_delta": 2470345728
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 762.8568997606635,
+              "prefill_cuda_ms": 762.8473510742188,
+              "decode_wall_ms_per_step": 47.143097981461324,
+              "decode_cuda_ms_per_step": 47.143280029296875,
+              "request_wall_ms": 3780.0151705741882,
+              "allocated_peak_delta": 2470345728
+            },
+            "native": {
+              "prefill_wall_ms": 848.1401419267058,
+              "prefill_cuda_ms": 846.3441162109375,
+              "decode_wall_ms_per_step": 60.79500635678414,
+              "decode_cuda_ms_per_step": 60.79527282714844,
+              "request_wall_ms": 4739.020548760891,
+              "allocated_peak_delta": 2470345728
+            }
+          },
+          "replays": {
+            "separate_graphs": 4096,
+            "paired_graph": 2048,
+            "native": 0
+          }
+        }
+      ],
+      "medians": {
+        "prefill_wall_ms": {
+          "native": 798.5242884606123,
+          "separate_graphs": 711.134715937078,
+          "paired_graph": 931.4379319548607
+        },
+        "decode_wall_ms_per_step": {
+          "native": 61.60344947420526,
+          "separate_graphs": 47.58709254383575,
+          "paired_graph": 46.96500237332657
+        },
+        "decode_cuda_ms_per_step": {
+          "native": 61.603668212890625,
+          "separate_graphs": 47.58727264404297,
+          "paired_graph": 46.96515655517578
+        },
+        "request_wall_ms": {
+          "native": 4739.020548760891,
+          "separate_graphs": 3739.2573431134224,
+          "paired_graph": 3887.187727726996
+        }
+      },
+      "relative_percent": {
+        "prefill_wall_ms": {
+          "native": {
+            "percent": 16.644909292675123,
+            "paired_95ci": [
+              -7.653697767546019,
+              27.92500301230374
+            ]
+          },
+          "separate_graphs": {
+            "percent": 30.979111423000116,
+            "paired_95ci": [
+              3.747760705743519,
+              42.45872888498954
+            ]
+          }
+        },
+        "decode_wall_ms_per_step": {
+          "native": {
+            "percent": -23.762382181225316,
+            "paired_95ci": [
+              -24.978811208435914,
+              -22.87291713868328
+            ]
+          },
+          "separate_graphs": {
+            "percent": -1.3072666079276263,
+            "paired_95ci": [
+              -2.702502469289969,
+              0.5213499309059566
+            ]
+          }
+        },
+        "decode_cuda_ms_per_step": {
+          "native": {
+            "percent": -23.762402600973232,
+            "paired_95ci": [
+              -24.9788053816993,
+              -22.873127540234183
+            ]
+          },
+          "separate_graphs": {
+            "percent": -1.3073161253023935,
+            "paired_95ci": [
+              -2.7024647957639147,
+              0.521132307890082
+            ]
+          }
+        },
+        "request_wall_ms": {
+          "native": {
+            "percent": -17.97487080440331,
+            "paired_95ci": [
+              -20.392795162670694,
+              -16.198128377207478
+            ]
+          },
+          "separate_graphs": {
+            "percent": 3.956143454154515,
+            "paired_95ci": [
+              1.3451963626250896,
+              5.48191962212341
+            ]
+          }
+        }
+      },
+      "gpu_after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 48312 MiB, 1830 MHz, 41",
+        "processes": [
+          "300032, [Not Found], 22654 MiB",
+          "3339783, [Not Found], 18486 MiB"
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "cohort": "c4",
+      "prompt_tokens": 1024,
+      "proof": {
+        "native": {
+          "full_logits_bitwise_equal": true,
+          "maximum_logit_absolute_difference": 0.0,
+          "greedy_exact": true,
+          "greedy_ids": [
+            [
+              374,
+              264,
+              4526,
+              315,
+              480,
+              2642,
+              7907,
+              753
+            ],
+            [
+              220,
+              3101,
+              19398,
+              24623,
+              8,
+              1047,
+              279,
+              88998
+            ]
+          ]
+        },
+        "separate_graphs": {
+          "full_logits_bitwise_equal": true,
+          "maximum_logit_absolute_difference": 0.0,
+          "greedy_exact": true,
+          "greedy_ids": [
+            [
+              374,
+              264,
+              4526,
+              315,
+              480,
+              2642,
+              7907,
+              753
+            ],
+            [
+              220,
+              3101,
+              19398,
+              24623,
+              8,
+              1047,
+              279,
+              88998
+            ]
+          ]
+        },
+        "paired_graph": {
+          "full_logits_bitwise_equal": true,
+          "maximum_logit_absolute_difference": 0.0,
+          "greedy_exact": true,
+          "greedy_ids": [
+            [
+              374,
+              264,
+              4526,
+              315,
+              480,
+              2642,
+              7907,
+              753
+            ],
+            [
+              220,
+              3101,
+              19398,
+              24623,
+              8,
+              1047,
+              279,
+              88998
+            ]
+          ]
+        }
+      },
+      "rows": [
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "prefill_wall_ms": 504.75653167814016,
+              "prefill_cuda_ms": 502.9774475097656,
+              "decode_wall_ms_per_step": 61.41243914316874,
+              "decode_cuda_ms_per_step": 61.412696838378906,
+              "request_wall_ms": 4435.1526368409395,
+              "allocated_peak_delta": 1259347968
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 542.0792819932103,
+              "prefill_cuda_ms": 535.326416015625,
+              "decode_wall_ms_per_step": 47.65048492117785,
+              "decode_cuda_ms_per_step": 47.650596618652344,
+              "request_wall_ms": 3591.7103169485927,
+              "allocated_peak_delta": 1259347968
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 487.52055782824755,
+              "prefill_cuda_ms": 484.29638671875,
+              "decode_wall_ms_per_step": 46.07499287521932,
+              "decode_cuda_ms_per_step": 46.075172424316406,
+              "request_wall_ms": 3436.320101842284,
+              "allocated_peak_delta": 1259347968
+            }
+          },
+          "replays": {
+            "native": 0,
+            "separate_graphs": 4096,
+            "paired_graph": 2048
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "prefill_wall_ms": 277.80273091048,
+              "prefill_cuda_ms": 276.1763610839844,
+              "decode_wall_ms_per_step": 47.812786884605885,
+              "decode_cuda_ms_per_step": 47.81296157836914,
+              "request_wall_ms": 3337.8210915252566,
+              "allocated_peak_delta": 1259347968
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 394.50919814407825,
+              "prefill_cuda_ms": 394.35797119140625,
+              "decode_wall_ms_per_step": 44.68674975214526,
+              "decode_cuda_ms_per_step": 44.686927795410156,
+              "request_wall_ms": 3254.461182281375,
+              "allocated_peak_delta": 1259347968
+            },
+            "native": {
+              "prefill_wall_ms": 510.28597727417946,
+              "prefill_cuda_ms": 507.2236022949219,
+              "decode_wall_ms_per_step": 61.561176742543466,
+              "decode_cuda_ms_per_step": 61.56142807006836,
+              "request_wall_ms": 4450.201288796961,
+              "allocated_peak_delta": 1259347968
+            }
+          },
+          "replays": {
+            "separate_graphs": 4096,
+            "paired_graph": 2048,
+            "native": 0
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "prefill_wall_ms": 514.1894146800041,
+              "prefill_cuda_ms": 511.01788330078125,
+              "decode_wall_ms_per_step": 47.20620400621556,
+              "decode_cuda_ms_per_step": 47.20641326904297,
+              "request_wall_ms": 3535.3864710778,
+              "allocated_peak_delta": 1259347968
+            },
+            "native": {
+              "prefill_wall_ms": 376.91830936819315,
+              "prefill_cuda_ms": 373.31622314453125,
+              "decode_wall_ms_per_step": 60.94034491979983,
+              "decode_cuda_ms_per_step": 60.94059371948242,
+              "request_wall_ms": 4277.100384235382,
+              "allocated_peak_delta": 1259347968
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 306.72779958695173,
+              "prefill_cuda_ms": 306.71807861328125,
+              "decode_wall_ms_per_step": 46.57089049578644,
+              "decode_cuda_ms_per_step": 46.57106399536133,
+              "request_wall_ms": 3287.264791317284,
+              "allocated_peak_delta": 1259347968
+            }
+          },
+          "replays": {
+            "paired_graph": 2048,
+            "native": 0,
+            "separate_graphs": 4096
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "prefill_wall_ms": 600.6373269483447,
+              "prefill_cuda_ms": 597.7447509765625,
+              "decode_wall_ms_per_step": 62.16750989551656,
+              "decode_cuda_ms_per_step": 62.16776657104492,
+              "request_wall_ms": 4579.3579602614045,
+              "allocated_peak_delta": 1259347968
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 477.08847746253014,
+              "prefill_cuda_ms": 475.3690185546875,
+              "decode_wall_ms_per_step": 46.139683880028315,
+              "decode_cuda_ms_per_step": 46.13977813720703,
+              "request_wall_ms": 3430.0282457843423,
+              "allocated_peak_delta": 1259347968
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 447.01759796589613,
+              "prefill_cuda_ms": 443.7273864746094,
+              "decode_wall_ms_per_step": 46.43938384833746,
+              "decode_cuda_ms_per_step": 46.439552307128906,
+              "request_wall_ms": 3419.1381642594934,
+              "allocated_peak_delta": 1259347968
+            }
+          },
+          "replays": {
+            "native": 0,
+            "separate_graphs": 4096,
+            "paired_graph": 2048
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "prefill_wall_ms": 390.30868001282215,
+              "prefill_cuda_ms": 389.66973876953125,
+              "decode_wall_ms_per_step": 46.215577895054594,
+              "decode_cuda_ms_per_step": 46.21574783325195,
+              "request_wall_ms": 3348.105665296316,
+              "allocated_peak_delta": 1259347968
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 496.0395563393831,
+              "prefill_cuda_ms": 493.4184265136719,
+              "decode_wall_ms_per_step": 47.121898154728115,
+              "decode_cuda_ms_per_step": 47.12201690673828,
+              "request_wall_ms": 3511.8410382419825,
+              "allocated_peak_delta": 1259347968
+            },
+            "native": {
+              "prefill_wall_ms": 468.4874201193452,
+              "prefill_cuda_ms": 466.7303161621094,
+              "decode_wall_ms_per_step": 61.03982022614218,
+              "decode_cuda_ms_per_step": 61.040035247802734,
+              "request_wall_ms": 4375.035914592445,
+              "allocated_peak_delta": 1259347968
+            }
+          },
+          "replays": {
+            "separate_graphs": 4096,
+            "paired_graph": 2048,
+            "native": 0
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "prefill_wall_ms": 391.90789964050055,
+              "prefill_cuda_ms": 388.3040771484375,
+              "decode_wall_ms_per_step": 46.425535445450805,
+              "decode_cuda_ms_per_step": 46.42565155029297,
+              "request_wall_ms": 3363.142168149352,
+              "allocated_peak_delta": 1259347968
+            },
+            "native": {
+              "prefill_wall_ms": 305.6173762306571,
+              "prefill_cuda_ms": 305.1160583496094,
+              "decode_wall_ms_per_step": 62.393697546212934,
+              "decode_cuda_ms_per_step": 62.39393997192383,
+              "request_wall_ms": 4298.814019188285,
+              "allocated_peak_delta": 1259347968
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 425.72578601539135,
+              "prefill_cuda_ms": 425.571044921875,
+              "decode_wall_ms_per_step": 46.82411512476392,
+              "decode_cuda_ms_per_step": 46.82435607910156,
+              "request_wall_ms": 3422.4691540002823,
+              "allocated_peak_delta": 1259347968
+            }
+          },
+          "replays": {
+            "paired_graph": 2048,
+            "native": 0,
+            "separate_graphs": 4096
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "prefill_wall_ms": 483.1389617174864,
+              "prefill_cuda_ms": 481.3152770996094,
+              "decode_wall_ms_per_step": 60.95735037524719,
+              "decode_cuda_ms_per_step": 60.95756912231445,
+              "request_wall_ms": 4384.409385733306,
+              "allocated_peak_delta": 1259347968
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 518.4312919154763,
+              "prefill_cuda_ms": 516.6607055664062,
+              "decode_wall_ms_per_step": 45.04215219640173,
+              "decode_cuda_ms_per_step": 45.04232406616211,
+              "request_wall_ms": 3401.129032485187,
+              "allocated_peak_delta": 1259347968
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 360.2365106344223,
+              "prefill_cuda_ms": 355.52752685546875,
+              "decode_wall_ms_per_step": 47.31685090519022,
+              "decode_cuda_ms_per_step": 47.31703567504883,
+              "request_wall_ms": 3388.5149685665965,
+              "allocated_peak_delta": 1259347968
+            }
+          },
+          "replays": {
+            "native": 0,
+            "separate_graphs": 4096,
+            "paired_graph": 2048
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "prefill_wall_ms": 342.36043225973845,
+              "prefill_cuda_ms": 342.210205078125,
+              "decode_wall_ms_per_step": 47.01856631436385,
+              "decode_cuda_ms_per_step": 47.01872634887695,
+              "request_wall_ms": 3351.548676379025,
+              "allocated_peak_delta": 1259347968
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 448.304345831275,
+              "prefill_cuda_ms": 446.6643981933594,
+              "decode_wall_ms_per_step": 45.53913837298751,
+              "decode_cuda_ms_per_step": 45.5392951965332,
+              "request_wall_ms": 3362.8092017024755,
+              "allocated_peak_delta": 1259347968
+            },
+            "native": {
+              "prefill_wall_ms": 500.730792991817,
+              "prefill_cuda_ms": 497.7747802734375,
+              "decode_wall_ms_per_step": 62.073978580883704,
+              "decode_cuda_ms_per_step": 62.07419204711914,
+              "request_wall_ms": 4473.465422168374,
+              "allocated_peak_delta": 1259347968
+            }
+          },
+          "replays": {
+            "separate_graphs": 4096,
+            "paired_graph": 2048,
+            "native": 0
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "prefill_wall_ms": 385.4753263294697,
+              "prefill_cuda_ms": 384.1396179199219,
+              "decode_wall_ms_per_step": 46.68805346591398,
+              "decode_cuda_ms_per_step": 46.6882209777832,
+              "request_wall_ms": 3373.5107481479645,
+              "allocated_peak_delta": 1259347968
+            },
+            "native": {
+              "prefill_wall_ms": 338.84511422365904,
+              "prefill_cuda_ms": 338.8358459472656,
+              "decode_wall_ms_per_step": 61.35967466980219,
+              "decode_cuda_ms_per_step": 61.35990524291992,
+              "request_wall_ms": 4265.864293090999,
+              "allocated_peak_delta": 1259347968
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 402.01989002525806,
+              "prefill_cuda_ms": 401.25164794921875,
+              "decode_wall_ms_per_step": 46.18806882353965,
+              "decode_cuda_ms_per_step": 46.18834686279297,
+              "request_wall_ms": 3358.056294731796,
+              "allocated_peak_delta": 1259347968
+            }
+          },
+          "replays": {
+            "paired_graph": 2048,
+            "native": 0,
+            "separate_graphs": 4096
+          }
+        }
+      ],
+      "medians": {
+        "prefill_wall_ms": {
+          "native": 483.1389617174864,
+          "separate_graphs": 402.01989002525806,
+          "paired_graph": 447.01759796589613
+        },
+        "decode_wall_ms_per_step": {
+          "native": 61.41243914316874,
+          "separate_graphs": 46.57089049578644,
+          "paired_graph": 46.43938384833746
+        },
+        "decode_cuda_ms_per_step": {
+          "native": 61.412696838378906,
+          "separate_graphs": 46.57106399536133,
+          "paired_graph": 46.439552307128906
+        },
+        "request_wall_ms": {
+          "native": 4384.409385733306,
+          "separate_graphs": 3358.056294731796,
+          "paired_graph": 3388.5149685665965
+        }
+      },
+      "relative_percent": {
+        "prefill_wall_ms": {
+          "native": {
+            "percent": -7.476392221232631,
+            "paired_95ci": [
+              -21.841685370078878,
+              28.262547463212503
+            ]
+          },
+          "separate_graphs": {
+            "percent": 11.192905887768623,
+            "paired_95ci": [
+              -17.854251746987448,
+              42.39979620611665
+            ]
+          }
+        },
+        "decode_wall_ms_per_step": {
+          "native": {
+            "percent": -24.38114411955713,
+            "paired_95ci": [
+              -26.026205503774115,
+              -22.558635315316344
+            ]
+          },
+          "separate_graphs": {
+            "percent": -0.2823794994018525,
+            "paired_95ci": [
+              -3.306350498981625,
+              1.961070922301511
+            ]
+          }
+        },
+        "decode_cuda_ms_per_step": {
+          "native": {
+            "percent": -24.381187119424407,
+            "paired_95ci": [
+              -26.026252762198745,
+              -22.558569922102855
+            ]
+          },
+          "separate_graphs": {
+            "percent": -0.28238927125547875,
+            "paired_95ci": [
+              -3.3062003545182295,
+              1.9609529564601713
+            ]
+          }
+        },
+        "request_wall_ms": {
+          "native": {
+            "percent": -22.714448618947646,
+            "paired_95ci": [
+              -24.43467197387029,
+              -19.730006637691176
+            ]
+          },
+          "separate_graphs": {
+            "percent": 0.907032853576184,
+            "paired_95ci": [
+              -1.4380734533357609,
+              4.890388455860606
+            ]
+          }
+        }
+      },
+      "gpu_after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 48092 MiB, 1830 MHz, 43",
+        "processes": [
+          "300032, [Not Found], 22654 MiB",
+          "3339783, [Not Found], 16156 MiB"
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "cohort": "pg19",
+      "prompt_tokens": 3968,
+      "proof": {
+        "native": {
+          "full_logits_bitwise_equal": true,
+          "maximum_logit_absolute_difference": 0.0,
+          "greedy_exact": true,
+          "greedy_ids": [
+            [
+              21847,
+              11,
+              568,
+              1071,
+              33080,
+              1,
+              46864,
+              11
+            ],
+            [
+              1633,
+              5655,
+              11,
+              323,
+              279,
+              10160,
+              574,
+              41442
+            ]
+          ]
+        },
+        "separate_graphs": {
+          "full_logits_bitwise_equal": true,
+          "maximum_logit_absolute_difference": 0.0,
+          "greedy_exact": true,
+          "greedy_ids": [
+            [
+              21847,
+              11,
+              568,
+              1071,
+              33080,
+              1,
+              46864,
+              11
+            ],
+            [
+              1633,
+              5655,
+              11,
+              323,
+              279,
+              10160,
+              574,
+              41442
+            ]
+          ]
+        },
+        "paired_graph": {
+          "full_logits_bitwise_equal": true,
+          "maximum_logit_absolute_difference": 0.0,
+          "greedy_exact": true,
+          "greedy_ids": [
+            [
+              21847,
+              11,
+              568,
+              1071,
+              33080,
+              1,
+              46864,
+              11
+            ],
+            [
+              1633,
+              5655,
+              11,
+              323,
+              279,
+              10160,
+              574,
+              41442
+            ]
+          ]
+        }
+      },
+      "rows": [
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "prefill_wall_ms": 1533.1052672117949,
+              "prefill_cuda_ms": 1531.0980224609375,
+              "decode_wall_ms_per_step": 65.90346046141349,
+              "decode_cuda_ms_per_step": 65.90414428710938,
+              "request_wall_ms": 5750.926736742258,
+              "allocated_peak_delta": 4879973376
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 1608.5774479433894,
+              "prefill_cuda_ms": 1606.5909423828125,
+              "decode_wall_ms_per_step": 51.64927238365635,
+              "decode_cuda_ms_per_step": 51.64947509765625,
+              "request_wall_ms": 4914.130880497396,
+              "allocated_peak_delta": 4879973376
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 1552.5662768632174,
+              "prefill_cuda_ms": 1548.429443359375,
+              "decode_wall_ms_per_step": 50.830663967644796,
+              "decode_cuda_ms_per_step": 50.83064270019531,
+              "request_wall_ms": 4805.728770792484,
+              "allocated_peak_delta": 4879973376
+            }
+          },
+          "replays": {
+            "native": 0,
+            "separate_graphs": 4096,
+            "paired_graph": 2048
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "prefill_wall_ms": 1520.212722942233,
+              "prefill_cuda_ms": 1520.0643310546875,
+              "decode_wall_ms_per_step": 51.61730814143084,
+              "decode_cuda_ms_per_step": 51.617462158203125,
+              "request_wall_ms": 4823.720443993807,
+              "allocated_peak_delta": 4879973376
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 1413.9855429530144,
+              "prefill_cuda_ms": 1411.2197265625,
+              "decode_wall_ms_per_step": 53.224360395688564,
+              "decode_cuda_ms_per_step": 53.224605560302734,
+              "request_wall_ms": 4820.344608277082,
+              "allocated_peak_delta": 4879973376
+            },
+            "native": {
+              "prefill_wall_ms": 1548.3020460233092,
+              "prefill_cuda_ms": 1546.2989501953125,
+              "decode_wall_ms_per_step": 66.85833318624645,
+              "decode_cuda_ms_per_step": 66.85874938964844,
+              "request_wall_ms": 5827.235369943082,
+              "allocated_peak_delta": 4879973376
+            }
+          },
+          "replays": {
+            "separate_graphs": 4096,
+            "paired_graph": 2048,
+            "native": 0
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "prefill_wall_ms": 1420.4355087131262,
+              "prefill_cuda_ms": 1416.79638671875,
+              "decode_wall_ms_per_step": 52.595010231016204,
+              "decode_cuda_ms_per_step": 52.59526443481445,
+              "request_wall_ms": 4786.516163498163,
+              "allocated_peak_delta": 4879973376
+            },
+            "native": {
+              "prefill_wall_ms": 1599.521935917437,
+              "prefill_cuda_ms": 1595.400634765625,
+              "decode_wall_ms_per_step": 65.86163623433094,
+              "decode_cuda_ms_per_step": 65.86181640625,
+              "request_wall_ms": 5814.6666549146175,
+              "allocated_peak_delta": 4879973376
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 1473.2272271066904,
+              "prefill_cuda_ms": 1470.402099609375,
+              "decode_wall_ms_per_step": 53.68989113776479,
+              "decode_cuda_ms_per_step": 53.69019317626953,
+              "request_wall_ms": 4909.380259923637,
+              "allocated_peak_delta": 4879973376
+            }
+          },
+          "replays": {
+            "paired_graph": 2048,
+            "native": 0,
+            "separate_graphs": 4096
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "prefill_wall_ms": 1535.2378878742456,
+              "prefill_cuda_ms": 1533.5023193359375,
+              "decode_wall_ms_per_step": 67.06934681278653,
+              "decode_cuda_ms_per_step": 67.06967163085938,
+              "request_wall_ms": 5827.676083892584,
+              "allocated_peak_delta": 4879973376
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 1639.5853906869888,
+              "prefill_cuda_ms": 1636.1142578125,
+              "decode_wall_ms_per_step": 53.47431363770738,
+              "decode_cuda_ms_per_step": 53.47451400756836,
+              "request_wall_ms": 5061.941463500261,
+              "allocated_peak_delta": 4879973376
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 1532.093295827508,
+              "prefill_cuda_ms": 1528.467529296875,
+              "decode_wall_ms_per_step": 51.1932265071664,
+              "decode_cuda_ms_per_step": 51.19347381591797,
+              "request_wall_ms": 4808.459792286158,
+              "allocated_peak_delta": 4879973376
+            }
+          },
+          "replays": {
+            "native": 0,
+            "separate_graphs": 4096,
+            "paired_graph": 2048
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "prefill_wall_ms": 1594.06784363091,
+              "prefill_cuda_ms": 1594.0576171875,
+              "decode_wall_ms_per_step": 50.185176500235684,
+              "decode_cuda_ms_per_step": 50.185394287109375,
+              "request_wall_ms": 4805.919139645994,
+              "allocated_peak_delta": 4879973376
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 1490.5327456071973,
+              "prefill_cuda_ms": 1489.8162841796875,
+              "decode_wall_ms_per_step": 53.02767972170841,
+              "decode_cuda_ms_per_step": 53.027862548828125,
+              "request_wall_ms": 4884.3042477965355,
+              "allocated_peak_delta": 4879973376
+            },
+            "native": {
+              "prefill_wall_ms": 1841.0694617778063,
+              "prefill_cuda_ms": 1839.3092041015625,
+              "decode_wall_ms_per_step": 66.4440022665076,
+              "decode_cuda_ms_per_step": 66.4443130493164,
+              "request_wall_ms": 6093.485606834292,
+              "allocated_peak_delta": 4879973376
+            }
+          },
+          "replays": {
+            "separate_graphs": 4096,
+            "paired_graph": 2048,
+            "native": 0
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "prefill_wall_ms": 1716.7289275676012,
+              "prefill_cuda_ms": 1715.05126953125,
+              "decode_wall_ms_per_step": 53.21743490640074,
+              "decode_cuda_ms_per_step": 53.217655181884766,
+              "request_wall_ms": 5122.644761577249,
+              "allocated_peak_delta": 4879973376
+            },
+            "native": {
+              "prefill_wall_ms": 1620.1207246631384,
+              "prefill_cuda_ms": 1618.315673828125,
+              "decode_wall_ms_per_step": 64.56138835346792,
+              "decode_cuda_ms_per_step": 64.56156158447266,
+              "request_wall_ms": 5752.049579285085,
+              "allocated_peak_delta": 4879973376
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 1782.2235692292452,
+              "prefill_cuda_ms": 1780.53564453125,
+              "decode_wall_ms_per_step": 50.52653039456345,
+              "decode_cuda_ms_per_step": 50.526668548583984,
+              "request_wall_ms": 5015.921514481306,
+              "allocated_peak_delta": 4879973376
+            }
+          },
+          "replays": {
+            "paired_graph": 2048,
+            "native": 0,
+            "separate_graphs": 4096
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "prefill_wall_ms": 1680.5582009255886,
+              "prefill_cuda_ms": 1678.9349365234375,
+              "decode_wall_ms_per_step": 64.56777798302937,
+              "decode_cuda_ms_per_step": 64.5679931640625,
+              "request_wall_ms": 5812.8959918394685,
+              "allocated_peak_delta": 4879973376
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 1681.5108340233564,
+              "prefill_cuda_ms": 1678.577392578125,
+              "decode_wall_ms_per_step": 50.076328407158144,
+              "decode_cuda_ms_per_step": 50.076499938964844,
+              "request_wall_ms": 4886.395852081478,
+              "allocated_peak_delta": 4879973376
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 1580.429925583303,
+              "prefill_cuda_ms": 1580.4163818359375,
+              "decode_wall_ms_per_step": 50.73477991390973,
+              "decode_cuda_ms_per_step": 50.73504638671875,
+              "request_wall_ms": 4827.455840073526,
+              "allocated_peak_delta": 4879973376
+            }
+          },
+          "replays": {
+            "native": 0,
+            "separate_graphs": 4096,
+            "paired_graph": 2048
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "prefill_wall_ms": 1445.8952061831951,
+              "prefill_cuda_ms": 1445.886962890625,
+              "decode_wall_ms_per_step": 52.03897807223257,
+              "decode_cuda_ms_per_step": 52.039161682128906,
+              "request_wall_ms": 4776.389802806079,
+              "allocated_peak_delta": 4879973376
+            },
+            "paired_graph": {
+              "prefill_wall_ms": 1501.7482498660684,
+              "prefill_cuda_ms": 1499.33740234375,
+              "decode_wall_ms_per_step": 52.08180878253188,
+              "decode_cuda_ms_per_step": 52.08195877075195,
+              "request_wall_ms": 4834.984011948109,
+              "allocated_peak_delta": 4879973376
+            },
+            "native": {
+              "prefill_wall_ms": 1464.410756714642,
+              "prefill_cuda_ms": 1461.561767578125,
+              "decode_wall_ms_per_step": 66.95473253785167,
+              "decode_cuda_ms_per_step": 66.95494079589844,
+              "request_wall_ms": 5749.513639137149,
+              "allocated_peak_delta": 4879973376
+            }
+          },
+          "replays": {
+            "separate_graphs": 4096,
+            "paired_graph": 2048,
+            "native": 0
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "prefill_wall_ms": 1454.7981563955545,
+              "prefill_cuda_ms": 1450.7742919921875,
+              "decode_wall_ms_per_step": 51.24943623377476,
+              "decode_cuda_ms_per_step": 51.24958801269531,
+              "request_wall_ms": 4734.762075357139,
+              "allocated_peak_delta": 4879973376
+            },
+            "native": {
+              "prefill_wall_ms": 1578.4671362489462,
+              "prefill_cuda_ms": 1573.9586181640625,
+              "decode_wall_ms_per_step": 65.51751741790213,
+              "decode_cuda_ms_per_step": 65.51776123046875,
+              "request_wall_ms": 5771.588250994682,
+              "allocated_peak_delta": 4879973376
+            },
+            "separate_graphs": {
+              "prefill_wall_ms": 1410.8302220702171,
+              "prefill_cuda_ms": 1409.1529541015625,
+              "decode_wall_ms_per_step": 53.385497245471925,
+              "decode_cuda_ms_per_step": 53.3856315612793,
+              "request_wall_ms": 4827.50204578042,
+              "allocated_peak_delta": 4879973376
+            }
+          },
+          "replays": {
+            "paired_graph": 2048,
+            "native": 0,
+            "separate_graphs": 4096
+          }
+        }
+      ],
+      "medians": {
+        "prefill_wall_ms": {
+          "native": 1578.4671362489462,
+          "separate_graphs": 1594.06784363091,
+          "paired_graph": 1501.7482498660684
+        },
+        "decode_wall_ms_per_step": {
+          "native": 65.90346046141349,
+          "separate_graphs": 51.64927238365635,
+          "paired_graph": 52.08180878253188
+        },
+        "decode_cuda_ms_per_step": {
+          "native": 65.90414428710938,
+          "separate_graphs": 51.64947509765625,
+          "paired_graph": 52.08195877075195
+        },
+        "request_wall_ms": {
+          "native": 5812.8959918394685,
+          "separate_graphs": 4886.395852081478,
+          "paired_graph": 4820.344608277082
+        }
+      },
+      "relative_percent": {
+        "prefill_wall_ms": {
+          "native": {
+            "percent": -4.860341062607853,
+            "paired_95ci": [
+              -11.19624702749652,
+              0.2754133698176231
+            ]
+          },
+          "separate_graphs": {
+            "percent": -5.791446965930847,
+            "paired_95ci": [
+              -6.556053467544098,
+              1.9359554476461316
+            ]
+          }
+        },
+        "decode_wall_ms_per_step": {
+          "native": {
+            "percent": -20.972573491757984,
+            "paired_95ci": [
+              -23.34622508310248,
+              -19.06335616553898
+            ]
+          },
+          "separate_graphs": {
+            "percent": 0.8374491622313629,
+            "paired_95ci": [
+              -4.001200928925208,
+              4.950170351325123
+            ]
+          }
+        },
+        "decode_cuda_ms_per_step": {
+          "native": {
+            "percent": -20.97316590007071,
+            "paired_95ci": [
+              -23.346475247366584,
+              -19.06337830699907
+            ]
+          },
+          "separate_graphs": {
+            "percent": 0.837343791544809,
+            "paired_95ci": [
+              -4.001158150825845,
+              4.95024523106864
+            ]
+          }
+        },
+        "request_wall_ms": {
+          "native": {
+            "percent": -17.074989556940224,
+            "paired_95ci": [
+              -17.489240598383482,
+              -15.94328342786916
+            ]
+          },
+          "separate_graphs": {
+            "percent": -1.351737472850445,
+            "paired_95ci": [
+              -3.6072634312721674,
+              0.6047723954060613
+            ]
+          }
+        }
+      },
+      "gpu_after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 54708 MiB, 1830 MHz, 45",
+        "processes": [
+          "300032, [Not Found], 22654 MiB",
+          "3339783, [Not Found], 22716 MiB"
+        ]
+      }
+    }
+  ],
+  "micro": [
+    {
+      "layer": 1,
+      "batch": 1,
+      "rows": [
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 353.22949290275574,
+              "wall_us": 353.4144634613767
+            },
+            "native": {
+              "cuda_us": 701.0424733161926,
+              "wall_us": 736.9806262431666
+            },
+            "separate_graphs": {
+              "cuda_us": 394.64300870895386,
+              "wall_us": 472.3961465060711
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 712.2570276260376,
+              "wall_us": 758.8728331029415
+            },
+            "separate_graphs": {
+              "cuda_us": 319.49499249458313,
+              "wall_us": 381.4746014541015
+            },
+            "paired_graph": {
+              "cuda_us": 376.4224946498871,
+              "wall_us": 430.590589530766
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 308.12200903892517,
+              "wall_us": 368.7464341055602
+            },
+            "paired_graph": {
+              "cuda_us": 263.1334960460663,
+              "wall_us": 319.60048363544047
+            },
+            "native": {
+              "cuda_us": 738.6735081672668,
+              "wall_us": 741.9215107802302
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 155.35950660705566,
+              "wall_us": 155.52880358882248
+            },
+            "native": {
+              "cuda_us": 713.1534814834595,
+              "wall_us": 742.6804368151352
+            },
+            "separate_graphs": {
+              "cuda_us": 240.52150547504425,
+              "wall_us": 240.69965002126992
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 698.7709999084473,
+              "wall_us": 744.093005778268
+            },
+            "separate_graphs": {
+              "cuda_us": 201.32499933242798,
+              "wall_us": 203.76579777803272
+            },
+            "paired_graph": {
+              "cuda_us": 155.18249571323395,
+              "wall_us": 171.51972861029208
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 184.1990053653717,
+              "wall_us": 186.5599915618077
+            },
+            "paired_graph": {
+              "cuda_us": 175.5554974079132,
+              "wall_us": 191.07731350231916
+            },
+            "native": {
+              "cuda_us": 741.3550019264221,
+              "wall_us": 744.1225461661816
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 326.9219994544983,
+              "wall_us": 361.70100793242455
+            },
+            "native": {
+              "cuda_us": 728.6360263824463,
+              "wall_us": 764.3026765435934
+            },
+            "separate_graphs": {
+              "cuda_us": 322.7829933166504,
+              "wall_us": 357.64704807661474
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 683.2550168037415,
+              "wall_us": 735.278008505702
+            },
+            "separate_graphs": {
+              "cuda_us": 338.7795090675354,
+              "wall_us": 373.55039967224
+            },
+            "paired_graph": {
+              "cuda_us": 286.8709862232208,
+              "wall_us": 320.75912167783827
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 294.8960065841675,
+              "wall_us": 328.1395911471918
+            },
+            "paired_graph": {
+              "cuda_us": 314.25848603248596,
+              "wall_us": 367.6464257296175
+            },
+            "native": {
+              "cuda_us": 712.5200033187866,
+              "wall_us": 748.4239176847041
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 288.1464958190918,
+              "wall_us": 339.0627825865522
+            },
+            "native": {
+              "cuda_us": 735.2234721183777,
+              "wall_us": 771.2093938607723
+            },
+            "separate_graphs": {
+              "cuda_us": 293.61701011657715,
+              "wall_us": 328.45791429281235
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 735.6730103492737,
+              "wall_us": 771.3488157605752
+            },
+            "separate_graphs": {
+              "cuda_us": 294.33849453926086,
+              "wall_us": 329.1350440122187
+            },
+            "paired_graph": {
+              "cuda_us": 334.48898792266846,
+              "wall_us": 368.2859824039042
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 311.89799308776855,
+              "wall_us": 370.9415323100984
+            },
+            "paired_graph": {
+              "cuda_us": 288.0904972553253,
+              "wall_us": 322.2212544642389
+            },
+            "native": {
+              "cuda_us": 729.821503162384,
+              "wall_us": 765.9178954781964
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 288.7049913406372,
+              "wall_us": 323.51956178899854
+            },
+            "native": {
+              "cuda_us": 710.4734778404236,
+              "wall_us": 764.734300901182
+            },
+            "separate_graphs": {
+              "cuda_us": 399.23450350761414,
+              "wall_us": 434.09509817138314
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 700.798511505127,
+              "wall_us": 757.1490859845653
+            },
+            "separate_graphs": {
+              "cuda_us": 295.3054904937744,
+              "wall_us": 330.180351738818
+            },
+            "paired_graph": {
+              "cuda_us": 406.8635106086731,
+              "wall_us": 440.5819490784779
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 326.6890048980713,
+              "wall_us": 382.72015808615834
+            },
+            "paired_graph": {
+              "cuda_us": 319.3804919719696,
+              "wall_us": 353.48748497199267
+            },
+            "native": {
+              "cuda_us": 751.1404752731323,
+              "wall_us": 804.623297881335
+            }
+          }
+        }
+      ],
+      "medians": {
+        "cuda_us": {
+          "native": 713.1534814834595,
+          "separate_graphs": 308.12200903892517,
+          "paired_graph": 288.7049913406372
+        },
+        "wall_us": {
+          "native": 757.1490859845653,
+          "separate_graphs": 357.64704807661474,
+          "paired_graph": 339.0627825865522
+        }
+      },
+      "relative_percent": {
+        "cuda_us": {
+          "native": {
+            "percent": -59.51713076684555,
+            "paired_95ci": [
+              -61.00959932186956,
+              -54.093816966016725
+            ]
+          },
+          "separate_graphs": {
+            "percent": -6.301730200595634,
+            "paired_95ci": [
+              -11.626964173246446,
+              10.706373561784632
+            ]
+          }
+        },
+        "wall_us": {
+          "native": {
+            "percent": -55.21849146186989,
+            "paired_95ci": [
+              -57.69516792855309,
+              -51.67163964356336
+            ]
+          },
+          "separate_graphs": {
+            "percent": -5.196258599087178,
+            "paired_95ci": [
+              -13.393330037162176,
+              9.894407937611426
+            ]
+          }
+        }
+      }
+    },
+    {
+      "layer": 16,
+      "batch": 1,
+      "rows": [
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 289.5199954509735,
+              "wall_us": 289.70750281587243
+            },
+            "native": {
+              "cuda_us": 792.2415137290955,
+              "wall_us": 792.5336831249297
+            },
+            "separate_graphs": {
+              "cuda_us": 211.47149801254272,
+              "wall_us": 211.67297381907701
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 822.3299980163574,
+              "wall_us": 825.5192806245759
+            },
+            "separate_graphs": {
+              "cuda_us": 627.840518951416,
+              "wall_us": 684.2795410193503
+            },
+            "paired_graph": {
+              "cuda_us": 441.5909945964813,
+              "wall_us": 474.97298510279506
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 548.1795072555542,
+              "wall_us": 601.371968514286
+            },
+            "paired_graph": {
+              "cuda_us": 468.253493309021,
+              "wall_us": 520.632544066757
+            },
+            "native": {
+              "cuda_us": 781.1535000801086,
+              "wall_us": 833.0863056471571
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 544.7555184364319,
+              "wall_us": 608.0904568079859
+            },
+            "native": {
+              "cuda_us": 822.6245045661926,
+              "wall_us": 858.0095745855942
+            },
+            "separate_graphs": {
+              "cuda_us": 574.7609734535217,
+              "wall_us": 615.0421540951356
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 705.0514817237854,
+              "wall_us": 790.4403901193291
+            },
+            "separate_graphs": {
+              "cuda_us": 680.7119846343994,
+              "wall_us": 734.367553377524
+            },
+            "paired_graph": {
+              "cuda_us": 514.9639844894409,
+              "wall_us": 566.3450865540653
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 497.5005090236664,
+              "wall_us": 548.1367552420124
+            },
+            "paired_graph": {
+              "cuda_us": 610.539972782135,
+              "wall_us": 644.5065810112283
+            },
+            "native": {
+              "cuda_us": 770.320475101471,
+              "wall_us": 855.1879436708987
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 411.6840064525604,
+              "wall_us": 476.4306067954749
+            },
+            "native": {
+              "cuda_us": 886.5439891815186,
+              "wall_us": 942.4699819646776
+            },
+            "separate_graphs": {
+              "cuda_us": 497.15301394462585,
+              "wall_us": 553.6149692488834
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 914.9349927902222,
+              "wall_us": 950.3469482297078
+            },
+            "separate_graphs": {
+              "cuda_us": 524.2385268211365,
+              "wall_us": 574.8506227973849
+            },
+            "paired_graph": {
+              "cuda_us": 550.8314967155457,
+              "wall_us": 599.6888066874817
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 585.441529750824,
+              "wall_us": 651.3311236631125
+            },
+            "paired_graph": {
+              "cuda_us": 455.41149377822876,
+              "wall_us": 498.86359192896634
+            },
+            "native": {
+              "cuda_us": 844.8439836502075,
+              "wall_us": 900.3434679470956
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 441.63450598716736,
+              "wall_us": 486.67078954167664
+            },
+            "native": {
+              "cuda_us": 949.2020010948181,
+              "wall_us": 1003.6139719886705
+            },
+            "separate_graphs": {
+              "cuda_us": 492.8574860095978,
+              "wall_us": 565.2734398609027
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 910.9405279159546,
+              "wall_us": 946.8012576689944
+            },
+            "separate_graphs": {
+              "cuda_us": 447.7419853210449,
+              "wall_us": 498.2638783985749
+            },
+            "paired_graph": {
+              "cuda_us": 556.5385222434998,
+              "wall_us": 629.8871740000322
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 455.37400245666504,
+              "wall_us": 503.21139860898256
+            },
+            "paired_graph": {
+              "cuda_us": 349.5410084724426,
+              "wall_us": 380.9038462350145
+            },
+            "native": {
+              "cuda_us": 792.3470139503479,
+              "wall_us": 792.6445105113089
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 213.3689969778061,
+              "wall_us": 213.56038632802665
+            },
+            "native": {
+              "cuda_us": 803.0949831008911,
+              "wall_us": 812.1483260765672
+            },
+            "separate_graphs": {
+              "cuda_us": 333.92399549484253,
+              "wall_us": 357.1807174012065
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 789.5604968070984,
+              "wall_us": 803.1702454900369
+            },
+            "separate_graphs": {
+              "cuda_us": 577.3314833641052,
+              "wall_us": 628.0197994783521
+            },
+            "paired_graph": {
+              "cuda_us": 465.4499888420105,
+              "wall_us": 551.5250668395311
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 557.7884912490845,
+              "wall_us": 600.7270276313648
+            },
+            "paired_graph": {
+              "cuda_us": 414.05099630355835,
+              "wall_us": 457.4975901050493
+            },
+            "native": {
+              "cuda_us": 834.8925113677979,
+              "wall_us": 880.3702803561464
+            }
+          }
+        }
+      ],
+      "medians": {
+        "cuda_us": {
+          "native": 822.3299980163574,
+          "separate_graphs": 524.2385268211365,
+          "paired_graph": 455.41149377822876
+        },
+        "wall_us": {
+          "native": 855.1879436708987,
+          "separate_graphs": 574.8506227973849,
+          "paired_graph": 498.86359192896634
+        }
+      },
+      "relative_percent": {
+        "cuda_us": {
+          "native": {
+            "percent": -44.619374840175794,
+            "paired_95ci": [
+              -50.406670240074156,
+              -34.77840056944307
+            ]
+          },
+          "separate_graphs": {
+            "percent": -13.128953619692785,
+            "paired_95ci": [
+              -23.162057553498748,
+              3.5120514972788373
+            ]
+          }
+        },
+        "wall_us": {
+          "native": {
+            "percent": -41.66620383028417,
+            "paired_95ci": [
+              -47.0684900871821,
+              -31.331486700801527
+            ]
+          },
+          "separate_graphs": {
+            "percent": -13.218569808386782,
+            "paired_95ci": [
+              -20.933641528401225,
+              3.321859214497236
+            ]
+          }
+        }
+      }
+    },
+    {
+      "layer": 32,
+      "batch": 1,
+      "rows": [
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 897.0444798469543,
+              "wall_us": 897.3096555564553
+            },
+            "separate_graphs": {
+              "cuda_us": 451.4859914779663,
+              "wall_us": 510.8613258926198
+            },
+            "paired_graph": {
+              "cuda_us": 492.2899901866913,
+              "wall_us": 526.1582118691877
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 460.21199226379395,
+              "wall_us": 527.3205315461382
+            },
+            "paired_graph": {
+              "cuda_us": 529.7214984893799,
+              "wall_us": 563.674489967525
+            },
+            "native": {
+              "cuda_us": 767.8809762001038,
+              "wall_us": 818.7073399312794
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 506.65098428726196,
+              "wall_us": 559.819265617989
+            },
+            "native": {
+              "cuda_us": 862.0830178260803,
+              "wall_us": 897.6863318821415
+            },
+            "separate_graphs": {
+              "cuda_us": 472.45150804519653,
+              "wall_us": 506.89527415670455
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 711.6219997406006,
+              "wall_us": 786.2702041165903
+            },
+            "separate_graphs": {
+              "cuda_us": 541.3200259208679,
+              "wall_us": 598.076730966568
+            },
+            "paired_graph": {
+              "cuda_us": 480.0715148448944,
+              "wall_us": 513.6252148076892
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 492.72051453590393,
+              "wall_us": 526.5923391561955
+            },
+            "paired_graph": {
+              "cuda_us": 508.14199447631836,
+              "wall_us": 546.3395500555634
+            },
+            "native": {
+              "cuda_us": 757.7235102653503,
+              "wall_us": 793.6873007565737
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 590.0570154190063,
+              "wall_us": 644.4688042392954
+            },
+            "native": {
+              "cuda_us": 742.0340180397034,
+              "wall_us": 809.4487711787224
+            },
+            "separate_graphs": {
+              "cuda_us": 577.6069760322571,
+              "wall_us": 643.8881828216836
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 708.7774872779846,
+              "wall_us": 774.1923909634352
+            },
+            "separate_graphs": {
+              "cuda_us": 297.4030077457428,
+              "wall_us": 297.60305187664926
+            },
+            "paired_graph": {
+              "cuda_us": 306.5659999847412,
+              "wall_us": 306.735368212685
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 262.60051131248474,
+              "wall_us": 262.7762878546491
+            },
+            "paired_graph": {
+              "cuda_us": 217.5064980983734,
+              "wall_us": 228.60831813886762
+            },
+            "native": {
+              "cuda_us": 783.9310169219971,
+              "wall_us": 784.1921324143186
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 274.5265066623688,
+              "wall_us": 288.63269835710526
+            },
+            "native": {
+              "cuda_us": 775.1240134239197,
+              "wall_us": 775.3907702863216
+            },
+            "separate_graphs": {
+              "cuda_us": 582.3609828948975,
+              "wall_us": 584.9725857842714
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 752.4124979972839,
+              "wall_us": 814.7117041517049
+            },
+            "separate_graphs": {
+              "cuda_us": 521.7145085334778,
+              "wall_us": 583.3862960571423
+            },
+            "paired_graph": {
+              "cuda_us": 590.0865197181702,
+              "wall_us": 636.6328452713788
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 460.25750041007996,
+              "wall_us": 524.2695042397827
+            },
+            "paired_graph": {
+              "cuda_us": 564.6179914474487,
+              "wall_us": 598.7770418869331
+            },
+            "native": {
+              "cuda_us": 770.3520059585571,
+              "wall_us": 844.7875297861174
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 467.88498759269714,
+              "wall_us": 518.5154732316732
+            },
+            "native": {
+              "cuda_us": 842.8570032119751,
+              "wall_us": 878.8312261458486
+            },
+            "separate_graphs": {
+              "cuda_us": 514.4674777984619,
+              "wall_us": 548.2349661178887
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 792.2750115394592,
+              "wall_us": 850.6430895067751
+            },
+            "separate_graphs": {
+              "cuda_us": 489.41949009895325,
+              "wall_us": 575.0544223701581
+            },
+            "paired_graph": {
+              "cuda_us": 525.1629948616028,
+              "wall_us": 559.0310611296445
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 605.6810021400452,
+              "wall_us": 710.0769289536402
+            },
+            "paired_graph": {
+              "cuda_us": 520.6239819526672,
+              "wall_us": 554.6149041038007
+            },
+            "native": {
+              "cuda_us": 854.9699783325195,
+              "wall_us": 908.1962489290163
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 540.1290059089661,
+              "wall_us": 606.529472861439
+            },
+            "native": {
+              "cuda_us": 785.0480079650879,
+              "wall_us": 820.8588405977935
+            },
+            "separate_graphs": {
+              "cuda_us": 658.3585143089294,
+              "wall_us": 697.1861585043371
+            }
+          }
+        }
+      ],
+      "medians": {
+        "cuda_us": {
+          "native": 775.1240134239197,
+          "separate_graphs": 492.72051453590393,
+          "paired_graph": 508.14199447631836
+        },
+        "wall_us": {
+          "native": 818.7073399312794,
+          "separate_graphs": 548.2349661178887,
+          "paired_graph": 554.6149041038007
+        }
+      },
+      "relative_percent": {
+        "cuda_us": {
+          "native": {
+            "percent": -34.44378116583873,
+            "paired_95ci": [
+              -39.888856311746004,
+              -30.202781551417225
+            ]
+          },
+          "separate_graphs": {
+            "percent": 3.129863580967407,
+            "paired_95ci": [
+              -9.865357664310404,
+              13.115806149558008
+            ]
+          }
+        },
+        "wall_us": {
+          "native": {
+            "percent": -32.25724540953134,
+            "paired_95ci": [
+              -38.14583127051937,
+              -29.120989506257146
+            ]
+          },
+          "separate_graphs": {
+            "percent": 1.1637232902324657,
+            "paired_95ci": [
+              -11.119702890503792,
+              6.89409121142972
+            ]
+          }
+        }
+      }
+    },
+    {
+      "layer": 1,
+      "batch": 2,
+      "rows": [
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 517.4785256385803,
+              "wall_us": 517.9003346711397
+            },
+            "native": {
+              "cuda_us": 915.1579737663269,
+              "wall_us": 972.8911682032049
+            },
+            "separate_graphs": {
+              "cuda_us": 429.0564954280853,
+              "wall_us": 516.4539907127619
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 815.1469826698303,
+              "wall_us": 863.4432160761207
+            },
+            "separate_graphs": {
+              "cuda_us": 473.89450669288635,
+              "wall_us": 516.8669886188582
+            },
+            "paired_graph": {
+              "cuda_us": 364.97950553894043,
+              "wall_us": 432.786502642557
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 417.6994860172272,
+              "wall_us": 451.75197010394186
+            },
+            "paired_graph": {
+              "cuda_us": 345.2390134334564,
+              "wall_us": 398.34677590988576
+            },
+            "native": {
+              "cuda_us": 713.5249972343445,
+              "wall_us": 766.6890742257237
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 376.98400020599365,
+              "wall_us": 411.37369407806545
+            },
+            "native": {
+              "cuda_us": 734.7484827041626,
+              "wall_us": 798.1934759300202
+            },
+            "separate_graphs": {
+              "cuda_us": 406.1815142631531,
+              "wall_us": 456.8219155771658
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 739.2240166664124,
+              "wall_us": 774.7537601971999
+            },
+            "separate_graphs": {
+              "cuda_us": 374.5650053024292,
+              "wall_us": 418.81958895828575
+            },
+            "paired_graph": {
+              "cuda_us": 348.64598512649536,
+              "wall_us": 382.46141048148274
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 405.0234854221344,
+              "wall_us": 438.8806992210448
+            },
+            "paired_graph": {
+              "cuda_us": 373.4925091266632,
+              "wall_us": 407.61358104646206
+            },
+            "native": {
+              "cuda_us": 706.7949771881104,
+              "wall_us": 762.0978576596826
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 158.57400000095367,
+              "wall_us": 158.76970428507775
+            },
+            "native": {
+              "cuda_us": 765.9745216369629,
+              "wall_us": 766.2589778192341
+            },
+            "separate_graphs": {
+              "cuda_us": 381.35749101638794,
+              "wall_us": 381.7585966316983
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 784.2205166816711,
+              "wall_us": 857.9778659623116
+            },
+            "separate_graphs": {
+              "cuda_us": 408.7809920310974,
+              "wall_us": 428.00761002581567
+            },
+            "paired_graph": {
+              "cuda_us": 312.76649236679077,
+              "wall_us": 349.3724507279694
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 416.0600006580353,
+              "wall_us": 448.54341831523925
+            },
+            "paired_graph": {
+              "cuda_us": 341.16050601005554,
+              "wall_us": 378.29398934263736
+            },
+            "native": {
+              "cuda_us": 745.9629774093628,
+              "wall_us": 782.0466562407091
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 331.4949870109558,
+              "wall_us": 375.6074293050915
+            },
+            "native": {
+              "cuda_us": 795.1105237007141,
+              "wall_us": 830.9153199661523
+            },
+            "separate_graphs": {
+              "cuda_us": 401.73599123954773,
+              "wall_us": 436.2923646112904
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 725.1185178756714,
+              "wall_us": 776.0770240565762
+            },
+            "separate_graphs": {
+              "cuda_us": 412.1449887752533,
+              "wall_us": 457.19489571638405
+            },
+            "paired_graph": {
+              "cuda_us": 381.7650079727173,
+              "wall_us": 431.4138204790652
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 356.3244938850403,
+              "wall_us": 390.36078669596463
+            },
+            "paired_graph": {
+              "cuda_us": 338.3305072784424,
+              "wall_us": 372.3796835402027
+            },
+            "native": {
+              "cuda_us": 779.5984745025635,
+              "wall_us": 831.1915880767629
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 378.1135082244873,
+              "wall_us": 431.6614504205063
+            },
+            "native": {
+              "cuda_us": 719.8135256767273,
+              "wall_us": 791.0189306130633
+            },
+            "separate_graphs": {
+              "cuda_us": 398.996502161026,
+              "wall_us": 433.9389270171523
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 757.6565146446228,
+              "wall_us": 793.4934983495623
+            },
+            "separate_graphs": {
+              "cuda_us": 372.7149963378906,
+              "wall_us": 418.03193744271994
+            },
+            "paired_graph": {
+              "cuda_us": 314.21950459480286,
+              "wall_us": 348.14888203982264
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 462.3050093650818,
+              "wall_us": 496.05657113716006
+            },
+            "paired_graph": {
+              "cuda_us": 312.9675090312958,
+              "wall_us": 346.987959346734
+            },
+            "native": {
+              "cuda_us": 817.3055052757263,
+              "wall_us": 853.3659856766462
+            }
+          }
+        }
+      ],
+      "medians": {
+        "cuda_us": {
+          "native": 757.6565146446228,
+          "separate_graphs": 406.1815142631531,
+          "paired_graph": 345.2390134334564
+        },
+        "wall_us": {
+          "native": 793.4934983495623,
+          "separate_graphs": 438.8806992210448,
+          "paired_graph": 382.46141048148274
+        }
+      },
+      "relative_percent": {
+        "cuda_us": {
+          "native": {
+            "percent": -54.43330760570441,
+            "paired_95ci": [
+              -58.52744633995699,
+              -49.002739128250724
+            ]
+          },
+          "separate_graphs": {
+            "percent": -15.003760311507875,
+            "paired_95ci": [
+              -20.32519672963815,
+              -7.784974805253119
+            ]
+          }
+        },
+        "wall_us": {
+          "native": {
+            "percent": -51.80030948243576,
+            "paired_95ci": [
+              -55.97034487936556,
+              -47.477689918475555
+            ]
+          },
+          "separate_graphs": {
+            "percent": -12.855267693407068,
+            "paired_95ci": [
+              -18.372374101736956,
+              -5.638968299705582
+            ]
+          }
+        }
+      }
+    },
+    {
+      "layer": 16,
+      "batch": 2,
+      "rows": [
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 516.1920189857483,
+              "wall_us": 516.3950409041718
+            },
+            "native": {
+              "cuda_us": 809.7125291824341,
+              "wall_us": 845.6623181700706
+            },
+            "separate_graphs": {
+              "cuda_us": 286.52098774909973,
+              "wall_us": 317.02186970505863
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 845.8635210990906,
+              "wall_us": 848.9344036206603
+            },
+            "separate_graphs": {
+              "cuda_us": 408.7274968624115,
+              "wall_us": 414.2653488088399
+            },
+            "paired_graph": {
+              "cuda_us": 294.1359877586365,
+              "wall_us": 328.13083089422435
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 251.97649002075195,
+              "wall_us": 254.36730356886983
+            },
+            "paired_graph": {
+              "cuda_us": 339.94901180267334,
+              "wall_us": 349.9015001580119
+            },
+            "native": {
+              "cuda_us": 803.4560084342957,
+              "wall_us": 826.4307980425656
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 546.3964939117432,
+              "wall_us": 580.9576978208497
+            },
+            "native": {
+              "cuda_us": 811.6000294685364,
+              "wall_us": 851.3175998814404
+            },
+            "separate_graphs": {
+              "cuda_us": 619.9654936790466,
+              "wall_us": 654.6246149810031
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 820.5184936523438,
+              "wall_us": 873.4764996916056
+            },
+            "separate_graphs": {
+              "cuda_us": 569.2765116691589,
+              "wall_us": 606.9539376767352
+            },
+            "paired_graph": {
+              "cuda_us": 491.73998832702637,
+              "wall_us": 539.8833454819396
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 534.0204834938049,
+              "wall_us": 576.7699476564303
+            },
+            "paired_graph": {
+              "cuda_us": 546.0709929466248,
+              "wall_us": 603.0876684235409
+            },
+            "native": {
+              "cuda_us": 827.969491481781,
+              "wall_us": 869.2186529515311
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 555.1825165748596,
+              "wall_us": 629.5853527262807
+            },
+            "native": {
+              "cuda_us": 816.7455196380615,
+              "wall_us": 858.0751018598676
+            },
+            "separate_graphs": {
+              "cuda_us": 537.9909873008728,
+              "wall_us": 588.5987920919433
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 795.9535121917725,
+              "wall_us": 862.9938820376992
+            },
+            "separate_graphs": {
+              "cuda_us": 493.33301186561584,
+              "wall_us": 561.5071131614968
+            },
+            "paired_graph": {
+              "cuda_us": 507.903516292572,
+              "wall_us": 556.209430214949
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 445.54850459098816,
+              "wall_us": 490.9726412734017
+            },
+            "paired_graph": {
+              "cuda_us": 488.411009311676,
+              "wall_us": 522.5064378464594
+            },
+            "native": {
+              "cuda_us": 808.8110089302063,
+              "wall_us": 852.1231211489066
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 460.812509059906,
+              "wall_us": 520.117289852351
+            },
+            "native": {
+              "cuda_us": 840.2739763259888,
+              "wall_us": 876.1485805734992
+            },
+            "separate_graphs": {
+              "cuda_us": 472.3599851131439,
+              "wall_us": 507.00367137324065
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 809.7754716873169,
+              "wall_us": 863.0995289422572
+            },
+            "separate_graphs": {
+              "cuda_us": 479.3719947338104,
+              "wall_us": 535.7225018087775
+            },
+            "paired_graph": {
+              "cuda_us": 477.41299867630005,
+              "wall_us": 511.1419886816293
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 509.05752182006836,
+              "wall_us": 561.9206058327109
+            },
+            "paired_graph": {
+              "cuda_us": 477.6090085506439,
+              "wall_us": 511.603313498199
+            },
+            "native": {
+              "cuda_us": 804.9405217170715,
+              "wall_us": 840.5645203310996
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 280.6535065174103,
+              "wall_us": 283.3558100974187
+            },
+            "native": {
+              "cuda_us": 833.792507648468,
+              "wall_us": 834.0408530784771
+            },
+            "separate_graphs": {
+              "cuda_us": 429.905503988266,
+              "wall_us": 483.1318074138835
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 861.8580102920532,
+              "wall_us": 864.3098408356309
+            },
+            "separate_graphs": {
+              "cuda_us": 530.0350189208984,
+              "wall_us": 564.0878662234172
+            },
+            "paired_graph": {
+              "cuda_us": 475.7649898529053,
+              "wall_us": 509.5506930956617
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 529.9285054206848,
+              "wall_us": 563.8602160615847
+            },
+            "paired_graph": {
+              "cuda_us": 442.9225027561188,
+              "wall_us": 477.0425148308277
+            },
+            "native": {
+              "cuda_us": 796.6830134391785,
+              "wall_us": 845.8670927211642
+            }
+          }
+        }
+      ],
+      "medians": {
+        "cuda_us": {
+          "native": 811.6000294685364,
+          "separate_graphs": 493.33301186561584,
+          "paired_graph": 477.6090085506439
+        },
+        "wall_us": {
+          "native": 852.1231211489066,
+          "separate_graphs": 561.5071131614968,
+          "paired_graph": 516.3950409041718
+        }
+      },
+      "relative_percent": {
+        "cuda_us": {
+          "native": {
+            "percent": -41.15216963910182,
+            "paired_95ci": [
+              -45.15925495220486,
+              -36.901733408931925
+            ]
+          },
+          "separate_graphs": {
+            "percent": -3.1873000461714818,
+            "paired_95ci": [
+              -10.220909993279514,
+              9.620165768491473
+            ]
+          }
+        },
+        "wall_us": {
+          "native": {
+            "percent": -39.39901076643444,
+            "paired_95ci": [
+              -43.58947956164106,
+              -35.54885593144317
+            ]
+          },
+          "separate_graphs": {
+            "percent": -8.034105214327036,
+            "paired_95ci": [
+              -9.63173521005981,
+              5.797627239174985
+            ]
+          }
+        }
+      }
+    },
+    {
+      "layer": 32,
+      "batch": 2,
+      "rows": [
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 831.3850164413452,
+              "wall_us": 831.6340099554509
+            },
+            "separate_graphs": {
+              "cuda_us": 514.7014856338501,
+              "wall_us": 558.3593738265336
+            },
+            "paired_graph": {
+              "cuda_us": 501.8420219421387,
+              "wall_us": 535.5424946174026
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 497.8325068950653,
+              "wall_us": 563.0660889437422
+            },
+            "paired_graph": {
+              "cuda_us": 558.5054755210876,
+              "wall_us": 592.5889709033072
+            },
+            "native": {
+              "cuda_us": 799.9575138092041,
+              "wall_us": 839.8087375098839
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 530.2389860153198,
+              "wall_us": 574.145873542875
+            },
+            "native": {
+              "cuda_us": 791.3860082626343,
+              "wall_us": 827.1917467936873
+            },
+            "separate_graphs": {
+              "cuda_us": 515.3715014457703,
+              "wall_us": 549.8556420207024
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 772.8840112686157,
+              "wall_us": 831.5491431858391
+            },
+            "separate_graphs": {
+              "cuda_us": 561.4699721336365,
+              "wall_us": 595.9109112154692
+            },
+            "paired_graph": {
+              "cuda_us": 471.01300954818726,
+              "wall_us": 530.304605490528
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 455.8410048484802,
+              "wall_us": 489.69539056997746
+            },
+            "paired_graph": {
+              "cuda_us": 556.6275119781494,
+              "wall_us": 590.552925132215
+            },
+            "native": {
+              "cuda_us": 831.7549824714661,
+              "wall_us": 867.7746227476746
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 530.9625267982483,
+              "wall_us": 570.8188255084679
+            },
+            "native": {
+              "cuda_us": 780.5514931678772,
+              "wall_us": 819.7739225579426
+            },
+            "separate_graphs": {
+              "cuda_us": 283.908486366272,
+              "wall_us": 318.47748323343694
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 811.8324875831604,
+              "wall_us": 812.1087594190612
+            },
+            "separate_graphs": {
+              "cuda_us": 228.1010001897812,
+              "wall_us": 228.30304806120694
+            },
+            "paired_graph": {
+              "cuda_us": 295.0575053691864,
+              "wall_us": 311.2831473117694
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 229.26850616931915,
+              "wall_us": 247.82870605122298
+            },
+            "paired_graph": {
+              "cuda_us": 269.24100518226624,
+              "wall_us": 269.41359101329
+            },
+            "native": {
+              "cuda_us": 819.5419907569885,
+              "wall_us": 819.7779970942065
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 294.05850172042847,
+              "wall_us": 296.465412247926
+            },
+            "native": {
+              "cuda_us": 785.8719825744629,
+              "wall_us": 810.368059319444
+            },
+            "separate_graphs": {
+              "cuda_us": 624.5784759521484,
+              "wall_us": 659.5729355467483
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 800.1114726066589,
+              "wall_us": 846.4648853987455
+            },
+            "separate_graphs": {
+              "cuda_us": 582.0040106773376,
+              "wall_us": 636.1244741128758
+            },
+            "paired_graph": {
+              "cuda_us": 478.79400849342346,
+              "wall_us": 535.6321344152093
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 559.2920184135437,
+              "wall_us": 593.3139618718997
+            },
+            "paired_graph": {
+              "cuda_us": 519.1119909286499,
+              "wall_us": 576.3813969679177
+            },
+            "native": {
+              "cuda_us": 889.3154859542847,
+              "wall_us": 925.3648022422567
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 505.357027053833,
+              "wall_us": 542.7567521110177
+            },
+            "native": {
+              "cuda_us": 776.1754989624023,
+              "wall_us": 841.927932924591
+            },
+            "separate_graphs": {
+              "cuda_us": 623.0779886245728,
+              "wall_us": 677.5808287784457
+            }
+          }
+        },
+        {
+          "order": [
+            "native",
+            "separate_graphs",
+            "paired_graph"
+          ],
+          "measurements": {
+            "native": {
+              "cuda_us": 809.8829984664917,
+              "wall_us": 845.6876530544832
+            },
+            "separate_graphs": {
+              "cuda_us": 548.661470413208,
+              "wall_us": 604.9857038306072
+            },
+            "paired_graph": {
+              "cuda_us": 505.3895115852356,
+              "wall_us": 538.940672413446
+            }
+          }
+        },
+        {
+          "order": [
+            "separate_graphs",
+            "paired_graph",
+            "native"
+          ],
+          "measurements": {
+            "separate_graphs": {
+              "cuda_us": 599.2215275764465,
+              "wall_us": 642.6442851079628
+            },
+            "paired_graph": {
+              "cuda_us": 497.02149629592896,
+              "wall_us": 542.3887632787228
+            },
+            "native": {
+              "cuda_us": 794.199526309967,
+              "wall_us": 830.0886256620288
+            }
+          }
+        },
+        {
+          "order": [
+            "paired_graph",
+            "native",
+            "separate_graphs"
+          ],
+          "measurements": {
+            "paired_graph": {
+              "cuda_us": 515.7694816589355,
+              "wall_us": 559.3972746282816
+            },
+            "native": {
+              "cuda_us": 843.8090085983276,
+              "wall_us": 889.9508393369615
+            },
+            "separate_graphs": {
+              "cuda_us": 515.6049728393555,
+              "wall_us": 550.0010884134099
+            }
+          }
+        }
+      ],
+      "medians": {
+        "cuda_us": {
+          "native": 800.1114726066589,
+          "separate_graphs": 515.6049728393555,
+          "paired_graph": 505.357027053833
+        },
+        "wall_us": {
+          "native": 831.6340099554509,
+          "separate_graphs": 563.0660889437422,
+          "paired_graph": 542.3887632787228
+        }
+      },
+      "relative_percent": {
+        "cuda_us": {
+          "native": {
+            "percent": -36.83917249587165,
+            "paired_95ci": [
+              -41.02305391611001,
+              -34.40470446675194
+            ]
+          },
+          "separate_graphs": {
+            "percent": -1.9875575926059486,
+            "paired_95ci": [
+              -14.724912772456367,
+              6.509514479552703
+            ]
+          }
+        },
+        "wall_us": {
+          "native": {
+            "percent": -34.78035328211535,
+            "paired_95ci": [
+              -36.271900096107366,
+              -31.354769566409356
+            ]
+          },
+          "separate_graphs": {
+            "percent": -3.672273303442608,
+            "paired_95ci": [
+              -14.735435382340011,
+              4.417565205461349
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "setup": [
+    {
+      "batch": 1,
+      "separate_graph_added_bytes": 34604032,
+      "paired_graph_added_bytes": 34340864
+    },
+    {
+      "batch": 2,
+      "separate_graph_added_bytes": 35652608,
+      "paired_graph_added_bytes": 35127296
+    }
+  ],
+  "gpu_end": {
+    "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+    "values": "NVIDIA H100 80GB HBM3, 535.183.06, 87 %, 46180 MiB, 1830 MHz, 46",
+    "processes": [
+      "300032, [Not Found], 22654 MiB",
+      "3339783, [Not Found], 14188 MiB"
+    ]
+  }
+}

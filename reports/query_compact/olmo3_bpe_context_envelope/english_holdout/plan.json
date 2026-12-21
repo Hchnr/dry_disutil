@@ -1,0 +1,73 @@
+{
+  "corpora": {
+    "pg19": {
+      "path": "data/pg19/wiki_pg19_test.jsonl",
+      "documents": 100
+    },
+    "c4": {
+      "path": "data/query_frontier_confirmation/wiki_c4_confirmation.jsonl",
+      "documents": 128
+    }
+  },
+  "byte_limit": 4096,
+  "context": 2048,
+  "tokens_per_batch": 8192,
+  "models": {
+    "teacher": {
+      "path": "data/models/olmo-base",
+      "files": {
+        "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      },
+      "encoding": "native",
+      "parameters": 7298011136,
+      "reindexed": false
+    },
+    "ascii": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_envelope",
+      "encoding": "visibility",
+      "reindexed": true,
+      "parameters": 6758199296,
+      "files": {
+        "config.json": "47d642dc40c8543db15944491c7ac090d71047f8a4a6f78531716d9c86f977d9",
+        "mapping.json": "b1b97cd05046348fd079ee6df2db65c11316b440b126f9a2fcd29c50d71731d5",
+        "visibility.json": "40bdb1fadb40cf20b2cf7970c4d8987bb1205adbe13935e2815729b3ebf0ca88",
+        "merge_graph.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "model.safetensors": "7c8c05f5cfda4e6a8a0f1e28b989659c172194a7b774adebbc9ba232972de408"
+      }
+    }
+  },
+  "pairs": [
+    [
+      "ascii",
+      "teacher"
+    ],
+    [
+      "ascii",
+      "anchor"
+    ]
+  ],
+  "cached_scores": {
+    "teacher": {
+      "path": "reports/query_compact/olmo3_bpe_weight_trim/holdout_per_document.csv",
+      "name": "teacher"
+    },
+    "anchor": {
+      "path": "reports/query_compact/olmo3_bpe_visibility/context_rebalanced/english_holdout/per_document.csv",
+      "name": "ascii"
+    }
+  },
+  "checksums": {
+    "reports/query_compact/olmo3_bpe_context_envelope/development/plan.json": "55d8660ff437d7c584dc3a319e018d46926e94ef54cdeb952dc8e54fbecbe9d0",
+    "reports/query_compact/olmo3_bpe_context_envelope/development/decision.json": "2e80324f29738fc1d67eb39012982105e63a79225273412c26e6599a5be70a1e",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/seal_olmo_bpe_envelope_holdout.py": "df3f4fb4d8c5e296c5b0501160ad6429f7cf3c8e997a95b1c7e826c48f63ec85",
+    "reports/query_compact/olmo3_bpe_weight_trim/holdout_per_document.csv": "e13510ab9e3f5c050d25c17dfd75f6b90b4125b027e27e8b290bcad9983ec1c1",
+    "reports/query_compact/olmo3_bpe_visibility/context_rebalanced/english_holdout/per_document.csv": "052e05058e156f05590f6ab716d1c8a027dda5e8ba77a32fef4756ecf8463b84",
+    "reports/query_compact/olmo3_bpe_visibility/context_rebalanced/english_holdout/plan.json": "4ab39c9f11092db0c92fd0b34f98cdbe21067b679e533f2072f1d85fb78f4e4a",
+    "scripts/score_olmo_ascii_bpe.py": "c8dcdf9fbd3acce9dce79dc53c6a3e48de262eccc3a4bfcbbf6ced4b18ff6615",
+    "scripts/score_olmo_wmt_bpe.py": "6f6a1e5a3e7d4f0677a5a5731489f1efffacb987a5157afa3244d313f5d79372"
+  }
+}

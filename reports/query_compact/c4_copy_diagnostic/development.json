@@ -1,0 +1,331 @@
+{
+  "scope": "Post-hoc diagnostic of frozen C4 scores. No document, label or loss is used to construct a model.",
+  "cohort": "development",
+  "worst_old_docs": [
+    "c4-validation-011852",
+    "c4-validation-005325",
+    "c4-validation-045450"
+  ],
+  "receipts": {
+    "teacher": {
+      "checkpoint": "data/models/olmo-base",
+      "collected_sha256": "96c0b7e200fc454178299114c64b406367ace6977bdb0e0b66503b5e93e43d25",
+      "max_abs_replay_nll_per_token_difference": 0.0
+    },
+    "anchor": {
+      "checkpoint": "/tmp/dry_disutil_20261218/query_history_cross_ffn_shift54/historycorrffn2048",
+      "collected_sha256": "5cadd5eb3a7a6bb9a451679cd102f2bdc443da48998f6845e48735159b8f3d66",
+      "max_abs_replay_nll_per_token_difference": 0.0
+    },
+    "gain": {
+      "checkpoint": "/tmp/dry_disutil_20261218/query_gain_residual_fit/historycorrffn2048",
+      "collected_sha256": "baacb11b7a552248508f7292d5e918719a9eb0e01ea749ece6b1e48054bc1fcb",
+      "max_abs_replay_nll_per_token_difference": 0.0
+    }
+  },
+  "results": {
+    "all": {
+      "all": {
+        "tokens": 222399,
+        "token_share": 1.0,
+        "old_excess_nll": 2853.108726773833,
+        "old_excess_nll_share": 1.0,
+        "new_excess_nll": 2656.4787322146294,
+        "old_relative_ppl_percent": 1.2911425842043163,
+        "new_relative_ppl_percent": 1.2016274567132512
+      },
+      "novel_4gram": {
+        "tokens": 208448,
+        "token_share": 0.9372704013956897,
+        "old_excess_nll": 2846.440915602856,
+        "old_excess_nll_share": 0.9976629663256764,
+        "new_excess_nll": 2645.1715467359754,
+        "old_relative_ppl_percent": 1.3749061283134316,
+        "new_relative_ppl_percent": 1.2770696604707439
+      },
+      "repeat_4gram": {
+        "tokens": 13951,
+        "token_share": 0.06272959860431027,
+        "old_excess_nll": 6.667811170977075,
+        "old_excess_nll_share": 0.0023370336743236335,
+        "new_excess_nll": 11.307185478653992,
+        "old_relative_ppl_percent": 0.047805926804404805,
+        "new_relative_ppl_percent": 0.08108213685924
+      },
+      "repeat_lag_1_to_64": {
+        "tokens": 3957,
+        "token_share": 0.017792346188606964,
+        "old_excess_nll": 12.837643519742414,
+        "old_excess_nll_share": 0.004499528321256318,
+        "new_excess_nll": 12.075774844823172,
+        "old_relative_ppl_percent": 0.3249555359616494,
+        "new_relative_ppl_percent": 0.3056411353599261
+      },
+      "repeat_lag_65_to_512": {
+        "tokens": 7446,
+        "token_share": 0.03348036636855382,
+        "old_excess_nll": -9.437071860476863,
+        "old_excess_nll_share": -0.003307645366585058,
+        "new_excess_nll": -5.352934278489556,
+        "old_relative_ppl_percent": -0.12665987250131552,
+        "new_relative_ppl_percent": -0.0718642308018935
+      },
+      "repeat_lag_over_512": {
+        "tokens": 2548,
+        "token_share": 0.011456886047149492,
+        "old_excess_nll": 3.267239511711523,
+        "old_excess_nll_share": 0.0011451507196523739,
+        "new_excess_nll": 4.584344912320375,
+        "old_relative_ppl_percent": 0.1283098571006168,
+        "new_relative_ppl_percent": 0.1800812970342412
+      },
+      "teacher_nll_le_025": {
+        "tokens": 46892,
+        "token_share": 0.21084627179079043,
+        "old_excess_nll": 504.28193512973667,
+        "old_excess_nll_share": 0.17674823619496477,
+        "new_excess_nll": 440.01509164398885,
+        "old_relative_ppl_percent": 1.08121477919451,
+        "new_relative_ppl_percent": 0.9427749376947363
+      },
+      "teacher_nll_025_to_1": {
+        "tokens": 39301,
+        "token_share": 0.17671392407339961,
+        "old_excess_nll": 867.8602371811867,
+        "old_excess_nll_share": 0.30418056943890953,
+        "new_excess_nll": 766.7404837012291,
+        "old_relative_ppl_percent": 2.23280165309693,
+        "new_relative_ppl_percent": 1.9700992332346985
+      },
+      "teacher_nll_gt_1": {
+        "tokens": 136206,
+        "token_share": 0.61243980413581,
+        "old_excess_nll": 1480.9665544629097,
+        "old_excess_nll_share": 0.5190711943661257,
+        "new_excess_nll": 1449.7231568694115,
+        "old_relative_ppl_percent": 1.09323163598035,
+        "new_relative_ppl_percent": 1.0700451845435084
+      },
+      "repeat_and_teacher_nll_le_025": {
+        "tokens": 11160,
+        "token_share": 0.05018008174497188,
+        "old_excess_nll": 18.947035507124383,
+        "old_excess_nll_share": 0.006640838930996099,
+        "new_excess_nll": 16.261424161639297,
+        "old_relative_ppl_percent": 0.16992050538913256,
+        "new_relative_ppl_percent": 0.14581789709447524
+      },
+      "novel_and_teacher_nll_le_025": {
+        "tokens": 35732,
+        "token_share": 0.16066619004581856,
+        "old_excess_nll": 485.3348996226123,
+        "old_excess_nll_share": 0.17010739726396867,
+        "new_excess_nll": 423.75366748234956,
+        "old_relative_ppl_percent": 1.3675303318596865,
+        "new_relative_ppl_percent": 1.1929819880202288
+      }
+    },
+    "original_three_worst_docs": {
+      "all": {
+        "tokens": 4801,
+        "token_share": 1.0,
+        "old_excess_nll": 525.4770429208875,
+        "old_excess_nll_share": 1.0,
+        "new_excess_nll": 499.70118087437004,
+        "old_relative_ppl_percent": 11.566605078308305,
+        "new_relative_ppl_percent": 10.969225460505845
+      },
+      "novel_4gram": {
+        "tokens": 4471,
+        "token_share": 0.9312643199333472,
+        "old_excess_nll": 530.4550020862371,
+        "old_excess_nll_share": 1.0094732191109232,
+        "new_excess_nll": 504.4465007362887,
+        "old_relative_ppl_percent": 12.596841721813847,
+        "new_relative_ppl_percent": 11.943749817333499
+      },
+      "repeat_4gram": {
+        "tokens": 330,
+        "token_share": 0.06873568006665277,
+        "old_excess_nll": -4.977959165349603,
+        "old_excess_nll_share": -0.009473219110923277,
+        "new_excess_nll": -4.745319861918688,
+        "old_relative_ppl_percent": -1.4971520217717007,
+        "new_relative_ppl_percent": -1.42768622411224
+      },
+      "repeat_lag_1_to_64": {
+        "tokens": 167,
+        "token_share": 0.034784419912518225,
+        "old_excess_nll": -2.5455107036978006,
+        "old_excess_nll_share": -0.004844190127790296,
+        "new_excess_nll": -2.341856710612774,
+        "old_relative_ppl_percent": -1.5126998947322639,
+        "new_relative_ppl_percent": -1.3925228485342107
+      },
+      "repeat_lag_65_to_512": {
+        "tokens": 133,
+        "token_share": 0.02770256196625703,
+        "old_excess_nll": -2.4895201176404953,
+        "old_excess_nll_share": -0.004737638211181191,
+        "new_excess_nll": -2.598766278475523,
+        "old_relative_ppl_percent": -1.8544098891411187,
+        "new_relative_ppl_percent": -1.9349935477293887
+      },
+      "repeat_lag_over_512": {
+        "tokens": 30,
+        "token_share": 0.006248698187877526,
+        "old_excess_nll": 0.05707165598869324,
+        "old_excess_nll_share": 0.00010860922804820912,
+        "new_excess_nll": 0.19530312716960907,
+        "old_relative_ppl_percent": 0.19041992220509416,
+        "new_relative_ppl_percent": 0.6531341027144285
+      },
+      "teacher_nll_le_025": {
+        "tokens": 1457,
+        "token_share": 0.30347844199125185,
+        "old_excess_nll": 186.99284697324038,
+        "old_excess_nll_share": 0.3558535039586741,
+        "new_excess_nll": 174.61263030674309,
+        "old_relative_ppl_percent": 13.694064114066903,
+        "new_relative_ppl_percent": 12.732091567578932
+      },
+      "teacher_nll_025_to_1": {
+        "tokens": 781,
+        "token_share": 0.16267444282441157,
+        "old_excess_nll": 120.66548335552216,
+        "old_excess_nll_share": 0.22963036155642064,
+        "new_excess_nll": 108.309530377388,
+        "old_relative_ppl_percent": 16.707574751928526,
+        "new_relative_ppl_percent": 14.875710157128117
+      },
+      "teacher_nll_gt_1": {
+        "tokens": 2563,
+        "token_share": 0.5338471151843366,
+        "old_excess_nll": 217.81871259212494,
+        "old_excess_nll_share": 0.41451613448490526,
+        "new_excess_nll": 216.77902019023895,
+        "old_relative_ppl_percent": 8.870165255848859,
+        "new_relative_ppl_percent": 8.826010543247572
+      },
+      "repeat_and_teacher_nll_le_025": {
+        "tokens": 246,
+        "token_share": 0.05123932514059571,
+        "old_excess_nll": 1.8186745550483465,
+        "old_excess_nll_share": 0.0034609971635281406,
+        "new_excess_nll": 1.6252751164138317,
+        "old_relative_ppl_percent": 0.7420381587228166,
+        "new_relative_ppl_percent": 0.6628682525603509
+      },
+      "novel_and_teacher_nll_le_025": {
+        "tokens": 1211,
+        "token_share": 0.2522391168506561,
+        "old_excess_nll": 185.17417241819203,
+        "old_excess_nll_share": 0.35239250679514594,
+        "new_excess_nll": 172.98735519032925,
+        "old_relative_ppl_percent": 16.522026069230318,
+        "new_relative_ppl_percent": 15.355294986319231
+      }
+    },
+    "remaining_documents": {
+      "all": {
+        "tokens": 217598,
+        "token_share": 1.0,
+        "old_excess_nll": 2327.6316838529456,
+        "old_excess_nll_share": 1.0,
+        "new_excess_nll": 2156.7775513402594,
+        "old_relative_ppl_percent": 1.0754351855237705,
+        "new_relative_ppl_percent": 0.996103675804211
+      },
+      "novel_4gram": {
+        "tokens": 203977,
+        "token_share": 0.9374029173062253,
+        "old_excess_nll": 2315.985913516619,
+        "old_excess_nll_share": 0.9949967297587867,
+        "new_excess_nll": 2140.7250459996867,
+        "old_relative_ppl_percent": 1.1418855287583896,
+        "new_relative_ppl_percent": 1.0550198457033868
+      },
+      "repeat_4gram": {
+        "tokens": 13621,
+        "token_share": 0.06259708269377476,
+        "old_excess_nll": 11.645770336326677,
+        "old_excess_nll_share": 0.005003270241213313,
+        "new_excess_nll": 16.05250534057268,
+        "old_relative_ppl_percent": 0.08553520478197534,
+        "new_relative_ppl_percent": 0.1179206232194254
+      },
+      "repeat_lag_1_to_64": {
+        "tokens": 3790,
+        "token_share": 0.0174174394985248,
+        "old_excess_nll": 15.383154223440215,
+        "old_excess_nll_share": 0.006608929724644566,
+        "new_excess_nll": 14.417631555435946,
+        "old_relative_ppl_percent": 0.4067128150704051,
+        "new_relative_ppl_percent": 0.38113692861408976
+      },
+      "repeat_lag_65_to_512": {
+        "tokens": 7313,
+        "token_share": 0.03360784566034614,
+        "old_excess_nll": -6.947551742836367,
+        "old_excess_nll_share": -0.0029848157640370468,
+        "new_excess_nll": -2.754168000014033,
+        "old_relative_ppl_percent": -0.09495764535440981,
+        "new_relative_ppl_percent": -0.037654169806082834
+      },
+      "repeat_lag_over_512": {
+        "tokens": 2518,
+        "token_share": 0.011571797534903814,
+        "old_excess_nll": 3.2101678557228297,
+        "old_excess_nll_share": 0.001379156280605794,
+        "new_excess_nll": 4.389041785150766,
+        "old_relative_ppl_percent": 0.12757009641615974,
+        "new_relative_ppl_percent": 0.17445866579784108
+      },
+      "teacher_nll_le_025": {
+        "tokens": 45435,
+        "token_share": 0.20880247061094312,
+        "old_excess_nll": 317.2890881564963,
+        "old_excess_nll_share": 0.13631413009092802,
+        "new_excess_nll": 265.40246133724577,
+        "old_relative_ppl_percent": 0.7007803322592648,
+        "new_relative_ppl_percent": 0.585845998276011
+      },
+      "teacher_nll_025_to_1": {
+        "tokens": 38520,
+        "token_share": 0.1770236858794658,
+        "old_excess_nll": 747.1947538256645,
+        "old_excess_nll_share": 0.3210107333600253,
+        "new_excess_nll": 658.4309533238411,
+        "old_relative_ppl_percent": 1.9586934683730306,
+        "new_relative_ppl_percent": 1.7240148172358698
+      },
+      "teacher_nll_gt_1": {
+        "tokens": 133643,
+        "token_share": 0.614173843509591,
+        "old_excess_nll": 1263.1478418707848,
+        "old_excess_nll_share": 0.5426751365490468,
+        "new_excess_nll": 1232.9441366791725,
+        "old_relative_ppl_percent": 0.9496465311698654,
+        "new_relative_ppl_percent": 0.926834196505627
+      },
+      "repeat_and_teacher_nll_le_025": {
+        "tokens": 10914,
+        "token_share": 0.05015671099918198,
+        "old_excess_nll": 17.128360952076036,
+        "old_excess_nll_share": 0.007358707595749572,
+        "new_excess_nll": 14.636149045225466,
+        "old_relative_ppl_percent": 0.1570625669362135,
+        "new_relative_ppl_percent": 0.13419431271848853
+      },
+      "novel_and_teacher_nll_le_025": {
+        "tokens": 34521,
+        "token_share": 0.15864575961176114,
+        "old_excess_nll": 300.16072720442025,
+        "old_excess_nll_share": 0.12895542249517847,
+        "new_excess_nll": 250.7663122920203,
+        "old_relative_ppl_percent": 0.8732929786007306,
+        "new_relative_ppl_percent": 0.7290615159219646
+      }
+    }
+  }
+}

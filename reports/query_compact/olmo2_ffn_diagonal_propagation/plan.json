@@ -1,0 +1,55 @@
+{
+  "teacher": "data/models/olmo2-7b",
+  "base": "/tmp/dry_disutil_20261218/olmo2_7b/bounded_axes",
+  "candidate": "/tmp/dry_disutil_20261218/olmo2_7b/ffn_diagonal_propagation_4pct",
+  "results": "results/olmo2_ffn_diagonal_propagation",
+  "matched_results": "results/olmo2_bounded_axes",
+  "teacher_parameters": 7298617344,
+  "base_parameters": 7104950272,
+  "parameters": 7004286976,
+  "width": 10752,
+  "removed_per_layer": 256,
+  "attention_self_mass": 0.25,
+  "attention_neighbors": 8,
+  "marginal_order": 24,
+  "joint_order": 8,
+  "shortlist": 8,
+  "donor_cap": 0.25,
+  "ridge": 0.05,
+  "sources": {
+    "data/models/olmo2-7b/source.json": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+    "data/models/olmo2-7b/config.json": "f1e210de0ba704c579768c154bf57e36e170868ffecb060a6e0d3f2e6b0b9710",
+    "/tmp/dry_disutil_20261218/olmo2_7b/bounded_axes/config.json": "d70f6e776f35616e447d740f9ce066155f1197d44f736e21bfcf5ab2194506d6",
+    "/tmp/dry_disutil_20261218/olmo2_7b/bounded_axes/mapping.json": "5204ea880e4abafedb5b6d24d3f348d989eaff58ec0025b627c13cc7fa98e47e",
+    "scripts/olmo2_plane_validation.py": "115c54a9744ba6f9f8a6034b728013a96b24ea8343581ffe3063cf0d56657e08",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/weight_moments.py": "8bd53834cc14b6822627b2effe904b32fbad222b44a7f5f69c41afdc9cf7c2a3",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530"
+  },
+  "development": {
+    "wiki_pg19_validation": {
+      "data": "data/pg19",
+      "sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e"
+    },
+    "wiki_c4_validation": {
+      "data": "data/compression_cross_domain",
+      "sha256": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0"
+    }
+  },
+  "candidate_count": 1,
+  "paired_ratio_upper": 1.02,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261218
+  },
+  "holdout_protocol_source": "reports/query_compact/olmo2_bounded_axes/holdout/freeze.json",
+  "selection": "Only propagate residual coordinate means and variances end-to-end using the same post-norm local closures. Select the fixed lowest 256 FFN moment-weighted sensitivity scores in each layer. Keep original FP32 FFN slices without donor folding. Use the identical 4.032687% physical budget and original bounded_axes Q/K checkpoint.",
+  "reference_study": "reports/query_compact/olmo2_ffn_gaussian_fold_4pct/plan.json",
+  "reference_study_sha256": "2e33a15f88154c32e3abe18180c180a756362714612e09e78b302a07b397813f",
+  "profile": {
+    "warmup_per_method": 1,
+    "matched_repeats": 6,
+    "embedding_chunk": 8192
+  },
+  "admission": "Require both same-doc development paired 95% ratio upper bounds at most 1.02 vs the original teacher before independent PG-19 and C4 confirmation."
+}

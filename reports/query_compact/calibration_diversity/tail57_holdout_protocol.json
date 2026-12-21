@@ -1,0 +1,66 @@
+{
+  "decision": "Accept only when the relative PPL increase compared with the teacher has a document-paired 95% interval upper bound of at most 2% on every specified cohort.",
+  "selection": "The fixed tail scoring rule from the 6% Q/K calibration experiment, applied at the previously measured Fisher5.7 row budget without another forward pass. The student passed both development upper bounds at this size.",
+  "paired_bootstrap": {
+    "replicates": 10000,
+    "seed": 20261218
+  },
+  "models": {
+    "teacher": "data/models/olmo-base",
+    "tailrankfisher512": "/tmp/dry_disutil_20261218/query_calibration_tail57/tailrankfisher512",
+    "tail_transport5098": "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098"
+  },
+  "cohorts": {
+    "pg19_2048": {
+      "task": "wiki_pg19_test",
+      "data": "data/pg19",
+      "documents": 100,
+      "context": 2048,
+      "tokens_per_batch": 16384,
+      "logits_chunk": 4096,
+      "script": "scripts/compression_nll.py",
+      "fused_cross_entropy": true
+    },
+    "c4_2048": {
+      "task": "wiki_c4_confirmation",
+      "data": "data/query_frontier_confirmation",
+      "documents": 128,
+      "context": 2048,
+      "tokens_per_batch": 16384,
+      "logits_chunk": 4096,
+      "script": "scripts/compression_nll.py",
+      "fused_cross_entropy": true
+    },
+    "pg19_8192": {
+      "task": "wiki_pg19_test",
+      "data": "data/pg19_long",
+      "documents": 48,
+      "selection": "drydistill-long-ppl-v1/ plus book ID, sorted by SHA256 and take the first 48",
+      "context": 8192,
+      "tokens_per_batch": 8192,
+      "logits_chunk": 2048,
+      "script": "scripts/long_book_nll.py",
+      "fused_cross_entropy": true
+    }
+  },
+  "precision": "bfloat16",
+  "rotary": "plain RoPE on sliding layers and original YaRN on full layers",
+  "notes": "The 8K cohort uses different extracted spans from a subset of the PG-19 test books. It is a context stress test and is not an independent corpus.",
+  "development": {
+    "wiki_pg19_validation": {
+      "summary_sha256": "993acfc85c26c57459f42d75ef628d810aca62a2f52d5f417c401f27bfc4ace7",
+      "ppl_ratio": 1.0172140219924493,
+      "ppl_ratio_ci_lo": 1.0149217028824884,
+      "ppl_ratio_ci_hi": 1.0196027765164914
+    },
+    "wiki_c4_validation": {
+      "summary_sha256": "60ccad5b3043ff4f9e460f73b261f9cb4af6807812ee7806d19fbc4485318149",
+      "ppl_ratio": 1.0129258842156952,
+      "ppl_ratio_ci_lo": 1.0094339373795196,
+      "ppl_ratio_ci_hi": 1.0186921803277915
+    }
+  },
+  "selected_parameters": 6882025472,
+  "calibration_tokens": 512,
+  "reused_holdout_protocol_sha256": "9b5af5f5f01e36bca495b100ec9ec263f7e05e568d887c64a543297741999943"
+}

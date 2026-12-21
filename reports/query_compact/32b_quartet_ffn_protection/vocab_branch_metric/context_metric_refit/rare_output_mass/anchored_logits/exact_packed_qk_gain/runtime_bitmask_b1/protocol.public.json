@@ -1,0 +1,64 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "cc378623dce214763976775cca7c689144421ae29ea4ca8fa064cb2f97dab7e7",
+  "omitted_payload_fields": {
+    "ids": 1
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_bitmask_gain_runtime.py": "fcc4bc9e9a1cf0dabc36d0b5dcaa4f9e57421f1d030d398ccb1f9b8a5ee4d843",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/open_olmo32b_bitmask_packed_gain.py": "d2868b72ba032503148afa56c1c8f97055ea8090064656f8b2ead1d7b0403394",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_packed_gain_runtime.py": "a829d2ebb8ccba3bb6a459987eb96d8505e7024e715511d9f858677ec51d3435",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_quartet_resident.py": "ea0412b6561da0ac65d96c65af121e6a4e6fd43be23b67ed401afc98d5a902e5",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/runtime_pg19_b1/protocol.json": "fdf3563ac10b8a8f202b48854ff57089fa076b1644c03c7639c9857804a95d7c",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_packed_qk_gain/outcome.json": "9007a2c21199574932a896989fef0437f2c14a03e69b97b7844dbf0815e57f4e",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_packed_qk_gain/rank128_4096_exact_packed_qk_gain/vocab_branch.json": "a6f53b1f1cc219cd1d76a3ba37f1943c5091bfa2a074516ba5c0c4eac0b9d28f"
+    },
+    "gpu": "cuda:6",
+    "name": "NVIDIA H100 80GB HBM3",
+    "deterministic": true,
+    "lengths": [
+      256,
+      3584
+    ],
+    "arms": [
+      "packed",
+      "cached",
+      "bitmask"
+    ],
+    "orders": [
+      [
+        "packed",
+        "cached",
+        "bitmask"
+      ],
+      [
+        "packed",
+        "bitmask",
+        "cached"
+      ],
+      [
+        "cached",
+        "packed",
+        "bitmask"
+      ],
+      [
+        "cached",
+        "bitmask",
+        "packed"
+      ],
+      [
+        "bitmask",
+        "packed",
+        "cached"
+      ],
+      [
+        "bitmask",
+        "cached",
+        "packed"
+      ]
+    ],
+    "stream_steps": 24,
+    "scope": "One immutable qualified packed body. Compare accepted native packed, once-cached dense, and bitmask indexed gain. Native FP32 variances and rsqrt do not change. Full prompt logits, each streamed vocabulary vector and final K/V must match cached-dense byte for byte before any timings are accepted."
+  }
+}

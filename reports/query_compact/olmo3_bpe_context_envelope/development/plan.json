@@ -1,0 +1,80 @@
+{
+  "corpora": {
+    "pg19": {
+      "path": "data/pg19/wiki_pg19_validation.jsonl",
+      "documents": 50
+    },
+    "c4": {
+      "path": "data/compression_cross_domain/wiki_c4_validation.jsonl",
+      "documents": 128
+    }
+  },
+  "byte_limit": 4096,
+  "context": 2048,
+  "tokens_per_batch": 8192,
+  "models": {
+    "teacher": {
+      "path": "data/models/olmo-base",
+      "files": {
+        "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      },
+      "encoding": "native",
+      "parameters": 7298011136,
+      "reindexed": false
+    },
+    "ascii": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_envelope",
+      "encoding": "visibility",
+      "reindexed": true,
+      "parameters": 6758199296,
+      "files": {
+        "config.json": "47d642dc40c8543db15944491c7ac090d71047f8a4a6f78531716d9c86f977d9",
+        "mapping.json": "b1b97cd05046348fd079ee6df2db65c11316b440b126f9a2fcd29c50d71731d5",
+        "visibility.json": "40bdb1fadb40cf20b2cf7970c4d8987bb1205adbe13935e2815729b3ebf0ca88",
+        "merge_graph.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "model.safetensors": "7c8c05f5cfda4e6a8a0f1e28b989659c172194a7b774adebbc9ba232972de408"
+      }
+    }
+  },
+  "cached_scores": {
+    "teacher": {
+      "path": "reports/query_compact/olmo3_bpe_head_transport/development/per_document.csv",
+      "name": "teacher"
+    },
+    "direct": {
+      "path": "reports/query_compact/olmo3_bpe_head_transport/development/per_document.csv",
+      "name": "direct"
+    },
+    "anchor": {
+      "path": "reports/query_compact/olmo3_bpe_head_transport/development/per_document.csv",
+      "name": "prior6937"
+    }
+  },
+  "pairs": [
+    [
+      "ascii",
+      "teacher"
+    ],
+    [
+      "ascii",
+      "direct"
+    ],
+    [
+      "ascii",
+      "anchor"
+    ]
+  ],
+  "checksums": {
+    "reports/query_compact/olmo3_bpe_context_envelope/plan.json": "a7a64c66d15273a3edeaf7de0484fa6db0620f84a3cac7c17dab4f2773bf1e22",
+    "reports/query_compact/olmo3_bpe_context_envelope/construction.json": "25d92f57c1a6486f8e4c4a252057fda888a0efab5296dff6a6cec406b6911e72",
+    "reports/query_compact/olmo3_bpe_head_transport/development/plan.json": "68525b0f44523f93b4147c6d88aa77ed81b9e562d3a20ae960b43820db2f6416",
+    "reports/query_compact/olmo3_bpe_head_transport/development/per_document.csv": "e38e6588561134676e160f8e2ad96d444a055500d75bdc81bc5f4b327decf0d2",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/seal_olmo_bpe_context_envelope.py": "24bf3a43ea6559683919f8d9b42cdfb50438fd648a603fab6c67ca4e16e557f1",
+    "scripts/score_olmo_ascii_bpe.py": "c8dcdf9fbd3acce9dce79dc53c6a3e48de262eccc3a4bfcbbf6ced4b18ff6615",
+    "scripts/score_olmo_wmt_bpe.py": "6f6a1e5a3e7d4f0677a5a5731489f1efffacb987a5157afa3244d313f5d79372"
+  }
+}

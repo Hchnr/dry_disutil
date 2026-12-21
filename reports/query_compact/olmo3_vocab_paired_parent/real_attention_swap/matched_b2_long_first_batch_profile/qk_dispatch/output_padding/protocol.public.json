@@ -1,0 +1,121 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "1c6746262b5df4f276418020637e8b978d1abb879a46123b5d3d89c066e9d7a5",
+  "omitted_payload_fields": {
+    "ids": 2
+  },
+  "public_evidence": {
+    "source_sha256": "b7d88c3e8de2806b674701a9beae7fbbc6f76d8531da076802c23cddcc0595e9",
+    "prior_protocol_sha256": "3b3d7bf8df60f74c45f9173aa563704ae6e3cfc8335d85f64c92abd3f73f7cc2",
+    "prior_result_sha256": "cb6d360e5a19e51f890ce5199d73f386b90964ba3bcbef81df1adedac4fff459",
+    "cases": {
+      "length": 1280,
+      "requests": [
+        {
+          "id": "olmo-crossplane-c4-02-027149",
+          "prefix_tail_positions": [
+            69,
+            344,
+            1011
+          ],
+          "suffix_tail_positions": [
+            1308
+          ],
+          "source": {
+            "host": "blog.fringewood.com",
+            "text_sha256": "23c118ed2eff093bc390125022faa59d09d8272042079a7957b586343afa2ea5"
+          }
+        },
+        {
+          "id": "c4-activation-heldout-07-025652",
+          "prefix_tail_positions": [
+            695,
+            762,
+            910,
+            945,
+            999,
+            1049,
+            1083
+          ],
+          "suffix_tail_positions": [
+            1281
+          ],
+          "source": {
+            "host": "support.rezdy.com",
+            "text_sha256": "f948872cc02981c02341e83d4c0c86e1be22cd175424920d0b9ce41197224cce"
+          }
+        }
+      ]
+    },
+    "layers": [
+      0,
+      15,
+      31
+    ],
+    "gpu": 3,
+    "replays_per_arm": 8,
+    "orders": [
+      [
+        "native",
+        "pad64",
+        "pad128"
+      ],
+      [
+        "native",
+        "pad128",
+        "pad64"
+      ],
+      [
+        "pad64",
+        "native",
+        "pad128"
+      ],
+      [
+        "pad64",
+        "pad128",
+        "native"
+      ],
+      [
+        "pad128",
+        "native",
+        "pad64"
+      ],
+      [
+        "pad128",
+        "pad64",
+        "native"
+      ],
+      [
+        "native",
+        "pad64",
+        "pad128"
+      ],
+      [
+        "native",
+        "pad128",
+        "pad64"
+      ],
+      [
+        "pad64",
+        "native",
+        "pad128"
+      ],
+      [
+        "pad64",
+        "pad128",
+        "native"
+      ],
+      [
+        "pad128",
+        "native",
+        "pad64"
+      ],
+      [
+        "pad128",
+        "pad64",
+        "native"
+      ]
+    ],
+    "scope": "Derived zero rows only; no checkpoint writes or extra physical parameters. Slice original thin K including eight repair rows, make the slice contiguous for the unchanged restoration and normalization. Measure padded GEMM alone and full crop. Report exact BF16 retained K, repair and full normalized K and Q against the original. Native dense kernel is the previously verified same-shape case, no patch on teacher. A candidate is eligible for a full model trial only if retained K, eight repair rows, and both normalized projections match bitwise on all three layers and complete crop has a lower paired median on each. Relative timings are exploratory under shared load."
+  }
+}

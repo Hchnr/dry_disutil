@@ -1,0 +1,28 @@
+{
+  "teacher": "data/models/olmo-base",
+  "teacher_config_sha256": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+  "anchor": "/tmp/dry_disutil_20261218/query_gain_residual_fit/historycorrffn2048",
+  "anchor_mapping_sha256": "c2e24ae9e8ebf42b7ba5f3d97a2d06ff72afddc62a979c96c6919ccb59697aa8",
+  "anchor_config_sha256": "fbe5f184f965690ff1123725c432318e00f904a3b4d0b82ce7c8f7fc0c8212a8",
+  "anchor_model_sha256": "3eee04360990e4b6b2934761be8a6a098403ceb71eb4e691e273c6fe033dc4b8",
+  "artifact": "/tmp/dry_disutil_20261218/query_projection_residual_fit",
+  "training_corpus": "data/eval/wiki_train.jsonl",
+  "training_dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+  "documents": {
+    "train-0000": "1d1e32364949ddf85edd7f08b4998392432e086a6e0bbfe1c7509a775ed8e043",
+    "train-0001": "b88565357206d603125ee99e3f0b4db587ed8c052ad00396162e9f981233e64d",
+    "train-0002": "17d6c748e32fc5c31f9bb169126ff8050adb97995d5524b5d366b7cdd6ea5be6",
+    "train-0009": "b8db8d75c938f9b088e28ca4c7925074afadd2f6d3a93b49e936144a0d202b15"
+  },
+  "fit_documents": ["train-0000", "train-0001", "train-0002"],
+  "internal_validation_document": "train-0009",
+  "length": 2048,
+  "tail_queries": 128,
+  "query_chunk": 4,
+  "query_space_ridge": 0.10,
+  "hidden_space_ridge": 0.10,
+  "maximum_fit_row_rms_fraction": 0.10,
+  "minimum_internal_replay_reduction": 0.01,
+  "cumulative_unique_tokens": 10240,
+  "construction": "After the fixed Q-gain intervention, fit a raw retained-query correction to the centered teacher-vs-student score discrepancy, using the within-head likelihood Jacobian of the real physical Q projection and RoPE. Fold it into the existing retained Q rows by kernel ridge on the same three training prefixes. Freeze rank sketches and gains, cap each fitted row change to 10% of anchor RMS on fit inputs before BF16 rounding. Require at least 1% lower exact local V/O/RMS replay loss on a previously unused fourth training article, relative to the gain-fit anchor. No development or standard holdout data can select weights, rank, clipping, or directions."
+}

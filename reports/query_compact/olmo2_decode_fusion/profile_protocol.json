@@ -1,0 +1,27 @@
+{
+  "previous_whole_graph_protocol_sha256": "ea4c854575f6ef98f4fecea03edc5c8e1d78fed1496cfc102ea92ad1d8cacaba",
+  "source_sha256": "8f103f2f09d981da4184d4fe18f129947e9fc2f7dc4bb3c81fc4e0617762b6da",
+  "profile": "CUDA external events on graph-captured operations at layers 1,16,32. Synchronized snapshots across traversing the original 64-token suffix.",
+  "phases": "Q/K dense or compact linear; zero/scatter; low-rank+diagonal energy, sqrt and energy-slot write; Q/K norm, V/O, Flash KV append/attention, MLP and post-norms.",
+  "separation": "Events can perturb latency. Use these regional timings for diagnosis only; compare uninstrumented scopes for performance.",
+  "sampled_suffix_steps_zero_based": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56
+  ],
+  "fixed_prompts": {
+    "c4": [
+      "3018fcd8d5735a1a0b8ab8e0ad1bb7678f608d0919e6abdb91d0c1ab9b8539a2",
+      "d1c1f5a72bcaadeaafb929ab26079767622bab9f2f239bf966c4726e9a9145ca"
+    ],
+    "pg19": [
+      "8340d382ce68e98270820be029810ae9fa2e960c2c892467260d8c77ea6143c1",
+      "f27c60859cdbb2c6865609d0bc45a471351dcc2dcd357f8c96313d39ef8d3a9b"
+    ]
+  }
+}

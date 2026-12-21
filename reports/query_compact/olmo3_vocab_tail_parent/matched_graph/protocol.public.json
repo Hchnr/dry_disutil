@@ -1,0 +1,153 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "60ee0b10698ffcde05f64b1df1507a2284ede40743861d40d8f6f8169f652c9f",
+  "omitted_payload_fields": {
+    "ids": 4
+  },
+  "public_evidence": {
+    "files": {
+      "reports/query_compact/olmo3_vocab_tail_fused_decode/protocol.json": "067bf6acebd44cf31dfdc03618ef297ffbd0751a444448913774d17316f02aca",
+      "reports/query_compact/olmo3_vocab_tail_mask_exact_rollout/protocol.json": "0d077fecdbd49bd0967ad896a05c4196f9722923178532a48b181bd09d8887ff",
+      "reports/query_compact/olmo3_vocab_tail_parent/parent.json": "3ffa2d394adfc1317a59ee1a6fede4ec5e06b96475f107b14a259ca5cf2de2e8",
+      "reports/query_compact/olmo3_vocab_tail_parent/plan.json": "dd7262971d9ccec7a5706d659fc7c9de73d1e7172be7acd5e3e630d48eba18d7",
+      "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_vocab_tail_parent_graph.py": "a09743ecba627bb97dcc89c59ae9e45da6db1fb325622bcad101a795a8f7283b",
+      "src/drydistill/olmo_vocab_parent_runtime.py": "7aa42be09af26cc4cb473965517572e30c5c9e0f2ebfd539f490a7145c419bdb",
+      "src/drydistill/olmo_vocab_parent.py": "8fe36a95c678767ae161517a08d50c5d81ddc4f584ce12a00a7c7cb9a0517610",
+      "src/drydistill/olmo3_fused_dynamic_rollout.py": "4c7ef537a761734d89ccc633c037d9e2fa8a1f682fb16030ca4ac1bd7c1f23a8",
+      "src/drydistill/olmo3_dynamic_rollout.py": "e4ddb752bd2a7be08269516a7d8709150673a6380d02a477116854e75857a3d8",
+      "scripts/bench_olmo_vocab_tail_dynamic_rollout.py": "53a8da387740a4ca7238cefb1b4372c44a2ecc0f52d93f21956ee06e1d314d97",
+      "scripts/bench_qwen15b_compiled_subspace.py": "d00d7d965220654a73397d6d94e6d9a66024c22147b788e364f2b9e29e98992c"
+    },
+    "weights": {
+      "teacher": {
+        "path": "data/models/olmo-base",
+        "params": 7298011136,
+        "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+        "sha256": {
+          "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+          "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+          "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+        }
+      },
+      "euclidean": {
+        "path": "/tmp/dry_disutil_20261218/olmo3_vocab_tail_sides/input",
+        "params": 6851915776,
+        "sha256": {
+          "model.safetensors": "622034979e98f938365b374b4eee98793947e77a9ea13d6a3b13a733e19941e9",
+          "mapping.json": "ff00c295c75a8a0ac5e18813bfe6f0bf5042c587e850114ea17f8aa13999497e",
+          "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+          "config.json": "69bbb2305d9c44d8c0b292630366e1b1eaf5a404b144225a3991d073444289f0"
+        }
+      },
+      "parent": {
+        "path": "/tmp/dry_disutil_20261218/olmo3_vocab_tail_parent/input",
+        "params": 6851911680,
+        "sha256": {
+          "model.safetensors": "254921df9b67cd90292818591aa0a56389db1f81c413eb31f942d38ec912624c",
+          "embedding_parent.safetensors": "4dc5f0a4026913ba02d8193c53ccbf4a10e5abd2d4a7ef4c2521d9515cf2932b",
+          "mapping.json": "9fc4b6d9e3321907444bb92eb4d865721ef83f0ecd1fe001c6f1e7f55bfa5ca0",
+          "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+        }
+      }
+    },
+    "cases": {
+      "c4": {
+        "length": 128,
+        "measured": {
+          "id": "olmo-parent-c4-validation07-026633",
+          "tail_suffix_positions": [
+            140
+          ]
+        },
+        "seed": {
+          "id": "olmo-parent-c4-validation07-010525",
+          "tail_suffix_positions": []
+        }
+      },
+      "pg19": {
+        "length": 384,
+        "measured": {
+          "id": "pg19-test-30754",
+          "tail_suffix_positions": [
+            386
+          ]
+        },
+        "seed": {
+          "id": "pg19-test-48693",
+          "tail_suffix_positions": []
+        }
+      }
+    },
+    "orders": [
+      [
+        "teacher",
+        "euclidean",
+        "parent"
+      ],
+      [
+        "teacher",
+        "parent",
+        "euclidean"
+      ],
+      [
+        "euclidean",
+        "teacher",
+        "parent"
+      ],
+      [
+        "euclidean",
+        "parent",
+        "teacher"
+      ],
+      [
+        "parent",
+        "teacher",
+        "euclidean"
+      ],
+      [
+        "parent",
+        "euclidean",
+        "teacher"
+      ],
+      [
+        "teacher",
+        "euclidean",
+        "parent"
+      ],
+      [
+        "teacher",
+        "parent",
+        "euclidean"
+      ],
+      [
+        "euclidean",
+        "teacher",
+        "parent"
+      ],
+      [
+        "euclidean",
+        "parent",
+        "teacher"
+      ],
+      [
+        "parent",
+        "teacher",
+        "euclidean"
+      ],
+      [
+        "parent",
+        "euclidean",
+        "teacher"
+      ]
+    ],
+    "bootstrap": {
+      "seed": 2026121939,
+      "replicates": 10000
+    },
+    "steps": 31,
+    "warmup": 2,
+    "precision": "Native-to-graph per weight for forced/free trajectories, full BF16 logits, IDs and valid KV. The actual measured forced suffix must exercise the parent branch.",
+    "timing": "Dense and both compact weights use the exact native-mask entire decode graph. The old and parent weights both use the paired short-rank Q/K replay. Same device, batch 1, alternating arm order."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "anchor": "/tmp/dry_disutil_20261218/query_calibration_tail57/tailrankfisher512",
+  "anchor_mapping_sha256": "e15bd10a214fa5904cdce03de8598532f2d8673e77a7362f9b083cb83b50ef41",
+  "anchor_model_sha256": "867992a1f58bff38c7faea5551ef4d2c2e452f6c1902bc73c53c1c7620e98233",
+  "anchor_parameters": 6882025472,
+  "target_parameters": 6860128256,
+  "channels_to_remove": 1782,
+  "regular_group": 16,
+  "regular_maximum": 112,
+  "single_layer_remainder": 6,
+  "training_doc": "train-0000",
+  "token_ids_sha256": "86ad800d071020e8086da4471ebc0db30bd0066a9730958389784d1b016dc6db",
+  "context": 2048,
+  "calibration_group_boundaries": [1, 128, 256, 384, 512],
+  "weight_prior": "Use the weak-tail order and transported joint second-moment cost from query_layered_ffn_frontier.profiles.",
+  "calibration_risk": "On one forward through the fixed compact-QK anchor, use captured BF16 SwiGLU features. Exact finite FFN deletion and branch RMSNorm are evaluated in float32. Normalize squared perturbation by branch output energy within each of four contiguous calibration groups and take the maximum.",
+  "blend": "Normalize cross-layer units using the sum across layers at the same 64-channel cut. Multiply weight prior by the square root of calibration/prior ratio clipped to [1/4,4]. Optimize over nested prefixes with exactly one layer taking the remainder.",
+  "evaluation": "PG-19 development and C4 first-shard development only, common 2048-token protocol. Only one physical candidate."
+}

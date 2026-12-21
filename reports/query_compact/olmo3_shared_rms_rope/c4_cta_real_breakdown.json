@@ -1,0 +1,258 @@
+{
+  "scope": "C4 actual B1 requests: first four eager and fifth captured. Instrumented GPU kernel and copy time; separate from six uninstrumented end-to-end rounds.",
+  "tool": "Nsight Systems 2026.2.1",
+  "input_sha256": {
+    "/tmp/dry_disutil_20261218/slot_shared_cta_trace_c4.sqlite": "bd1ff542cfe630f080a4d6f07be69ef2bdae57d468e0f2f0d9202af911379725",
+    "/tmp/dry_disutil_20261218/slot_shared_cta_trace_c4.nsys-rep": "4dc4620bca6b43766b3704977925796872a13bc8461cf98f152fda449c989505",
+    "scripts/profile_olmo3_shared_rms_rope.py": "3579fa16298e1cf14593c4db43adb0c5d42de67de831ed161fe9cf901c3464ca",
+    "/tmp/dry_disutil_20261218/slot_shared_rms_rope/shared_rms_rope_cta.so": "4d1d10c2dc0f33c5d52cc91a8c3b1aeb98f7900c5c36200c35101140f088d2cd"
+  },
+  "first_four_eager_ms": {
+    "teacher": {
+      "original": {
+        "gpu_kernel_ms": 74.49356,
+        "gpu_copy_ms": 0.709344,
+        "cta_rms_kernel_ms": 0.0
+      },
+      "fused": {
+        "gpu_kernel_ms": 68.694334,
+        "gpu_copy_ms": 0.707008,
+        "cta_rms_kernel_ms": 1.8160939999999999
+      }
+    },
+    "student": {
+      "original": {
+        "gpu_kernel_ms": 96.781001,
+        "gpu_copy_ms": 0.01008,
+        "cta_rms_kernel_ms": 0.0
+      },
+      "fused": {
+        "gpu_kernel_ms": 94.393036,
+        "gpu_copy_ms": 0.01008,
+        "cta_rms_kernel_ms": 3.709437
+      }
+    }
+  },
+  "per_prompt": [
+    {
+      "role": "teacher",
+      "mode": "original",
+      "tokens": 262,
+      "route": "eager",
+      "gpu_kernel_ms": 13.398394,
+      "gpu_copy_ms": 0.115904,
+      "cta_rms_kernel_ms": 0.0,
+      "cta_rms_kernel_count": 0,
+      "host_range_ms": 54.42525
+    },
+    {
+      "role": "teacher",
+      "mode": "fused",
+      "tokens": 262,
+      "route": "eager",
+      "gpu_kernel_ms": 12.420412,
+      "gpu_copy_ms": 0.115904,
+      "cta_rms_kernel_ms": 0.362912,
+      "cta_rms_kernel_count": 32,
+      "host_range_ms": 49.279236
+    },
+    {
+      "role": "student",
+      "mode": "original",
+      "tokens": 262,
+      "route": "eager",
+      "gpu_kernel_ms": 17.091609,
+      "gpu_copy_ms": 0.002432,
+      "cta_rms_kernel_ms": 0.0,
+      "cta_rms_kernel_count": 0,
+      "host_range_ms": 67.318417
+    },
+    {
+      "role": "student",
+      "mode": "fused",
+      "tokens": 262,
+      "route": "eager",
+      "gpu_kernel_ms": 16.822074,
+      "gpu_copy_ms": 0.0024,
+      "cta_rms_kernel_ms": 0.859742,
+      "cta_rms_kernel_count": 32,
+      "host_range_ms": 61.369377
+    },
+    {
+      "role": "teacher",
+      "mode": "original",
+      "tokens": 396,
+      "route": "eager",
+      "gpu_kernel_ms": 15.988981,
+      "gpu_copy_ms": 0.136736,
+      "cta_rms_kernel_ms": 0.0,
+      "cta_rms_kernel_count": 0,
+      "host_range_ms": 51.650845
+    },
+    {
+      "role": "teacher",
+      "mode": "fused",
+      "tokens": 396,
+      "route": "eager",
+      "gpu_kernel_ms": 14.682523,
+      "gpu_copy_ms": 0.136288,
+      "cta_rms_kernel_ms": 0.387136,
+      "cta_rms_kernel_count": 32,
+      "host_range_ms": 46.791971
+    },
+    {
+      "role": "student",
+      "mode": "original",
+      "tokens": 396,
+      "route": "eager",
+      "gpu_kernel_ms": 20.777843,
+      "gpu_copy_ms": 0.00272,
+      "cta_rms_kernel_ms": 0.0,
+      "cta_rms_kernel_count": 0,
+      "host_range_ms": 66.586689
+    },
+    {
+      "role": "student",
+      "mode": "fused",
+      "tokens": 396,
+      "route": "eager",
+      "gpu_kernel_ms": 20.427799,
+      "gpu_copy_ms": 0.002592,
+      "cta_rms_kernel_ms": 0.883872,
+      "cta_rms_kernel_count": 32,
+      "host_range_ms": 67.349188
+    },
+    {
+      "role": "teacher",
+      "mode": "original",
+      "tokens": 562,
+      "route": "eager",
+      "gpu_kernel_ms": 19.336403,
+      "gpu_copy_ms": 0.188896,
+      "cta_rms_kernel_ms": 0.0,
+      "cta_rms_kernel_count": 0,
+      "host_range_ms": 52.602287
+    },
+    {
+      "role": "teacher",
+      "mode": "fused",
+      "tokens": 562,
+      "route": "eager",
+      "gpu_kernel_ms": 17.744149,
+      "gpu_copy_ms": 0.18784,
+      "cta_rms_kernel_ms": 0.455615,
+      "cta_rms_kernel_count": 32,
+      "host_range_ms": 46.857928
+    },
+    {
+      "role": "student",
+      "mode": "original",
+      "tokens": 562,
+      "route": "eager",
+      "gpu_kernel_ms": 25.092242,
+      "gpu_copy_ms": 0.002464,
+      "cta_rms_kernel_ms": 0.0,
+      "cta_rms_kernel_count": 0,
+      "host_range_ms": 66.201833
+    },
+    {
+      "role": "student",
+      "mode": "fused",
+      "tokens": 562,
+      "route": "eager",
+      "gpu_kernel_ms": 24.573489,
+      "gpu_copy_ms": 0.002656,
+      "cta_rms_kernel_ms": 0.924383,
+      "cta_rms_kernel_count": 32,
+      "host_range_ms": 62.306495
+    },
+    {
+      "role": "teacher",
+      "mode": "original",
+      "tokens": 828,
+      "route": "eager",
+      "gpu_kernel_ms": 25.769782,
+      "gpu_copy_ms": 0.267808,
+      "cta_rms_kernel_ms": 0.0,
+      "cta_rms_kernel_count": 0,
+      "host_range_ms": 52.012724
+    },
+    {
+      "role": "teacher",
+      "mode": "fused",
+      "tokens": 828,
+      "route": "eager",
+      "gpu_kernel_ms": 23.84725,
+      "gpu_copy_ms": 0.266976,
+      "cta_rms_kernel_ms": 0.610431,
+      "cta_rms_kernel_count": 32,
+      "host_range_ms": 46.649005
+    },
+    {
+      "role": "student",
+      "mode": "original",
+      "tokens": 828,
+      "route": "eager",
+      "gpu_kernel_ms": 33.819307,
+      "gpu_copy_ms": 0.002464,
+      "cta_rms_kernel_ms": 0.0,
+      "cta_rms_kernel_count": 0,
+      "host_range_ms": 66.881035
+    },
+    {
+      "role": "student",
+      "mode": "fused",
+      "tokens": 828,
+      "route": "eager",
+      "gpu_kernel_ms": 32.569674,
+      "gpu_copy_ms": 0.002432,
+      "cta_rms_kernel_ms": 1.04144,
+      "cta_rms_kernel_count": 32,
+      "host_range_ms": 62.539294
+    },
+    {
+      "role": "teacher",
+      "mode": "original",
+      "tokens": 1031,
+      "route": "graph",
+      "gpu_kernel_ms": 32.269711,
+      "gpu_copy_ms": 0.003936,
+      "cta_rms_kernel_ms": 0.0,
+      "cta_rms_kernel_count": 0,
+      "host_range_ms": 33.650983
+    },
+    {
+      "role": "teacher",
+      "mode": "fused",
+      "tokens": 1031,
+      "route": "graph",
+      "gpu_kernel_ms": 30.142191,
+      "gpu_copy_ms": 0.003904,
+      "cta_rms_kernel_ms": 0.765472,
+      "cta_rms_kernel_count": 32,
+      "host_range_ms": 31.381226
+    },
+    {
+      "role": "student",
+      "mode": "original",
+      "tokens": 1031,
+      "route": "graph",
+      "gpu_kernel_ms": 36.206475,
+      "gpu_copy_ms": 0.003776,
+      "cta_rms_kernel_ms": 0.0,
+      "cta_rms_kernel_count": 0,
+      "host_range_ms": 37.776115
+    },
+    {
+      "role": "student",
+      "mode": "fused",
+      "tokens": 1031,
+      "route": "graph",
+      "gpu_kernel_ms": 34.672813,
+      "gpu_copy_ms": 0.004032,
+      "cta_rms_kernel_ms": 1.155168,
+      "cta_rms_kernel_count": 32,
+      "host_range_ms": 36.128565
+    }
+  ]
+}

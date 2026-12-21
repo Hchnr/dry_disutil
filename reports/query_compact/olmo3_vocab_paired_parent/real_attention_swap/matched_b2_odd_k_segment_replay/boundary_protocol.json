@@ -1,0 +1,18 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/probe_olmo_b2_odd_k_segments.py": "1166fed80c2f5b76aa52520b9b99e53e23414033b651f35869cee756fc7c5d28",
+    "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_long_first_batch_profile/qk_dispatch/c4_gpu3.json": "cb6d360e5a19e51f890ce5199d73f386b90964ba3bcbef81df1adedac4fff459"
+  },
+  "widths": [
+    927,
+    2835,
+    2279
+  ],
+  "shape": [
+    2,
+    1280,
+    4096
+  ],
+  "device": 5,
+  "construction": "Set the common first hidden coordinate to 1 and adjacent coordinates j-1,j to the BF16 half-ULP 2^-8. With a matrix of ones, the rounded dot product is 1+2^-7 if both halves reach the same accumulator before rounding. At an intermediate round of a running partial, tie-to-even can discard them. Check four far-separated output columns of each observed odd physical width and verify the independently rounded reference as a positive control. The experiment reads no language outcomes and performs no runtime timing."
+}

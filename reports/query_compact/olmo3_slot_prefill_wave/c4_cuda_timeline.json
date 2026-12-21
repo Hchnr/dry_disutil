@@ -1,0 +1,101 @@
+{
+  "environment": "H100 GPU7 / Nsight Systems 2026.2.1",
+  "scope": "C4 BF16 student first admitted wave only; profiling instrumentation perturbs timings; kernels not CUDA runtime API gaps are counted in stream overlap.",
+  "session_fingerprints_sha256": {
+    "slot_wave_c4_timeline.sqlite": "38d0e2fdad89c300d3989d8ea20f37c03d29ddab68a2597a9bb88b66183d9b6d",
+    "slot_wave_c4_timeline.nsys-rep": "59d97d688a9b69dd25b95d65da2ec3fe5b27d3b932101850f93737996d72c57f",
+    "slot_wave_trace.py": "4b923dd2658eeae4b57ef66ad0012a1c5f48ad194a6645f0d971ffcfd50e5a2b"
+  },
+  "ranges": {
+    "slot_wave.known.short": {
+      "range_ms": 285.374734,
+      "kernel_count": 16833,
+      "kernel_count_by_cuda_stream": {
+        "24": 16833
+      },
+      "any_kernel_running_ms": 271.965195,
+      "different_stream_kernels_overlapping_ms": 0.0,
+      "grouped_kernel_time_sum_ms": {
+        "other": 86.148681,
+        "gemm": 146.941971,
+        "projection_reduction": 5.287867,
+        "prefill_epilogue": 14.621838,
+        "attention": 18.964966
+      },
+      "actual_argmax_d2h_count": 8,
+      "first_argmax_d2h_ms": 21.670737,
+      "first_ready_poll_ms": 45.626694,
+      "ready_but_no_poll_ms": 23.955957,
+      "graph_launch_count": 8,
+      "first_graph_launch_ms": 0.308589
+    },
+    "slot_wave.known.dual": {
+      "range_ms": 266.038277,
+      "kernel_count": 16833,
+      "kernel_count_by_cuda_stream": {
+        "40": 8468,
+        "32": 8365
+      },
+      "any_kernel_running_ms": 260.920725,
+      "different_stream_kernels_overlapping_ms": 123.126072,
+      "grouped_kernel_time_sum_ms": {
+        "other": 154.500559,
+        "gemm": 176.269743,
+        "projection_reduction": 10.050576,
+        "prefill_epilogue": 19.911327,
+        "attention": 23.349824
+      },
+      "actual_argmax_d2h_count": 8,
+      "first_argmax_d2h_ms": 31.537435,
+      "first_ready_poll_ms": 32.688409,
+      "ready_but_no_poll_ms": 1.150974,
+      "graph_launch_count": 8,
+      "first_graph_launch_ms": 0.188886
+    },
+    "slot_wave.mixed.short": {
+      "range_ms": 429.466124,
+      "kernel_count": 16687,
+      "kernel_count_by_cuda_stream": {
+        "24": 16687
+      },
+      "any_kernel_running_ms": 282.247906,
+      "different_stream_kernels_overlapping_ms": 0.0,
+      "grouped_kernel_time_sum_ms": {
+        "other": 88.554782,
+        "gemm": 156.557391,
+        "projection_reduction": 4.666198,
+        "prefill_epilogue": 13.223349,
+        "attention": 19.246186
+      },
+      "actual_argmax_d2h_count": 8,
+      "first_argmax_d2h_ms": 60.664776,
+      "first_ready_poll_ms": 255.039188,
+      "ready_but_no_poll_ms": 194.374412,
+      "graph_launch_count": 4,
+      "first_graph_launch_ms": 239.305968
+    },
+    "slot_wave.mixed.dual": {
+      "range_ms": 437.638304,
+      "kernel_count": 16687,
+      "kernel_count_by_cuda_stream": {
+        "32": 8420,
+        "40": 8267
+      },
+      "any_kernel_running_ms": 274.661156,
+      "different_stream_kernels_overlapping_ms": 71.69197,
+      "grouped_kernel_time_sum_ms": {
+        "other": 130.05282,
+        "gemm": 170.632714,
+        "projection_reduction": 7.115639,
+        "prefill_epilogue": 16.498692,
+        "attention": 22.083788
+      },
+      "actual_argmax_d2h_count": 8,
+      "first_argmax_d2h_ms": 64.622152,
+      "first_ready_poll_ms": 275.204351,
+      "ready_but_no_poll_ms": 210.582199,
+      "graph_launch_count": 4,
+      "first_graph_launch_ms": 259.390925
+    }
+  }
+}

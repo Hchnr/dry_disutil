@@ -1,0 +1,212 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "daed894ca7441a150172b7ecb678d620c95b6ce28eb3c9be3b823ff7838ea922",
+  "omitted_payload_fields": {
+    "ids": 4
+  },
+  "public_evidence": {
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/probe_olmo_b2_k_reduction_policy.py": "9ed4ddfe50c2b28da3f4389ba010f3d852bfbba56aa97dfb411a1e57bd139896",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_approximate_padded_k/shared_fresh_paired/protocol.json": "fd6228ac394967d62489405e09f579d8856c3134e0362585f1f0a443ae0cca8d",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/confirm_olmo_b2_shared_pad64_fresh.py": "a0e8f8dfb3f21ebe3e2e9875eaea0d6ca32d699b20efdaec2dfe6cc9e65cfce2",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_long_first_batch_profile/qk_dispatch/output_padding/protocol.json": "1c6746262b5df4f276418020637e8b978d1abb879a46123b5d3d89c066e9d7a5",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_long_first_batch_profile/qk_dispatch/output_padding/result.json": "246b11d5fbe98ca56b48d5ebbe96726755eee61a09a70fe561f4965d46834e82",
+      "src/drydistill/olmo3_b2_rms_scalar_write.py": "56466fb66529141cd96b18b3726a2b6d4bc0897f6290b48fa994501724c157cb"
+    },
+    "parent_models": {
+      "teacher": {
+        "path": "data/models/olmo-base",
+        "params": 7298011136,
+        "sha256": {
+          "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+          "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+          "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+          "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70",
+          "source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+          "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+        }
+      },
+      "rank384_real_attention": {
+        "path": "/tmp/dry_disutil_20261218/olmo3_vocab_paired_parent/real_attention_swap/rank384_real_attention",
+        "params": 6849500672,
+        "sha256": {
+          "model.safetensors": "f1291ad272c501e0512942d7d0e0b6a49c87a43328d1a04c2c28af7ab10b8b91",
+          "embedding_parent.safetensors": "4dc5f0a4026913ba02d8193c53ccbf4a10e5abd2d4a7ef4c2521d9515cf2932b",
+          "embedding_second_parent.safetensors": "ef476d13b83d24123a08a7b19c28f6d3e4189c9799ff70f16cc7fe150c2d350a",
+          "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+          "config.json": "f2095ec0af74be5dbcc73d0ee448debccd1b784f4a73fcdf981cdb50cf5abd99",
+          "mapping.json": "298391f0d74c54da0cb8cc7022a8305db50bc2c21add695140ea2b45344654b2"
+        }
+      }
+    },
+    "cases": {
+      "c4": {
+        "length": 1280,
+        "requests": [
+          {
+            "id": "c4-activation-heldout-07-035302",
+            "source": {
+              "host": "wwa.kiplinger.com",
+              "text_sha256": "9cdf2ee5b23b0b41c8973117c01451165618f22da60e4e07af4a582a24f470b5"
+            },
+            "prefix_tail_positions": [
+              225,
+              239,
+              241,
+              266,
+              514,
+              523,
+              590,
+              721,
+              815,
+              828,
+              882,
+              935,
+              944,
+              946,
+              1069,
+              1216
+            ],
+            "suffix_tail_positions": [
+              1299
+            ]
+          },
+          {
+            "id": "olmo-crossplane-c4-02-033187",
+            "source": {
+              "host": "firstdealnow.com",
+              "text_sha256": "84d273de1bb04fdaea07e998032cbba8a9aef1872e2c419aa4ff85c74908d425"
+            },
+            "prefix_tail_positions": [
+              135,
+              137,
+              151,
+              162,
+              167,
+              205,
+              220,
+              307,
+              309,
+              414,
+              450,
+              572,
+              935,
+              996
+            ],
+            "suffix_tail_positions": [
+              1306
+            ]
+          }
+        ]
+      },
+      "pg19": {
+        "length": 1280,
+        "requests": [
+          {
+            "id": "pg19-test-49529",
+            "source": {
+              "source": "https://storage.googleapis.com/deepmind-gutenberg/test/49529.txt",
+              "sha256": "d7887877fe2e794196b741c6c122c605df89818d9a7c37e7406ae234acc8d329",
+              "character_offset": 338385
+            },
+            "prefix_tail_positions": [
+              0,
+              219,
+              611,
+              860,
+              954,
+              1118
+            ],
+            "suffix_tail_positions": [
+              1288,
+              1303
+            ]
+          },
+          {
+            "id": "pg19-test-3754",
+            "source": {
+              "source": "https://storage.googleapis.com/deepmind-gutenberg/test/3754.txt",
+              "sha256": "05c3b16201f534fd6ab8643feb9b1c59e482a913c9a47fd513255791d9e67f60",
+              "character_offset": 286055
+            },
+            "prefix_tail_positions": [
+              301,
+              419,
+              597,
+              762,
+              784,
+              1164,
+              1255
+            ],
+            "suffix_tail_positions": [
+              1286
+            ]
+          }
+        ]
+      }
+    },
+    "candidate_modes": [
+      "pad64_full_acc",
+      "pad64_lt_no_split"
+    ],
+    "mode_parameters": {
+      "native": [
+        false,
+        [
+          true,
+          true,
+          "default"
+        ]
+      ],
+      "native_full_acc": [
+        false,
+        [
+          false,
+          true,
+          "default"
+        ]
+      ],
+      "pad64": [
+        true,
+        [
+          true,
+          true,
+          "default"
+        ]
+      ],
+      "pad64_full_acc": [
+        true,
+        [
+          false,
+          true,
+          "default"
+        ]
+      ],
+      "pad64_lt": [
+        true,
+        [
+          true,
+          true,
+          "cublaslt"
+        ]
+      ],
+      "pad64_lt_no_split": [
+        true,
+        [
+          false,
+          false,
+          "cublaslt"
+        ]
+      ]
+    },
+    "layers": [
+      0,
+      15,
+      31
+    ],
+    "reference_rows": 32,
+    "local_rounds": 12,
+    "replays_per_round": 8,
+    "scope": "Fixed 3 layers x two existing real B2x1280 input batches for mechanism. Keep arrays, logical retained and repair rows, alignment, and native RMS unchanged, modify only reduction preference and BLAS library around K F.linear. Compute FP64 reference for every 80th row (32 rows per layer) then round to BF16. Test how much of the raw and normalized-pad squared error can be removed by even a row-specific oracle gain. No held-out performance claim. A candidate must retain padded-kernel throughput within 10% of Pad64 and reduce BF16 K normalized squared error at least 25% on all six layer/input states before a full request experiment."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "teacher": "data/models/olmo2-7b",
+  "base": "/tmp/dry_disutil_20261218/olmo2_7b/bounded_axes",
+  "candidate": "/tmp/dry_disutil_20261218/olmo2_7b/ffn_variable_budget_4p722",
+  "results": "results/olmo2_ffn_variable_budget",
+  "matched_results": "results/olmo2_bounded_axes",
+  "teacher_parameters": 7298617344,
+  "base_parameters": 7104950272,
+  "parameters": 6953955328,
+  "width": 10624,
+  "removed_per_layer": 384,
+  "attention_self_mass": 0.25,
+  "attention_neighbors": 8,
+  "marginal_order": 24,
+  "joint_order": 8,
+  "shortlist": 8,
+  "donor_cap": 0.25,
+  "ridge": 0.05,
+  "sources": {
+    "data/models/olmo2-7b/source.json": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+    "data/models/olmo2-7b/config.json": "f1e210de0ba704c579768c154bf57e36e170868ffecb060a6e0d3f2e6b0b9710",
+    "/tmp/dry_disutil_20261218/olmo2_7b/bounded_axes/config.json": "d70f6e776f35616e447d740f9ce066155f1197d44f736e21bfcf5ab2194506d6",
+    "/tmp/dry_disutil_20261218/olmo2_7b/bounded_axes/mapping.json": "5204ea880e4abafedb5b6d24d3f348d989eaff58ec0025b627c13cc7fa98e47e",
+    "scripts/olmo2_plane_validation.py": "115c54a9744ba6f9f8a6034b728013a96b24ea8343581ffe3063cf0d56657e08",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/weight_moments.py": "8bd53834cc14b6822627b2effe904b32fbad222b44a7f5f69c41afdc9cf7c2a3",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530"
+  },
+  "development": {
+    "wiki_pg19_validation": {
+      "data": "data/pg19",
+      "sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e"
+    },
+    "wiki_c4_validation": {
+      "data": "data/compression_cross_domain",
+      "sha256": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0"
+    }
+  },
+  "candidate_count": 1,
+  "paired_ratio_upper": 1.02,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261218
+  },
+  "holdout_protocol_source": "reports/query_compact/olmo2_bounded_axes/holdout/freeze.json",
+  "reference_study": "reports/query_compact/olmo2_ffn_diagonal_propagation/plan.json",
+  "reference_study_sha256": "843e09e0db5a746e7f9fe9c053d193ddcb5252c9d6bcedf2764eba523261a4ff",
+  "admission": "Require both same-doc development paired 95% ratio upper bounds at most 1.02 vs the original teacher before independent PG-19 and C4 confirmation.",
+  "reference_mapping_sha256": "0faf7a52f47405b6dec9034121f3c7465bbec4e7c9849527555350b8c3c85999",
+  "anchor_removed_per_layer": 256,
+  "embedding_chunk": 8192,
+  "uniform_study": "reports/query_compact/olmo2_ffn_joint_budget_unary/plan.json",
+  "uniform_study_sha256": "593e1dd64595becc5c41b5190c87f8aceb67869bba9ec1c67e07920c460953ff",
+  "uniform_mapping_sha256": "d6710a2bc2538bd2d66b26b37a8d9a4496f96c9a34106ee30d3b38d22d009416",
+  "group_size": 16,
+  "max_extra_per_layer": 256,
+  "total_extra": 4096,
+  "selection": "Retain the fixed bounded Q/K checkpoint and the accepted diagonal FFN's first 256 removals per layer. Use the exact same deterministic local ordering as the failed uniform unary control. Allocate 4096 additional removals in contiguous groups of 16 and cap each layer at 256 additional removals. Greedily choose the lowest next block risk measured in units of the layer's total individual channel influence. Use original retained FP32 slices, no fold or data.",
+  "scorer": "Native OLMo 2 BF16 SDPA and 2048-token paired language modeling with a separately hashed width-only native adapter. Independently confirm only if both original development 95% upper PPL increase bounds at most 2%."
+}

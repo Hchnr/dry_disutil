@@ -1,0 +1,53 @@
+{
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_distributed_ffn_native_packets.py": "47d076d78fc681a215bcd7f72b7f69e3159287a64cb3b58a54759eff2d37995d",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_distributed_ffn_windows.py": "bbbf29b74e85d4b3802d8535dbe61fa6416c22f5dac15b5b44be3bec10fbbdd8",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_last_ffn_logit_fold.py": "3e162838315a775f69f2d38d666d3bc64cb0411d9bb4a9a472cb10b8477627d9",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_last_ffn_author_robust.py": "ff8a5c8d346e624a5d83338301607753f0146410111a5ff1ce653444edaa4736",
+    "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/distributed_ffn_native_packets/training_windows.json": "31e80017253bf2b669f92a548c0df02a8625014ad27b32d50c0485878d6dca33",
+    "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_shared_output_rows/rank128_4096_exact_shared_output_rows/vocab_branch.json": "92137446178cb124e798477c6cdf9c44eeb30093a7380780763183a43e32bc3b",
+    "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_shared_output_rows/rank128_4096_exact_shared_output_rows/model.safetensors.index.json": "917ec5fe43a714a156fd35818cd129555a6acc98e4bc70a83439eeb6e4755c6a",
+    "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_shared_output_rows/outcome.json": "7fb85bbf5b062d8805273ad8fe1264884a0b1e95925849d5043f417332369b26",
+    "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/protocol.json": "abdf145061080136d24fd4a789b083960fa1ed6dc466bb7024c98611997cdc62"
+  },
+  "devices": [
+    "cuda:4",
+    "cuda:5"
+  ],
+  "parent_parameters": 30792293480,
+  "candidate_depths_zero_based": [
+    3,
+    7,
+    15,
+    23,
+    31,
+    39,
+    47,
+    55
+  ],
+  "fixed_channels_per_packet": 32,
+  "candidate_group_sizes": [
+    4,
+    2
+  ],
+  "native_group_shortlist_per_size": 2,
+  "new_teacher_forwards": 0,
+  "learned_parameters": 0,
+  "logical_model_input_positions_per_partition": {
+    "fit": 3840,
+    "check": 5376
+  },
+  "physical_mask": "On native parent FIT, use each token's scaled SwiGLU contribution relative to the unpruned down output. For each layer use peak plus mean per document and the worst document per domain. Median-balance the two domains and select 32 lowest channels per layer. Entire normalized final layer and all retained FFN values are preserved.",
+  "native_selection": "Measure every individual layer packet through the whole original native BF16 model. For each possible 2- or 4-layer combination, sum the singleton per-document NLL and KL vectors for an additive predictive screen. Rank estimated groups first by passing FIT, then PG mean plus one document SE, C4 counterpart, worst positive document, and KL. Replay the best two per size as jointly shortened native models. Choose the largest passing native group then the same statistical ranking. Seal one group before forwarding the disjoint CHECK books and C4 hosts.",
+  "fit_bounds": {
+    "mean_domain_nll": 0.00025,
+    "worst_document_nll": 0.003,
+    "mean_full_vocab_kl": 0.00018
+  },
+  "check_bounds": {
+    "mean_domain_nll": 0.0002,
+    "worst_document_nll": 0.0025,
+    "mean_full_vocab_kl": 0.00015
+  },
+  "release_gate": "Only a passed CHECK candidate opens original cold development, then original held and utility through their existing gates."
+}

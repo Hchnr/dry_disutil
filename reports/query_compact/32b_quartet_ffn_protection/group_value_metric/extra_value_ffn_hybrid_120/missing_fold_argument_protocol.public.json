@@ -1,0 +1,54 @@
+{
+  "original_file": "missing_fold_argument_protocol.json",
+  "original_sha256": "68a320e154b4d29fbd0001a34899d5a720d9dc5b34a47f38be7f1b49fcce30cd",
+  "omitted_payload_fields": {
+    "ids": 2
+  },
+  "public_evidence": {
+    "roles": {
+      "hybrid": 3072,
+      "all_ffn": 6144
+    },
+    "parameters": 30835250176,
+    "intermediate_parameters": 30882436096,
+    "devices": [
+      "cuda:3",
+      "cuda:7"
+    ],
+    "split": 32,
+    "control_scores": {
+      "wiki_pg19_validation": "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/postnorm_rank_budget_120/postnorm_allocated/development/wiki_pg19_validation.jsonl",
+      "wiki_c4_validation": "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/postnorm_rank_budget_120/postnorm_allocated/development/wiki_c4_validation.jsonl"
+    },
+    "axes": 1536,
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_value_ffn_hybrid.py": "0b3d51aba744bb788baa6f7de444620c71951eef053d771619c30e4505342288",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_value_ffn_signed_exchange.py": "7eb7a632819005fc142b928a3c1ecd7dcc7f718e19623a0ca9e668a042d23c94",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_group_value_rank_budget.py": "94e074dc3476fb4f34fd8f2dbd79a96824c18ffeb0b052247c9b74110c1863f0",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_group_value_adjoint_budget.py": "47539d37b4aee65be0fdada4cc73d6570ae7f397bbef6cdf66ae5a42e6bb7e15",
+      "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/protocol.json": "abdf145061080136d24fd4a789b083960fa1ed6dc466bb7024c98611997cdc62",
+      "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/pg19_training_context_fit_120/protocol.json": "f477edce3515a1140941e1a979c80b666a41057d2810c9835b3ac9831c5710d4",
+      "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/postnorm_rank_budget_120/construction.json": "20e41f5e7589d5b74f88431e974857f1f4f1ef159dd2e869a1469b779e03b731",
+      "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/postnorm_rank_budget_120/result.json": "c1109e50daf8603830fd51b34c7faaa77aa0132adbae1fbbeaffc5a9a8e9b080",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/standalone/standalone.json": "f324a4fb2222ee12db8c7c1ef2c386fdde215bc6634c57f1b2fffc769ac7048e"
+    },
+    "block": 16,
+    "per_layer_limit": 256,
+    "books": [
+      {
+        "id": "44127",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/train/44127.txt",
+        "token_offset": 2048,
+        "source_sha256": "0834aeac27e29d7d8395f8aaaeb69975d4ead89af85df37c91dc36168ae2465c"
+      },
+      {
+        "id": "26278",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/train/26278.txt",
+        "token_offset": 2048,
+        "source_sha256": "4a701f65c204a225ad0ae4f4926fa2f7df1143e776ce2deba4381fff80656489"
+      }
+    ],
+    "method": "From the admitted 4.045% physical anchor, remove 1,536 existing V/O axes plus 3,072 existing FFN channels, or 6,144 existing FFN channels at the very same size. V/O uses the original 2,048 WikiText fitting tokens and variable nested rank. On each arm's own native physical V/O collect current FFN activations on those plus the existing two continuous 2,048-token training books. Rank only currently present FFN channels of local-attention layers using squared native RMSNorm tangent response, with half of the worst document added to the mean. Pay with complete blocks of 16 and at most 256 channels per layer. No gradient or additional trainable weights. The parent preserved all previously cut FFN coordinates; the new slices can only remove the still-live ones. Global layers remain identical.",
+    "gate": "Pinned teacher-paired two-domain +2% PPL upper bounds, followed by the three original independent holdouts."
+  }
+}

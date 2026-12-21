@@ -1,0 +1,2579 @@
+{
+  "models": {
+    "decoder": {
+      "path": "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098",
+      "weights_sha256": "e68fbeaa3e5407ee27751c55c03c5b1cafe17c8b7a69d2f794b44d8e3b6a00eb",
+      "tokenizer_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "parameters": 6925971456,
+      "vocabulary": 100278
+    },
+    "joint": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_bpe_joint_frontier/12288/weight",
+      "weights_sha256": "dfcbba12564fecabb5b2b128d84ea3377d469f9bba6091a2e27706b307ac10cf",
+      "tokenizer_sha256": "a6edb08deac1399a412f6dcfe79a8be292f37a91b4b0ec71df25f5211d2849d4",
+      "parameters": 6825308160,
+      "vocabulary": 87990
+    }
+  },
+  "identical_body_tensors": 353,
+  "exact_embedding_and_head_row_slice": true,
+  "data_sha256": {
+    "data/pg19/wiki_pg19_validation.jsonl": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+    "data/compression_cross_domain/wiki_c4_validation.jsonl": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0"
+  },
+  "sources_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_bpe_native.py": "1726ebe088717f41cb4b09dc7a87a9d7824feea40c8a0c62718058f75512e324",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716",
+    "reports/query_compact/olmo3_bpe_joint_frontier/12288/plan.json": "d273680ec2b46baadc25f3f6af8fc2f8cdd823a7b0d9b72b858a33152c4838a9",
+    "reports/query_compact/olmo3_bpe_joint_frontier/12288/holdout_vs_dense_decision.json": "e62721a608b0a4fd77528e27810024de618495c5feeb0c384f7cab95246ac9cb"
+  },
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.12.0a0+0291f960b6.nv26.04.48445190",
+  "transformers": "5.6.2",
+  "tokenizers": "0.22.2",
+  "device": "cuda:6",
+  "settings": {
+    "batch": 1,
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "cache": "native dynamic",
+    "prefill_bytes": [
+      1024,
+      8192
+    ],
+    "decode_steps_after_first": 32,
+    "warmup_pairs_per_prefix": 2,
+    "measured_pairs_per_prefix": 8,
+    "model_order": "alternating AB/BA",
+    "warm_native_tokenizers": true
+  },
+  "two_models_resident_bytes": 27561075712,
+  "initial_gpu": {
+    "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+    "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 57863 MiB, 1830 MHz, 44",
+    "processes": [
+      "300032, [Not Found], 22390 MiB",
+      "2015143, [Not Found], 26928 MiB"
+    ]
+  },
+  "records": [
+    {
+      "cohort": "pg19",
+      "document": "pg19-validation-1022",
+      "byte_limit": 1024,
+      "original_bytes": 1024,
+      "text_sha256": "11bf9d9b20ebbf2f2e9294d6d3164efa55b8de10efb17c7790153b96322455a6",
+      "text_tokens": {
+        "decoder": 225,
+        "joint": 225
+      },
+      "requests": [
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.8237892761826515,
+            "prefill_cuda_ms": 150.81344604492188,
+            "first_token_cuda_ms": 150.85049438476562,
+            "first_token_model_wall_ms": 157.07333385944366,
+            "first_token_request_wall_ms": 162.82489616423845,
+            "decode_cuda_ms_per_step": 47.297393798828125,
+            "decode_wall_ms_per_step": 47.29816614417359,
+            "decode_tokens_per_second": 21.142468757706467,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 1.0017426684498787,
+            "prefill_cuda_ms": 99.67257690429688,
+            "first_token_cuda_ms": 99.70646667480469,
+            "first_token_model_wall_ms": 102.14306879788637,
+            "first_token_request_wall_ms": 103.94002962857485,
+            "decode_cuda_ms_per_step": 40.79056930541992,
+            "decode_wall_ms_per_step": 40.791604260448366,
+            "decode_tokens_per_second": 24.51484853635929,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.7974449545145035,
+            "prefill_cuda_ms": 153.04931640625,
+            "first_token_cuda_ms": 153.0825958251953,
+            "first_token_model_wall_ms": 157.10798185318708,
+            "first_token_request_wall_ms": 163.0797330290079,
+            "decode_cuda_ms_per_step": 51.67644119262695,
+            "decode_wall_ms_per_step": 51.67715367861092,
+            "decode_tokens_per_second": 19.350910969655402,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.7103895768523216,
+            "prefill_cuda_ms": 40.30806350708008,
+            "first_token_cuda_ms": 40.3441276550293,
+            "first_token_model_wall_ms": 40.39241652935743,
+            "first_token_request_wall_ms": 41.36109817773104,
+            "decode_cuda_ms_per_step": 52.14286422729492,
+            "decode_wall_ms_per_step": 52.14364523999393,
+            "decode_tokens_per_second": 19.17779233495177,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.568934716284275,
+            "prefill_cuda_ms": 112.13142395019531,
+            "first_token_cuda_ms": 112.16815948486328,
+            "first_token_model_wall_ms": 117.27814096957445,
+            "first_token_request_wall_ms": 120.24640571326017,
+            "decode_cuda_ms_per_step": 48.91963195800781,
+            "decode_wall_ms_per_step": 48.92035966622643,
+            "decode_tokens_per_second": 20.44138691585251,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.5550011992454529,
+            "prefill_cuda_ms": 193.57923889160156,
+            "first_token_cuda_ms": 193.61228942871094,
+            "first_token_model_wall_ms": 203.85948475450277,
+            "first_token_request_wall_ms": 209.39461421221495,
+            "decode_cuda_ms_per_step": 52.02142333984375,
+            "decode_wall_ms_per_step": 52.02214888413437,
+            "decode_tokens_per_second": 19.22258156285002,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.7105618715286255,
+            "prefill_cuda_ms": 129.90438842773438,
+            "first_token_cuda_ms": 129.9376983642578,
+            "first_token_model_wall_ms": 132.34333880245686,
+            "first_token_request_wall_ms": 134.04292613267899,
+            "decode_cuda_ms_per_step": 46.15399932861328,
+            "decode_wall_ms_per_step": 46.154805313562974,
+            "decode_tokens_per_second": 21.66621640382354,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.8094040676951408,
+            "prefill_cuda_ms": 150.69497680664062,
+            "first_token_cuda_ms": 150.73158264160156,
+            "first_token_model_wall_ms": 154.51996866613626,
+            "first_token_request_wall_ms": 159.76743027567863,
+            "decode_cuda_ms_per_step": 50.67766571044922,
+            "decode_wall_ms_per_step": 50.6785846373532,
+            "decode_tokens_per_second": 19.732200635748207,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.8386112749576569,
+            "prefill_cuda_ms": 121.68582153320312,
+            "first_token_cuda_ms": 121.7225570678711,
+            "first_token_model_wall_ms": 125.65360032022,
+            "first_token_request_wall_ms": 130.69140445441008,
+            "decode_cuda_ms_per_step": 42.372127532958984,
+            "decode_wall_ms_per_step": 42.372931697173044,
+            "decode_tokens_per_second": 23.59997196197581,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.9521842002868652,
+            "prefill_cuda_ms": 97.32355499267578,
+            "first_token_cuda_ms": 97.3565444946289,
+            "first_token_model_wall_ms": 97.67694305628538,
+            "first_token_request_wall_ms": 98.88063091784716,
+            "decode_cuda_ms_per_step": 49.19002151489258,
+            "decode_wall_ms_per_step": 49.19074580539018,
+            "decode_tokens_per_second": 20.329027007564154,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.5478188395500183,
+            "prefill_cuda_ms": 81.78211212158203,
+            "first_token_cuda_ms": 81.81513977050781,
+            "first_token_model_wall_ms": 89.43955693393946,
+            "first_token_request_wall_ms": 94.82943825423717,
+            "decode_cuda_ms_per_step": 58.67281723022461,
+            "decode_wall_ms_per_step": 58.673768216976896,
+            "decode_tokens_per_second": 17.043391457354126,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.6074178963899612,
+            "prefill_cuda_ms": 114.52175903320312,
+            "first_token_cuda_ms": 114.55827331542969,
+            "first_token_model_wall_ms": 117.92564019560814,
+            "first_token_request_wall_ms": 120.25466933846474,
+            "decode_cuda_ms_per_step": 46.01445007324219,
+            "decode_wall_ms_per_step": 46.015144616831094,
+            "decode_tokens_per_second": 21.73197559905586,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5608526989817619,
+            "prefill_cuda_ms": 202.82298278808594,
+            "first_token_cuda_ms": 202.8600311279297,
+            "first_token_model_wall_ms": 207.34688453376293,
+            "first_token_request_wall_ms": 209.4301162287593,
+            "decode_cuda_ms_per_step": 50.951900482177734,
+            "decode_wall_ms_per_step": 50.9526472305879,
+            "decode_tokens_per_second": 19.626065658070065,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.5658892914652824,
+            "prefill_cuda_ms": 89.8219223022461,
+            "first_token_cuda_ms": 89.85539245605469,
+            "first_token_model_wall_ms": 92.77692995965481,
+            "first_token_request_wall_ms": 97.41964936256409,
+            "decode_cuda_ms_per_step": 39.667442321777344,
+            "decode_wall_ms_per_step": 39.66824209783226,
+            "decode_tokens_per_second": 25.209082810721444,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.5514435470104218,
+            "prefill_cuda_ms": 153.11456298828125,
+            "first_token_cuda_ms": 153.147705078125,
+            "first_token_model_wall_ms": 160.70522367954254,
+            "first_token_request_wall_ms": 164.07706961035728,
+            "decode_cuda_ms_per_step": 54.1783447265625,
+            "decode_wall_ms_per_step": 54.17925154324621,
+            "decode_tokens_per_second": 18.457250174484116,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.7132776081562042,
+            "prefill_cuda_ms": 160.7265625,
+            "first_token_cuda_ms": 160.76393127441406,
+            "first_token_model_wall_ms": 164.3252968788147,
+            "first_token_request_wall_ms": 166.40036925673485,
+            "decode_cuda_ms_per_step": 48.25105667114258,
+            "decode_wall_ms_per_step": 48.25312388129532,
+            "decode_tokens_per_second": 20.72404685052187,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "25f79546cc7e707b81d98b7c5ddabd8c8d9a7c4aa34eda98c84e47fea696fd16",
+            "output_bytes": 155
+          }
+        }
+      ],
+      "medians": {
+        "decoder": {
+          "tokenizer_cpu_ms": 0.7118335925042629,
+          "prefill_cuda_ms": 136.19039916992188,
+          "first_token_cuda_ms": 136.22706985473633,
+          "first_token_model_wall_ms": 140.08678449317813,
+          "first_token_request_wall_ms": 145.22941736504436,
+          "decode_cuda_ms_per_step": 48.585344314575195,
+          "decode_wall_ms_per_step": 48.58674177376088,
+          "decode_tokens_per_second": 20.58271688318719,
+          "scratch_peak_bytes": 143067136.0,
+          "output_bytes": 155.0
+        },
+        "joint": {
+          "tokenizer_cpu_ms": 0.638225581496954,
+          "prefill_cuda_ms": 114.78848266601562,
+          "first_token_cuda_ms": 114.82208251953125,
+          "first_token_model_wall_ms": 117.24320380017161,
+          "first_token_request_wall_ms": 118.99147788062692,
+          "decode_cuda_ms_per_step": 50.433231353759766,
+          "decode_wall_ms_per_step": 50.43394974200055,
+          "decode_tokens_per_second": 19.839968988609776,
+          "scratch_peak_bytes": 143067136.0,
+          "output_bytes": 155.0
+        }
+      },
+      "paired_joint_change_percent": {
+        "tokenizer_cpu_ms": -0.7755148208059226,
+        "prefill_cuda_ms": -16.90854973171098,
+        "first_token_cuda_ms": -16.90648543828174,
+        "first_token_model_wall_ms": -18.308428899169996,
+        "first_token_request_wall_ms": -18.622020761051456,
+        "decode_cuda_ms_per_step": 2.723038143701922,
+        "decode_wall_ms_per_step": 2.7229297622232473,
+        "decode_tokens_per_second": -2.529867977979289
+      },
+      "generates_same_bytes": true,
+      "gpu_after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 99 %, 58258 MiB, 1830 MHz, 42",
+        "processes": [
+          "300032, [Not Found], 22390 MiB",
+          "2015143, [Not Found], 27292 MiB"
+        ]
+      }
+    },
+    {
+      "cohort": "pg19",
+      "document": "pg19-validation-1022",
+      "byte_limit": 8192,
+      "original_bytes": 8192,
+      "text_sha256": "85181eefcd7d6f1ebcdf893bf04666849f889a2f270b098e512080c39422a302",
+      "text_tokens": {
+        "decoder": 1881,
+        "joint": 1884
+      },
+      "requests": [
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.5709142684936523,
+            "prefill_cuda_ms": 417.4336853027344,
+            "first_token_cuda_ms": 417.4670715332031,
+            "first_token_model_wall_ms": 420.3945556655526,
+            "first_token_request_wall_ms": 433.24495665729046,
+            "decode_cuda_ms_per_step": 39.33035659790039,
+            "decode_wall_ms_per_step": 39.33120652800426,
+            "decode_tokens_per_second": 25.425103582520126,
+            "scratch_peak_bytes": 1164704768,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 4.121141508221626,
+            "prefill_cuda_ms": 247.33290100097656,
+            "first_token_cuda_ms": 247.36941528320312,
+            "first_token_model_wall_ms": 249.78743959218264,
+            "first_token_request_wall_ms": 255.4112384095788,
+            "decode_cuda_ms_per_step": 49.77004623413086,
+            "decode_wall_ms_per_step": 49.77077787043527,
+            "decode_tokens_per_second": 20.09211113001346,
+            "scratch_peak_bytes": 1163250688,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.6123311147093773,
+            "prefill_cuda_ms": 372.94110107421875,
+            "first_token_cuda_ms": 372.97747802734375,
+            "first_token_model_wall_ms": 379.27575688809156,
+            "first_token_request_wall_ms": 386.861233972013,
+            "decode_cuda_ms_per_step": 44.07999801635742,
+            "decode_wall_ms_per_step": 44.08075593528338,
+            "decode_tokens_per_second": 22.685636368580834,
+            "scratch_peak_bytes": 1163250688,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.527800552546978,
+            "prefill_cuda_ms": 330.3594055175781,
+            "first_token_cuda_ms": 330.3922424316406,
+            "first_token_model_wall_ms": 333.3843406289816,
+            "first_token_request_wall_ms": 338.2687782868743,
+            "decode_cuda_ms_per_step": 45.15983200073242,
+            "decode_wall_ms_per_step": 45.16058988519944,
+            "decode_tokens_per_second": 22.143200576920094,
+            "scratch_peak_bytes": 1164704768,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.5804463550448418,
+            "prefill_cuda_ms": 391.40533447265625,
+            "first_token_cuda_ms": 391.4388122558594,
+            "first_token_model_wall_ms": 398.5960641875863,
+            "first_token_request_wall_ms": 404.11885548383,
+            "decode_cuda_ms_per_step": 46.848567962646484,
+            "decode_wall_ms_per_step": 46.849363105138764,
+            "decode_tokens_per_second": 21.34500735379929,
+            "scratch_peak_bytes": 1164704768,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 4.263192415237427,
+            "prefill_cuda_ms": 315.0997619628906,
+            "first_token_cuda_ms": 315.1363220214844,
+            "first_token_model_wall_ms": 319.79677081108093,
+            "first_token_request_wall_ms": 328.12798116356134,
+            "decode_cuda_ms_per_step": 45.66909408569336,
+            "decode_wall_ms_per_step": 45.669946615817025,
+            "decode_tokens_per_second": 21.896237550093097,
+            "scratch_peak_bytes": 1163250688,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.628489561378956,
+            "prefill_cuda_ms": 364.2848815917969,
+            "first_token_cuda_ms": 364.322265625,
+            "first_token_model_wall_ms": 369.99609135091305,
+            "first_token_request_wall_ms": 378.6114761605859,
+            "decode_cuda_ms_per_step": 48.45663833618164,
+            "decode_wall_ms_per_step": 48.45748798106797,
+            "decode_tokens_per_second": 20.636645473465187,
+            "scratch_peak_bytes": 1163250688,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.6915456876158714,
+            "prefill_cuda_ms": 320.4350280761719,
+            "first_token_cuda_ms": 320.4678039550781,
+            "first_token_model_wall_ms": 324.95919149369,
+            "first_token_request_wall_ms": 331.521600484848,
+            "decode_cuda_ms_per_step": 39.811607360839844,
+            "decode_wall_ms_per_step": 39.81235856190324,
+            "decode_tokens_per_second": 25.11782863718373,
+            "scratch_peak_bytes": 1164704768,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.5813171416521072,
+            "prefill_cuda_ms": 322.8399658203125,
+            "first_token_cuda_ms": 322.87353515625,
+            "first_token_model_wall_ms": 325.29230043292046,
+            "first_token_request_wall_ms": 331.29114378243685,
+            "decode_cuda_ms_per_step": 50.41496658325195,
+            "decode_wall_ms_per_step": 50.415721809258685,
+            "decode_tokens_per_second": 19.83508247255429,
+            "scratch_peak_bytes": 1164704768,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 3.592182882130146,
+            "prefill_cuda_ms": 364.3293151855469,
+            "first_token_cuda_ms": 364.3663024902344,
+            "first_token_model_wall_ms": 367.87212267518044,
+            "first_token_request_wall_ms": 379.27091121673584,
+            "decode_cuda_ms_per_step": 44.42905044555664,
+            "decode_wall_ms_per_step": 44.42989593371749,
+            "decode_tokens_per_second": 22.507367595275145,
+            "scratch_peak_bytes": 1163250688,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.605063073337078,
+            "prefill_cuda_ms": 464.7159729003906,
+            "first_token_cuda_ms": 464.7521057128906,
+            "first_token_model_wall_ms": 469.75003462284803,
+            "first_token_request_wall_ms": 477.56732534617186,
+            "decode_cuda_ms_per_step": 49.004005432128906,
+            "decode_wall_ms_per_step": 49.00494168396108,
+            "decode_tokens_per_second": 20.406105295443947,
+            "scratch_peak_bytes": 1163250688,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.6971839144825935,
+            "prefill_cuda_ms": 375.04620361328125,
+            "first_token_cuda_ms": 375.07904052734375,
+            "first_token_model_wall_ms": 381.4423745498061,
+            "first_token_request_wall_ms": 388.3412377908826,
+            "decode_cuda_ms_per_step": 37.764198303222656,
+            "decode_wall_ms_per_step": 37.76494157500565,
+            "decode_tokens_per_second": 26.479585517533014,
+            "scratch_peak_bytes": 1164704768,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.5800188779830933,
+            "prefill_cuda_ms": 281.9925842285156,
+            "first_token_cuda_ms": 282.0252990722656,
+            "first_token_model_wall_ms": 285.6824267655611,
+            "first_token_request_wall_ms": 292.9346952587366,
+            "decode_cuda_ms_per_step": 40.3658332824707,
+            "decode_wall_ms_per_step": 40.366669825743884,
+            "decode_tokens_per_second": 24.772913007608295,
+            "scratch_peak_bytes": 1164704768,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 3.634813241660595,
+            "prefill_cuda_ms": 279.2540588378906,
+            "first_token_cuda_ms": 279.2918701171875,
+            "first_token_model_wall_ms": 285.30528023838997,
+            "first_token_request_wall_ms": 293.8295314088464,
+            "decode_cuda_ms_per_step": 48.72119903564453,
+            "decode_wall_ms_per_step": 48.721884726546705,
+            "decode_tokens_per_second": 20.52465756635925,
+            "scratch_peak_bytes": 1163250688,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.5895071923732758,
+            "prefill_cuda_ms": 217.25546264648438,
+            "first_token_cuda_ms": 217.291748046875,
+            "first_token_model_wall_ms": 219.96858809143305,
+            "first_token_request_wall_ms": 227.89108846336603,
+            "decode_cuda_ms_per_step": 40.246551513671875,
+            "decode_wall_ms_per_step": 40.247289201943204,
+            "decode_tokens_per_second": 24.846393877173682,
+            "scratch_peak_bytes": 1163250688,
+            "output_sha256": "5e3a606eb2d288a46dd51fb252e35ddc4c3c5478499918dffc89006eb13e9803",
+            "output_bytes": 145
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.585604950785637,
+            "prefill_cuda_ms": 170.2208709716797,
+            "first_token_cuda_ms": 170.2542724609375,
+            "first_token_model_wall_ms": 172.91314713656902,
+            "first_token_request_wall_ms": 178.9873233065009,
+            "decode_cuda_ms_per_step": 39.65853500366211,
+            "decode_wall_ms_per_step": 39.659282279899344,
+            "decode_tokens_per_second": 25.214778042184427,
+            "scratch_peak_bytes": 1164704768,
+            "output_sha256": "fc41b0195d397613a8e6e1bb298b12988eb1461d3d97754e9a7ba4e61fdad74f",
+            "output_bytes": 148
+          }
+        }
+      ],
+      "medians": {
+        "decoder": {
+          "tokenizer_cpu_ms": 3.6204103380441666,
+          "prefill_cuda_ms": 339.69232177734375,
+          "first_token_cuda_ms": 339.7292938232422,
+          "first_token_model_wall_ms": 343.8344467431307,
+          "first_token_request_wall_ms": 353.3697286620736,
+          "decode_cuda_ms_per_step": 47.0628662109375,
+          "decode_wall_ms_per_step": 47.0637172984425,
+          "decode_tokens_per_second": 21.266441511779142,
+          "scratch_peak_bytes": 1163250688.0,
+          "output_bytes": 145.0
+        },
+        "joint": {
+          "tokenizer_cpu_ms": 3.5808817483484745,
+          "prefill_cuda_ms": 326.5996856689453,
+          "first_token_cuda_ms": 326.6328887939453,
+          "first_token_model_wall_ms": 329.338320530951,
+          "first_token_request_wall_ms": 334.89518938586116,
+          "decode_cuda_ms_per_step": 40.08872032165527,
+          "decode_wall_ms_per_step": 40.08951419382356,
+          "decode_tokens_per_second": 24.945370822396015,
+          "scratch_peak_bytes": 1164704768.0,
+          "output_bytes": 145.0
+        }
+      },
+      "paired_joint_change_percent": {
+        "tokenizer_cpu_ms": -0.90498533689925,
+        "prefill_cuda_ms": -11.402838634878599,
+        "first_token_cuda_ms": -11.402647433534868,
+        "first_token_model_wall_ms": -11.837187702828967,
+        "first_token_request_wall_ms": -12.499106668498078,
+        "decode_cuda_ms_per_step": -9.305189602813385,
+        "decode_wall_ms_per_step": -9.304888815996325,
+        "decode_tokens_per_second": 11.090473796203238
+      },
+      "generates_same_bytes": false,
+      "gpu_after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 60655 MiB, 1830 MHz, 41",
+        "processes": [
+          "300032, [Not Found], 22390 MiB",
+          "2015143, [Not Found], 28660 MiB"
+        ]
+      }
+    },
+    {
+      "cohort": "pg19",
+      "document": "pg19-validation-11155",
+      "byte_limit": 1024,
+      "original_bytes": 1024,
+      "text_sha256": "a981eaeb2a6fc0e2796cfa579f20ed663a6877f90d2cba66ac168312b9a92b8b",
+      "text_tokens": {
+        "decoder": 254,
+        "joint": 255
+      },
+      "requests": [
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5822908133268356,
+            "prefill_cuda_ms": 91.73600006103516,
+            "first_token_cuda_ms": 91.77356719970703,
+            "first_token_model_wall_ms": 95.46170383691788,
+            "first_token_request_wall_ms": 103.88080589473248,
+            "decode_cuda_ms_per_step": 43.368648529052734,
+            "decode_wall_ms_per_step": 43.36946361581795,
+            "decode_tokens_per_second": 23.05769812738183,
+            "scratch_peak_bytes": 158407168,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.8200593292713165,
+            "prefill_cuda_ms": 37.61417770385742,
+            "first_token_cuda_ms": 37.64691162109375,
+            "first_token_model_wall_ms": 40.38185905665159,
+            "first_token_request_wall_ms": 42.736866511404514,
+            "decode_cuda_ms_per_step": 37.32465362548828,
+            "decode_wall_ms_per_step": 37.325382843846455,
+            "decode_tokens_per_second": 26.7914197741407,
+            "scratch_peak_bytes": 158481408,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.5788840353488922,
+            "prefill_cuda_ms": 117.92425537109375,
+            "first_token_cuda_ms": 117.95814514160156,
+            "first_token_model_wall_ms": 125.46037696301937,
+            "first_token_request_wall_ms": 132.36413057893515,
+            "decode_cuda_ms_per_step": 39.02814865112305,
+            "decode_wall_ms_per_step": 39.028918981784955,
+            "decode_tokens_per_second": 25.62202659178714,
+            "scratch_peak_bytes": 158481408,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.8101388812065125,
+            "prefill_cuda_ms": 87.85747528076172,
+            "first_token_cuda_ms": 87.89254760742188,
+            "first_token_model_wall_ms": 92.08499733358622,
+            "first_token_request_wall_ms": 95.63053492456675,
+            "decode_cuda_ms_per_step": 39.583316802978516,
+            "decode_wall_ms_per_step": 39.584023936185986,
+            "decode_tokens_per_second": 25.26271714093836,
+            "scratch_peak_bytes": 158407168,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5820915102958679,
+            "prefill_cuda_ms": 129.1153564453125,
+            "first_token_cuda_ms": 129.1516876220703,
+            "first_token_model_wall_ms": 132.64730293303728,
+            "first_token_request_wall_ms": 136.40623353421688,
+            "decode_cuda_ms_per_step": 43.3844108581543,
+            "decode_wall_ms_per_step": 43.38514996925369,
+            "decode_tokens_per_second": 23.04936137615481,
+            "scratch_peak_bytes": 158407168,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.592048279941082,
+            "prefill_cuda_ms": 111.2455062866211,
+            "first_token_cuda_ms": 111.27855682373047,
+            "first_token_model_wall_ms": 115.82127958536148,
+            "first_token_request_wall_ms": 120.8956129848957,
+            "decode_cuda_ms_per_step": 39.202613830566406,
+            "decode_wall_ms_per_step": 39.20333742280491,
+            "decode_tokens_per_second": 25.50803237018009,
+            "scratch_peak_bytes": 158481408,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.5774209275841713,
+            "prefill_cuda_ms": 109.22723388671875,
+            "first_token_cuda_ms": 109.26051330566406,
+            "first_token_model_wall_ms": 114.70118630677462,
+            "first_token_request_wall_ms": 118.0051313713193,
+            "decode_cuda_ms_per_step": 39.185359954833984,
+            "decode_wall_ms_per_step": 39.186091744340956,
+            "decode_tokens_per_second": 25.519258376778915,
+            "scratch_peak_bytes": 158481408,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.7447982206940651,
+            "prefill_cuda_ms": 73.32323455810547,
+            "first_token_cuda_ms": 73.35862731933594,
+            "first_token_model_wall_ms": 73.40784650295973,
+            "first_token_request_wall_ms": 74.88692738115788,
+            "decode_cuda_ms_per_step": 45.98381805419922,
+            "decode_wall_ms_per_step": 45.98456606618129,
+            "decode_tokens_per_second": 21.746426802436137,
+            "scratch_peak_bytes": 158407168,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5831057205796242,
+            "prefill_cuda_ms": 96.23267364501953,
+            "first_token_cuda_ms": 96.26918029785156,
+            "first_token_model_wall_ms": 103.09103690087795,
+            "first_token_request_wall_ms": 110.45975517481565,
+            "decode_cuda_ms_per_step": 46.32929229736328,
+            "decode_wall_ms_per_step": 46.33002885384485,
+            "decode_tokens_per_second": 21.584273196864448,
+            "scratch_peak_bytes": 158407168,
+            "output_sha256": "2ac230c5664248130f64ce859535e3102c2d1290bb111b48217f54dcb968667a",
+            "output_bytes": 124
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.7121050730347633,
+            "prefill_cuda_ms": 95.29446411132812,
+            "first_token_cuda_ms": 95.32780456542969,
+            "first_token_model_wall_ms": 99.2600116878748,
+            "first_token_request_wall_ms": 103.29921171069145,
+            "decode_cuda_ms_per_step": 34.96413803100586,
+            "decode_wall_ms_per_step": 34.96488425298594,
+            "decode_tokens_per_second": 28.60012327695899,
+            "scratch_peak_bytes": 158481408,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.5778186023235321,
+            "prefill_cuda_ms": 88.29484558105469,
+            "first_token_cuda_ms": 88.3280029296875,
+            "first_token_model_wall_ms": 90.71105811744928,
+            "first_token_request_wall_ms": 92.8557412698865,
+            "decode_cuda_ms_per_step": 38.806278228759766,
+            "decode_wall_ms_per_step": 38.80701438174583,
+            "decode_tokens_per_second": 25.768537361904947,
+            "scratch_peak_bytes": 158481408,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5831457674503326,
+            "prefill_cuda_ms": 122.03388977050781,
+            "first_token_cuda_ms": 122.07036590576172,
+            "first_token_model_wall_ms": 125.43565686792135,
+            "first_token_request_wall_ms": 127.77170538902283,
+            "decode_cuda_ms_per_step": 41.12238693237305,
+            "decode_wall_ms_per_step": 41.12308542244136,
+            "decode_tokens_per_second": 24.31724151355355,
+            "scratch_peak_bytes": 158407168,
+            "output_sha256": "2ac230c5664248130f64ce859535e3102c2d1290bb111b48217f54dcb968667a",
+            "output_bytes": 124
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5950005725026131,
+            "prefill_cuda_ms": 141.04925537109375,
+            "first_token_cuda_ms": 141.08694458007812,
+            "first_token_model_wall_ms": 143.5270281508565,
+            "first_token_request_wall_ms": 145.3636046499014,
+            "decode_cuda_ms_per_step": 45.26236343383789,
+            "decode_wall_ms_per_step": 45.26308612548746,
+            "decode_tokens_per_second": 22.09305828656045,
+            "scratch_peak_bytes": 158407168,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.5644988268613815,
+            "prefill_cuda_ms": 64.68940734863281,
+            "first_token_cuda_ms": 64.72239685058594,
+            "first_token_model_wall_ms": 65.00634923577309,
+            "first_token_request_wall_ms": 65.83007238805294,
+            "decode_cuda_ms_per_step": 43.560096740722656,
+            "decode_wall_ms_per_step": 43.560832331422716,
+            "decode_tokens_per_second": 22.956402494601726,
+            "scratch_peak_bytes": 158481408,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.5802446976304054,
+            "prefill_cuda_ms": 58.96739196777344,
+            "first_token_cuda_ms": 58.99961471557617,
+            "first_token_model_wall_ms": 63.06098122149706,
+            "first_token_request_wall_ms": 67.67749413847923,
+            "decode_cuda_ms_per_step": 37.11342239379883,
+            "decode_wall_ms_per_step": 37.11409762036055,
+            "decode_tokens_per_second": 26.943939476286943,
+            "scratch_peak_bytes": 158481408,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5774516612291336,
+            "prefill_cuda_ms": 90.93062591552734,
+            "first_token_cuda_ms": 90.96729278564453,
+            "first_token_model_wall_ms": 95.34807782620192,
+            "first_token_request_wall_ms": 99.4252311065793,
+            "decode_cuda_ms_per_step": 42.42137908935547,
+            "decode_wall_ms_per_step": 42.42209924268536,
+            "decode_tokens_per_second": 23.572619409503293,
+            "scratch_peak_bytes": 158407168,
+            "output_sha256": "3b920fb128a88053c31f66bae03e5694154c363d97f7652c71a746754b0b89ea",
+            "output_bytes": 117
+          }
+        }
+      ],
+      "medians": {
+        "decoder": {
+          "tokenizer_cpu_ms": 0.5831257440149784,
+          "prefill_cuda_ms": 93.98433685302734,
+          "first_token_cuda_ms": 94.0213737487793,
+          "first_token_model_wall_ms": 99.27637036889791,
+          "first_token_request_wall_ms": 107.17028053477407,
+          "decode_cuda_ms_per_step": 43.376529693603516,
+          "decode_wall_ms_per_step": 43.37730679253582,
+          "decode_tokens_per_second": 23.05352975176832,
+          "scratch_peak_bytes": 158407168.0,
+          "output_bytes": 117.0
+        },
+        "joint": {
+          "tokenizer_cpu_ms": 0.5795643664896488,
+          "prefill_cuda_ms": 91.7946548461914,
+          "first_token_cuda_ms": 91.8279037475586,
+          "first_token_model_wall_ms": 94.98553490266204,
+          "first_token_request_wall_ms": 98.07747649028897,
+          "decode_cuda_ms_per_step": 38.917213439941406,
+          "decode_wall_ms_per_step": 38.91796668176539,
+          "decode_tokens_per_second": 25.695281976846044,
+          "scratch_peak_bytes": 158481408.0,
+          "output_bytes": 117.0
+        }
+      },
+      "paired_joint_change_percent": {
+        "tokenizer_cpu_ms": -0.21491944492629256,
+        "prefill_cuda_ms": -20.743747427024672,
+        "first_token_cuda_ms": -20.740299529710445,
+        "first_token_model_wall_ms": -20.183989809633495,
+        "first_token_request_wall_ms": -19.348869413210934,
+        "decode_cuda_ms_per_step": -11.075698005635527,
+        "decode_wall_ms_per_step": -11.075580532926244,
+        "decode_tokens_per_second": 12.484414212639672
+      },
+      "generates_same_bytes": false,
+      "gpu_after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 61367 MiB, 1830 MHz, 41",
+        "processes": [
+          "300032, [Not Found], 22390 MiB",
+          "2015143, [Not Found], 28664 MiB",
+          "1887336, [Not Found], 522 MiB"
+        ]
+      }
+    },
+    {
+      "cohort": "pg19",
+      "document": "pg19-validation-11155",
+      "byte_limit": 8192,
+      "original_bytes": 8192,
+      "text_sha256": "5b111601a8d5e86487472ef73fb02f07e9f7e5e974482868ffa2fc364d802fb3",
+      "text_tokens": {
+        "decoder": 1950,
+        "joint": 1960
+      },
+      "requests": [
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.7107933312654495,
+            "prefill_cuda_ms": 382.85888671875,
+            "first_token_cuda_ms": 382.8927917480469,
+            "first_token_model_wall_ms": 389.9784917011857,
+            "first_token_request_wall_ms": 396.69767301529646,
+            "decode_cuda_ms_per_step": 41.531089782714844,
+            "decode_wall_ms_per_step": 41.531919850967824,
+            "decode_tokens_per_second": 24.07786597846612,
+            "scratch_peak_bytes": 1210494976,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 3.7368321791291237,
+            "prefill_cuda_ms": 351.41473388671875,
+            "first_token_cuda_ms": 351.4512939453125,
+            "first_token_model_wall_ms": 357.53174778074026,
+            "first_token_request_wall_ms": 362.61864099651575,
+            "decode_cuda_ms_per_step": 51.69719696044922,
+            "decode_wall_ms_per_step": 51.69802688760683,
+            "decode_tokens_per_second": 19.343097990451977,
+            "scratch_peak_bytes": 1201735168,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.7504006177186966,
+            "prefill_cuda_ms": 353.484130859375,
+            "first_token_cuda_ms": 353.5210876464844,
+            "first_token_model_wall_ms": 359.518863260746,
+            "first_token_request_wall_ms": 368.4478662908077,
+            "decode_cuda_ms_per_step": 46.763458251953125,
+            "decode_wall_ms_per_step": 46.7642204312142,
+            "decode_tokens_per_second": 21.38386977862502,
+            "scratch_peak_bytes": 1201735168,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.6463746801018715,
+            "prefill_cuda_ms": 389.24871826171875,
+            "first_token_cuda_ms": 389.2821350097656,
+            "first_token_model_wall_ms": 397.4038362503052,
+            "first_token_request_wall_ms": 403.6983447149396,
+            "decode_cuda_ms_per_step": 50.63576126098633,
+            "decode_wall_ms_per_step": 50.63688338850625,
+            "decode_tokens_per_second": 19.748450794801162,
+            "scratch_peak_bytes": 1210494976,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.7265634164214134,
+            "prefill_cuda_ms": 345.2074279785156,
+            "first_token_cuda_ms": 345.24072265625,
+            "first_token_model_wall_ms": 348.5508318990469,
+            "first_token_request_wall_ms": 354.0190476924181,
+            "decode_cuda_ms_per_step": 47.40440368652344,
+            "decode_wall_ms_per_step": 47.4051731871441,
+            "decode_tokens_per_second": 21.09474415486772,
+            "scratch_peak_bytes": 1210494976,
+            "output_sha256": "5ded966e7ecf71d7584bcb16453c7222d0a60fff7a2b5ed11cd05e26a81852d0",
+            "output_bytes": 123
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 3.6638593301177025,
+            "prefill_cuda_ms": 298.23236083984375,
+            "first_token_cuda_ms": 298.27008056640625,
+            "first_token_model_wall_ms": 302.31928918510675,
+            "first_token_request_wall_ms": 310.07350981235504,
+            "decode_cuda_ms_per_step": 46.625328063964844,
+            "decode_wall_ms_per_step": 46.62609435035847,
+            "decode_tokens_per_second": 21.447217785083726,
+            "scratch_peak_bytes": 1201735168,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.6483770236372948,
+            "prefill_cuda_ms": 447.0154113769531,
+            "first_token_cuda_ms": 447.05230712890625,
+            "first_token_model_wall_ms": 451.9397644326091,
+            "first_token_request_wall_ms": 459.9548764526844,
+            "decode_cuda_ms_per_step": 44.819374084472656,
+            "decode_wall_ms_per_step": 44.82060667942278,
+            "decode_tokens_per_second": 22.31116609269597,
+            "scratch_peak_bytes": 1201735168,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.6377087235450745,
+            "prefill_cuda_ms": 277.2640380859375,
+            "first_token_cuda_ms": 277.2973937988281,
+            "first_token_model_wall_ms": 279.72096018493176,
+            "first_token_request_wall_ms": 284.73381604999304,
+            "decode_cuda_ms_per_step": 48.66725540161133,
+            "decode_wall_ms_per_step": 48.66854049032554,
+            "decode_tokens_per_second": 20.54715407376522,
+            "scratch_peak_bytes": 1210494976,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.657880239188671,
+            "prefill_cuda_ms": 416.9078674316406,
+            "first_token_cuda_ms": 416.94134521484375,
+            "first_token_model_wall_ms": 427.88154911249876,
+            "first_token_request_wall_ms": 435.66637486219406,
+            "decode_cuda_ms_per_step": 40.91091537475586,
+            "decode_wall_ms_per_step": 40.91173384222202,
+            "decode_tokens_per_second": 24.442865312346477,
+            "scratch_peak_bytes": 1210494976,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 3.8444306701421738,
+            "prefill_cuda_ms": 289.5650634765625,
+            "first_token_cuda_ms": 289.6025085449219,
+            "first_token_model_wall_ms": 293.95000729709864,
+            "first_token_request_wall_ms": 298.86978212744,
+            "decode_cuda_ms_per_step": 50.35850143432617,
+            "decode_wall_ms_per_step": 50.35930877784267,
+            "decode_tokens_per_second": 19.857301942158205,
+            "scratch_peak_bytes": 1201735168,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.8567837327718735,
+            "prefill_cuda_ms": 444.79833984375,
+            "first_token_cuda_ms": 444.8348693847656,
+            "first_token_model_wall_ms": 449.3600828573108,
+            "first_token_request_wall_ms": 460.9433887526393,
+            "decode_cuda_ms_per_step": 39.92489242553711,
+            "decode_wall_ms_per_step": 39.9257660319563,
+            "decode_tokens_per_second": 25.046482494527645,
+            "scratch_peak_bytes": 1201735168,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 4.229537211358547,
+            "prefill_cuda_ms": 323.4163513183594,
+            "first_token_cuda_ms": 323.4483642578125,
+            "first_token_model_wall_ms": 326.3418087735772,
+            "first_token_request_wall_ms": 333.30855797976255,
+            "decode_cuda_ms_per_step": 49.64851379394531,
+            "decode_wall_ms_per_step": 49.649378430331126,
+            "decode_tokens_per_second": 20.141239057065285,
+            "scratch_peak_bytes": 1210494976,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.6331117153167725,
+            "prefill_cuda_ms": 363.84088134765625,
+            "first_token_cuda_ms": 363.8743591308594,
+            "first_token_model_wall_ms": 368.2239456102252,
+            "first_token_request_wall_ms": 375.5204174667597,
+            "decode_cuda_ms_per_step": 65.65950012207031,
+            "decode_wall_ms_per_step": 65.66090130945668,
+            "decode_tokens_per_second": 15.229763528329409,
+            "scratch_peak_bytes": 1210494976,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 4.105744883418083,
+            "prefill_cuda_ms": 336.54803466796875,
+            "first_token_cuda_ms": 336.58526611328125,
+            "first_token_model_wall_ms": 341.26958157867193,
+            "first_token_request_wall_ms": 347.28824347257614,
+            "decode_cuda_ms_per_step": 46.84903335571289,
+            "decode_wall_ms_per_step": 46.849751874106005,
+            "decode_tokens_per_second": 21.34483022849696,
+            "scratch_peak_bytes": 1201735168,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.5797161981463432,
+            "prefill_cuda_ms": 404.24285888671875,
+            "first_token_cuda_ms": 404.280029296875,
+            "first_token_model_wall_ms": 410.43384931981564,
+            "first_token_request_wall_ms": 414.82207737863064,
+            "decode_cuda_ms_per_step": 45.303321838378906,
+            "decode_wall_ms_per_step": 45.304105849936604,
+            "decode_tokens_per_second": 22.07305455519545,
+            "scratch_peak_bytes": 1201735168,
+            "output_sha256": "3f2f55f6eb0e74b65de61c28b2e5f78e6ca681ae3982871ab7b1b5125ebd059d",
+            "output_bytes": 123
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 4.126742482185364,
+            "prefill_cuda_ms": 331.6253356933594,
+            "first_token_cuda_ms": 331.6590270996094,
+            "first_token_model_wall_ms": 334.08060669898987,
+            "first_token_request_wall_ms": 340.10134637355804,
+            "decode_cuda_ms_per_step": 44.99635314941406,
+            "decode_wall_ms_per_step": 44.99724504421465,
+            "decode_tokens_per_second": 22.22358277750987,
+            "scratch_peak_bytes": 1210494976,
+            "output_sha256": "5ded966e7ecf71d7584bcb16453c7222d0a60fff7a2b5ed11cd05e26a81852d0",
+            "output_bytes": 123
+          }
+        }
+      ],
+      "medians": {
+        "decoder": {
+          "tokenizer_cpu_ms": 3.74361639842391,
+          "prefill_cuda_ms": 352.4494323730469,
+          "first_token_cuda_ms": 352.48619079589844,
+          "first_token_model_wall_ms": 358.52530552074313,
+          "first_token_request_wall_ms": 365.53325364366174,
+          "decode_cuda_ms_per_step": 46.694393157958984,
+          "decode_wall_ms_per_step": 46.695157390786335,
+          "decode_tokens_per_second": 21.415543781854375,
+          "scratch_peak_bytes": 1201735168.0,
+          "output_bytes": 123.0
+        },
+        "joint": {
+          "tokenizer_cpu_ms": 3.6843367852270603,
+          "prefill_cuda_ms": 354.52415466308594,
+          "first_token_cuda_ms": 354.5575408935547,
+          "first_token_model_wall_ms": 358.38738875463605,
+          "first_token_request_wall_ms": 364.7697325795889,
+          "decode_cuda_ms_per_step": 48.03582954406738,
+          "decode_wall_ms_per_step": 48.03685683873482,
+          "decode_tokens_per_second": 20.82094911431647,
+          "scratch_peak_bytes": 1210494976.0,
+          "output_bytes": 123.0
+        }
+      },
+      "paired_joint_change_percent": {
+        "tokenizer_cpu_ms": -0.49461415262955777,
+        "prefill_cuda_ms": 8.528759621668492,
+        "first_token_cuda_ms": 8.52691035803731,
+        "first_token_model_wall_ms": 8.486733939527936,
+        "first_token_request_wall_ms": 8.763678415749066,
+        "decode_cuda_ms_per_step": 4.975772602605788,
+        "decode_wall_ms_per_step": 4.976079692976465,
+        "decode_tokens_per_second": -4.645678129769803
+      },
+      "generates_same_bytes": false,
+      "gpu_after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 61497 MiB, 1830 MHz, 43",
+        "processes": [
+          "300032, [Not Found], 22390 MiB",
+          "2015143, [Not Found], 28794 MiB",
+          "1887336, [Not Found], 522 MiB"
+        ]
+      }
+    },
+    {
+      "cohort": "c4",
+      "document": "c4-validation-041430",
+      "byte_limit": 1024,
+      "original_bytes": 1024,
+      "text_sha256": "9fbe36b297f8f501d8b44232b32c8cbf2fd93edd3fdcad768b00f9f5731459c3",
+      "text_tokens": {
+        "decoder": 225,
+        "joint": 225
+      },
+      "requests": [
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.6012050434947014,
+            "prefill_cuda_ms": 161.57020568847656,
+            "first_token_cuda_ms": 161.60733032226562,
+            "first_token_model_wall_ms": 169.73884403705597,
+            "first_token_request_wall_ms": 173.53232949972153,
+            "decode_cuda_ms_per_step": 41.23890686035156,
+            "decode_wall_ms_per_step": 41.23972592060454,
+            "decode_tokens_per_second": 24.248463773139953,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.6092572584748268,
+            "prefill_cuda_ms": 93.92675018310547,
+            "first_token_cuda_ms": 93.95875549316406,
+            "first_token_model_wall_ms": 94.3265724927187,
+            "first_token_request_wall_ms": 95.19440494477749,
+            "decode_cuda_ms_per_step": 39.938873291015625,
+            "decode_wall_ms_per_step": 39.939583162777126,
+            "decode_tokens_per_second": 25.037817643825075,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.5864202976226807,
+            "prefill_cuda_ms": 78.17977905273438,
+            "first_token_cuda_ms": 78.21282958984375,
+            "first_token_model_wall_ms": 78.62557750195265,
+            "first_token_request_wall_ms": 80.50284720957279,
+            "decode_cuda_ms_per_step": 47.71720886230469,
+            "decode_wall_ms_per_step": 47.71799300215207,
+            "decode_tokens_per_second": 20.956455564987827,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5840184167027473,
+            "prefill_cuda_ms": 118.019775390625,
+            "first_token_cuda_ms": 118.05670166015625,
+            "first_token_model_wall_ms": 122.12507613003254,
+            "first_token_request_wall_ms": 125.62066875398159,
+            "decode_cuda_ms_per_step": 42.01718521118164,
+            "decode_wall_ms_per_step": 42.01790440129116,
+            "decode_tokens_per_second": 23.79937824717577,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5953162908554077,
+            "prefill_cuda_ms": 92.95875549316406,
+            "first_token_cuda_ms": 92.99504089355469,
+            "first_token_model_wall_ms": 97.37596660852432,
+            "first_token_request_wall_ms": 101.3642093166709,
+            "decode_cuda_ms_per_step": 41.078765869140625,
+            "decode_wall_ms_per_step": 41.07946285512298,
+            "decode_tokens_per_second": 24.343064161446087,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.7751034572720528,
+            "prefill_cuda_ms": 105.8180160522461,
+            "first_token_cuda_ms": 105.85062408447266,
+            "first_token_model_wall_ms": 110.40441412478685,
+            "first_token_request_wall_ms": 115.59860501438379,
+            "decode_cuda_ms_per_step": 36.91206359863281,
+            "decode_wall_ms_per_step": 36.91278709447943,
+            "decode_tokens_per_second": 27.09088309805675,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.6032846868038177,
+            "prefill_cuda_ms": 99.90550231933594,
+            "first_token_cuda_ms": 99.93836975097656,
+            "first_token_model_wall_ms": 103.26176509261131,
+            "first_token_request_wall_ms": 105.65303079783916,
+            "decode_cuda_ms_per_step": 42.530094146728516,
+            "decode_wall_ms_per_step": 42.53088857512921,
+            "decode_tokens_per_second": 23.512323243224454,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.6762892007827759,
+            "prefill_cuda_ms": 150.82518005371094,
+            "first_token_cuda_ms": 150.8618927001953,
+            "first_token_model_wall_ms": 156.22740518301725,
+            "first_token_request_wall_ms": 166.20101034641266,
+            "decode_cuda_ms_per_step": 48.601192474365234,
+            "decode_wall_ms_per_step": 48.601926740957424,
+            "decode_tokens_per_second": 20.5753159813989,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.6072307005524635,
+            "prefill_cuda_ms": 118.90646362304688,
+            "first_token_cuda_ms": 118.94361877441406,
+            "first_token_model_wall_ms": 122.03936092555523,
+            "first_token_request_wall_ms": 124.92280919104815,
+            "decode_cuda_ms_per_step": 37.569847106933594,
+            "decode_wall_ms_per_step": 37.57055712048896,
+            "decode_tokens_per_second": 26.616586940486275,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.5994467064738274,
+            "prefill_cuda_ms": 91.31158447265625,
+            "first_token_cuda_ms": 91.34476470947266,
+            "first_token_model_wall_ms": 93.7827555462718,
+            "first_token_request_wall_ms": 95.66961228847504,
+            "decode_cuda_ms_per_step": 36.139217376708984,
+            "decode_wall_ms_per_step": 36.13993321778253,
+            "decode_tokens_per_second": 27.670222686187852,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.5941642448306084,
+            "prefill_cuda_ms": 62.241729736328125,
+            "first_token_cuda_ms": 62.2756462097168,
+            "first_token_model_wall_ms": 63.2981164380908,
+            "first_token_request_wall_ms": 64.16336074471474,
+            "decode_cuda_ms_per_step": 52.37406539916992,
+            "decode_wall_ms_per_step": 52.37474339082837,
+            "decode_tokens_per_second": 19.09317230516714,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.605609267950058,
+            "prefill_cuda_ms": 120.9185562133789,
+            "first_token_cuda_ms": 120.95526123046875,
+            "first_token_model_wall_ms": 126.65948178619146,
+            "first_token_request_wall_ms": 133.6949123069644,
+            "decode_cuda_ms_per_step": 42.5849609375,
+            "decode_wall_ms_per_step": 42.585744318785146,
+            "decode_tokens_per_second": 23.48203644191999,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5986271426081657,
+            "prefill_cuda_ms": 106.97325134277344,
+            "first_token_cuda_ms": 107.01026916503906,
+            "first_token_model_wall_ms": 112.98651527613401,
+            "first_token_request_wall_ms": 115.08121341466904,
+            "decode_cuda_ms_per_step": 37.32391357421875,
+            "decode_wall_ms_per_step": 37.324610486393794,
+            "decode_tokens_per_second": 26.79197416847892,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.604553148150444,
+            "prefill_cuda_ms": 104.85440063476562,
+            "first_token_cuda_ms": 104.88739013671875,
+            "first_token_model_wall_ms": 107.32408054172993,
+            "first_token_request_wall_ms": 109.18286256492138,
+            "decode_cuda_ms_per_step": 40.40883255004883,
+            "decode_wall_ms_per_step": 40.409531677141786,
+            "decode_tokens_per_second": 24.746636709122367,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.6081666797399521,
+            "prefill_cuda_ms": 155.46575927734375,
+            "first_token_cuda_ms": 155.4989471435547,
+            "first_token_model_wall_ms": 164.88187201321125,
+            "first_token_request_wall_ms": 168.568080291152,
+            "decode_cuda_ms_per_step": 44.16542434692383,
+            "decode_wall_ms_per_step": 44.16629084153101,
+            "decode_tokens_per_second": 22.641702097828585,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.6074104458093643,
+            "prefill_cuda_ms": 118.2833251953125,
+            "first_token_cuda_ms": 118.3199691772461,
+            "first_token_model_wall_ms": 120.95492985099554,
+            "first_token_request_wall_ms": 124.003566801548,
+            "decode_cuda_ms_per_step": 38.18928909301758,
+            "decode_wall_ms_per_step": 38.18999606301077,
+            "decode_tokens_per_second": 26.184867847330263,
+            "scratch_peak_bytes": 143067136,
+            "output_sha256": "3bd745e94e66382d48b352e616ee007e3f04ad07ffd9fb2c2ffade938ffedfe2",
+            "output_bytes": 127
+          }
+        }
+      ],
+      "medians": {
+        "decoder": {
+          "tokenizer_cpu_ms": 0.6034071557223797,
+          "prefill_cuda_ms": 118.59489440917969,
+          "first_token_cuda_ms": 118.63179397583008,
+          "first_token_model_wall_ms": 122.08221852779388,
+          "first_token_request_wall_ms": 125.27173897251487,
+          "decode_cuda_ms_per_step": 41.158836364746094,
+          "decode_wall_ms_per_step": 41.15959438786376,
+          "decode_tokens_per_second": 24.29576396729302,
+          "scratch_peak_bytes": 143067136.0,
+          "output_bytes": 127.0
+        },
+        "joint": {
+          "tokenizer_cpu_ms": 0.6039189174771309,
+          "prefill_cuda_ms": 96.9161262512207,
+          "first_token_cuda_ms": 96.94856262207031,
+          "first_token_model_wall_ms": 98.794168792665,
+          "first_token_request_wall_ms": 100.6613215431571,
+          "decode_cuda_ms_per_step": 41.46946334838867,
+          "decode_wall_ms_per_step": 41.4702101261355,
+          "decode_tokens_per_second": 24.12947997617341,
+          "scratch_peak_bytes": 143067136.0,
+          "output_bytes": 127.0
+        }
+      },
+      "paired_joint_change_percent": {
+        "tokenizer_cpu_ms": 0.267884657364692,
+        "prefill_cuda_ms": -28.482133446553355,
+        "first_token_cuda_ms": -28.47654181469738,
+        "first_token_model_wall_ms": -28.528297057947206,
+        "first_token_request_wall_ms": -29.66647013059215,
+        "decode_cuda_ms_per_step": 2.556408487890449,
+        "decode_wall_ms_per_step": 2.556233214561254,
+        "decode_tokens_per_second": -2.1894343351145484
+      },
+      "generates_same_bytes": true,
+      "gpu_after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 60541 MiB, 1830 MHz, 44",
+        "processes": [
+          "300032, [Not Found], 22390 MiB",
+          "2015143, [Not Found], 28794 MiB",
+          "1887336, [Not Found], 522 MiB"
+        ]
+      }
+    },
+    {
+      "cohort": "c4",
+      "document": "c4-validation-041430",
+      "byte_limit": 8192,
+      "original_bytes": 8192,
+      "text_sha256": "966eab9a935405307678fe0a15513144f2d4fcd28584eab03a22171679ba203d",
+      "text_tokens": {
+        "decoder": 1847,
+        "joint": 1849
+      },
+      "requests": [
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.585335798561573,
+            "prefill_cuda_ms": 372.32012939453125,
+            "first_token_cuda_ms": 372.353515625,
+            "first_token_model_wall_ms": 377.8662784025073,
+            "first_token_request_wall_ms": 383.8961170986295,
+            "decode_cuda_ms_per_step": 43.27301788330078,
+            "decode_wall_ms_per_step": 43.27380651375279,
+            "decode_tokens_per_second": 23.108667357057932,
+            "scratch_peak_bytes": 1139522560,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 4.231516271829605,
+            "prefill_cuda_ms": 253.01046752929688,
+            "first_token_cuda_ms": 253.04757690429688,
+            "first_token_model_wall_ms": 256.79552648216486,
+            "first_token_request_wall_ms": 262.85107526928186,
+            "decode_cuda_ms_per_step": 38.5611686706543,
+            "decode_wall_ms_per_step": 38.56192470993847,
+            "decode_tokens_per_second": 25.932315555355892,
+            "scratch_peak_bytes": 1138290688,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.6843419075012207,
+            "prefill_cuda_ms": 288.7437438964844,
+            "first_token_cuda_ms": 288.7807312011719,
+            "first_token_model_wall_ms": 291.47844389081,
+            "first_token_request_wall_ms": 299.71353989094496,
+            "decode_cuda_ms_per_step": 37.54090118408203,
+            "decode_wall_ms_per_step": 37.54172541084699,
+            "decode_tokens_per_second": 26.637028241410245,
+            "scratch_peak_bytes": 1138290688,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.6300159990787506,
+            "prefill_cuda_ms": 302.83050537109375,
+            "first_token_cuda_ms": 302.86376953125,
+            "first_token_model_wall_ms": 306.0259874910116,
+            "first_token_request_wall_ms": 316.0390658304095,
+            "decode_cuda_ms_per_step": 42.58721160888672,
+            "decode_wall_ms_per_step": 42.5880080438219,
+            "decode_tokens_per_second": 23.480788276620668,
+            "scratch_peak_bytes": 1139522560,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 4.044368863105774,
+            "prefill_cuda_ms": 344.7703552246094,
+            "first_token_cuda_ms": 344.8042907714844,
+            "first_token_model_wall_ms": 348.47068693488836,
+            "first_token_request_wall_ms": 356.3727177679539,
+            "decode_cuda_ms_per_step": 41.22806167602539,
+            "decode_wall_ms_per_step": 41.22883235686459,
+            "decode_tokens_per_second": 24.254870750262718,
+            "scratch_peak_bytes": 1139522560,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 4.104943946003914,
+            "prefill_cuda_ms": 279.2693176269531,
+            "first_token_cuda_ms": 279.30523681640625,
+            "first_token_model_wall_ms": 283.85145030915737,
+            "first_token_request_wall_ms": 289.91007152944803,
+            "decode_cuda_ms_per_step": 37.542381286621094,
+            "decode_wall_ms_per_step": 37.543168728007004,
+            "decode_tokens_per_second": 26.636004202117476,
+            "scratch_peak_bytes": 1138290688,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.5978062078356743,
+            "prefill_cuda_ms": 249.86341857910156,
+            "first_token_cuda_ms": 249.89952087402344,
+            "first_token_model_wall_ms": 252.32771318405867,
+            "first_token_request_wall_ms": 256.6300965845585,
+            "decode_cuda_ms_per_step": 41.10689163208008,
+            "decode_wall_ms_per_step": 41.107740718871355,
+            "decode_tokens_per_second": 24.326318657082737,
+            "scratch_peak_bytes": 1138290688,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.655814565718174,
+            "prefill_cuda_ms": 345.8520812988281,
+            "first_token_cuda_ms": 345.8851318359375,
+            "first_token_model_wall_ms": 348.3033822849393,
+            "first_token_request_wall_ms": 353.88764925301075,
+            "decode_cuda_ms_per_step": 42.146453857421875,
+            "decode_wall_ms_per_step": 42.147209314862266,
+            "decode_tokens_per_second": 23.72636329322455,
+            "scratch_peak_bytes": 1139522560,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.665531985461712,
+            "prefill_cuda_ms": 235.712646484375,
+            "first_token_cuda_ms": 235.74569702148438,
+            "first_token_model_wall_ms": 238.16240299493074,
+            "first_token_request_wall_ms": 244.20409556478262,
+            "decode_cuda_ms_per_step": 41.85673141479492,
+            "decode_wall_ms_per_step": 41.85749313910492,
+            "decode_tokens_per_second": 23.8905850543104,
+            "scratch_peak_bytes": 1139522560,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 3.6636414006352425,
+            "prefill_cuda_ms": 344.3974914550781,
+            "first_token_cuda_ms": 344.4346618652344,
+            "first_token_model_wall_ms": 347.1189774572849,
+            "first_token_request_wall_ms": 358.51756390184164,
+            "decode_cuda_ms_per_step": 46.00709533691406,
+            "decode_wall_ms_per_step": 46.00791254779324,
+            "decode_tokens_per_second": 21.735391688575202,
+            "scratch_peak_bytes": 1138290688,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.63173708319664,
+            "prefill_cuda_ms": 281.7007751464844,
+            "first_token_cuda_ms": 281.737060546875,
+            "first_token_model_wall_ms": 285.99128872156143,
+            "first_token_request_wall_ms": 291.49954579770565,
+            "decode_cuda_ms_per_step": 43.177921295166016,
+            "decode_wall_ms_per_step": 43.17882744362578,
+            "decode_tokens_per_second": 23.159498745203276,
+            "scratch_peak_bytes": 1138290688,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.6052437499165535,
+            "prefill_cuda_ms": 320.0692443847656,
+            "first_token_cuda_ms": 320.1014709472656,
+            "first_token_model_wall_ms": 323.695776052773,
+            "first_token_request_wall_ms": 329.7510873526335,
+            "decode_cuda_ms_per_step": 43.972713470458984,
+            "decode_wall_ms_per_step": 43.97350930958055,
+            "decode_tokens_per_second": 22.74096417822466,
+            "scratch_peak_bytes": 1139522560,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.6114947870373726,
+            "prefill_cuda_ms": 307.8171081542969,
+            "first_token_cuda_ms": 307.85015869140625,
+            "first_token_model_wall_ms": 311.5804512053728,
+            "first_token_request_wall_ms": 315.9768972545862,
+            "decode_cuda_ms_per_step": 46.99161911010742,
+            "decode_wall_ms_per_step": 46.99246841482818,
+            "decode_tokens_per_second": 21.280005790980248,
+            "scratch_peak_bytes": 1139522560,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 4.367362707853317,
+            "prefill_cuda_ms": 350.4939270019531,
+            "first_token_cuda_ms": 350.53106689453125,
+            "first_token_model_wall_ms": 356.39478359371424,
+            "first_token_request_wall_ms": 361.96996830403805,
+            "decode_cuda_ms_per_step": 40.76846694946289,
+            "decode_wall_ms_per_step": 40.76926221023314,
+            "decode_tokens_per_second": 24.528282970718042,
+            "scratch_peak_bytes": 1138290688,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.6506513133645058,
+            "prefill_cuda_ms": 327.6170349121094,
+            "first_token_cuda_ms": 327.65338134765625,
+            "first_token_model_wall_ms": 331.3765861093998,
+            "first_token_request_wall_ms": 339.84701707959175,
+            "decode_cuda_ms_per_step": 44.866294860839844,
+            "decode_wall_ms_per_step": 44.86723119043745,
+            "decode_tokens_per_second": 22.287981082575246,
+            "scratch_peak_bytes": 1138290688,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.8779983296990395,
+            "prefill_cuda_ms": 377.8789367675781,
+            "first_token_cuda_ms": 377.9116516113281,
+            "first_token_model_wall_ms": 385.6710623949766,
+            "first_token_request_wall_ms": 398.4610326588154,
+            "decode_cuda_ms_per_step": 41.6192512512207,
+            "decode_wall_ms_per_step": 41.62017209455371,
+            "decode_tokens_per_second": 24.026810790887072,
+            "scratch_peak_bytes": 1139522560,
+            "output_sha256": "e4a4c92c5efc323a1d4d47a3e790ac925a8709cbff887531ae88a778167e4fae",
+            "output_bytes": 116
+          }
+        }
+      ],
+      "medians": {
+        "decoder": {
+          "tokenizer_cpu_ms": 3.6739916540682316,
+          "prefill_cuda_ms": 285.2222595214844,
+          "first_token_cuda_ms": 285.25889587402344,
+          "first_token_model_wall_ms": 288.7348663061857,
+          "first_token_request_wall_ms": 295.6065428443253,
+          "decode_cuda_ms_per_step": 40.937679290771484,
+          "decode_wall_ms_per_step": 40.938501464552246,
+          "decode_tokens_per_second": 24.427300813900388,
+          "scratch_peak_bytes": 1138290688.0,
+          "output_bytes": 116.0
+        },
+        "joint": {
+          "tokenizer_cpu_ms": 3.6429152823984623,
+          "prefill_cuda_ms": 332.4197998046875,
+          "first_token_cuda_ms": 332.452880859375,
+          "first_token_model_wall_ms": 335.99957916885614,
+          "first_token_request_wall_ms": 341.8193683028221,
+          "decode_cuda_ms_per_step": 42.3668327331543,
+          "decode_wall_ms_per_step": 42.367608679342084,
+          "decode_tokens_per_second": 23.60357578492261,
+          "scratch_peak_bytes": 1139522560.0,
+          "output_bytes": 116.0
+        }
+      },
+      "paired_joint_change_percent": {
+        "tokenizer_cpu_ms": -1.1020012963054826,
+        "prefill_cuda_ms": 14.480977760142967,
+        "first_token_cuda_ms": 14.477975242272379,
+        "first_token_model_wall_ms": 14.784156372604496,
+        "first_token_request_wall_ms": 15.184754934199162,
+        "decode_cuda_ms_per_step": 6.173155088890381,
+        "decode_wall_ms_per_step": 6.172889810297367,
+        "decode_tokens_per_second": -5.702905224363169
+      },
+      "generates_same_bytes": true,
+      "gpu_after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 60741 MiB, 1830 MHz, 44",
+        "processes": [
+          "300032, [Not Found], 22390 MiB",
+          "2015143, [Not Found], 28798 MiB"
+        ]
+      }
+    },
+    {
+      "cohort": "c4",
+      "document": "c4-validation-042344",
+      "byte_limit": 1024,
+      "original_bytes": 1024,
+      "text_sha256": "84cacf8a9965442db8afd94d0df26837f210db2c8f29ca3831dd14f69df2061d",
+      "text_tokens": {
+        "decoder": 206,
+        "joint": 207
+      },
+      "requests": [
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5493229255080223,
+            "prefill_cuda_ms": 109.2606430053711,
+            "first_token_cuda_ms": 109.2973403930664,
+            "first_token_model_wall_ms": 117.17447731643915,
+            "first_token_request_wall_ms": 122.7156650274992,
+            "decode_cuda_ms_per_step": 42.00026321411133,
+            "decode_wall_ms_per_step": 42.00109260273166,
+            "decode_tokens_per_second": 23.80890443633274,
+            "scratch_peak_bytes": 133331456,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.5509871989488602,
+            "prefill_cuda_ms": 105.1493148803711,
+            "first_token_cuda_ms": 105.18156433105469,
+            "first_token_model_wall_ms": 110.58618314564228,
+            "first_token_request_wall_ms": 114.26770221441984,
+            "decode_cuda_ms_per_step": 38.095890045166016,
+            "decode_wall_ms_per_step": 38.09663184802048,
+            "decode_tokens_per_second": 26.24903965235868,
+            "scratch_peak_bytes": 133471232,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.5416152998805046,
+            "prefill_cuda_ms": 122.6464614868164,
+            "first_token_cuda_ms": 122.68013000488281,
+            "first_token_model_wall_ms": 125.11961162090302,
+            "first_token_request_wall_ms": 126.95484422147274,
+            "decode_cuda_ms_per_step": 45.06633758544922,
+            "decode_wall_ms_per_step": 45.06717069307342,
+            "decode_tokens_per_second": 22.189100949123805,
+            "scratch_peak_bytes": 133471232,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5569439381361008,
+            "prefill_cuda_ms": 51.34931182861328,
+            "first_token_cuda_ms": 51.385215759277344,
+            "first_token_model_wall_ms": 57.49209318310022,
+            "first_token_request_wall_ms": 62.83289846032858,
+            "decode_cuda_ms_per_step": 41.97636032104492,
+            "decode_wall_ms_per_step": 41.97705473052338,
+            "decode_tokens_per_second": 23.822538442004024,
+            "scratch_peak_bytes": 133331456,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5477713420987129,
+            "prefill_cuda_ms": 93.49222564697266,
+            "first_token_cuda_ms": 93.52767944335938,
+            "first_token_model_wall_ms": 96.7031056061387,
+            "first_token_request_wall_ms": 99.51827302575111,
+            "decode_cuda_ms_per_step": 42.57441711425781,
+            "decode_wall_ms_per_step": 42.57516213692725,
+            "decode_tokens_per_second": 23.487872971190814,
+            "scratch_peak_bytes": 133331456,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.5507655441761017,
+            "prefill_cuda_ms": 121.88518524169922,
+            "first_token_cuda_ms": 121.91817474365234,
+            "first_token_model_wall_ms": 128.00405081361532,
+            "first_token_request_wall_ms": 137.081534601748,
+            "decode_cuda_ms_per_step": 42.52668380737305,
+            "decode_wall_ms_per_step": 42.52746075508185,
+            "decode_tokens_per_second": 23.51421839547531,
+            "scratch_peak_bytes": 133471232,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.5481932312250137,
+            "prefill_cuda_ms": 92.09363555908203,
+            "first_token_cuda_ms": 92.12630462646484,
+            "first_token_model_wall_ms": 94.56094726920128,
+            "first_token_request_wall_ms": 96.39930911362171,
+            "decode_cuda_ms_per_step": 39.26546096801758,
+            "decode_wall_ms_per_step": 39.26630778005347,
+            "decode_tokens_per_second": 25.46712580162632,
+            "scratch_peak_bytes": 133471232,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5624108016490936,
+            "prefill_cuda_ms": 135.86770629882812,
+            "first_token_cuda_ms": 135.9047393798828,
+            "first_token_model_wall_ms": 142.7769474685192,
+            "first_token_request_wall_ms": 148.08139391243458,
+            "decode_cuda_ms_per_step": 43.347869873046875,
+            "decode_wall_ms_per_step": 43.34862361429259,
+            "decode_tokens_per_second": 23.068783195927985,
+            "scratch_peak_bytes": 133331456,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5447808653116226,
+            "prefill_cuda_ms": 122.34716796875,
+            "first_token_cuda_ms": 122.3845443725586,
+            "first_token_model_wall_ms": 126.78785622119904,
+            "first_token_request_wall_ms": 133.11783876270056,
+            "decode_cuda_ms_per_step": 38.62324905395508,
+            "decode_wall_ms_per_step": 38.62400320940651,
+            "decode_tokens_per_second": 25.890635793973306,
+            "scratch_peak_bytes": 133331456,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.5489662289619446,
+            "prefill_cuda_ms": 97.69590759277344,
+            "first_token_cuda_ms": 97.72857666015625,
+            "first_token_model_wall_ms": 100.16428958624601,
+            "first_token_request_wall_ms": 102.033413015306,
+            "decode_cuda_ms_per_step": 42.48435974121094,
+            "decode_wall_ms_per_step": 42.48511276091449,
+            "decode_tokens_per_second": 23.537656722897562,
+            "scratch_peak_bytes": 133471232,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.5299597978591919,
+            "prefill_cuda_ms": 65.7906265258789,
+            "first_token_cuda_ms": 65.82329559326172,
+            "first_token_model_wall_ms": 69.39548905938864,
+            "first_token_request_wall_ms": 73.39241821318865,
+            "decode_cuda_ms_per_step": 44.91044616699219,
+            "decode_wall_ms_per_step": 44.91115972632542,
+            "decode_tokens_per_second": 22.266180746471203,
+            "scratch_peak_bytes": 133471232,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.550340861082077,
+            "prefill_cuda_ms": 68.74031829833984,
+            "first_token_cuda_ms": 68.776611328125,
+            "first_token_model_wall_ms": 74.39029775559902,
+            "first_token_request_wall_ms": 77.54798606038094,
+            "decode_cuda_ms_per_step": 41.97282791137695,
+            "decode_wall_ms_per_step": 41.97356337681413,
+            "decode_tokens_per_second": 23.824519996612732,
+            "scratch_peak_bytes": 133331456,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5397750064730644,
+            "prefill_cuda_ms": 133.61062622070312,
+            "first_token_cuda_ms": 133.64735412597656,
+            "first_token_model_wall_ms": 136.91169954836369,
+            "first_token_request_wall_ms": 140.95287770032883,
+            "decode_cuda_ms_per_step": 41.131343841552734,
+            "decode_wall_ms_per_step": 41.132183687295765,
+            "decode_tokens_per_second": 24.311862642703883,
+            "scratch_peak_bytes": 133331456,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 0.5569485947489738,
+            "prefill_cuda_ms": 91.69276428222656,
+            "first_token_cuda_ms": 91.72621154785156,
+            "first_token_model_wall_ms": 94.16262339800596,
+            "first_token_request_wall_ms": 96.01574763655663,
+            "decode_cuda_ms_per_step": 33.46513366699219,
+            "decode_wall_ms_per_step": 33.46586966654286,
+            "decode_tokens_per_second": 29.881189700554508,
+            "scratch_peak_bytes": 133471232,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 0.5415435880422592,
+            "prefill_cuda_ms": 86.35318756103516,
+            "first_token_cuda_ms": 86.38579559326172,
+            "first_token_model_wall_ms": 88.82782887667418,
+            "first_token_request_wall_ms": 90.64252953976393,
+            "decode_cuda_ms_per_step": 40.47914505004883,
+            "decode_wall_ms_per_step": 40.47989231185056,
+            "decode_tokens_per_second": 24.703623030816416,
+            "scratch_peak_bytes": 133471232,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 0.5436660721898079,
+            "prefill_cuda_ms": 113.93548583984375,
+            "first_token_cuda_ms": 113.9717788696289,
+            "first_token_model_wall_ms": 119.93478238582611,
+            "first_token_request_wall_ms": 123.98286536335945,
+            "decode_cuda_ms_per_step": 37.99554443359375,
+            "decode_wall_ms_per_step": 37.9962551232893,
+            "decode_tokens_per_second": 26.318383134212173,
+            "scratch_peak_bytes": 133331456,
+            "output_sha256": "86f5e8838a23658a852c5735981e82a16bf65da9ea4151f9698e34f8b4df44ee",
+            "output_bytes": 148
+          }
+        }
+      ],
+      "medians": {
+        "decoder": {
+          "tokenizer_cpu_ms": 0.5485471338033676,
+          "prefill_cuda_ms": 111.59806442260742,
+          "first_token_cuda_ms": 111.63455963134766,
+          "first_token_model_wall_ms": 118.55462985113263,
+          "first_token_request_wall_ms": 123.34926519542933,
+          "decode_cuda_ms_per_step": 41.97459411621094,
+          "decode_wall_ms_per_step": 41.97530905366875,
+          "decode_tokens_per_second": 23.823529219308377,
+          "scratch_peak_bytes": 133331456.0,
+          "output_bytes": 148.0
+        },
+        "joint": {
+          "tokenizer_cpu_ms": 0.5485797300934792,
+          "prefill_cuda_ms": 94.89477157592773,
+          "first_token_cuda_ms": 94.92744064331055,
+          "first_token_model_wall_ms": 97.36261842772365,
+          "first_token_request_wall_ms": 99.21636106446385,
+          "decode_cuda_ms_per_step": 41.48175239562988,
+          "decode_wall_ms_per_step": 41.482502536382526,
+          "decode_tokens_per_second": 24.12063987685699,
+          "scratch_peak_bytes": 133471232.0,
+          "output_bytes": 148.0
+        }
+      },
+      "paired_joint_change_percent": {
+        "tokenizer_cpu_ms": -0.04371701621755375,
+        "prefill_cuda_ms": -12.219840244146791,
+        "first_token_cuda_ms": -12.220189115291785,
+        "first_token_model_wall_ms": -13.856421423751186,
+        "first_token_request_wall_ms": -15.117617939388111,
+        "decode_cuda_ms_per_step": 3.2122200859623473,
+        "decode_wall_ms_per_step": 3.2122455548798943,
+        "decode_tokens_per_second": -3.011658807052786
+      },
+      "generates_same_bytes": true,
+      "gpu_after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 58613 MiB, 1830 MHz, 45",
+        "processes": [
+          "300032, [Not Found], 22390 MiB",
+          "2015143, [Not Found], 28798 MiB"
+        ]
+      }
+    },
+    {
+      "cohort": "c4",
+      "document": "c4-validation-042344",
+      "byte_limit": 8192,
+      "original_bytes": 8192,
+      "text_sha256": "a204b36d95b4f4c12e03973fa794f6f1150d31db4e8b7724f70e13199b82a424",
+      "text_tokens": {
+        "decoder": 1457,
+        "joint": 1458
+      },
+      "requests": [
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.100111149251461,
+            "prefill_cuda_ms": 259.524169921875,
+            "first_token_cuda_ms": 259.5576171875,
+            "first_token_model_wall_ms": 265.5456867069006,
+            "first_token_request_wall_ms": 271.1721211671829,
+            "decode_cuda_ms_per_step": 36.730712890625,
+            "decode_wall_ms_per_step": 36.73147447989322,
+            "decode_tokens_per_second": 27.22460816397118,
+            "scratch_peak_bytes": 898686464,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 3.4694047644734383,
+            "prefill_cuda_ms": 285.3819274902344,
+            "first_token_cuda_ms": 285.4183349609375,
+            "first_token_model_wall_ms": 289.1037045046687,
+            "first_token_request_wall_ms": 297.5056283175945,
+            "decode_cuda_ms_per_step": 43.18741226196289,
+            "decode_wall_ms_per_step": 43.18813612917438,
+            "decode_tokens_per_second": 23.154506992592385,
+            "scratch_peak_bytes": 898069504,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.0927956104278564,
+            "prefill_cuda_ms": 276.9988098144531,
+            "first_token_cuda_ms": 277.035400390625,
+            "first_token_model_wall_ms": 279.46246322244406,
+            "first_token_request_wall_ms": 283.3856921643019,
+            "decode_cuda_ms_per_step": 40.15694046020508,
+            "decode_wall_ms_per_step": 40.15775737934746,
+            "decode_tokens_per_second": 24.901788975753043,
+            "scratch_peak_bytes": 898069504,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.463984467089176,
+            "prefill_cuda_ms": 260.95172119140625,
+            "first_token_cuda_ms": 260.9846496582031,
+            "first_token_model_wall_ms": 265.60695841908455,
+            "first_token_request_wall_ms": 271.0738368332386,
+            "decode_cuda_ms_per_step": 46.01353073120117,
+            "decode_wall_ms_per_step": 46.01437438395806,
+            "decode_tokens_per_second": 21.73233936977374,
+            "scratch_peak_bytes": 898686464,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.1023137271404266,
+            "prefill_cuda_ms": 321.3538513183594,
+            "first_token_cuda_ms": 321.38690185546875,
+            "first_token_model_wall_ms": 323.81102815270424,
+            "first_token_request_wall_ms": 328.8780804723501,
+            "decode_cuda_ms_per_step": 37.9257698059082,
+            "decode_wall_ms_per_step": 37.926510674878955,
+            "decode_tokens_per_second": 26.366780972085603,
+            "scratch_peak_bytes": 898686464,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 3.120269626379013,
+            "prefill_cuda_ms": 261.81793212890625,
+            "first_token_cuda_ms": 261.8543395996094,
+            "first_token_model_wall_ms": 265.5311832204461,
+            "first_token_request_wall_ms": 270.9719417616725,
+            "decode_cuda_ms_per_step": 43.535499572753906,
+            "decode_wall_ms_per_step": 43.53621948393993,
+            "decode_tokens_per_second": 22.969380709983096,
+            "scratch_peak_bytes": 898069504,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.108840435743332,
+            "prefill_cuda_ms": 259.0476379394531,
+            "first_token_cuda_ms": 259.0843505859375,
+            "first_token_model_wall_ms": 267.2100579366088,
+            "first_token_request_wall_ms": 274.70114175230265,
+            "decode_cuda_ms_per_step": 42.15403747558594,
+            "decode_wall_ms_per_step": 42.15477663092315,
+            "decode_tokens_per_second": 23.722104110651074,
+            "scratch_peak_bytes": 898069504,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.132801502943039,
+            "prefill_cuda_ms": 250.3632049560547,
+            "first_token_cuda_ms": 250.3962860107422,
+            "first_token_model_wall_ms": 254.06808871775866,
+            "first_token_request_wall_ms": 260.55954955518246,
+            "decode_cuda_ms_per_step": 43.45701599121094,
+            "decode_wall_ms_per_step": 43.45768969506025,
+            "decode_tokens_per_second": 23.010887302498915,
+            "scratch_peak_bytes": 898686464,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.1557688489556313,
+            "prefill_cuda_ms": 218.47836303710938,
+            "first_token_cuda_ms": 218.51181030273438,
+            "first_token_model_wall_ms": 220.93122638761997,
+            "first_token_request_wall_ms": 224.88793917000294,
+            "decode_cuda_ms_per_step": 41.95612716674805,
+            "decode_wall_ms_per_step": 41.95688181789592,
+            "decode_tokens_per_second": 23.833992343384033,
+            "scratch_peak_bytes": 898686464,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 3.1624212861061096,
+            "prefill_cuda_ms": 245.1197509765625,
+            "first_token_cuda_ms": 245.15728759765625,
+            "first_token_model_wall_ms": 247.57368862628937,
+            "first_token_request_wall_ms": 251.49818416684866,
+            "decode_cuda_ms_per_step": 42.284664154052734,
+            "decode_wall_ms_per_step": 42.28538181632757,
+            "decode_tokens_per_second": 23.64883458646865,
+            "scratch_peak_bytes": 898069504,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.1352881342172623,
+            "prefill_cuda_ms": 199.59420776367188,
+            "first_token_cuda_ms": 199.6313934326172,
+            "first_token_model_wall_ms": 203.32806278020144,
+            "first_token_request_wall_ms": 207.2604652494192,
+            "decode_cuda_ms_per_step": 37.06266784667969,
+            "decode_wall_ms_per_step": 37.06342348596081,
+            "decode_tokens_per_second": 26.98077797316236,
+            "scratch_peak_bytes": 898069504,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.462481312453747,
+            "prefill_cuda_ms": 212.06687927246094,
+            "first_token_cuda_ms": 212.10000610351562,
+            "first_token_model_wall_ms": 216.59641806036234,
+            "first_token_request_wall_ms": 222.44250401854515,
+            "decode_cuda_ms_per_step": 36.96324920654297,
+            "decode_wall_ms_per_step": 36.96398748434149,
+            "decode_tokens_per_second": 27.053358364641134,
+            "scratch_peak_bytes": 898686464,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          }
+        },
+        {
+          "order": [
+            "joint",
+            "decoder"
+          ],
+          "joint": {
+            "tokenizer_cpu_ms": 3.152279183268547,
+            "prefill_cuda_ms": 222.95545959472656,
+            "first_token_cuda_ms": 222.98838806152344,
+            "first_token_model_wall_ms": 225.41266027837992,
+            "first_token_request_wall_ms": 229.32196594774723,
+            "decode_cuda_ms_per_step": 37.66368865966797,
+            "decode_wall_ms_per_step": 37.664480856619775,
+            "decode_tokens_per_second": 26.55021328467995,
+            "scratch_peak_bytes": 898686464,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          },
+          "decoder": {
+            "tokenizer_cpu_ms": 3.3271173015236855,
+            "prefill_cuda_ms": 276.2989501953125,
+            "first_token_cuda_ms": 276.3354797363281,
+            "first_token_model_wall_ms": 278.75870652496815,
+            "first_token_request_wall_ms": 284.2858340591192,
+            "decode_cuda_ms_per_step": 42.668270111083984,
+            "decode_wall_ms_per_step": 42.66896049375646,
+            "decode_tokens_per_second": 23.4362400308844,
+            "scratch_peak_bytes": 898069504,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          }
+        },
+        {
+          "order": [
+            "decoder",
+            "joint"
+          ],
+          "decoder": {
+            "tokenizer_cpu_ms": 3.114141523838043,
+            "prefill_cuda_ms": 277.8536376953125,
+            "first_token_cuda_ms": 277.89056396484375,
+            "first_token_model_wall_ms": 283.947660587728,
+            "first_token_request_wall_ms": 287.97630686312914,
+            "decode_cuda_ms_per_step": 38.609615325927734,
+            "decode_wall_ms_per_step": 38.610341056482866,
+            "decode_tokens_per_second": 25.89979711748998,
+            "scratch_peak_bytes": 898069504,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          },
+          "joint": {
+            "tokenizer_cpu_ms": 3.1666187569499016,
+            "prefill_cuda_ms": 178.54751586914062,
+            "first_token_cuda_ms": 178.57994079589844,
+            "first_token_model_wall_ms": 181.87967967242002,
+            "first_token_request_wall_ms": 185.80659851431847,
+            "decode_cuda_ms_per_step": 43.76690673828125,
+            "decode_wall_ms_per_step": 43.767591851064935,
+            "decode_tokens_per_second": 22.847955706653035,
+            "scratch_peak_bytes": 898686464,
+            "output_sha256": "8685227bc006ddf695faca0cebe90b72cfc378d6968f12bb1b8b04fe2c54174d",
+            "output_bytes": 200
+          }
+        }
+      ],
+      "medians": {
+        "decoder": {
+          "tokenizer_cpu_ms": 3.1277788802981377,
+          "prefill_cuda_ms": 269.0584411621094,
+          "first_token_cuda_ms": 269.09490966796875,
+          "first_token_model_wall_ms": 272.98438223078847,
+          "first_token_request_wall_ms": 279.04341695830226,
+          "decode_cuda_ms_per_step": 42.219350814819336,
+          "decode_wall_ms_per_step": 42.22007922362536,
+          "decode_tokens_per_second": 23.685469348559863,
+          "scratch_peak_bytes": 898069504.0,
+          "output_bytes": 200.0
+        },
+        "joint": {
+          "tokenizer_cpu_ms": 3.154024016112089,
+          "prefill_cuda_ms": 236.65933227539062,
+          "first_token_cuda_ms": 236.6923370361328,
+          "first_token_model_wall_ms": 239.7403744980693,
+          "first_token_request_wall_ms": 244.94075775146484,
+          "decode_cuda_ms_per_step": 39.940948486328125,
+          "decode_wall_ms_per_step": 39.94169624638744,
+          "decode_tokens_per_second": 25.100386657734816,
+          "scratch_peak_bytes": 898686464.0,
+          "output_bytes": 200.0
+        }
+      },
+      "paired_joint_change_percent": {
+        "tokenizer_cpu_ms": 0.2801903561703345,
+        "prefill_cuda_ms": -7.426976393159846,
+        "first_token_cuda_ms": -7.427195445094464,
+        "first_token_model_wall_ms": -6.55327592338485,
+        "first_token_request_wall_ms": -6.999711682250071,
+        "decode_cuda_ms_per_step": -0.522604783938263,
+        "decode_wall_ms_per_step": -0.5225751403397705,
+        "decode_tokens_per_second": 0.5259772116788186
+      },
+      "generates_same_bytes": true,
+      "gpu_after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 60383 MiB, 1830 MHz, 44",
+        "processes": [
+          "300032, [Not Found], 22390 MiB",
+          "2015143, [Not Found], 28802 MiB"
+        ]
+      }
+    }
+  ]
+}

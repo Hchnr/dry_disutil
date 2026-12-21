@@ -1,0 +1,46 @@
+{
+  "original_file": "first_step_protocol.json",
+  "original_sha256": "ee5174bb8a9b0efc94036f4a72404a233aa5938e2f88ba535dc790914d9b18af",
+  "omitted_payload_fields": {
+    "ids": 4
+  },
+  "public_evidence": {
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/profile_olmo_dynamic_rollout_first_step.py": "43ff569960bc5c84cb14f765b287716e54ad8aebf02bd5c5c7c80e637e0ec1c4",
+      "reports/query_compact/olmo3_vocab_tail_dynamic_rollout/protocol.json": "28b0c5f1ca0d2da8c854cecda86ef5641584b2b9708fedc51914ce90fb2cbad6",
+      "reports/query_compact/olmo3_vocab_tail_dynamic_rollout/result.json": "7ae938dc7570148309a77d75416791aa01354922a722fc49f3aa9d7a2ee9fc57",
+      "src/drydistill/qwen_vocab_subspace_runtime.py": "e403109bfaf8a272caf70bc0801547a665e87d6c3c2f84e169cf73ef311fee7b"
+    },
+    "teacher": {
+      "path": "data/models/olmo-base",
+      "params": 7298011136,
+      "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+      "sha256": {
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      }
+    },
+    "cases": {
+      "c4": {
+        "length": 128,
+        "measured": {
+          "id": "olmo-tail-c4-validation07-020088"
+        },
+        "seed": {
+          "id": "olmo-tail-c4-validation07-010899"
+        }
+      },
+      "pg19": {
+        "length": 384,
+        "measured": {
+          "id": "pg19-test-38929"
+        },
+        "seed": {
+          "id": "pg19-test-46915"
+        }
+      }
+    },
+    "method": "On the unchanged teacher, reproduce first-token difference with a one-step DynamicCache graph. Compare first-layer Q/K/V after RoPE and KV append and actual native SDPA outputs. Then capture the SDPA call alone on the same native tensor pointers, compare bit patterns and inspect the backend choice, CUDA dispatch and their storage strides. No latency benchmark."
+  }
+}

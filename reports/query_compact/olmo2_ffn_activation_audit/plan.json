@@ -1,0 +1,41 @@
+{
+  "teacher": "data/models/olmo2-7b",
+  "source_sha256": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+  "tokenizer_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+  "training_corpus": "data/query_folded_kl_training/training.jsonl",
+  "training_dataset_sha256": "a8e19ce553265099e846ecc20c4f759df1ef9e39a99087ea9ca345c17ce2c9b5",
+  "documents": {
+    "train-0000": "1d1e32364949ddf85edd7f08b4998392432e086a6e0bbfe1c7509a775ed8e043",
+    "train-0001": "b88565357206d603125ee99e3f0b4db587ed8c052ad00396162e9f981233e64d",
+    "c4-train-00000-000015": "534fb8c0bf6bf29da51dba0c74d21038af0ec564c31c102cde4fc927eb169160",
+    "c4-train-00000-000063": "3ee4f6df17f9588e6c0d0b6d186139d729ca8879d90374aa2363fdf187419358"
+  },
+  "length": 2048,
+  "layers": 32,
+  "width": 11008,
+  "early_split": 32,
+  "removed": 128,
+  "masks": {
+    "moment": {
+      "mapping": "/tmp/dry_disutil_20261218/olmo2_7b/ffn_moment_nofold/mapping.json",
+      "sha256": "9863c63aa33f28024b5dc786787df653e2c9625e0564ef2a666089e81f77d9f7"
+    },
+    "raw_norm": {
+      "mapping": "/tmp/dry_disutil_20261218/olmo2_7b/ffn_raw_norm_nofold/mapping.json",
+      "sha256": "14719e31c15d557fb2a60633bebff818d7fd8c3f476da3c5eb4fbc2fd2664aa1"
+    },
+    "balanced": {
+      "mapping": "/tmp/dry_disutil_20261218/olmo2_7b/ffn_balanced_nofold/mapping.json",
+      "sha256": "7791b6213cef47fd047a245800c620088beb7b93dc4ef4c6220b9be262080a25"
+    },
+    "isotropic": {
+      "mapping": "/tmp/dry_disutil_20261218/olmo2_7b/ffn_isotropic_nofold/mapping.json",
+      "sha256": "b5085eb5338b4856128fc619fe482b5e3aa62bb67bb32ecc006c78781a10dee0"
+    },
+    "diagonal": {
+      "mapping": "/tmp/dry_disutil_20261218/olmo2_7b/ffn_diagonal_nofold/mapping.json",
+      "sha256": "cc6a00092fe8bcb25988279e1e006be4b0df437d8754e9a5edba43589792ced2"
+    }
+  },
+  "analysis": "Four fixed training documents only. Capture the common BF16 native teacher SwiGLU activations. On each original token replay different removed down columns at the same pre-FFN teacher state. The three token positions are the first token, tokens 2–32, and remaining tokens. The removed-channel statistic omits cross terms; the post-RMS response includes them. No fitted checkpoint, model selection or evaluation corpus is used."
+}

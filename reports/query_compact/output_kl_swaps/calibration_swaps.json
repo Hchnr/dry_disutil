@@ -1,0 +1,68 @@
+{
+  "dataset": "data/eval/wiki_train.jsonl",
+  "dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+  "doc_id": "train-0000",
+  "selection": "first frozen WikiText-2 train document, prefix only",
+  "teacher_forward_tokens": 512,
+  "token_ids_sha256": {
+    "128": "8456b19816ea9dae4e260528c554696a8ac11ed4edf3266a25d721b5d0d47299",
+    "512": "86ad800d071020e8086da4471ebc0db30bd0066a9730958389784d1b016dc6db"
+  },
+  "scored_queries": 128,
+  "ranking_band_per_plane_cost": 4096,
+  "line_search_swaps": [
+    128,
+    384,
+    1024
+  ],
+  "prior_teacher_forward_passes": 1,
+  "new_unmasked_teacher_forward_passes": 1,
+  "new_masked_forward_passes": 8,
+  "end_to_end_seconds": 1.919279893860221,
+  "anchor_model_sha256": "80b8c230c168444f0882cf4fa6d6478f9b41f2c4bab9a01c99ba9504c82b4d26",
+  "trials": {
+    "anchor": {
+      "mean_kl": 0.008240025490522385,
+      "worst_quartile_kl": 0.026040678843855858,
+      "max_logit_difference_against_two_sided_mask": 0.0
+    },
+    "mean_128": {
+      "mean_kl": 0.1007857546210289,
+      "worst_quartile_kl": 0.31029975414276123,
+      "linear_kl_reduction": 0.039509708629339
+    },
+    "mean_384": {
+      "mean_kl": 0.5752010345458984,
+      "worst_quartile_kl": 1.48735511302948,
+      "linear_kl_reduction": 0.059735928050940856
+    },
+    "mean_1024": {
+      "mean_kl": 0.494604229927063,
+      "worst_quartile_kl": 1.331679344177246,
+      "linear_kl_reduction": 0.08027309614953992
+    },
+    "swapmean512": {
+      "exchange_pairs": 128,
+      "trial_forwards": 3
+    },
+    "risk_128": {
+      "mean_kl": 0.09193150699138641,
+      "worst_quartile_kl": 0.3035067617893219,
+      "linear_kl_reduction": 0.09219316081725992
+    },
+    "risk_384": {
+      "mean_kl": 0.45683467388153076,
+      "worst_quartile_kl": 1.235888957977295,
+      "linear_kl_reduction": 0.13968743180157617
+    },
+    "risk_1024": {
+      "mean_kl": 0.4921063780784607,
+      "worst_quartile_kl": 1.3038066625595093,
+      "linear_kl_reduction": 0.18705154162307736
+    },
+    "swaprisk512": {
+      "exchange_pairs": 128,
+      "trial_forwards": 3
+    }
+  }
+}

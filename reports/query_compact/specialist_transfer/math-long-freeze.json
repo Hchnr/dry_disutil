@@ -1,0 +1,64 @@
+{
+  "dataset": "GSM8K test",
+  "source": {
+    "source": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+    "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+    "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "items": 1319,
+    "file": "test.jsonl"
+  },
+  "selection": "ranks 81 to 84 of prior fixed hash order",
+  "tasks": [
+    {
+      "id": "gsm8k-test-1167",
+      "prompt_sha256": "f8354372897b4b84b03ddd5958bb3af38f265988829de6d798a3f16a1f8e40e9"
+    },
+    {
+      "id": "gsm8k-test-0222",
+      "prompt_sha256": "0afa73a5108a1159a31b214e48a624d0fff30055796b0dbd41fd63e85201ad5a"
+    },
+    {
+      "id": "gsm8k-test-0947",
+      "prompt_sha256": "809ecc817cb9b5dd28c1e0137d754911a5101cec3325a3f832baa2943f3b60ec"
+    },
+    {
+      "id": "gsm8k-test-1181",
+      "prompt_sha256": "c25ae9bdee0db6b66267d35127f21c39763f278526307b3307b6bdf561fc6c11"
+    }
+  ],
+  "max_new_tokens": 4096,
+  "batch": 4,
+  "decoding": "BF16 greedy with cache and corrected per-layer RoPE",
+  "math_metrics": [
+    "strict complete answer tag with correct number",
+    "existing final boxed-number fallback"
+  ],
+  "teacher": {
+    "config.json": "ef558ed6af54ec61e9547b60523a6a066f891d1e8d52331fdaeb685864378e30",
+    "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "chat_template.jinja": "bbff3bab94f2df1534d5971cb5ef47bfa3b06f1fb56965cc70dbcf261e72d3fa",
+    "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+    "tokenizer_config.json": "5b602e67ef60c878dc2c1bc626532171b4e17034a95b97fdb7c95931943921cc",
+    "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b",
+    "source.json": "013cce244bcc7343522fa8143d880c9b353e851e5b4bb207fe9361ce39d3f83d"
+  },
+  "transfer": {
+    "config.json": "ca883a07e88c445b046568967acea657ca61e6b470f09f5ef845f75998d12ba4",
+    "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "chat_template.jinja": "bbff3bab94f2df1534d5971cb5ef47bfa3b06f1fb56965cc70dbcf261e72d3fa",
+    "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+    "tokenizer_config.json": "5b602e67ef60c878dc2c1bc626532171b4e17034a95b97fdb7c95931943921cc",
+    "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b",
+    "mapping.json": "b7799bac28b6d7fe3452cb00942ebe3b7ad6976712de803ad830e3f256251377"
+  },
+  "params": {
+    "teacher": 7298011136,
+    "transfer": 6932262912
+  },
+  "code_sha256": {
+    "scripts/specialist_math_long.py": "3570a389a44d5d0f745c0ad21cc4f26ed32a4e98ef2fab1c625c6822148183aa",
+    "scripts/specialist_transfer_generation.py": "19e13c2c1a5fbfb21e4257b092fe9fc9405fdaad4ce04bbbaedb1e368a3426d9",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64"
+  }
+}

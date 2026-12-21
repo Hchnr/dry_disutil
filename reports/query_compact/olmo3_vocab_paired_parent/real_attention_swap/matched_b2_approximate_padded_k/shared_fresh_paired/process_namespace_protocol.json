@@ -1,0 +1,48 @@
+{
+  "source_sha256": "15ff42c32cf641895530e2b77e91f7787da48cbd855d32e18c6ffee16b8e1ead",
+  "primary_sha256": "fd6228ac394967d62489405e09f579d8856c3134e0362585f1f0a443ae0cca8d",
+  "timestamp_epoch_us": 1797676672380570,
+  "roles": {
+    "c4": {
+      "original_readiness_sha256": "595f1e10ac706ee410a41d8eb70b1ad76a4ece909ec40096d464f64311ccb932",
+      "gpu": 3,
+      "host_benchmark_pid": 2780273,
+      "old_residents": [
+        1000797
+      ],
+      "observed_active_compute": [
+        {
+          "pid": "1000797",
+          "process_name": "[Not Found]",
+          "used_gpu_memory": "22948"
+        },
+        {
+          "pid": "2780273",
+          "process_name": "[Not Found]",
+          "used_gpu_memory": "36754"
+        }
+      ]
+    },
+    "pg19": {
+      "original_readiness_sha256": "83611b78f018a0a9045c1a2995d286a49a351cba816e25fe2f115e2050a3df72",
+      "gpu": 5,
+      "host_benchmark_pid": 2780274,
+      "old_residents": [
+        291119
+      ],
+      "observed_active_compute": [
+        {
+          "pid": "291119",
+          "process_name": "[Not Found]",
+          "used_gpu_memory": "22974"
+        },
+        {
+          "pid": "2780274",
+          "process_name": "[Not Found]",
+          "used_gpu_memory": "36754"
+        }
+      ]
+    }
+  },
+  "logic": "nvidia-smi uses host PIDs while the benchmark has namespaced Python PIDs. During model loading, before any timed block, identify the sole new compute PID relative to the authoritative under-lease readiness snapshots. Recompute only the frozen pre-window sensitivity using this binding; primary all-block and moving-block intervals are unchanged. Report observed external SM sample counts and quantiles by PID."
+}
