@@ -1,0 +1,91 @@
+{
+  "protocol_sha256": "9a6e00da0f1034f6c1f148773a736d2078152e8c7458159e25f6380bc88f47f5",
+  "model": {
+    "path": "/tmp/dry_disutil_20261218/olmo31_rare_response_channel_relocation/relocated",
+    "shards": {
+      "model.safetensors": "229cee1bb93f34bf958e8a9d0af4134bc5e98b6123feb2b7b3ba7c57bad04159"
+    }
+  },
+  "parameters": 7298011136,
+  "changed_tensors": [
+    "model.layers.31.mlp.down_proj.weight",
+    "model.layers.31.mlp.gate_proj.weight",
+    "model.layers.31.mlp.up_proj.weight"
+  ],
+  "dose": {
+    "protocol_sha256": "9a6e00da0f1034f6c1f148773a736d2078152e8c7458159e25f6380bc88f47f5",
+    "channels": [
+      91,
+      4732,
+      7165,
+      8992,
+      3180,
+      8352,
+      2586
+    ],
+    "calibration_cost": {
+      "fit_teacher_math": {
+        "prefixes": 6,
+        "actual_forward_tokens": 3072,
+        "selected_positions": 768
+      },
+      "fit_teacher_code": {
+        "prefixes": 6,
+        "actual_forward_tokens": 895,
+        "selected_positions": 450
+      },
+      "check_teacher_math": {
+        "prefixes": 2,
+        "actual_forward_tokens": 1024,
+        "selected_positions": 256
+      },
+      "check_teacher_code": {
+        "prefixes": 2,
+        "actual_forward_tokens": 191,
+        "selected_positions": 58
+      }
+    },
+    "restored": {
+      "channel": 6461,
+      "guard_rms": 0.022149955853819847,
+      "guard_max": 0.64453125,
+      "fit_max": 0.64453125,
+      "down_norm": 1.1806005239486694,
+      "fork_activation": -56.5
+    },
+    "tested": [
+      {
+        "channel": 3180,
+        "guard_rms": 0.03351246565580368,
+        "guard_max": 0.37109375,
+        "fit_max": 0.37109375,
+        "down_norm": 1.1478581428527832,
+        "fork_activation": -0.00077056884765625,
+        "winner": 24894,
+        "winner_text": " adjacent",
+        "anchor_margin": 0.9375,
+        "anchor_logit": 3.4375,
+        "removed_winner_logit": 2.5,
+        "anchor_vs_removed_winner": 0.9375
+      }
+    ],
+    "new_slot": 3180,
+    "source_residual_error_l2": [
+      0.0006010052411422547,
+      0.0037452808453775866,
+      0.003910464011762544,
+      0.0020129876687122418,
+      0.0033602760536364544,
+      0.0053219504515350635,
+      0.0007376073057872918
+    ],
+    "known_fork_with_teacher_weights": {
+      "winner": 24894,
+      "winner_text": " adjacent",
+      "anchor_margin": 0.9375,
+      "anchor_logit": 3.4375,
+      "removed_winner_logit": 2.5,
+      "anchor_vs_removed_winner": 0.9375
+    }
+  }
+}

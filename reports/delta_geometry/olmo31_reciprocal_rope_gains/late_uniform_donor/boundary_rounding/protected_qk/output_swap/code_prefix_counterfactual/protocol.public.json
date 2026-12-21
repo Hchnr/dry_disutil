@@ -1,0 +1,588 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "32fdcbf1f9dd989a3be51432096c138d31cdaad6ff198c339a9253e3655c4a67",
+  "omitted_payload_fields": {
+    "generated": 38,
+    "prompt": 19,
+    "question": 19,
+    "reference": 15
+  },
+  "public_evidence": {
+    "sources": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_compact_code_forks.py": "19bb5e8f1e90e99fb8de527d8d7072c8bd47756d040b060b5bd94bbdef2c8890",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/formal/protocol.json": "b10a2dc9af6266cf6908463c1847e95c8b73cf4abefa31209c97621ff8061cee",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/checkpoint.json": "ce7188774e649d25d8c993b3a662c8784e1959516db5fc188e3af7a73958d60d",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/formal/scores.json": "008d9350b58cf509e749965673d730ce620d66cf44e23b887992c2c17ee90663",
+      "data/models/olmo-math/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+      "results/ifeval_fusion/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/formal/uniform_reciprocal_protected_qk_output_swap.json": "167490d6fe19ae697e7eb4d712d145a486b5a58f7d8748c2e63670f6cfb5ae6e",
+      "results/ifeval_fusion/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/formal/uniform_reciprocal.json": "a9c0fd2c21f2f2f5917574ce59d1450a4431ff5ba3f7cb31af839275fc21d42d",
+      "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+      "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+      "src/drydistill/generation.py": "4ab9dfafeee3ed7c777e0b8030d4aa711743d752f42932640f7991963cbbd273",
+      "src/drydistill/code_test.py": "9015bc1798e5eb302019fa77228ba1dedee7a1a3fde7d3a70bfb7c64d928f884",
+      "src/drydistill/_isolated_python.py": "9d67ddb48d59b445dbfc1885300eeb72e83a55e6dd4367ac91bcb2c7d02535e3"
+    },
+    "models": {
+      "compact": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal_protected_qk_output_swap",
+        "weights": "3ae843473c95256f881feb43a573b2049182222bf54a0b6bd54020087f71a468"
+      },
+      "dense": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal",
+        "weights": "e62b0e443ae72f4f505a38a04753ddd16e408c8f7bdc3fa2b81fc5b9e96e5afd"
+      }
+    },
+    "tokenizer": "data/models/olmo-math/tokenizer.json",
+    "stops": [
+      100257,
+      100265
+    ],
+    "context": 896,
+    "batch": 12,
+    "diagnostic_only": "Formal outputs and labels are used only to stratify read-only intervention. They must not be used to fit weights, choose training rows, or admit a deployed artifact.",
+    "policy": "Compare dense and compact rankings at the same prefix, then force 1 or 8 original tokens from either trajectory and continue in the same compact model with the same remaining budget.",
+    "counts": {
+      "archived_both_pass": 70,
+      "no_token_pair_both_pass": 26,
+      "selected_both_pass": 8,
+      "archived_both_fail": 83,
+      "archived_lost": 9,
+      "selected_lost": 9,
+      "archived_gained": 2,
+      "selected_gained": 2
+    },
+    "cohort": [
+      {
+        "case": {
+          "id": "HumanEval/35",
+          "tests": [
+            "\n\nMETADATA = {}\n\n\ndef check(candidate):\n    assert candidate([1, 2, 3]) == 3\n    assert candidate([5, 3, -5, 2, -3, 3, 9, 0, 124, 1, -10]) == 124\n",
+            "check(max_element)"
+          ],
+          "entry": "max_element",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 43,
+        "cohort": "both_pass",
+        "original": {
+          "compact": {
+            "correct": 1,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "stop"
+          }
+        },
+        "widths": [
+          1
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/47",
+          "tests": [
+            "\n\nMETADATA = {}\n\n\ndef check(candidate):\n    assert candidate([3, 1, 2, 4, 5]) == 3\n    assert candidate([-10, 4, 6, 1000, 10, 20]) == 8.0\n    assert candidate([5]) == 5\n    assert candidate([6, 5]) == 5.5\n    assert candidate([8, 1, 3, 9, 9, 2, 7]) == 7 \n\n",
+            "check(median)"
+          ],
+          "entry": "median",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 53,
+        "cohort": "both_pass",
+        "original": {
+          "compact": {
+            "correct": 1,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "stop"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/77",
+          "tests": [
+            "def check(candidate):\n\n    # Check some simple cases\n    assert candidate(1) == True, \"First test error: \" + str(candidate(1))\n    assert candidate(2) == False, \"Second test error: \" + str(candidate(2))\n    assert candidate(-1) == True, \"Third test error: \" + str(candidate(-1))\n    assert candidate(64) == True, \"Fourth test error: \" + str(candidate(64))\n    assert candidate(180) == False, \"Fifth test error: \" + str(candidate(180))\n    assert candidate(1000) == True, \"Sixth test error: \" + str(candidate(1000))\n\n\n    # Check some edge cases that are easy to work out by hand.\n    assert candidate(0) == True, \"1st edge test error: \" + str(candidate(0))\n    assert candidate(1729) == False, \"2nd edge test error: \" + str(candidate(1728))\n\n",
+            "check(iscube)"
+          ],
+          "entry": "iscube",
+          "reference": "    a = abs(a)\n    return int(round(a ** (1. / 3))) ** 3 == a\n",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 3,
+        "cohort": "lost",
+        "original": {
+          "compact": {
+            "correct": 0,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "stop"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/68",
+          "tests": [
+            "def check(candidate):\n\n    # Check some simple cases\n    assert True, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert candidate([4,2,3]) == [2, 1], \"Error\"\n    assert candidate([1,2,3]) == [2, 1], \"Error\"\n    assert candidate([]) == [], \"Error\"\n    assert candidate([5, 0, 3, 0, 4, 2]) == [0, 1], \"Error\"\n\n    # Check some edge cases that are easy to work out by hand.\n    assert True, \"This prints if this assert fails 2 (also good for debugging!)\"\n    assert candidate([1, 2, 3, 0, 5, 3]) == [0, 3], \"Error\"\n    assert candidate([5, 4, 8, 4 ,8]) == [4, 1], \"Error\"\n    assert candidate([7, 6, 7, 1]) == [6, 1], \"Error\"\n    assert candidate([7, 9, 7, 1]) == [], \"Error\"\n\n",
+            "check(pluck)"
+          ],
+          "entry": "pluck",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 62,
+        "cohort": "both_pass",
+        "original": {
+          "compact": {
+            "correct": 1,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "eos"
+          }
+        },
+        "widths": [
+          1
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/15",
+          "tests": [
+            "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate(0) == '0'\n    assert candidate(3) == '0 1 2 3'\n    assert candidate(10) == '0 1 2 3 4 5 6 7 8 9 10'\n",
+            "check(string_sequence)"
+          ],
+          "entry": "string_sequence",
+          "reference": "    return ' '.join([str(x) for x in range(n + 1)])\n",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 5,
+        "cohort": "both_pass",
+        "original": {
+          "compact": {
+            "correct": 1,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "stop"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/18",
+          "tests": [
+            "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate('', 'x') == 0\n    assert candidate('xyxyxyx', 'x') == 4\n    assert candidate('cacacacac', 'cac') == 4\n    assert candidate('john doe', 'john') == 1\n",
+            "check(how_many_times)"
+          ],
+          "entry": "how_many_times",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 1,
+        "cohort": "lost",
+        "original": {
+          "compact": {
+            "correct": 0,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "stop"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/20",
+          "tests": [
+            "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate([1.0, 2.0, 3.9, 4.0, 5.0, 2.2]) == (3.9, 4.0)\n    assert candidate([1.0, 2.0, 5.9, 4.0, 5.0]) == (5.0, 5.9)\n    assert candidate([1.0, 2.0, 3.0, 4.0, 5.0, 2.2]) == (2.0, 2.2)\n    assert candidate([1.0, 2.0, 3.0, 4.0, 5.0, 2.0]) == (2.0, 2.0)\n    assert candidate([1.1, 2.2, 3.1, 4.1, 5.1]) == (2.2, 3.1)\n\n",
+            "check(find_closest_elements)"
+          ],
+          "entry": "find_closest_elements",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 35,
+        "cohort": "both_pass",
+        "original": {
+          "compact": {
+            "correct": 1,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "stop"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/12",
+          "tests": [
+            "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate([]) == None\n    assert candidate(['x', 'y', 'z']) == 'x'\n    assert candidate(['x', 'yyy', 'zzzz', 'www', 'kkkk', 'abc']) == 'zzzz'\n",
+            "check(longest)"
+          ],
+          "entry": "longest",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 16,
+        "cohort": "both_pass",
+        "original": {
+          "compact": {
+            "correct": 1,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "eos"
+          }
+        },
+        "widths": [
+          1
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/113",
+          "tests": [
+            "def check(candidate):\n\n    # Check some simple cases\n    assert candidate(['1234567']) == [\"the number of odd elements 4n the str4ng 4 of the 4nput.\"], \"Test 1\"\n    assert candidate(['3',\"11111111\"]) == [\"the number of odd elements 1n the str1ng 1 of the 1nput.\", \"the number of odd elements 8n the str8ng 8 of the 8nput.\"], \"Test 2\"\n    assert candidate(['271', '137', '314']) == [\n        'the number of odd elements 2n the str2ng 2 of the 2nput.',\n        'the number of odd elements 3n the str3ng 3 of the 3nput.',\n        'the number of odd elements 2n the str2ng 2 of the 2nput.'\n    ]\n\n    # Check some edge cases that are easy to work out by hand.\n    assert True, \"This prints if this assert fails 2 (also good for debugging!)\"\n\n",
+            "check(odd_count)"
+          ],
+          "entry": "odd_count",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 61,
+        "cohort": "lost",
+        "original": {
+          "compact": {
+            "correct": 0,
+            "finish": "eos"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "eos"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/8",
+          "tests": [
+            "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate([]) == (0, 1)\n    assert candidate([1, 1, 1]) == (3, 1)\n    assert candidate([100, 0]) == (100, 0)\n    assert candidate([3, 5, 7]) == (3 + 5 + 7, 3 * 5 * 7)\n    assert candidate([10]) == (10, 10)\n",
+            "check(sum_product)"
+          ],
+          "entry": "sum_product",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 14,
+        "cohort": "both_pass",
+        "original": {
+          "compact": {
+            "correct": 1,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "stop"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/70",
+          "tests": [
+            "def check(candidate):\n\n    # Check some simple cases\n    assert candidate([1, 2, 3, 4]) == [1, 4, 2, 3]\n    assert candidate([5, 6, 7, 8, 9]) == [5, 9, 6, 8, 7]\n    assert candidate([1, 2, 3, 4, 5]) == [1, 5, 2, 4, 3]\n    assert candidate([5, 6, 7, 8, 9, 1]) == [1, 9, 5, 8, 6, 7]\n    assert candidate([5, 5, 5, 5]) == [5, 5, 5, 5]\n    assert candidate([]) == []\n    assert candidate([1,2,3,4,5,6,7,8]) == [1, 8, 2, 7, 3, 6, 4, 5]\n    assert candidate([0,2,2,2,5,5,-5,-5]) == [-5, 5, -5, 5, 0, 2, 2, 2]\n    assert candidate([111111]) == [111111]\n\n    # Check some edge cases that are easy to work out by hand.\n    assert True\n\n",
+            "check(strange_sort_list)"
+          ],
+          "entry": "strange_sort_list",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 19,
+        "cohort": "lost",
+        "original": {
+          "compact": {
+            "correct": 0,
+            "finish": "eos"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "eos"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/128",
+          "tests": [
+            "def check(candidate):\n\n    # Check some simple cases\n    assert True, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert candidate([1, 2, 2, -4]) == -9\n    assert candidate([0, 1]) == 0\n    assert candidate([1, 1, 1, 2, 3, -1, 1]) == -10\n    assert candidate([]) == None\n    assert candidate([2, 4,1, 2, -1, -1, 9]) == 20\n    assert candidate([-1, 1, -1, 1]) == 4\n    assert candidate([-1, 1, 1, 1]) == -4\n    assert candidate([-1, 1, 1, 0]) == 0\n\n    # Check some edge cases that are easy to work out by hand.\n    assert True, \"This prints if this assert fails 2 (also good for debugging!)\"\n\n",
+            "check(prod_signs)"
+          ],
+          "entry": "prod_signs",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 76,
+        "cohort": "both_pass",
+        "original": {
+          "compact": {
+            "correct": 1,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "stop"
+          }
+        },
+        "widths": [
+          1
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/90",
+          "tests": [
+            "def check(candidate):\n\n    # Check some simple cases\n    assert candidate([1, 2, 3, 4, 5]) == 2\n    assert candidate([5, 1, 4, 3, 2]) == 2\n    assert candidate([]) == None\n    assert candidate([1, 1]) == None\n    assert candidate([1,1,1,1,0]) == 1\n    assert candidate([1, 0**0]) == None\n    assert candidate([-35, 34, 12, -45]) == -35\n\n    # Check some edge cases that are easy to work out by hand.\n    assert True\n\n",
+            "check(next_smallest)"
+          ],
+          "entry": "next_smallest",
+          "reference": "    lst = sorted(set(lst))\n    return None if len(lst) < 2 else lst[1]\n",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 18,
+        "cohort": "lost",
+        "original": {
+          "compact": {
+            "correct": 0,
+            "finish": "eos"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "eos"
+          }
+        },
+        "widths": [
+          1
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/141",
+          "tests": [
+            "def check(candidate):\n\n    # Check some simple cases\n    assert candidate(\"example.txt\") == 'Yes'\n    assert candidate(\"1example.dll\") == 'No'\n    assert candidate('s1sdf3.asd') == 'No'\n    assert candidate('K.dll') == 'Yes'\n    assert candidate('MY16FILE3.exe') == 'Yes'\n    assert candidate('His12FILE94.exe') == 'No'\n    assert candidate('_Y.txt') == 'No'\n    assert candidate('?aREYA.exe') == 'No'\n    assert candidate('/this_is_valid.dll') == 'No'\n    assert candidate('this_is_valid.wow') == 'No'\n    assert candidate('this_is_valid.txt') == 'Yes'\n    assert candidate('this_is_valid.txtexe') == 'No'\n    assert candidate('#this2_i4s_5valid.ten') == 'No'\n    assert candidate('@this1_is6_valid.exe') == 'No'\n    assert candidate('this_is_12valid.6exe4.txt') == 'No'\n    assert candidate('all.exe.txt') == 'No'\n    assert candidate('I563_No.exe') == 'Yes'\n    assert candidate('Is3youfault.txt') == 'Yes'\n    assert candidate('no_one#knows.dll') == 'Yes'\n    assert candidate('1I563_Yes3.exe') == 'No'\n    assert candidate('I563_Yes3.txtt') == 'No'\n    assert candidate('final..txt') == 'No'\n    assert candidate('final132') == 'No'\n    assert candidate('_f4indsartal132.') == 'No'\n    \n        \n\n    # Check some edge cases that are easy to work out by hand.\n    assert candidate('.txt') == 'No'\n    assert candidate('s.') == 'No'\n\n",
+            "check(file_name_check)"
+          ],
+          "entry": "file_name_check",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 3,
+        "cohort": "lost",
+        "original": {
+          "compact": {
+            "correct": 0,
+            "finish": "eos"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "eos"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/136",
+          "tests": [
+            "def check(candidate):\n\n    # Check some simple cases\n    assert candidate([2, 4, 1, 3, 5, 7]) == (None, 1)\n    assert candidate([2, 4, 1, 3, 5, 7, 0]) == (None, 1)\n    assert candidate([1, 3, 2, 4, 5, 6, -2]) == (-2, 1)\n    assert candidate([4, 5, 3, 6, 2, 7, -7]) == (-7, 2)\n    assert candidate([7, 3, 8, 4, 9, 2, 5, -9]) == (-9, 2)\n    assert candidate([]) == (None, None)\n    assert candidate([0]) == (None, None)\n    assert candidate([-1, -3, -5, -6]) == (-1, None)\n    assert candidate([-1, -3, -5, -6, 0]) == (-1, None)\n    assert candidate([-6, -4, -4, -3, 1]) == (-3, 1)\n    assert candidate([-6, -4, -4, -3, -100, 1]) == (-3, 1)\n\n    # Check some edge cases that are easy to work out by hand.\n    assert True\n",
+            "check(largest_smallest_integers)"
+          ],
+          "entry": "largest_smallest_integers",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 36,
+        "cohort": "lost",
+        "original": {
+          "compact": {
+            "correct": 0,
+            "finish": "eos"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "eos"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/155",
+          "tests": [
+            "def check(candidate):\n\n    # Check some simple cases\n    assert candidate(7) == (0, 1)\n    assert candidate(-78) == (1, 1)\n    assert candidate(3452) == (2, 2)\n    assert candidate(346211) == (3, 3)\n    assert candidate(-345821) == (3, 3)\n    assert candidate(-2) == (1, 0)\n    assert candidate(-45347) == (2, 3)\n    assert candidate(0) == (1, 0)\n\n\n    # Check some edge cases that are easy to work out by hand.\n    assert True\n\n",
+            "check(even_odd_count)"
+          ],
+          "entry": "even_odd_count",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 17,
+        "cohort": "gained",
+        "original": {
+          "compact": {
+            "correct": 1,
+            "finish": "eos"
+          },
+          "dense": {
+            "correct": 0,
+            "finish": "eos"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/26",
+          "tests": [
+            "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate([]) == []\n    assert candidate([1, 2, 3, 4]) == [1, 2, 3, 4]\n    assert candidate([1, 2, 3, 2, 4, 3, 5]) == [1, 4, 5]\n",
+            "check(remove_duplicates)"
+          ],
+          "entry": "remove_duplicates",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 2,
+        "cohort": "gained",
+        "original": {
+          "compact": {
+            "correct": 1,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 0,
+            "finish": "stop"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/86",
+          "tests": [
+            "def check(candidate):\n\n    # Check some simple cases\n    assert candidate('Hi') == 'Hi'\n    assert candidate('hello') == 'ehllo'\n    assert candidate('number') == 'bemnru'\n    assert candidate('abcd') == 'abcd'\n    assert candidate('Hello World!!!') == 'Hello !!!Wdlor'\n    assert candidate('') == ''\n    assert candidate('Hi. My name is Mister Robot. How are you?') == '.Hi My aemn is Meirst .Rboot How aer ?ouy'\n    # Check some edge cases that are easy to work out by hand.\n    assert True\n\n",
+            "check(anti_shuffle)"
+          ],
+          "entry": "anti_shuffle",
+          "reference": "    return ' '.join([''.join(sorted(list(i))) for i in s.split(' ')])\n",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 1,
+        "cohort": "lost",
+        "original": {
+          "compact": {
+            "correct": 0,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "stop"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      },
+      {
+        "case": {
+          "id": "HumanEval/44",
+          "tests": [
+            "\n\nMETADATA = {}\n\n\ndef check(candidate):\n    assert candidate(8, 3) == \"22\"\n    assert candidate(9, 3) == \"100\"\n    assert candidate(234, 2) == \"11101010\"\n    assert candidate(16, 2) == \"10000\"\n    assert candidate(8, 2) == \"1000\"\n    assert candidate(7, 2) == \"111\"\n    for x in range(2, 8):\n        assert candidate(x, x + 1) == str(x)\n\n",
+            "check(change_base)"
+          ],
+          "entry": "change_base",
+          "task": "humaneval"
+        },
+        "limit": 384,
+        "first": 13,
+        "cohort": "lost",
+        "original": {
+          "compact": {
+            "correct": 0,
+            "finish": "stop"
+          },
+          "dense": {
+            "correct": 1,
+            "finish": "stop"
+          }
+        },
+        "widths": [
+          1,
+          8
+        ]
+      }
+    ]
+  }
+}

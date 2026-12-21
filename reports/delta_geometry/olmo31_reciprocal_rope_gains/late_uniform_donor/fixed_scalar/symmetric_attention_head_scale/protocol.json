@@ -1,0 +1,29 @@
+{
+  "source_sha256": "438c5ea396e339e02e57cddec7f76497df3ab3955332622724cfc67853be6674",
+  "anchor": {
+    "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked",
+    "shards": {
+      "model.safetensors": "33a0a644ffb511bdca87fbd74449644527c1d79aed9050283760bba8be8ad512"
+    },
+    "receipt": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked.json"
+  },
+  "layers_one_based": [
+    4,
+    8,
+    16,
+    24
+  ],
+  "heads_zero_based": [
+    1,
+    9,
+    17,
+    25
+  ],
+  "continuous_relative_amplitude": 0.03125,
+  "rule": "Take nearest equal-distance BF16 up/down pair around each O weight, allowing zero movement. Enumerate at most 16 adjacent representable values on each side of the absolute anchor weight; choose the minimum absolute error to the requested movement. Report dose and relative error for a hypothetical constant head rescale folded into its original O input columns.",
+  "gate": {
+    "min_dose_fraction_for_each_head": 0.95,
+    "max_relative_Frobenius_rescale_error": 0.15
+  },
+  "scope": "Weight-only feasibility. No prompts, forward calls, or evaluation and no checkpoint written."
+}

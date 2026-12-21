@@ -1,0 +1,803 @@
+{
+  "original_file": "fresh_mbpp_cases.json",
+  "original_sha256": "54aad9079b3d3fa2d8a9b307168f1a095dea56eb7bb712aa7b29032e789a8586",
+  "omitted_payload_fields": {
+    "input_ids": 72,
+    "prompt": 72,
+    "question": 72
+  },
+  "public_evidence": [
+    {
+      "id": "mbpp-guard-483",
+      "function": "first_Factorial_Divisible_Number",
+      "task": "humaneval",
+      "tests": [
+        "assert first_Factorial_Divisible_Number(10) == 5",
+        "assert first_Factorial_Divisible_Number(15) == 5",
+        "assert first_Factorial_Divisible_Number(5) == 4"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-70",
+      "function": "find_equal_tuple",
+      "task": "humaneval",
+      "tests": [
+        "assert get_equal([(11, 22, 33), (44, 55, 66)], 3) == 'All tuples have same length'",
+        "assert get_equal([(1, 2, 3), (4, 5, 6, 7)], 3) == 'All tuples do not have same length'",
+        "assert get_equal([(1, 2), (3, 4)], 2) == 'All tuples have same length'"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-37",
+      "function": "sort_mixed_list",
+      "task": "humaneval",
+      "tests": [
+        "assert sort_mixed_list([19,'red',12,'green','blue', 10,'white','green',1])==[1, 10, 12, 19, 'blue', 'green', 'green', 'red', 'white']",
+        "assert sort_mixed_list([19,'red',12,'green','blue', 10,'white','green',1])==[1, 10, 12, 19, 'blue', 'green', 'green', 'red', 'white']",
+        "assert sort_mixed_list([19,'red',12,'green','blue', 10,'white','green',1])==[1, 10, 12, 19, 'blue', 'green', 'green', 'red', 'white']"
+      ],
+      "category": "order"
+    },
+    {
+      "id": "mbpp-guard-465",
+      "function": "drop_empty",
+      "task": "humaneval",
+      "tests": [
+        "assert drop_empty({'c1': 'Red', 'c2': 'Green', 'c3':None})=={'c1': 'Red', 'c2': 'Green'}",
+        "assert drop_empty({'c1': 'Red', 'c2': None, 'c3':None})=={'c1': 'Red'}",
+        "assert drop_empty({'c1': None, 'c2': 'Green', 'c3':None})=={ 'c2': 'Green'}"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-178",
+      "function": "string_literals",
+      "task": "humaneval",
+      "tests": [
+        "assert string_literals(['language'],'python language')==('Matched!')",
+        "assert string_literals(['program'],'python language')==('Not Matched!')",
+        "assert string_literals(['python'],'programming language')==('Not Matched!')"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-436",
+      "function": "neg_nos",
+      "task": "humaneval",
+      "tests": [
+        "assert neg_nos([-1,4,5,-6]) == -1,-6",
+        "assert neg_nos([-1,-2,3,4]) == -1,-2",
+        "assert neg_nos([-7,-6,8,9]) == -7,-6"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-502",
+      "function": "find",
+      "task": "humaneval",
+      "tests": [
+        "assert find(3,3) == 0",
+        "assert find(10,3) == 1",
+        "assert find(16,5) == 1"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-431",
+      "function": "common_element",
+      "task": "humaneval",
+      "tests": [
+        "assert common_element([1,2,3,4,5], [5,6,7,8,9])==True",
+        "assert common_element([1,2,3,4,5], [6,7,8,9])==None",
+        "assert common_element(['a','b','c'], ['d','b','e'])==True"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-420",
+      "function": "cube_Sum",
+      "task": "humaneval",
+      "tests": [
+        "assert cube_Sum(2) == 72",
+        "assert cube_Sum(3) == 288",
+        "assert cube_Sum(4) == 800"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-257",
+      "function": "swap_numbers",
+      "task": "humaneval",
+      "tests": [
+        "assert swap_numbers(10,20)==(20,10)",
+        "assert swap_numbers(15,17)==(17,15)",
+        "assert swap_numbers(100,200)==(200,100)"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-151",
+      "function": "gcd",
+      "task": "humaneval",
+      "tests": [
+        "assert is_coprime(17,13) == True",
+        "assert is_coprime(15,21) == False",
+        "assert is_coprime(25,45) == False"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-438",
+      "function": "count_bidirectional",
+      "task": "humaneval",
+      "tests": [
+        "assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == '3'",
+        "assert count_bidirectional([(5, 6), (1, 3), (6, 5), (9, 1), (6, 5), (2, 1)] ) == '2'",
+        "assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 2), (6, 5), (2, 1)] ) == '4'"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-406",
+      "function": "find_Parity",
+      "task": "humaneval",
+      "tests": [
+        "assert find_Parity(12) == \"Even Parity\"",
+        "assert find_Parity(7) == \"Odd Parity\"",
+        "assert find_Parity(10) == \"Even Parity\""
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-48",
+      "function": "odd_bit_set_number",
+      "task": "humaneval",
+      "tests": [
+        "assert odd_bit_set_number(10) == 15",
+        "assert odd_bit_set_number(20) == 21",
+        "assert odd_bit_set_number(30) == 31"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-97",
+      "function": "frequency_lists",
+      "task": "humaneval",
+      "tests": [
+        "assert frequency_lists([[1, 2, 3, 2], [4, 5, 6, 2], [7, 8, 9, 5]])=={1: 1, 2: 3, 3: 1, 4: 1, 5: 2, 6: 1, 7: 1, 8: 1, 9: 1}",
+        "assert frequency_lists([[1,2,3,4],[5,6,7,8],[9,10,11,12]])=={1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1,10:1,11:1,12:1}",
+        "assert frequency_lists([[20,30,40,17],[18,16,14,13],[10,20,30,40]])=={20:2,30:2,40:2,17: 1,18:1, 16: 1,14: 1,13: 1, 10: 1}"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-353",
+      "function": "remove_column",
+      "task": "humaneval",
+      "tests": [
+        "assert remove_column([[1, 2, 3], [2, 4, 5], [1, 1, 1]],0)==[[2, 3], [4, 5], [1, 1]]",
+        "assert remove_column([[1, 2, 3], [-2, 4, -5], [1, -1, 1]],2)==[[1, 2], [-2, 4], [1, -1]]",
+        "assert remove_column([[1, 3], [5, 7], [1, 3], [13, 15, 17], [5, 7], [9, 11]],0)==[[3], [7], [3], [15, 17], [7], [11]]"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-133",
+      "function": "sum_negativenum",
+      "task": "humaneval",
+      "tests": [
+        "assert sum_negativenum([2, 4, -6, -9, 11, -12, 14, -5, 17])==-32",
+        "assert sum_negativenum([10,15,-14,13,-18,12,-20])==-52",
+        "assert sum_negativenum([19, -65, 57, 39, 152,-639, 121, 44, 90, -190])==-894"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-211",
+      "function": "count_Num",
+      "task": "humaneval",
+      "tests": [
+        "assert count_Num(2) == 1",
+        "assert count_Num(3) == 2",
+        "assert count_Num(1) == 1"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-492",
+      "function": "binary_search",
+      "task": "humaneval",
+      "tests": [
+        "assert binary_search([1,2,3,5,8], 6) == False",
+        "assert binary_search([7, 8, 9, 10, 13], 10) == True",
+        "assert binary_search([11, 13, 14, 19, 22, 36], 23) == False"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-381",
+      "function": "index_on_inner_list",
+      "task": "humaneval",
+      "tests": [
+        "assert index_on_inner_list([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)] ,0)==[('Beau Turnbull', 94, 98), ('Brady Kent', 97, 96), ('Greyson Fulton', 98, 99), ('Wyatt Knott', 91, 94)]",
+        "assert index_on_inner_list([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)] ,1)==[('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98), ('Brady Kent', 97, 96), ('Greyson Fulton', 98, 99)]",
+        "assert index_on_inner_list([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)] ,2)==[('Wyatt Knott', 91, 94), ('Brady Kent', 97, 96), ('Beau Turnbull', 94, 98), ('Greyson Fulton', 98, 99)]"
+      ],
+      "category": "order"
+    },
+    {
+      "id": "mbpp-guard-263",
+      "function": "merge_dict",
+      "task": "humaneval",
+      "tests": [
+        "assert merge_dict({'a': 100, 'b': 200},{'x': 300, 'y': 200})=={'x': 300, 'y': 200, 'a': 100, 'b': 200}",
+        "assert merge_dict({'a':900,'b':900,'d':900},{'a':900,'b':900,'d':900})=={'a':900,'b':900,'d':900,'a':900,'b':900,'d':900}",
+        "assert merge_dict({'a':10,'b':20},{'x':30,'y':40})=={'x':30,'y':40,'a':10,'b':20}"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-474",
+      "function": "replace_char",
+      "task": "humaneval",
+      "tests": [
+        "assert replace_char(\"polygon\",'y','l')==(\"pollgon\")",
+        "assert replace_char(\"character\",'c','a')==(\"aharaater\")",
+        "assert replace_char(\"python\",'l','a')==(\"python\")"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-489",
+      "function": "frequency_Of_Largest",
+      "task": "humaneval",
+      "tests": [
+        "assert frequency_Of_Largest(5,[1,2,3,4,4]) == 2",
+        "assert frequency_Of_Largest(3,[5,6,5]) == 1",
+        "assert frequency_Of_Largest(4,[2,7,7,7]) == 3"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-32",
+      "function": "max_Prime_Factors",
+      "task": "humaneval",
+      "tests": [
+        "assert max_Prime_Factors(15) == 5",
+        "assert max_Prime_Factors(6) == 3",
+        "assert max_Prime_Factors(2) == 2"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-317",
+      "function": "modified_encode",
+      "task": "humaneval",
+      "tests": [
+        "assert modified_encode([1,1,2,3,4,4,5,1])==[[2, 1], 2, 3, [2, 4], 5, 1]",
+        "assert modified_encode('automatically')==['a', 'u', 't', 'o', 'm', 'a', 't', 'i', 'c', 'a', [2, 'l'], 'y']",
+        "assert modified_encode('python')==['p', 'y', 't', 'h', 'o', 'n']"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-462",
+      "function": "combinations_list",
+      "task": "humaneval",
+      "tests": [
+        "assert combinations_list(['orange', 'red', 'green', 'blue'])==[[], ['orange'], ['red'], ['red', 'orange'], ['green'], ['green', 'orange'], ['green', 'red'], ['green', 'red', 'orange'], ['blue'], ['blue', 'orange'], ['blue', 'red'], ['blue', 'red', 'orange'], ['blue', 'green'], ['blue', 'green', 'orange'], ['blue', 'green', 'red'], ['blue', 'green', 'red', 'orange']]",
+        "assert combinations_list(['red', 'green', 'blue', 'white', 'black', 'orange'])==[[], ['red'], ['green'], ['green', 'red'], ['blue'], ['blue', 'red'], ['blue', 'green'], ['blue', 'green', 'red'], ['white'], ['white', 'red'], ['white', 'green'], ['white', 'green', 'red'], ['white', 'blue'], ['white', 'blue', 'red'], ['white', 'blue', 'green'], ['white', 'blue', 'green', 'red'], ['black'], ['black', 'red'], ['black', 'green'], ['black', 'green', 'red'], ['black', 'blue'], ['black', 'blue', 'red'], ['black', 'blue', 'green'], ['black', 'blue', 'green', 'red'], ['black', 'white'], ['black', 'white', 'red'], ['black', 'white', 'green'], ['black', 'white', 'green', 'red'], ['black', 'white', 'blue'], ['black', 'white', 'blue', 'red'], ['black', 'white', 'blue', 'green'], ['black', 'white', 'blue', 'green', 'red'], ['orange'], ['orange', 'red'], ['orange', 'green'], ['orange', 'green', 'red'], ['orange', 'blue'], ['orange', 'blue', 'red'], ['orange', 'blue', 'green'], ['orange', 'blue', 'green', 'red'], ['orange', 'white'], ['orange', 'white', 'red'], ['orange', 'white', 'green'], ['orange', 'white', 'green', 'red'], ['orange', 'white', 'blue'], ['orange', 'white', 'blue', 'red'], ['orange', 'white', 'blue', 'green'], ['orange', 'white', 'blue', 'green', 'red'], ['orange', 'black'], ['orange', 'black', 'red'], ['orange', 'black', 'green'], ['orange', 'black', 'green', 'red'], ['orange', 'black', 'blue'], ['orange', 'black', 'blue', 'red'], ['orange', 'black', 'blue', 'green'], ['orange', 'black', 'blue', 'green', 'red'], ['orange', 'black', 'white'], ['orange', 'black', 'white', 'red'], ['orange', 'black', 'white', 'green'], ['orange', 'black', 'white', 'green', 'red'], ['orange', 'black', 'white', 'blue'], ['orange', 'black', 'white', 'blue', 'red'], ['orange', 'black', 'white', 'blue', 'green'], ['orange', 'black', 'white', 'blue', 'green', 'red']]",
+        "assert combinations_list(['red', 'green', 'black', 'orange'])==[[], ['red'], ['green'], ['green', 'red'], ['black'], ['black', 'red'], ['black', 'green'], ['black', 'green', 'red'], ['orange'], ['orange', 'red'], ['orange', 'green'], ['orange', 'green', 'red'], ['orange', 'black'], ['orange', 'black', 'red'], ['orange', 'black', 'green'], ['orange', 'black', 'green', 'red']]"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-422",
+      "function": "find_Average_Of_Cube",
+      "task": "humaneval",
+      "tests": [
+        "assert find_Average_Of_Cube(2) == 4.5",
+        "assert find_Average_Of_Cube(3) == 12",
+        "assert find_Average_Of_Cube(1) == 1"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-375",
+      "function": "round_num",
+      "task": "humaneval",
+      "tests": [
+        "assert round_num(4722,10)==4720",
+        "assert round_num(1111,5)==1110",
+        "assert round_num(219,2)==218"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-16",
+      "function": "text_lowercase_underscore",
+      "task": "humaneval",
+      "tests": [
+        "assert text_lowercase_underscore(\"aab_cbbbc\")==('Found a match!')",
+        "assert text_lowercase_underscore(\"aab_Abbbc\")==('Not matched!')",
+        "assert text_lowercase_underscore(\"Aaab_abbbc\")==('Not matched!')"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-396",
+      "function": "check_char",
+      "task": "humaneval",
+      "tests": [
+        "assert check_char(\"abba\") == \"Valid\"",
+        "assert check_char(\"a\") == \"Valid\"",
+        "assert check_char(\"abcd\") == \"Invalid\""
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-439",
+      "function": "multiple_to_single",
+      "task": "humaneval",
+      "tests": [
+        "assert multiple_to_single([11, 33, 50])==113350",
+        "assert multiple_to_single([-1,2,3,4,5,6])==-123456",
+        "assert multiple_to_single([10,15,20,25])==10152025"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-45",
+      "function": "find_gcd",
+      "task": "humaneval",
+      "tests": [
+        "assert get_gcd([2, 4, 6, 8, 16]) == 2",
+        "assert get_gcd([1, 2, 3]) == 1",
+        "assert get_gcd([2, 4, 6, 8]) == 2 "
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-391",
+      "function": "convert_list_dictionary",
+      "task": "humaneval",
+      "tests": [
+        "assert convert_list_dictionary([\"S001\", \"S002\", \"S003\", \"S004\"],[\"Adina Park\", \"Leyton Marsh\", \"Duncan Boyle\", \"Saim Richards\"] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]",
+        "assert convert_list_dictionary([\"abc\",\"def\",\"ghi\",\"jkl\"],[\"python\",\"program\",\"language\",\"programs\"],[100,200,300,400])==[{'abc':{'python':100}},{'def':{'program':200}},{'ghi':{'language':300}},{'jkl':{'programs':400}}]",
+        "assert convert_list_dictionary([\"A1\",\"A2\",\"A3\",\"A4\"],[\"java\",\"C\",\"C++\",\"DBMS\"],[10,20,30,40])==[{'A1':{'java':10}},{'A2':{'C':20}},{'A3':{'C++':30}},{'A4':{'DBMS':40}}]"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-203",
+      "function": "hamming_Distance",
+      "task": "humaneval",
+      "tests": [
+        "assert hamming_Distance(4,8) == 2",
+        "assert hamming_Distance(2,4) == 2",
+        "assert hamming_Distance(1,2) == 2"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-222",
+      "function": "check_type",
+      "task": "humaneval",
+      "tests": [
+        "assert check_type((5, 6, 7, 3, 5, 6) ) == True",
+        "assert check_type((1, 2, \"4\") ) == False",
+        "assert check_type((3, 2, 1, 4, 5) ) == True"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-226",
+      "function": "odd_values_string",
+      "task": "humaneval",
+      "tests": [
+        "assert odd_values_string('abcdef') == 'ace'",
+        "assert odd_values_string('python') == 'pto'",
+        "assert odd_values_string('data') == 'dt'"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-319",
+      "function": "find_long_word",
+      "task": "humaneval",
+      "tests": [
+        "assert find_long_word('Please move back to strem') == ['strem']",
+        "assert find_long_word('4K Ultra HD streaming player') == ['Ultra']",
+        "assert find_long_word('Streaming Media Player') == ['Media']"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-156",
+      "function": "tuple_int_str",
+      "task": "humaneval",
+      "tests": [
+        "assert tuple_int_str((('333', '33'), ('1416', '55')))==((333, 33), (1416, 55))",
+        "assert tuple_int_str((('999', '99'), ('1000', '500')))==((999, 99), (1000, 500))",
+        "assert tuple_int_str((('666', '66'), ('1500', '555')))==((666, 66), (1500, 555))"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-228",
+      "function": "all_Bits_Set_In_The_Given_Range",
+      "task": "humaneval",
+      "tests": [
+        "assert all_Bits_Set_In_The_Given_Range(4,1,2) == True",
+        "assert all_Bits_Set_In_The_Given_Range(17,2,4) == True",
+        "assert all_Bits_Set_In_The_Given_Range(39,4,6) == False"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-339",
+      "function": "find_Divisor",
+      "task": "humaneval",
+      "tests": [
+        "assert find_Divisor(2,2) == 2",
+        "assert find_Divisor(2,5) == 2",
+        "assert find_Divisor(5,10) == 2"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-307",
+      "function": "colon_tuplex",
+      "task": "humaneval",
+      "tests": [
+        "assert colon_tuplex((\"HELLO\", 5, [], True) ,2,50)==(\"HELLO\", 5, [50], True) ",
+        "assert colon_tuplex((\"HELLO\", 5, [], True) ,2,100)==((\"HELLO\", 5, [100],True))",
+        "assert colon_tuplex((\"HELLO\", 5, [], True) ,2,500)==(\"HELLO\", 5, [500], True)"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-296",
+      "function": "get_Inv_Count",
+      "task": "humaneval",
+      "tests": [
+        "assert get_Inv_Count([1,20,6,4,5],5) == 5",
+        "assert get_Inv_Count([1,2,1],3) == 1",
+        "assert get_Inv_Count([1,2,5,6,1],5) == 3"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-476",
+      "function": "big_sum",
+      "task": "humaneval",
+      "tests": [
+        "assert big_sum([1,2,3]) == 4",
+        "assert big_sum([-1,2,3,4]) == 3",
+        "assert big_sum([2,3,6]) == 8"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-24",
+      "function": "binary_to_decimal",
+      "task": "humaneval",
+      "tests": [
+        "assert binary_to_decimal(100) == 4",
+        "assert binary_to_decimal(1011) == 11",
+        "assert binary_to_decimal(1101101) == 109"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-122",
+      "function": "smartNumber",
+      "task": "humaneval",
+      "tests": [
+        "assert smartNumber(1) == 30",
+        "assert smartNumber(50) == 273",
+        "assert smartNumber(1000) == 2664"
+      ],
+      "category": "order"
+    },
+    {
+      "id": "mbpp-guard-161",
+      "function": "remove_elements",
+      "task": "humaneval",
+      "tests": [
+        "assert remove_elements([1,2,3,4,5,6,7,8,9,10],[2,4,6,8])==[1, 3, 5, 7, 9, 10]",
+        "assert remove_elements([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],[1, 3, 5, 7])==[2, 4, 6, 8, 9, 10]",
+        "assert remove_elements([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],[5,7])==[1, 2, 3, 4, 6, 8, 9, 10]"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-399",
+      "function": "bitwise_xor",
+      "task": "humaneval",
+      "tests": [
+        "assert bitwise_xor((10, 4, 6, 9), (5, 2, 3, 3)) == (15, 6, 5, 10)",
+        "assert bitwise_xor((11, 5, 7, 10), (6, 3, 4, 4)) == (13, 6, 3, 14)",
+        "assert bitwise_xor((12, 6, 8, 11), (7, 4, 5, 6)) == (11, 2, 13, 13)"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-370",
+      "function": "float_sort",
+      "task": "humaneval",
+      "tests": [
+        "assert float_sort([('item1', '12.20'), ('item2', '15.10'), ('item3', '24.5')])==[('item3', '24.5'), ('item2', '15.10'), ('item1', '12.20')] ",
+        "assert float_sort([('item1', '15'), ('item2', '10'), ('item3', '20')])==[('item3', '20'), ('item1', '15'), ('item2', '10')] ",
+        "assert float_sort([('item1', '5'), ('item2', '10'), ('item3', '14')])==[('item3', '14'), ('item2', '10'), ('item1', '5')] "
+      ],
+      "category": "order"
+    },
+    {
+      "id": "mbpp-guard-69",
+      "function": "is_sublist",
+      "task": "humaneval",
+      "tests": [
+        "assert is_sublist([2,4,3,5,7],[3,7])==False",
+        "assert is_sublist([2,4,3,5,7],[4,3])==True",
+        "assert is_sublist([2,4,3,5,7],[1,6])==False"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-130",
+      "function": "max_occurrences",
+      "task": "humaneval",
+      "tests": [
+        "assert max_occurrences([2,3,8,4,7,9,8,2,6,5,1,6,1,2,3,2,4,6,9,1,2])==(2, 5)",
+        "assert max_occurrences([2,3,8,4,7,9,8,7,9,15,14,10,12,13,16,16,18])==(8, 2)",
+        "assert max_occurrences([10,20,20,30,40,90,80,50,30,20,50,10])==(20, 3)"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-413",
+      "function": "extract_nth_element",
+      "task": "humaneval",
+      "tests": [
+        "assert extract_nth_element([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)] ,0)==['Greyson Fulton', 'Brady Kent', 'Wyatt Knott', 'Beau Turnbull']",
+        "assert extract_nth_element([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)] ,2)==[99, 96, 94, 98]",
+        "assert extract_nth_element([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)],1)==[98, 97, 91, 94]"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-435",
+      "function": "last_Digit",
+      "task": "humaneval",
+      "tests": [
+        "assert last_Digit(123) == 3",
+        "assert last_Digit(25) == 5",
+        "assert last_Digit(30) == 0"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-249",
+      "function": "intersection_array",
+      "task": "humaneval",
+      "tests": [
+        "assert intersection_array([1, 2, 3, 5, 7, 8, 9, 10],[1, 2, 4, 8, 9])==[1, 2, 8, 9]",
+        "assert intersection_array([1, 2, 3, 5, 7, 8, 9, 10],[3,5,7,9])==[3,5,7,9]",
+        "assert intersection_array([1, 2, 3, 5, 7, 8, 9, 10],[10,20,30,40])==[10]"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-360",
+      "function": "get_carol",
+      "task": "humaneval",
+      "tests": [
+        "assert get_carol(2) == 7",
+        "assert get_carol(4) == 223",
+        "assert get_carol(5) == 959"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-484",
+      "function": "remove_matching_tuple",
+      "task": "humaneval",
+      "tests": [
+        "assert remove_matching_tuple([('Hello', 'dude'), ('How', 'are'), ('you', '?')], [('Hello', 'dude'), ('How', 'are')]) == [('you', '?')]",
+        "assert remove_matching_tuple([('Part', 'of'), ('the', 'journey'), ('is ', 'end')], [('Journey', 'the'), ('is', 'end')]) == [('Part', 'of'), ('the', 'journey'), ('is ', 'end')]",
+        "assert remove_matching_tuple([('Its', 'been'), ('a', 'long'), ('day', 'without')], [('a', 'long'), ('my', 'friend')]) == [('Its', 'been'), ('day', 'without')]"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-187",
+      "function": "longest_common_subsequence",
+      "task": "humaneval",
+      "tests": [
+        "assert longest_common_subsequence(\"AGGTAB\" , \"GXTXAYB\", 6, 7) == 4",
+        "assert longest_common_subsequence(\"ABCDGH\" , \"AEDFHR\", 6, 6) == 3",
+        "assert longest_common_subsequence(\"AXYT\" , \"AYZX\", 4, 4) == 2"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-25",
+      "function": "find_Product",
+      "task": "humaneval",
+      "tests": [
+        "assert find_Product([1,1,2,3],4) == 6",
+        "assert find_Product([1,2,3,1,1],5) == 6",
+        "assert find_Product([1,1,4,5,6],5) == 120"
+      ],
+      "category": "order"
+    },
+    {
+      "id": "mbpp-guard-475",
+      "function": "sort_counter",
+      "task": "humaneval",
+      "tests": [
+        "assert sort_counter({'Math':81, 'Physics':83, 'Chemistry':87})==[('Chemistry', 87), ('Physics', 83), ('Math', 81)]",
+        "assert sort_counter({'Math':400, 'Physics':300, 'Chemistry':250})==[('Math', 400), ('Physics', 300), ('Chemistry', 250)]",
+        "assert sort_counter({'Math':900, 'Physics':1000, 'Chemistry':1250})==[('Chemistry', 1250), ('Physics', 1000), ('Math', 900)]"
+      ],
+      "category": "order"
+    },
+    {
+      "id": "mbpp-guard-72",
+      "function": "dif_Square",
+      "task": "humaneval",
+      "tests": [
+        "assert dif_Square(5) == True",
+        "assert dif_Square(10) == False",
+        "assert dif_Square(15) == True"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-77",
+      "function": "is_Diff",
+      "task": "humaneval",
+      "tests": [
+        "assert is_Diff (12345) == False",
+        "assert is_Diff(1212112) == True",
+        "assert is_Diff(1212) == False"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-96",
+      "function": "divisor",
+      "task": "humaneval",
+      "tests": [
+        "assert divisor(15) == 4 ",
+        "assert divisor(12) == 6",
+        "assert divisor(9) == 3"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-506",
+      "function": "permutation_coefficient",
+      "task": "humaneval",
+      "tests": [
+        "assert permutation_coefficient(10, 2) == 90",
+        "assert permutation_coefficient(10, 3) == 720",
+        "assert permutation_coefficient(10, 1) == 10"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-108",
+      "function": "merge_sorted_list",
+      "task": "humaneval",
+      "tests": [
+        "assert merge_sorted_list([25, 24, 15, 4, 5, 29, 110],[19, 20, 11, 56, 25, 233, 154],[24, 26, 54, 48])==[4, 5, 11, 15, 19, 20, 24, 24, 25, 25, 26, 29, 48, 54, 56, 110, 154, 233]",
+        "assert merge_sorted_list([1, 3, 5, 6, 8, 9], [2, 5, 7, 11], [1, 4, 7, 8, 12])==[1, 1, 2, 3, 4, 5, 5, 6, 7, 7, 8, 8, 9, 11, 12]",
+        "assert merge_sorted_list([18, 14, 10, 9, 8, 7, 9, 3, 2, 4, 1],[25, 35, 22, 85, 14, 65, 75, 25, 58],[12, 74, 9, 50, 61, 41])==[1, 2, 3, 4, 7, 8, 9, 9, 9, 10, 12, 14, 14, 18, 22, 25, 25, 35, 41, 50, 58, 61, 65, 74, 75, 85]"
+      ],
+      "category": "order"
+    },
+    {
+      "id": "mbpp-guard-164",
+      "function": "divSum",
+      "task": "humaneval",
+      "tests": [
+        "assert areEquivalent(36,57) == False",
+        "assert areEquivalent(2,4) == False",
+        "assert areEquivalent(23,47) == True"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-334",
+      "function": "check_Validity",
+      "task": "humaneval",
+      "tests": [
+        "assert check_Validity(1,2,3) == False",
+        "assert check_Validity(2,3,5) == False",
+        "assert check_Validity(7,10,5) == True"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-163",
+      "function": "area_polygon",
+      "task": "humaneval",
+      "tests": [
+        "assert area_polygon(4,20)==400.00000000000006",
+        "assert area_polygon(10,15)==1731.1969896610804",
+        "assert area_polygon(9,7)==302.90938549487214"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-95",
+      "function": "Find_Min_Length",
+      "task": "humaneval",
+      "tests": [
+        "assert Find_Min_Length([[1],[1,2]]) == 1",
+        "assert Find_Min_Length([[1,2],[1,2,3],[1,2,3,4]]) == 2",
+        "assert Find_Min_Length([[3,3,3],[4,4,4,4]]) == 3"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-325",
+      "function": "get_Min_Squares",
+      "task": "humaneval",
+      "tests": [
+        "assert get_Min_Squares(6) == 3",
+        "assert get_Min_Squares(2) == 2",
+        "assert get_Min_Squares(4) == 1"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-167",
+      "function": "next_Power_Of_2",
+      "task": "humaneval",
+      "tests": [
+        "assert next_Power_Of_2(0) == 1",
+        "assert next_Power_Of_2(5) == 8",
+        "assert next_Power_Of_2(17) == 32"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-305",
+      "function": "start_withp",
+      "task": "humaneval",
+      "tests": [
+        "assert start_withp([\"Python PHP\", \"Java JavaScript\", \"c c++\"])==('Python', 'PHP')",
+        "assert start_withp([\"Python Programming\",\"Java Programming\"])==('Python','Programming')",
+        "assert start_withp([\"Pqrst Pqr\",\"qrstuv\"])==('Pqrst','Pqr')"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-287",
+      "function": "square_Sum",
+      "task": "humaneval",
+      "tests": [
+        "assert square_Sum(2) == 20",
+        "assert square_Sum(3) == 56",
+        "assert square_Sum(4) == 120"
+      ],
+      "category": "other"
+    },
+    {
+      "id": "mbpp-guard-468",
+      "function": "max_product",
+      "task": "humaneval",
+      "tests": [
+        "assert max_product([3, 100, 4, 5, 150, 6], 6) == 45000 ",
+        "assert max_product([4, 42, 55, 68, 80], 5) == 50265600",
+        "assert max_product([10, 22, 9, 33, 21, 50, 41, 60], 8) == 21780000 "
+      ],
+      "category": "other"
+    }
+  ]
+}

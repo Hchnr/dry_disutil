@@ -1,0 +1,52 @@
+{
+  "models": {
+    "math31": {
+      "path": "data/models/olmo-math31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      }
+    },
+    "code": {
+      "path": "data/models/olmo-code31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      }
+    }
+  },
+  "parameters": 7298011136,
+  "stops": [
+    100257,
+    100265
+  ],
+  "batch": 8,
+  "archive_limits": {
+    "math_canonical": 2048,
+    "math_reordered": 2048,
+    "code_completion": 512,
+    "code_closed": 1024
+  },
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_arithmetic_late_value_policy.py": "e9df288a4cf58850cd947ba515bd0a9d186b8ff2f91d13ecd8248b19bfd9b9c4",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_arithmetic_late_value_policy_cases.py": "4103af2016798d6f7bc39946c16ca40cee1728e41f75d6d233569c75f2ba4a46",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/reciprocal_late_handoff/protocol.json": "d3a99e19297763144b38f115a80e20793c6bd6cc05d6fac3b196ee181303b104",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_reciprocal_handoff.py": "2e42c29593a1b4eec7045f79af97f2839371d5ad018734dce79e8a454e556661",
+    "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+    "src/drydistill/olmo_fixed_shape_decode.py": "952ef702379e43cf970f6f36d98750ce76c0c62dbc99bb95341ba4b529ee8613",
+    "src/drydistill/olmo_prefix_splice.py": "12b8706868d670a3b077d06bee19013ff17e990e09ac7154ed856fee04a0efe7",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_shared_value_handoff/protocol.json": "d747cd33893b4f5726a5ed050a56021e1db9c77ba3d61dba868f1a24c7e92119",
+    "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_shared_value_handoff/cases.json": "afedfc3f298b3b0211206f277d9812d624f6b336e3b4d140a9fde613f19245ee",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_shared_value_handoff/math31_native.json": "05db5afae7efed1f95aa88fdd2f795b260ce9f22e0ecf1eb8208f8b57dd04dc0",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/natural_arithmetic_closure/protocol.json": "b860091789df08362b5f536d49654469fdc72faa20b8afb2b668561849aa4596",
+    "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/natural_arithmetic_closure/cases.json": "89c3cd2c2fed889645ce942d50e696e680cd96c7033314a44560d8fd4fdda01e",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/natural_arithmetic_closure/math31_natural.json": "512c1daf6ecafaffac20be85686741685ad58c19f6cddbb117fbd55de1aa5992"
+  },
+  "cases_sha256": "89674b721e1e70c29898963576e7f90c40f15c61eedbd9a5d511deea5385af8f",
+  "scope": "Use four already exposed arithmetic development histories with naturally written precise final quantities and no explicit final answer yet. Seal a new 24-item confirmation without running it. The paired request preserves underlying data and changes the requested result.",
+  "comparison": "Both original Math and original Code run naturally on all eight prompts. Then each continues the very same observed Math history on the original and alternative request. All source numbers are organic past tokens, not new answer or EOS actions. Require same-question exact self replay to verify the historical same-prompt anchor.",
+  "action_review": "Only a strict original Code handoff with an exact replayed Math baseline can supply later action windows. The first different nonnumeric non-EOS sequence can be tested at 1, 2, 4 and 8 tokens, with matched alternatives where actually admissible. The answer digits, even if reachable, must be emitted without forced actions.",
+  "physical_gate": "Require repeated strict effects in at least two different families with a genuine same-value negative control and equal-dose lexical foil. A counterfactual negative must correctly change the previously written provisional value, and a physical proposal then requires a completely independent real-checkpoint confirmation."
+}

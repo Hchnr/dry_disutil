@@ -1,0 +1,82 @@
+{
+  "files": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_fusion_branch_transport.py": "b18ce2dabaf28ef02db4cc484f22970406576ea61932b7056250c4f903c9622e",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_sparse_branch_repair.py": "02e839e5269c1e23b1079f53537827585b8db9effb59d17b35453e034350770b",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_guarded_code_readout.py": "12cf986ab7fa30af83457c27836ade24f21093869fa3662a5f552b59e8630d04",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/guarded_code_readout/protocol.json": "14feb463b80e02919757a407e01ca2ec495dc4081fe2086f582a814ea4730665",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/guarded_code_readout/shadow.json": "08a806b17c43eb25d2ababba0f1ab1cddd2760d9bcce8d718fbc6e714f68f8b6",
+    "scripts/audit_olmo31_compact_code_forks.py": "19bb5e8f1e90e99fb8de527d8d7072c8bd47756d040b060b5bd94bbdef2c8890",
+    "scripts/eval_olmo31_fusion_independent_domains.py": "880f2fe15acc6a2290091058d9611411eaf4594da2d9ec475697880c88f54c03",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+    "src/drydistill/code_test.py": "9015bc1798e5eb302019fa77228ba1dedee7a1a3fde7d3a70bfb7c64d928f884",
+    "src/drydistill/_isolated_python.py": "9d67ddb48d59b445dbfc1885300eeb72e83a55e6dd4367ac91bcb2c7d02535e3",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/branch_supervision/cohorts.json": "3d5380a250a73674011a75a17d162e558a593239971d117ebfe1e2f9464058c0",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+    "data/models/olmo-code31/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973"
+  },
+  "models": {
+    "fusion": {
+      "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked",
+      "shards": {
+        "model.safetensors": "33a0a644ffb511bdca87fbd74449644527c1d79aed9050283760bba8be8ad512"
+      },
+      "receipt": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked.json",
+      "parameters": 7298011136
+    },
+    "code": {
+      "path": "data/models/olmo-code31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      },
+      "receipt": "data/models/olmo-code31/source.json",
+      "parameters": 7298011136
+    }
+  },
+  "tokenizer": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/tokenizer.json",
+  "stops": [
+    100257,
+    100265
+  ],
+  "batch": 12,
+  "context": 896,
+  "new_tokens": 384,
+  "cohort_sources": {
+    "seed": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/branch_supervision/cohorts.json",
+    "fit": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/branch_supervision_expansion/cohorts_first.json",
+    "dev": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/branch_supervision_expansion/cohorts_first.json",
+    "blind": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/branch_supervision_expansion/cohorts.json"
+  },
+  "design": {
+    "anchor": "Full-size 0.75 fixed-column fusion; donor is full-size Code 3.1",
+    "fit_splits": [
+      "seed",
+      "fit"
+    ],
+    "min_causal_forks": 4,
+    "first_difference_limit": 96,
+    "probe": "The original fusion branch must fail and one forced code token must rescue it; the teacher-token prefix alone must not pass. Frozen fork collection may also retain the eight-token intervention for descriptive comparison, excluded from support.",
+    "subsequent_offsets": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "branch_margin": 0.125,
+    "branch_data_ridge": 0.15,
+    "output_margin_ridge": 0.05,
+    "competing_tokens": 4,
+    "max_hidden_relative_l2": 0.02,
+    "max_vocab_row_relative_l2": 0.015,
+    "math_shadow_max_nll": 0.005,
+    "unchanged_math_shadow_top1_fraction": 0.98,
+    "train_gate": "At least half of the causally supported first tokens must become the top choice on frozen fit states. Sham does not participate in variant selection.",
+    "method": "Map active branch margins into the span of original output rows, estimate one shared input-state transformation with projected ridge regression, fold its effect into the complete output matrix. Protect earlier math states and compare with a rotated update with comparable realized BF16 dose.",
+    "blind": "Eligibility and dose fixed from fit and protected mathematics states. Report independent code dev before any official tests. Advance only if gain over fusion is positive and beats random direction on dev, then assess blind and original tasks with same weights."
+  }
+}

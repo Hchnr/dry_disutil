@@ -1,0 +1,63 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_reciprocal_handoff.py": "2e42c29593a1b4eec7045f79af97f2839371d5ad018734dce79e8a454e556661",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_reciprocal_handoff_cases.py": "bf032a2afbcda786a4b10dbc0bde9ea6ab8901030b941abf62863ff84bd1155d",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/protocol.json": "80a01e9f8b5aea499276ce5b77d16af1a566a3f73a8feb37b0443484f615010b",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/official_replication/protocol.json": "bbe9a35112832cee5840af6c5c5a5555f5aae14216ec8ae330989399d348174e",
+    "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/official_replication/cases.json": "a70caa94f2cb9795804ce72279dd97bd23cce02baf73a15a43528332e35fb29d",
+    "src/drydistill/olmo_fixed_shape_decode.py": "952ef702379e43cf970f6f36d98750ce76c0c62dbc99bb95341ba4b529ee8613",
+    "src/drydistill/olmo_prefix_splice.py": "12b8706868d670a3b077d06bee19013ff17e990e09ac7154ed856fee04a0efe7",
+    "src/drydistill/code_test.py": "9015bc1798e5eb302019fa77228ba1dedee7a1a3fde7d3a70bfb7c64d928f884",
+    "src/drydistill/_isolated_python.py": "9d67ddb48d59b445dbfc1885300eeb72e83a55e6dd4367ac91bcb2c7d02535e3"
+  },
+  "case_sha256": "f12bc294fa9c94ca965a46bf5c4e59a4d5becf3c99040f40f551ca8f4944395f",
+  "models": {
+    "math31": {
+      "path": "data/models/olmo-math31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      }
+    },
+    "code": {
+      "path": "data/models/olmo-code31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      }
+    }
+  },
+  "parameters": 7298011136,
+  "stops": [
+    100257,
+    100265
+  ],
+  "batch": 8,
+  "horizons": {
+    "math": 48,
+    "code": 32
+  },
+  "novel_limits": {
+    "math": 1536,
+    "code": 1024
+  },
+  "archive_limits": {
+    "math_canonical": 2048,
+    "math_reordered": 2048,
+    "code_completion": 512,
+    "code_closed": 1024
+  },
+  "groups": [
+    "math_canonical",
+    "code_closed"
+  ],
+  "novel_sizes": {
+    "math": 12,
+    "code": 12
+  },
+  "limit_per_winner": 4,
+  "scope": "Separate read-only public already scored archive and 24 de novo seeded-before-scores tasks. For each asymmetry, freeze which intact teacher naturally passed first. The two history prefixes have the same fixed token length and neither supplies an already passing solution. Each intact teacher continues each exact token history with its native cache, same budget and no extra prompt. Require both unforced-history diagonals to match physical native token and stop output. No artifact may be selected from archived outcomes or sparse novel cases.",
+  "axes": "At least three independent fully replayed novel asymmetries across domains are required for a directional same-budget physical proposal. Separate recipient rescued by opposite prefix from original winner succeeding on the original losing prefix. No nonstandard dual-model inference is reported as a fused checkpoint."
+}

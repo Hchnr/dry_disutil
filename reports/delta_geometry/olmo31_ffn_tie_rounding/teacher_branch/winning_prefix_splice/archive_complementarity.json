@@ -1,0 +1,151 @@
+{
+  "splice_protocol_sha256": "80a01e9f8b5aea499276ce5b77d16af1a566a3f73a8feb37b0443484f615010b",
+  "script_sha256": "55bd71a818cdc51edb55343fc5f352ad3aae759c55f7f585d0c03513d5b7b1b3",
+  "point_percent": {
+    "math": {
+      "math31": 73.4375,
+      "code": 50.0,
+      "half": 65.625,
+      "oracle_same_role_both_prompts_teachers_only": 78.125,
+      "oracle_separate_per_prompt_teachers_only": 79.16666666666666,
+      "two_fold_prompt_only_teachers_only": 73.4375,
+      "oracle_same_role_both_prompts_with_midpoint": 80.72916666666666,
+      "oracle_separate_per_prompt_with_midpoint": 82.8125,
+      "two_fold_prompt_only_with_midpoint": 73.4375
+    },
+    "code": {
+      "math31": 42.70833333333333,
+      "code": 23.958333333333336,
+      "half": 35.41666666666667,
+      "oracle_same_role_both_prompts_teachers_only": 45.83333333333333,
+      "oracle_separate_per_prompt_teachers_only": 48.95833333333333,
+      "two_fold_prompt_only_teachers_only": 45.83333333333333,
+      "oracle_same_role_both_prompts_with_midpoint": 50.0,
+      "oracle_separate_per_prompt_with_midpoint": 52.083333333333336,
+      "two_fold_prompt_only_with_midpoint": 47.91666666666667
+    },
+    "macro": {
+      "math31": 58.072916666666664,
+      "code": 36.97916666666667,
+      "half": 50.520833333333336,
+      "oracle_same_role_both_prompts_teachers_only": 61.979166666666664,
+      "oracle_separate_per_prompt_teachers_only": 64.0625,
+      "two_fold_prompt_only_teachers_only": 59.635416666666664,
+      "oracle_same_role_both_prompts_with_midpoint": 65.36458333333333,
+      "oracle_separate_per_prompt_with_midpoint": 67.44791666666667,
+      "two_fold_prompt_only_with_midpoint": 60.677083333333336
+    }
+  },
+  "comparisons": {
+    "math31": {
+      "point_pp": 0.0,
+      "paired_ci95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "code": {
+      "point_pp": -21.093749999999993,
+      "paired_ci95_pp": [
+        -27.08333333333333,
+        -15.104166666666671
+      ]
+    },
+    "half": {
+      "point_pp": -7.552083333333329,
+      "paired_ci95_pp": [
+        -13.020833333333329,
+        -2.0833333333333286
+      ]
+    },
+    "oracle_same_role_both_prompts_teachers_only": {
+      "point_pp": 3.90625,
+      "paired_ci95_pp": [
+        1.8229166666666643,
+        6.250000000000007
+      ]
+    },
+    "oracle_separate_per_prompt_teachers_only": {
+      "point_pp": 5.989583333333336,
+      "paired_ci95_pp": [
+        3.3854166666666643,
+        9.114583333333321
+      ]
+    },
+    "two_fold_prompt_only_teachers_only": {
+      "point_pp": 1.5625,
+      "paired_ci95_pp": [
+        -1.0416666666666643,
+        4.166666666666671
+      ]
+    },
+    "oracle_same_role_both_prompts_with_midpoint": {
+      "point_pp": 7.291666666666664,
+      "paired_ci95_pp": [
+        4.1666666666666785,
+        10.677083333333329
+      ]
+    },
+    "oracle_separate_per_prompt_with_midpoint": {
+      "point_pp": 9.375000000000007,
+      "paired_ci95_pp": [
+        5.989583333333329,
+        13.02083333333335
+      ]
+    },
+    "two_fold_prompt_only_with_midpoint": {
+      "point_pp": 2.6041666666666714,
+      "paired_ci95_pp": [
+        0.2604166666666643,
+        5.208333333333336
+      ]
+    }
+  },
+  "two_fold_choices": {
+    "math": {
+      "teachers_only": {
+        "math_canonical": {
+          "0": "math31",
+          "1": "math31"
+        },
+        "math_reordered": {
+          "0": "math31",
+          "1": "math31"
+        }
+      },
+      "with_midpoint": {
+        "math_canonical": {
+          "0": "half",
+          "1": "math31"
+        },
+        "math_reordered": {
+          "0": "math31",
+          "1": "math31"
+        }
+      }
+    },
+    "code": {
+      "teachers_only": {
+        "code_completion": {
+          "0": "code",
+          "1": "code"
+        },
+        "code_closed": {
+          "0": "math31",
+          "1": "math31"
+        }
+      },
+      "with_midpoint": {
+        "code_completion": {
+          "0": "half",
+          "1": "half"
+        },
+        "code_closed": {
+          "0": "math31",
+          "1": "math31"
+        }
+      }
+    }
+  },
+  "notes": "Oracle values use scored answers retrospectively and only bound mixtures that reselect these observed outputs. Two-fold prompt-only selection fits a discrete role on the opposite question fold. No result is an independently deployable fixed-weight checkpoint."
+}

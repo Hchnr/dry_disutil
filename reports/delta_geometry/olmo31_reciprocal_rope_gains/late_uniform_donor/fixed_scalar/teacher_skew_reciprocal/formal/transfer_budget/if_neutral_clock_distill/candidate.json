@@ -1,0 +1,68 @@
+{
+  "protocol_sha256": "4efaeb91e3129db93a17d365c1eaea61aa5bc41c88aae142d7f7d10fdb3289b9",
+  "model": {
+    "path": "/tmp/dry_disutil_20261218/olmo31_if_neutral_clock_distill/candidate",
+    "shards": {
+      "model-00001-of-00003.safetensors": "20f885ac09b455a660f2fc7373d9eb562e0bcbae8247b73c0052c579b2d5c550",
+      "model-00002-of-00003.safetensors": "1e323afc1ce141585fec074fa181a9559eb30c3a40ff10375a2631c70aa2bb30",
+      "model-00003-of-00003.safetensors": "79008f053a9e8770a1f80a802544f2d95d05ad69cd4e47260cc788ec4d254e30"
+    }
+  },
+  "parameters": 7298011136,
+  "changed_tensors": [
+    "model.layers.12.mlp.gate_proj.weight",
+    "model.layers.12.self_attn.o_proj.weight",
+    "model.layers.20.mlp.gate_proj.weight",
+    "model.layers.20.self_attn.o_proj.weight"
+  ],
+  "dose": {
+    "model.layers.12.self_attn.o_proj.weight": {
+      "candidate": 0.031059458531493632,
+      "control": 0.0310591606655128,
+      "scale": 0.0564794225552469,
+      "fp32_before_cap_relative": 0.03541112691164017,
+      "control_match": {
+        "scale": 0.9998550415039062,
+        "relative_error": 9.59018588586602e-06,
+        "mixed": false
+      },
+      "changed_values": 6187576
+    },
+    "model.layers.12.mlp.gate_proj.weight": {
+      "candidate": 0.09472407972971301,
+      "control": 0.09472465195483364,
+      "scale": 0.07401716342700525,
+      "fp32_before_cap_relative": 0.027020759880542755,
+      "control_match": {
+        "scale": 1.0001220703125,
+        "relative_error": 6.040967853726542e-06,
+        "mixed": false
+      },
+      "changed_values": 16974392
+    },
+    "model.layers.20.self_attn.o_proj.weight": {
+      "candidate": 0.03198088454757786,
+      "control": 0.03198106926622237,
+      "scale": 0.04188091555128342,
+      "fp32_before_cap_relative": 0.047754447907209396,
+      "control_match": {
+        "scale": 1.0001068115234375,
+        "relative_error": 5.775907925276158e-06,
+        "mixed": false
+      },
+      "changed_values": 6499491
+    },
+    "model.layers.20.mlp.gate_proj.weight": {
+      "candidate": 0.09141514965760233,
+      "control": 0.09141436940655594,
+      "scale": 0.04586307920331114,
+      "fp32_before_cap_relative": 0.04360806196928024,
+      "control_match": {
+        "scale": 0.9998703002929688,
+        "relative_error": 8.535248799845796e-06,
+        "mixed": false
+      },
+      "changed_values": 17107576
+    }
+  }
+}

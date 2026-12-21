@@ -1,0 +1,40 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_protected_qk_output_swap.py": "5dd4e0e3ce69ae9d5b2b53882cecb7e01d7bd03dff093e0f93f4f2e35a343a22",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/denominator_oracle/protocol.json": "d53518b27a90e00844f1d28db9f07ef9e8777a4df0eaef27b0adde0fd04c8dcb",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_protected_qk_denominator.py": "214360b14722416b010459d46be21aadde4178ab666aa90a20159be9f2f26460",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo_paired_parent_real_attention.py": "132ca22277bc9d91f5d1399e3235ca5830847538762d5cd095f9bdd43d3a4901",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/denominator_oracle/scores.json": "88a5df08cecd622059b682a760222a88dcc2c272d64964b216ee1ac60e103cde",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/denominator_oracle/detail.json": "45f9d1af2dbe1c13d90c12533a780edb74e19b8343f996fdc6b78af3ca6f0a8e",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/design.json": "6b2d4a89cd13baad96c0969e0bebc9aed8650fec63a77ad7440ab72dd650a9e3",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/checkpoint.json": "e2c6e4f9ef3d29f3b5132a1a109f3f3c22b41cd68303cba6ac4f7d32f172322e",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64"
+  },
+  "input_scope": "Fixed 2,048 official train input tokens from oracle lock, verification 1,024 disjoint tokens from same lock. Verification consumed once for this selection; these examples have previously measured the distinct exact denominator intervention and were not used to score swaps.",
+  "weights": {
+    "dense": {
+      "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal",
+      "sha256": "e62b0e443ae72f4f505a38a04753ddd16e408c8f7bdc3fa2b81fc5b9e96e5afd",
+      "parameters": 7298011136
+    },
+    "compact": {
+      "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal_protected_qk",
+      "sha256": "d97b9eacac91ca3a065276a6a659e47facf80a3daab97fd49fdf5112edd893ea",
+      "parameters": 6936719360
+    }
+  },
+  "locked_parameters": 6936719360,
+  "reference_layers": 32,
+  "protected_planes": 1051,
+  "max_swaps": 64,
+  "choices_each_direction_per_head": 4,
+  "query_positions_per_example": 16,
+  "gate": {
+    "each_domain_teacher_kl_relative_decrease_min": 0.05,
+    "code_nll_relative_to_baseline_max_delta_nat": 0.01
+  },
+  "rule": "At most four weak fully kept planes paired with four strong fully deleted planes in the same layer/head by summed squared actual gain-weighted Q and K row energy product. Exclude all protected planes. Use evenly spaced 16 reference queries from each frozen fit sequence. Hold current compact hidden states, pre-mask denominator scales, V and O fixed. Replay softmax for a single-head exact score change. Measure change in square error relative to dense attention O on identical hidden states, divided by dense O energy per query. Keep one per head where both domain changes are < -1e-6, rank by worse-domain improvement, cap 64. Clone parent weights for newly retained coordinates; refit existing 8+1 RMS compensation only for changed projections.",
+  "formal_scope": "Original public and specialty outputs cannot select the mask or choose the implementation. No new formal inference unless both predeclared relative verification bounds pass."
+}

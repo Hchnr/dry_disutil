@@ -1,0 +1,36 @@
+{
+  "files": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/fit_olmo31_joint_teacher_target_rows.py": "8c3662c39233cb75cf69f27d3f479fa903b22ec7cda5420f32931342d034da65",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_joint_teacher_target_rows.py": "593fee04541bd9efdedfd5bbe3268afd201de90425545fdd30ca58a5de17f85e",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/fit_olmo31_native_branch_map.py": "2cd915aad32254f9afa1acc4522471cfc3c5235299b008efd5e27f3afaac5934",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_math_code_branch_rescue.py": "869ee90116411d6eb60c2c142455b4d980d27651ed3f1145e138f537612a8bfe",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_math_rescue_native_states.py": "11086c46fd934fc52b4bff4d5c6f6602c042aa98255149219d049ac4eaa8a9aa",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/protocol.json": "a007602939485de7a1674025920914ea68b2f0a03e46e4eea3ea4848d4bf2ae7",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/blind_protocol.json": "6b67de6f69548e794cd1478accb388781c120fde100f5cf3839068b276606732",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/native_branch_map/input_capture.json": "c5d482c26b641a294202d48b214fd14500df1ef2262e204a2b897fb8c573281e",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/native_branch_map/protocol.json": "ff91024b342f0e4e64c620e975ea81d3229503f39145743c314be76e5e57a4ca",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/math_teacher_code_rescue/protocol.json": "e51bc41351d91d5dbb5915c12a12b6c1e87792223e9f8532bc3100a078b078f9",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/math_teacher_code_rescue/rescues.json": "20e1a4aa0d1791c03fd571c5bb5194b9086f6c6ab915e686cb58d24d4fd893cb",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/math_teacher_code_rescue/native/protocol.json": "34ae0fa12237e47f764d8aca6beca721ccf8c2ffeeeb69fb3a342854426fce8c",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/math_teacher_code_rescue/native/states.json": "73c3b1a2d0d9f1612b364dc269410bf3624e852222aaa067b3fd96ef1ab1a8aa",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/guarded_code_readout/protocol.json": "14feb463b80e02919757a407e01ca2ec495dc4081fe2086f582a814ea4730665",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/guarded_code_readout/shadow.json": "08a806b17c43eb25d2ababba0f1ab1cddd2760d9bcce8d718fbc6e714f68f8b6"
+  },
+  "selected": "All four verified Code-supported native first forks from the frozen physical prior; all three Math-supported forks from the independently verified native trace. Neither previously failed alternative-token trajectories nor development outcomes enter the fit.",
+  "fit": {
+    "target_margin": 0.125,
+    "ridge": 0.002,
+    "max_row_fraction": 0.015,
+    "math_guard_nll": 0.005,
+    "code_guard_nll": 0.005,
+    "guard_top1": 0.98,
+    "max_row_energy_relative_error": 0.05,
+    "exact_target_rows_required": 4,
+    "math_target_minimum": 2,
+    "min_nonzero_targets": 5
+  },
+  "mechanism": "Keep all non-target output rows bitwise unchanged. For each selected target, fit an increase at its own native states and zero change at the other teacher branch states. Apply the previously frozen math and code activation nullspace and a per-row norm cap.",
+  "sham": "The same token rows, independent projected directions and matched BF16 row displacement.",
+  "code_holdout": "Use all 96 untouched, disjoint APPS items once. Report paired intervals against anchor, sham, Code and Math. Reselect the strongest single teacher within each bootstrap resampling; no candidate selection after outcomes.",
+  "formal_followup": "Require positive net executed items versus fusion, sham and the point-best single teacher before wider benchmark evaluation; this alone does not establish successful fusion."
+}

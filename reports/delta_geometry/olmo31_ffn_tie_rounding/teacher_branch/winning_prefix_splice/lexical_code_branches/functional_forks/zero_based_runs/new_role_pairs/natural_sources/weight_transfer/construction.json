@@ -1,0 +1,192 @@
+{
+  "protocol_sha256": "f9b703eeb61147e5df64cd1dd1f0a54d4b7a5191755634323b06703ae302ac72",
+  "attempts": [
+    {
+      "width": 512,
+      "margin": 0.25,
+      "multiplier": 1.0,
+      "active_constraints": 9,
+      "relative_frobenius": 0.0015145706432260495,
+      "native": {
+        "top1": 6,
+        "total": 6,
+        "pair_margin": [
+          0.25,
+          0.3125,
+          0.25,
+          0.375,
+          0.234375,
+          0.25
+        ],
+        "guard_relative_rms": 0.0008416986489760824
+      },
+      "early": {
+        "unchanged": 137,
+        "total": 138,
+        "losses": [
+          {
+            "group": "math_reordered",
+            "id": "gsm8k-723",
+            "step": 0,
+            "expected_margin": 0.0,
+            "actual_margin": -0.0625
+          }
+        ],
+        "min_margin": -0.0625,
+        "mean_absolute_margin_shift": 0.005937216938405797
+      }
+    }
+  ],
+  "selected": {
+    "width": 512,
+    "margin": 0.25,
+    "multiplier": 1.0,
+    "active_constraints": 9,
+    "relative_frobenius": 0.0015145706432260495,
+    "native": {
+      "top1": 6,
+      "total": 6,
+      "pair_margin": [
+        0.25,
+        0.3125,
+        0.25,
+        0.375,
+        0.234375,
+        0.25
+      ],
+      "guard_relative_rms": 0.0008416986489760824
+    },
+    "early": {
+      "unchanged": 137,
+      "total": 138,
+      "losses": [
+        {
+          "group": "math_reordered",
+          "id": "gsm8k-723",
+          "step": 0,
+          "expected_margin": 0.0,
+          "actual_margin": -0.0625
+        }
+      ],
+      "min_margin": -0.0625,
+      "mean_absolute_margin_shift": 0.005937216938405797
+    }
+  },
+  "checkpoints": {
+    "writeback": {
+      "model": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/writeback",
+        "shards": {
+          "model.safetensors": "2560bb98e6f170f462de3ecc9f6d10f4cf4c1d53ca7dd43bf33b2205e6f917c3"
+        },
+        "parameters": 7298011136,
+        "changed_keys": [
+          "model.layers.31.mlp.down_proj.weight"
+        ],
+        "identical_other_tensors": 354
+      },
+      "dose_square": 0.045071859308547506,
+      "signed_scale": 1.0,
+      "preflight": {
+        "top1": 6,
+        "total": 6,
+        "pair_margin": [
+          0.25,
+          0.3125,
+          0.25,
+          0.375,
+          0.234375,
+          0.25
+        ],
+        "guard_relative_rms": 0.0008416986489760824
+      },
+      "monitor": {
+        "unchanged": 96,
+        "total": 96,
+        "losses": [],
+        "min_margin": 0.0390625,
+        "mean_absolute_margin_shift": 0.005032936731974284
+      }
+    },
+    "reverse": {
+      "model": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/reverse",
+        "shards": {
+          "model.safetensors": "ce5ca01abdb81b1faa75c72a57ef39b594015d1b853a5caf81ff078b6d8b37af"
+        },
+        "parameters": 7298011136,
+        "changed_keys": [
+          "model.layers.31.mlp.down_proj.weight"
+        ],
+        "identical_other_tensors": 354
+      },
+      "dose_square": 0.04507188489103674,
+      "signed_scale": -0.9999855160713196,
+      "preflight": {
+        "top1": 0,
+        "total": 6,
+        "pair_margin": [
+          -0.375,
+          -0.8125,
+          -0.4375,
+          -0.3125,
+          -0.796875,
+          -0.40625
+        ],
+        "guard_relative_rms": 0.0008399618922353256
+      },
+      "monitor": {
+        "unchanged": 96,
+        "total": 96,
+        "losses": [],
+        "min_margin": 0.0390625,
+        "mean_absolute_margin_shift": 0.005747795104980469
+      }
+    }
+  },
+  "targets": [
+    {
+      "id": "open_positions/start",
+      "step": 1,
+      "margin": -0.0625,
+      "donor_action": 10093,
+      "recipient_action": 1212
+    },
+    {
+      "id": "ready_positions/start",
+      "step": 5,
+      "margin": -0.3125,
+      "donor_action": 1510,
+      "recipient_action": 369
+    },
+    {
+      "id": "ready_positions/start",
+      "step": 6,
+      "margin": -0.125,
+      "donor_action": 9858,
+      "recipient_action": 284
+    },
+    {
+      "id": "open_positions/end",
+      "step": 7,
+      "margin": 0.0,
+      "donor_action": 2290,
+      "recipient_action": 220
+    },
+    {
+      "id": "ready_positions/start",
+      "step": 8,
+      "margin": -0.28125,
+      "donor_action": 2290,
+      "recipient_action": 220
+    },
+    {
+      "id": "letter_positions/end",
+      "step": 27,
+      "margin": -0.0625,
+      "donor_action": 948,
+      "recipient_action": 1483
+    }
+  ],
+  "replayed_followup_guards": 1
+}

@@ -1,0 +1,205 @@
+{
+  "original_file": "scores.json",
+  "original_sha256": "c70443d05322cce99a039fd5f393e37a8de4442c3b13942124332e0aae14621a",
+  "omitted_payload_fields": {
+    "text": 2,
+    "tokens": 2
+  },
+  "public_evidence": {
+    "protocol_sha256": "2d0f62af35ae37dd8a6b11cd32d75378af176aa8897cbe1cfd1ee01a84309e32",
+    "raw_sha256": {
+      "code31": "c352eb380c412ff377eee8917e00dfd48954ee615cad52d7c4db863333ca8e2a",
+      "math31": "728bf6fe277c5680f5386898ff4b0bb616e1987afc2c325fa30fa219d2a5859e"
+    },
+    "scores": {
+      "exact": {
+        "code31": 30,
+        "math31": 25,
+        "either": 31,
+        "code_only": 6,
+        "math_only": 1,
+        "math_minus_code_95_ci_pp": [
+          -27.77777777777778,
+          0.0
+        ]
+      },
+      "strict": {
+        "code31": 29,
+        "math31": 25,
+        "either": 30,
+        "code_only": 5,
+        "math_only": 1,
+        "math_minus_code_95_ci_pp": [
+          -25.0,
+          0.0
+        ]
+      },
+      "premature_wrong": {
+        "code31": 1,
+        "math31": 0,
+        "either": 1,
+        "code_only": 1,
+        "math_only": 0,
+        "math_minus_code_95_ci_pp": [
+          -8.333333333333332,
+          0.0
+        ]
+      }
+    },
+    "arm_counts": {
+      "code31": {
+        "finishes": {
+          "eos": 31,
+          "length": 5
+        },
+        "generated_tokens": 20036
+      },
+      "math31": {
+        "finishes": {
+          "eos": 26,
+          "length": 10
+        },
+        "generated_tokens": 24767
+      }
+    },
+    "math_exclusive_items": [
+      {
+        "id": "author-train-1767",
+        "code31_premature_wrong": true,
+        "first_difference": 0,
+        "code31_gold_events": [],
+        "math31_gold_events": [
+          {
+            "category": "verified_equation",
+            "start": 1148,
+            "end": 1159,
+            "text": "200-50=150."
+          },
+          {
+            "category": "stated_conclusion",
+            "start": 1183,
+            "end": 1208,
+            "text": "the answer should be 150."
+          },
+          {
+            "category": "explicit_final",
+            "start": 1253,
+            "end": 1264,
+            "text": "\\boxed{150}"
+          }
+        ],
+        "math31_strict": true,
+        "code31_answer": "140",
+        "math31_answer": "150"
+      }
+    ],
+    "terminal_only_results": [
+      {
+        "id": "author-train-1767",
+        "prefix_exact_until_original_eos": true,
+        "original": {
+          "id": "author-train-1767",
+          "tokens": [
+            16533,
+            25,
+            220,
+            6860
+          ],
+          "text": "Answer: 140",
+          "finish": "eos",
+          "answer": "140",
+          "exact": false,
+          "strict": false,
+          "premature_wrong": true,
+          "gold_events": []
+        },
+        "delayed_only": {
+          "id": "author-train-1767",
+          "finish": "eos",
+          "answer": "150",
+          "exact": true,
+          "strict": true,
+          "premature_wrong": false,
+          "gold_events": [
+            {
+              "category": "verified_equation",
+              "start": 1389,
+              "end": 1399,
+              "text": "15*10=150."
+            },
+            {
+              "category": "stated_conclusion",
+              "start": 1403,
+              "end": 1428,
+              "text": "the answer should be 150."
+            },
+            {
+              "category": "stated_conclusion",
+              "start": 1572,
+              "end": 1590,
+              "text": "the answer is 150."
+            },
+            {
+              "category": "verified_equation",
+              "start": 1693,
+              "end": 1712,
+              "text": "200 - 30 -20 = 150."
+            },
+            {
+              "category": "stated_conclusion",
+              "start": 1735,
+              "end": 1753,
+              "text": "the answer is 150."
+            },
+            {
+              "category": "explicit_final",
+              "start": 2109,
+              "end": 2120,
+              "text": "\\boxed{150}"
+            }
+          ]
+        },
+        "math": {
+          "id": "author-train-1767",
+          "finish": "eos",
+          "answer": "150",
+          "exact": true,
+          "strict": true,
+          "premature_wrong": false,
+          "gold_events": [
+            {
+              "category": "verified_equation",
+              "start": 1148,
+              "end": 1159,
+              "text": "200-50=150."
+            },
+            {
+              "category": "stated_conclusion",
+              "start": 1183,
+              "end": 1208,
+              "text": "the answer should be 150."
+            },
+            {
+              "category": "explicit_final",
+              "start": 1253,
+              "end": 1264,
+              "text": "\\boxed{150}"
+            }
+          ]
+        },
+        "suppressed_eos": [
+          {
+            "position": 4,
+            "eos_token": 100257,
+            "alternative": 271,
+            "eos_minus_alternative": 1.595703125
+          }
+        ]
+      }
+    ],
+    "prompt_tokens_per_arm": 4263,
+    "eligible_premature_cases": 1,
+    "independent_prefix_valid": 1,
+    "valid_correct_terminal_interventions": 1
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "protocol_sha256": "80e6bd8e23037fe07b48301b59cc57da52b1fd80c51d8dee2a448c0dccfe420d",
+  "records": [
+    {
+      "id": "math-train-number_theory-0358",
+      "teacher": "math31",
+      "domain": "math",
+      "success_tokens": 890,
+      "success_stop": 100257,
+      "failure_tokens": 1536,
+      "failure_stop": null,
+      "failure_remark": "9/1100",
+      "failure_reason": "length"
+    },
+    {
+      "id": "apps-train-03939",
+      "teacher": "code31",
+      "domain": "code",
+      "success_tokens": 129,
+      "success_stop": 100257,
+      "failure_tokens": 122,
+      "failure_stop": 100257,
+      "failure_remark": "wrong",
+      "failure_reason": "eos"
+    },
+    {
+      "id": "apps-train-02836",
+      "teacher": "code31",
+      "domain": "code",
+      "success_tokens": 41,
+      "success_stop": 100257,
+      "failure_tokens": 39,
+      "failure_stop": 100257,
+      "failure_remark": "wrong",
+      "failure_reason": "eos"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "math-train-algebra-0275",
+      "domain": "math",
+      "donor": "math31",
+      "donor_pass": true,
+      "donor_finish": "eos",
+      "anchor_pass": false,
+      "anchor_finish": "eos",
+      "anchor_remark": null
+    },
+    {
+      "id": "apps-train-04100",
+      "domain": "code",
+      "donor": "if_teacher",
+      "donor_pass": false,
+      "donor_finish": "eos",
+      "anchor_pass": false,
+      "anchor_finish": "eos",
+      "anchor_remark": "wrong"
+    },
+    {
+      "id": "apps-train-04018",
+      "domain": "code",
+      "donor": "code31",
+      "donor_pass": true,
+      "donor_finish": "length",
+      "anchor_pass": false,
+      "anchor_finish": "length",
+      "anchor_remark": "syntax"
+    }
+  ],
+  "roles": [
+    "code31",
+    "math31"
+  ],
+  "domains": [
+    "code",
+    "math"
+  ],
+  "guards": [
+    {
+      "id": "math-train-algebra-0702",
+      "domain": "math",
+      "length": 780,
+      "EOS": 100257
+    },
+    {
+      "id": "math-train-algebra-0217",
+      "domain": "math",
+      "length": 900,
+      "EOS": 100257
+    },
+    {
+      "id": "apps-train-02736",
+      "domain": "code",
+      "length": 54,
+      "EOS": 100257
+    },
+    {
+      "id": "apps-train-03671",
+      "domain": "code",
+      "length": 20,
+      "EOS": 100257
+    }
+  ]
+}

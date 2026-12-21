@@ -1,0 +1,2431 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_midpoint_magnitude.py": "39bd4649df6058937e93a513f8d2ffc6fd2bb953f559057d5357dff74777567b",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/protocol.json": "fd9772c3c0453f8f7dca3a0db2a9b420c81932d93e3448fbaf4e669331ae5be7",
+    "reports/delta_geometry/olmo3_think_complementarity/prefix_posterior_transfer/protocol.json": "58962cf705090d03cd1ea8a29bca5128113536df3f6157b86a1d5809b41c3e95"
+  },
+  "sources": {
+    "code31_math31": [
+      {
+        "path": "data/models/olmo-code31",
+        "shards": {
+          "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+          "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+          "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+        }
+      },
+      {
+        "path": "data/models/olmo-math31",
+        "shards": {
+          "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+          "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+          "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+        }
+      }
+    ],
+    "math_anchor_think": [
+      {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked",
+        "shards": {
+          "model.safetensors": "33a0a644ffb511bdca87fbd74449644527c1d79aed9050283760bba8be8ad512"
+        },
+        "receipt": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked.json"
+      },
+      {
+        "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model",
+        "shards": {
+          "model-00001-of-00003.safetensors": "611c266f99a1e0575ba9f595e2f44e103aaa03a0c83b244725d6598aee934a7d",
+          "model-00002-of-00003.safetensors": "a032a27f1768184ad0d955752e3564c14b7d1c673d1630f0df7429a439da4f41",
+          "model-00003-of-00003.safetensors": "50ba91f88796c1ed04cacdb9271fa02d213722734dffe05d399eb27bcff7129b"
+        }
+      }
+    ]
+  },
+  "results": {
+    "code31_math31": [
+      {
+        "layer": 0,
+        "projection": "q_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8398547,
+            "equal": 553947,
+            "teacher_gap_sse": 0.008447566407550806,
+            "midpoint_rounding_sse": 0.0003482801489921936,
+            "ties": 3969418
+          },
+          "middle": {
+            "entries": 6711980,
+            "equal": 1417629,
+            "teacher_gap_sse": 0.006709176555045104,
+            "midpoint_rounding_sse": 0.0010761475488534344,
+            "ties": 3071217
+          },
+          "upper_decile": {
+            "entries": 1666689,
+            "equal": 564571,
+            "teacher_gap_sse": 0.0006658083796651226,
+            "midpoint_rounding_sse": 0.00012887213706846978,
+            "ties": 675416
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 2536147,
+            "teacher_gap_sse": 0.015822551342261033,
+            "midpoint_rounding_sse": 0.0015532998349140979,
+            "ties": 7716051
+          }
+        }
+      },
+      {
+        "layer": 0,
+        "projection": "k_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8398837,
+            "equal": 582565,
+            "teacher_gap_sse": 0.013319586173989012,
+            "midpoint_rounding_sse": 0.00038513094034929287,
+            "ties": 3969529
+          },
+          "middle": {
+            "entries": 6711509,
+            "equal": 1461443,
+            "teacher_gap_sse": 0.010596904514386551,
+            "midpoint_rounding_sse": 0.0011340167739035678,
+            "ties": 3048277
+          },
+          "upper_decile": {
+            "entries": 1666870,
+            "equal": 578914,
+            "teacher_gap_sse": 0.0016273502260446548,
+            "midpoint_rounding_sse": 0.00015923083992674947,
+            "ties": 664656
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 2622922,
+            "teacher_gap_sse": 0.02554384091442022,
+            "midpoint_rounding_sse": 0.00167837855417961,
+            "ties": 7682462
+          }
+        }
+      },
+      {
+        "layer": 0,
+        "projection": "v_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8398562,
+            "equal": 1445833,
+            "teacher_gap_sse": 0.0351676046013282,
+            "midpoint_rounding_sse": 0.00124860408208426,
+            "ties": 4107337
+          },
+          "middle": {
+            "entries": 6715628,
+            "equal": 3732301,
+            "teacher_gap_sse": 0.028855009004473686,
+            "midpoint_rounding_sse": 0.004307171795517206,
+            "ties": 2425765
+          },
+          "upper_decile": {
+            "entries": 1663026,
+            "equal": 1442421,
+            "teacher_gap_sse": 0.0038527511060237885,
+            "midpoint_rounding_sse": 0.0008411435410380363,
+            "ties": 211892
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 6620555,
+            "teacher_gap_sse": 0.06787536471182568,
+            "midpoint_rounding_sse": 0.0063969194186395024,
+            "ties": 6744994
+          }
+        }
+      },
+      {
+        "layer": 0,
+        "projection": "o_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8399611,
+            "equal": 1322915,
+            "teacher_gap_sse": 0.034027713631109374,
+            "midpoint_rounding_sse": 0.0009692050151319637,
+            "ties": 4126026
+          },
+          "middle": {
+            "entries": 6708433,
+            "equal": 3565823,
+            "teacher_gap_sse": 0.030632952228188515,
+            "midpoint_rounding_sse": 0.004446113016456366,
+            "ties": 2563117
+          },
+          "upper_decile": {
+            "entries": 1669172,
+            "equal": 1493760,
+            "teacher_gap_sse": 0.0033243075013160706,
+            "midpoint_rounding_sse": 0.0007154848426580429,
+            "ties": 167817
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 6382498,
+            "teacher_gap_sse": 0.06798497336061396,
+            "midpoint_rounding_sse": 0.006130802874246372,
+            "ties": 6856960
+          }
+        }
+      },
+      {
+        "layer": 0,
+        "projection": "gate_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22568164,
+            "equal": 4512085,
+            "teacher_gap_sse": 0.10349747044468467,
+            "midpoint_rounding_sse": 0.004618667524498745,
+            "ties": 11115856
+          },
+          "middle": {
+            "entries": 18053951,
+            "equal": 11772560,
+            "teacher_gap_sse": 0.08183802664279938,
+            "midpoint_rounding_sse": 0.014560841023921967,
+            "ties": 5453835
+          },
+          "upper_decile": {
+            "entries": 4466653,
+            "equal": 4404003,
+            "teacher_gap_sse": 0.002284497022628784,
+            "midpoint_rounding_sse": 0.0005476102232933044,
+            "ties": 61200
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 20688648,
+            "teacher_gap_sse": 0.18761999411011285,
+            "midpoint_rounding_sse": 0.019727118771714014,
+            "ties": 16630891
+          }
+        }
+      },
+      {
+        "layer": 0,
+        "projection": "up_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22565726,
+            "equal": 4759226,
+            "teacher_gap_sse": 0.10754624592018186,
+            "midpoint_rounding_sse": 0.005187000765400335,
+            "ties": 11132011
+          },
+          "middle": {
+            "entries": 18068347,
+            "equal": 12679773,
+            "teacher_gap_sse": 0.08041064068675041,
+            "midpoint_rounding_sse": 0.015333066694438457,
+            "ties": 4851824
+          },
+          "upper_decile": {
+            "entries": 4454695,
+            "equal": 4408111,
+            "teacher_gap_sse": 0.002269059419631958,
+            "midpoint_rounding_sse": 0.0005574151873588562,
+            "ties": 46001
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 21847110,
+            "teacher_gap_sse": 0.19022594602656423,
+            "midpoint_rounding_sse": 0.021077482647197648,
+            "ties": 16029836
+          }
+        }
+      },
+      {
+        "layer": 0,
+        "projection": "down_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22564926,
+            "equal": 4803717,
+            "teacher_gap_sse": 0.10916780113068277,
+            "midpoint_rounding_sse": 0.0053229976679769996,
+            "ties": 11140502
+          },
+          "middle": {
+            "entries": 18069748,
+            "equal": 12805955,
+            "teacher_gap_sse": 0.0815187506377697,
+            "midpoint_rounding_sse": 0.01574215479195118,
+            "ties": 4783485
+          },
+          "upper_decile": {
+            "entries": 4454094,
+            "equal": 4414405,
+            "teacher_gap_sse": 0.0022778362035751343,
+            "midpoint_rounding_sse": 0.0005657635629177094,
+            "ties": 39560
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 22024077,
+            "teacher_gap_sse": 0.1929643879720276,
+            "midpoint_rounding_sse": 0.02163091602284589,
+            "ties": 15963547
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "q_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8397752,
+            "equal": 1205464,
+            "teacher_gap_sse": 0.03140836929967357,
+            "midpoint_rounding_sse": 0.001140173029965715,
+            "ties": 4058015
+          },
+          "middle": {
+            "entries": 6716668,
+            "equal": 3081852,
+            "teacher_gap_sse": 0.025088226356800032,
+            "midpoint_rounding_sse": 0.0035063552412312295,
+            "ties": 2507209
+          },
+          "upper_decile": {
+            "entries": 1662796,
+            "equal": 1146173,
+            "teacher_gap_sse": 0.0026598883090580955,
+            "midpoint_rounding_sse": 0.00033592472335348646,
+            "ties": 351606
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 5433489,
+            "teacher_gap_sse": 0.05915648396553169,
+            "midpoint_rounding_sse": 0.004982452994550431,
+            "ties": 6916830
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "k_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8398458,
+            "equal": 1098455,
+            "teacher_gap_sse": 0.031182645138705646,
+            "midpoint_rounding_sse": 0.001071613563322557,
+            "ties": 4029925
+          },
+          "middle": {
+            "entries": 6715224,
+            "equal": 2825049,
+            "teacher_gap_sse": 0.0243883198563708,
+            "midpoint_rounding_sse": 0.003233878243918298,
+            "ties": 2563041
+          },
+          "upper_decile": {
+            "entries": 1663534,
+            "equal": 1035547,
+            "teacher_gap_sse": 0.002912827767431736,
+            "midpoint_rounding_sse": 0.00035204109735786915,
+            "ties": 395013
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 4959051,
+            "teacher_gap_sse": 0.05848379276250818,
+            "midpoint_rounding_sse": 0.004657532904598724,
+            "ties": 6987979
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "v_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8398810,
+            "equal": 1696392,
+            "teacher_gap_sse": 0.040810229309887765,
+            "midpoint_rounding_sse": 0.0018312482288133456,
+            "ties": 4124556
+          },
+          "middle": {
+            "entries": 6719807,
+            "equal": 4488527,
+            "teacher_gap_sse": 0.03091983776539564,
+            "midpoint_rounding_sse": 0.005535245640203357,
+            "ties": 1944366
+          },
+          "upper_decile": {
+            "entries": 1658599,
+            "equal": 1570560,
+            "teacher_gap_sse": 0.0020783841609954834,
+            "midpoint_rounding_sse": 0.00046058744192123413,
+            "ties": 84196
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 7755479,
+            "teacher_gap_sse": 0.07380845123627888,
+            "midpoint_rounding_sse": 0.007827081310937936,
+            "ties": 6153118
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "o_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396741,
+            "equal": 1600327,
+            "teacher_gap_sse": 0.04083540428817166,
+            "midpoint_rounding_sse": 0.0016683332845636317,
+            "ties": 4139077
+          },
+          "middle": {
+            "entries": 6722513,
+            "equal": 4273730,
+            "teacher_gap_sse": 0.033048367127776146,
+            "midpoint_rounding_sse": 0.005772225093096495,
+            "ties": 2115082
+          },
+          "upper_decile": {
+            "entries": 1657962,
+            "equal": 1640988,
+            "teacher_gap_sse": 0.0009607970714569092,
+            "midpoint_rounding_sse": 0.00023805350065231323,
+            "ties": 16883
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 7515045,
+            "teacher_gap_sse": 0.07484456848740471,
+            "midpoint_rounding_sse": 0.007678611878312439,
+            "ties": 6271042
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "gate_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22576162,
+            "equal": 5209573,
+            "teacher_gap_sse": 0.11180188768066492,
+            "midpoint_rounding_sse": 0.006055885381308856,
+            "ties": 11019496
+          },
+          "middle": {
+            "entries": 18057713,
+            "equal": 13612469,
+            "teacher_gap_sse": 0.07507411390542984,
+            "midpoint_rounding_sse": 0.015023788437247276,
+            "ties": 4141017
+          },
+          "upper_decile": {
+            "entries": 4454893,
+            "equal": 4415667,
+            "teacher_gap_sse": 0.002249196171760559,
+            "midpoint_rounding_sse": 0.0005580224096775055,
+            "ties": 39077
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 23237709,
+            "teacher_gap_sse": 0.18912519775785533,
+            "midpoint_rounding_sse": 0.021637696228233638,
+            "ties": 15199590
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "up_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22565753,
+            "equal": 4858674,
+            "teacher_gap_sse": 0.1113168682237265,
+            "midpoint_rounding_sse": 0.00548940933104818,
+            "ties": 11139629
+          },
+          "middle": {
+            "entries": 18070244,
+            "equal": 13169757,
+            "teacher_gap_sse": 0.07981955632567406,
+            "midpoint_rounding_sse": 0.01569631602615118,
+            "ties": 4513947
+          },
+          "upper_decile": {
+            "entries": 4452771,
+            "equal": 4413420,
+            "teacher_gap_sse": 0.00231170654296875,
+            "midpoint_rounding_sse": 0.0005748718976974487,
+            "ties": 39257
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 22441851,
+            "teacher_gap_sse": 0.1934481310923693,
+            "midpoint_rounding_sse": 0.021760597254896808,
+            "ties": 15692833
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "down_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22564577,
+            "equal": 4793004,
+            "teacher_gap_sse": 0.11197517152259026,
+            "midpoint_rounding_sse": 0.005408262748638672,
+            "ties": 11143560
+          },
+          "middle": {
+            "entries": 18067991,
+            "equal": 12914889,
+            "teacher_gap_sse": 0.08233994990587234,
+            "midpoint_rounding_sse": 0.015970470383763313,
+            "ties": 4708793
+          },
+          "upper_decile": {
+            "entries": 4456200,
+            "equal": 4414160,
+            "teacher_gap_sse": 0.002459108829498291,
+            "midpoint_rounding_sse": 0.0006109923124313354,
+            "ties": 41936
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 22122053,
+            "teacher_gap_sse": 0.1967742302579609,
+            "midpoint_rounding_sse": 0.02198972544483332,
+            "ties": 15894289
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "q_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8398290,
+            "equal": 1333109,
+            "teacher_gap_sse": 0.03182632762085359,
+            "midpoint_rounding_sse": 0.0013672939073731349,
+            "ties": 4052152
+          },
+          "middle": {
+            "entries": 6717156,
+            "equal": 3473492,
+            "teacher_gap_sse": 0.024784400408871587,
+            "midpoint_rounding_sse": 0.004199682522911279,
+            "ties": 2334967
+          },
+          "upper_decile": {
+            "entries": 1661770,
+            "equal": 1260475,
+            "teacher_gap_sse": 0.0018903366327552968,
+            "midpoint_rounding_sse": 0.0003945577638262633,
+            "ties": 260354
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 6067076,
+            "teacher_gap_sse": 0.05850106466248048,
+            "midpoint_rounding_sse": 0.005961534194110677,
+            "ties": 6647473
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "k_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8398582,
+            "equal": 1245089,
+            "teacher_gap_sse": 0.03383771344499411,
+            "midpoint_rounding_sse": 0.0012472655717041103,
+            "ties": 4058457
+          },
+          "middle": {
+            "entries": 6715538,
+            "equal": 3229033,
+            "teacher_gap_sse": 0.026725456933490932,
+            "midpoint_rounding_sse": 0.003964940493460745,
+            "ties": 2447455
+          },
+          "upper_decile": {
+            "entries": 1663096,
+            "equal": 1187091,
+            "teacher_gap_sse": 0.0029720000457018614,
+            "midpoint_rounding_sse": 0.0004711439833045006,
+            "ties": 314476
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 5661213,
+            "teacher_gap_sse": 0.0635351704241869,
+            "midpoint_rounding_sse": 0.0056833500484693555,
+            "ties": 6820388
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "v_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8398184,
+            "equal": 1741273,
+            "teacher_gap_sse": 0.04321799468700151,
+            "midpoint_rounding_sse": 0.0019864468801338796,
+            "ties": 4133323
+          },
+          "middle": {
+            "entries": 6721094,
+            "equal": 4614562,
+            "teacher_gap_sse": 0.03289535641670227,
+            "midpoint_rounding_sse": 0.006162069737911224,
+            "ties": 1890393
+          },
+          "upper_decile": {
+            "entries": 1657938,
+            "equal": 1608794,
+            "teacher_gap_sse": 0.00171642005443573,
+            "midpoint_rounding_sse": 0.0004032514989376068,
+            "ties": 47565
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 7964629,
+            "teacher_gap_sse": 0.07782977115813951,
+            "midpoint_rounding_sse": 0.00855176811698271,
+            "ties": 6071281
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "o_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396435,
+            "equal": 1699498,
+            "teacher_gap_sse": 0.04241069803713816,
+            "midpoint_rounding_sse": 0.0018910999335001253,
+            "ties": 4140680
+          },
+          "middle": {
+            "entries": 6723728,
+            "equal": 4555466,
+            "teacher_gap_sse": 0.032815366983413696,
+            "midpoint_rounding_sse": 0.0060872286558151245,
+            "ties": 1934087
+          },
+          "upper_decile": {
+            "entries": 1657053,
+            "equal": 1639008,
+            "teacher_gap_sse": 0.0010755211114883423,
+            "midpoint_rounding_sse": 0.0002674199640750885,
+            "ties": 18016
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 7893972,
+            "teacher_gap_sse": 0.07630158613204019,
+            "midpoint_rounding_sse": 0.008245748553390338,
+            "ties": 6092783
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "gate_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22571290,
+            "equal": 4963613,
+            "teacher_gap_sse": 0.1123918569452502,
+            "midpoint_rounding_sse": 0.005667468768068749,
+            "ties": 11062992
+          },
+          "middle": {
+            "entries": 18063080,
+            "equal": 13003012,
+            "teacher_gap_sse": 0.08061615005135536,
+            "midpoint_rounding_sse": 0.015551428310573101,
+            "ties": 4608187
+          },
+          "upper_decile": {
+            "entries": 4454398,
+            "equal": 4402006,
+            "teacher_gap_sse": 0.0025969594717025757,
+            "midpoint_rounding_sse": 0.000636618584394455,
+            "ties": 51694
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 22368631,
+            "teacher_gap_sse": 0.19560496646830813,
+            "midpoint_rounding_sse": 0.021855515663036305,
+            "ties": 15722873
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "up_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22568388,
+            "equal": 4853961,
+            "teacher_gap_sse": 0.11215811093838973,
+            "midpoint_rounding_sse": 0.005508431647623402,
+            "ties": 11128116
+          },
+          "middle": {
+            "entries": 18067452,
+            "equal": 13045900,
+            "teacher_gap_sse": 0.08110230136662722,
+            "midpoint_rounding_sse": 0.015801923582330346,
+            "ties": 4601778
+          },
+          "upper_decile": {
+            "entries": 4452928,
+            "equal": 4409540,
+            "teacher_gap_sse": 0.0024721771478652954,
+            "midpoint_rounding_sse": 0.000613141804933548,
+            "ties": 43197
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 22309401,
+            "teacher_gap_sse": 0.19573258945288224,
+            "midpoint_rounding_sse": 0.021923497034887295,
+            "ties": 15773091
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "down_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22564554,
+            "equal": 4770038,
+            "teacher_gap_sse": 0.1125054228851578,
+            "midpoint_rounding_sse": 0.005385172684323187,
+            "ties": 11146950
+          },
+          "middle": {
+            "entries": 18065515,
+            "equal": 12829171,
+            "teacher_gap_sse": 0.08339941501617432,
+            "midpoint_rounding_sse": 0.01611601561307907,
+            "ties": 4775763
+          },
+          "upper_decile": {
+            "entries": 4458699,
+            "equal": 4414797,
+            "teacher_gap_sse": 0.002531677484512329,
+            "midpoint_rounding_sse": 0.0006283149123191833,
+            "ties": 43738
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 22014006,
+            "teacher_gap_sse": 0.19843651538584445,
+            "midpoint_rounding_sse": 0.02212950320972144,
+            "ties": 15966451
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "q_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8398349,
+            "equal": 1386172,
+            "teacher_gap_sse": 0.03231036286860287,
+            "midpoint_rounding_sse": 0.0013435950605185625,
+            "ties": 4097069
+          },
+          "middle": {
+            "entries": 6717190,
+            "equal": 3631423,
+            "teacher_gap_sse": 0.025008038383555926,
+            "midpoint_rounding_sse": 0.004106701418126712,
+            "ties": 2321316
+          },
+          "upper_decile": {
+            "entries": 1661677,
+            "equal": 1314988,
+            "teacher_gap_sse": 0.00202491039168506,
+            "midpoint_rounding_sse": 0.0003707035800030371,
+            "ties": 256868
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 6332583,
+            "teacher_gap_sse": 0.05934331164384386,
+            "midpoint_rounding_sse": 0.005821000058648312,
+            "ties": 6675253
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "k_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8398714,
+            "equal": 1247225,
+            "teacher_gap_sse": 0.03262179553854359,
+            "midpoint_rounding_sse": 0.0011973205360107531,
+            "ties": 4077957
+          },
+          "middle": {
+            "entries": 6715473,
+            "equal": 3236879,
+            "teacher_gap_sse": 0.026000586800093484,
+            "midpoint_rounding_sse": 0.003865426907169455,
+            "ties": 2472412
+          },
+          "upper_decile": {
+            "entries": 1663029,
+            "equal": 1208993,
+            "teacher_gap_sse": 0.002614366630570277,
+            "midpoint_rounding_sse": 0.0004317593991354023,
+            "ties": 308253
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 5693097,
+            "teacher_gap_sse": 0.06123674896920735,
+            "midpoint_rounding_sse": 0.00549450684231561,
+            "ties": 6858622
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "v_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396570,
+            "equal": 1733119,
+            "teacher_gap_sse": 0.04392584869174561,
+            "midpoint_rounding_sse": 0.0019914060420125343,
+            "ties": 4141929
+          },
+          "middle": {
+            "entries": 6723660,
+            "equal": 4687057,
+            "teacher_gap_sse": 0.03278350085020065,
+            "midpoint_rounding_sse": 0.006123410537838936,
+            "ties": 1835070
+          },
+          "upper_decile": {
+            "entries": 1656986,
+            "equal": 1627950,
+            "teacher_gap_sse": 0.0013111382722854614,
+            "midpoint_rounding_sse": 0.0003177560865879059,
+            "ties": 28441
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 8048126,
+            "teacher_gap_sse": 0.07802048781423172,
+            "midpoint_rounding_sse": 0.008432572666439375,
+            "ties": 6005440
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "o_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396146,
+            "equal": 1721765,
+            "teacher_gap_sse": 0.04372188915406355,
+            "midpoint_rounding_sse": 0.001958352756317731,
+            "ties": 4143830
+          },
+          "middle": {
+            "entries": 6723833,
+            "equal": 4633208,
+            "teacher_gap_sse": 0.033127978444099426,
+            "midpoint_rounding_sse": 0.00613238662481308,
+            "ties": 1875204
+          },
+          "upper_decile": {
+            "entries": 1657237,
+            "equal": 1637578,
+            "teacher_gap_sse": 0.0011742264032363892,
+            "midpoint_rounding_sse": 0.0002900548279285431,
+            "ties": 19588
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 7992551,
+            "teacher_gap_sse": 0.07802409400139936,
+            "midpoint_rounding_sse": 0.008380794209059354,
+            "ties": 6038622
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "gate_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22568133,
+            "equal": 4904939,
+            "teacher_gap_sse": 0.11279878341655414,
+            "midpoint_rounding_sse": 0.005600415811891437,
+            "ties": 11100539
+          },
+          "middle": {
+            "entries": 18067642,
+            "equal": 13037495,
+            "teacher_gap_sse": 0.08124861866235733,
+            "midpoint_rounding_sse": 0.015727834776043892,
+            "ties": 4598395
+          },
+          "upper_decile": {
+            "entries": 4452993,
+            "equal": 4411466,
+            "teacher_gap_sse": 0.0024069100618362427,
+            "midpoint_rounding_sse": 0.0005984045565128326,
+            "ties": 41407
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 22353900,
+            "teacher_gap_sse": 0.1964543121407477,
+            "midpoint_rounding_sse": 0.02192665514444816,
+            "ties": 15740341
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "up_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22566523,
+            "equal": 4861168,
+            "teacher_gap_sse": 0.11279349594752267,
+            "midpoint_rounding_sse": 0.005544063063064255,
+            "ties": 11136917
+          },
+          "middle": {
+            "entries": 18068764,
+            "equal": 13193854,
+            "teacher_gap_sse": 0.08040830492973328,
+            "midpoint_rounding_sse": 0.01577552780508995,
+            "ties": 4494139
+          },
+          "upper_decile": {
+            "entries": 4453481,
+            "equal": 4412805,
+            "teacher_gap_sse": 0.002377614378929138,
+            "midpoint_rounding_sse": 0.0005902908742427826,
+            "ties": 40549
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 22467827,
+            "teacher_gap_sse": 0.19557941525618508,
+            "midpoint_rounding_sse": 0.021909881742396987,
+            "ties": 15671605
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "down_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22564466,
+            "equal": 4820656,
+            "teacher_gap_sse": 0.11284980573952602,
+            "midpoint_rounding_sse": 0.005470609563653053,
+            "ties": 11139720
+          },
+          "middle": {
+            "entries": 18068372,
+            "equal": 13066366,
+            "teacher_gap_sse": 0.08168152719736099,
+            "midpoint_rounding_sse": 0.01593404822051525,
+            "ties": 4595287
+          },
+          "upper_decile": {
+            "entries": 4455930,
+            "equal": 4415193,
+            "teacher_gap_sse": 0.0024162232875823975,
+            "midpoint_rounding_sse": 0.0006018206477165222,
+            "ties": 40686
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 22302215,
+            "teacher_gap_sse": 0.1969475562244694,
+            "midpoint_rounding_sse": 0.022006478431884826,
+            "ties": 15775693
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "q_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8398180,
+            "equal": 1321968,
+            "teacher_gap_sse": 0.03202483977422476,
+            "midpoint_rounding_sse": 0.0012715064880260937,
+            "ties": 4098572
+          },
+          "middle": {
+            "entries": 6716415,
+            "equal": 3419359,
+            "teacher_gap_sse": 0.025361718191788896,
+            "midpoint_rounding_sse": 0.00406224716749648,
+            "ties": 2403952
+          },
+          "upper_decile": {
+            "entries": 1662621,
+            "equal": 1276759,
+            "teacher_gap_sse": 0.002230533529427703,
+            "midpoint_rounding_sse": 0.00038534544063395515,
+            "ties": 282808
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 6018086,
+            "teacher_gap_sse": 0.05961709149544136,
+            "midpoint_rounding_sse": 0.005719099096156529,
+            "ties": 6785332
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "k_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8398747,
+            "equal": 1186107,
+            "teacher_gap_sse": 0.0312853786947736,
+            "midpoint_rounding_sse": 0.0011486364913576555,
+            "ties": 4068480
+          },
+          "middle": {
+            "entries": 6714988,
+            "equal": 3094675,
+            "teacher_gap_sse": 0.02538646516040899,
+            "midpoint_rounding_sse": 0.0038436807117250282,
+            "ties": 2539692
+          },
+          "upper_decile": {
+            "entries": 1663481,
+            "equal": 1174056,
+            "teacher_gap_sse": 0.0024741102242842317,
+            "midpoint_rounding_sse": 0.0004458585462998599,
+            "ties": 320234
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 5454838,
+            "teacher_gap_sse": 0.059145954079466816,
+            "midpoint_rounding_sse": 0.005438175749382544,
+            "ties": 6928406
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "v_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8397481,
+            "equal": 1628518,
+            "teacher_gap_sse": 0.0493428120607634,
+            "midpoint_rounding_sse": 0.0019305146289199757,
+            "ties": 4134996
+          },
+          "middle": {
+            "entries": 6721190,
+            "equal": 4370356,
+            "teacher_gap_sse": 0.03936762362718582,
+            "midpoint_rounding_sse": 0.006563717499375343,
+            "ties": 2044709
+          },
+          "upper_decile": {
+            "entries": 1658545,
+            "equal": 1612431,
+            "teacher_gap_sse": 0.002299576997756958,
+            "midpoint_rounding_sse": 0.0005136653780937195,
+            "ties": 44077
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 7611305,
+            "teacher_gap_sse": 0.09101001268570617,
+            "midpoint_rounding_sse": 0.009007897506389037,
+            "ties": 6223782
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "o_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396661,
+            "equal": 1622525,
+            "teacher_gap_sse": 0.0452629553800655,
+            "midpoint_rounding_sse": 0.0018342486028688858,
+            "ties": 4141934
+          },
+          "middle": {
+            "entries": 6724460,
+            "equal": 4281871,
+            "teacher_gap_sse": 0.03668799623847008,
+            "midpoint_rounding_sse": 0.00631775613874197,
+            "ties": 2123422
+          },
+          "upper_decile": {
+            "entries": 1656095,
+            "equal": 1634958,
+            "teacher_gap_sse": 0.0012455284595489502,
+            "midpoint_rounding_sse": 0.0003050193190574646,
+            "ties": 21001
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 7539354,
+            "teacher_gap_sse": 0.08319648007808453,
+            "midpoint_rounding_sse": 0.00845702406066832,
+            "ties": 6286357
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "gate_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22570381,
+            "equal": 5022334,
+            "teacher_gap_sse": 0.11033255684960283,
+            "midpoint_rounding_sse": 0.005622720628937067,
+            "ties": 11007887
+          },
+          "middle": {
+            "entries": 18065518,
+            "equal": 12824705,
+            "teacher_gap_sse": 0.07976008486002684,
+            "midpoint_rounding_sse": 0.015058577759191394,
+            "ties": 4707333
+          },
+          "upper_decile": {
+            "entries": 4452869,
+            "equal": 4395317,
+            "teacher_gap_sse": 0.002565983682870865,
+            "midpoint_rounding_sse": 0.0006206342950463295,
+            "ties": 56336
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 22242356,
+            "teacher_gap_sse": 0.19265862539250053,
+            "midpoint_rounding_sse": 0.02130193268317479,
+            "ties": 15771556
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "up_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22568521,
+            "equal": 4984005,
+            "teacher_gap_sse": 0.10898433076982975,
+            "midpoint_rounding_sse": 0.0055362369792554605,
+            "ties": 11097414
+          },
+          "middle": {
+            "entries": 18067247,
+            "equal": 13349351,
+            "teacher_gap_sse": 0.07613683305680752,
+            "midpoint_rounding_sse": 0.014959329273551702,
+            "ties": 4337853
+          },
+          "upper_decile": {
+            "entries": 4453000,
+            "equal": 4405900,
+            "teacher_gap_sse": 0.0023858249187469482,
+            "midpoint_rounding_sse": 0.0005809292197227478,
+            "ties": 46319
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 22739256,
+            "teacher_gap_sse": 0.1875069887453842,
+            "midpoint_rounding_sse": 0.02107649547252991,
+            "ties": 15481586
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "down_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22565731,
+            "equal": 4659941,
+            "teacher_gap_sse": 0.10924999559779548,
+            "midpoint_rounding_sse": 0.005067599443767143,
+            "ties": 11133176
+          },
+          "middle": {
+            "entries": 18072880,
+            "equal": 12312125,
+            "teacher_gap_sse": 0.08435334637761116,
+            "midpoint_rounding_sse": 0.015766932629048824,
+            "ties": 5138784
+          },
+          "upper_decile": {
+            "entries": 4450157,
+            "equal": 4408111,
+            "teacher_gap_sse": 0.002359360456466675,
+            "midpoint_rounding_sse": 0.0005848780274391174,
+            "ties": 41828
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 21380177,
+            "teacher_gap_sse": 0.1959627024318733,
+            "midpoint_rounding_sse": 0.021419410100255085,
+            "ties": 16313788
+          }
+        }
+      }
+    ],
+    "math_anchor_think": [
+      {
+        "layer": 0,
+        "projection": "q_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8394278,
+            "equal": 13984,
+            "teacher_gap_sse": 33.36529347394031,
+            "midpoint_rounding_sse": 0.00033546119375196023,
+            "ties": 2179668
+          },
+          "middle": {
+            "entries": 6713765,
+            "equal": 35437,
+            "teacher_gap_sse": 27.47705705842723,
+            "midpoint_rounding_sse": 0.002560904369287857,
+            "ties": 2680141
+          },
+          "upper_decile": {
+            "entries": 1669173,
+            "equal": 16216,
+            "teacher_gap_sse": 7.353342745515295,
+            "midpoint_rounding_sse": 0.0023783959324982108,
+            "ties": 732615
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 65637,
+            "teacher_gap_sse": 68.19569327788284,
+            "midpoint_rounding_sse": 0.005274761495538028,
+            "ties": 5592424
+          }
+        }
+      },
+      {
+        "layer": 0,
+        "projection": "k_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8394005,
+            "equal": 13752,
+            "teacher_gap_sse": 34.50732552882837,
+            "midpoint_rounding_sse": 0.00038479312841168236,
+            "ties": 2128625
+          },
+          "middle": {
+            "entries": 6714488,
+            "equal": 35702,
+            "teacher_gap_sse": 28.280018566034414,
+            "midpoint_rounding_sse": 0.0028866164693318094,
+            "ties": 2671402
+          },
+          "upper_decile": {
+            "entries": 1668723,
+            "equal": 16407,
+            "teacher_gap_sse": 7.51230506063348,
+            "midpoint_rounding_sse": 0.0026471979834062354,
+            "ties": 754775
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 65861,
+            "teacher_gap_sse": 70.29964915549625,
+            "midpoint_rounding_sse": 0.005918607581149727,
+            "ties": 5554802
+          }
+        }
+      },
+      {
+        "layer": 0,
+        "projection": "v_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396430,
+            "equal": 28821,
+            "teacher_gap_sse": 104.73411878658435,
+            "midpoint_rounding_sse": 0.0012397594096033799,
+            "ties": 2896392
+          },
+          "middle": {
+            "entries": 6712924,
+            "equal": 75399,
+            "teacher_gap_sse": 89.12455009900441,
+            "midpoint_rounding_sse": 0.009773872299717823,
+            "ties": 3093986
+          },
+          "upper_decile": {
+            "entries": 1667862,
+            "equal": 34129,
+            "teacher_gap_sse": 24.39106032345444,
+            "midpoint_rounding_sse": 0.008817186811938882,
+            "ties": 812127
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 138349,
+            "teacher_gap_sse": 218.24972920904318,
+            "midpoint_rounding_sse": 0.019830818521260084,
+            "ties": 6802505
+          }
+        }
+      },
+      {
+        "layer": 0,
+        "projection": "o_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396139,
+            "equal": 24233,
+            "teacher_gap_sse": 122.65148511256427,
+            "midpoint_rounding_sse": 0.0008504308275909083,
+            "ties": 2680698
+          },
+          "middle": {
+            "entries": 6710649,
+            "equal": 64718,
+            "teacher_gap_sse": 103.92690003052485,
+            "midpoint_rounding_sse": 0.007211026109782526,
+            "ties": 3104592
+          },
+          "upper_decile": {
+            "entries": 1670428,
+            "equal": 34669,
+            "teacher_gap_sse": 29.77550591621548,
+            "midpoint_rounding_sse": 0.011148941004648805,
+            "ties": 795084
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 123620,
+            "teacher_gap_sse": 256.3538910593046,
+            "midpoint_rounding_sse": 0.01921039794202224,
+            "ties": 6580374
+          }
+        }
+      },
+      {
+        "layer": 0,
+        "projection": "gate_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22566440,
+            "equal": 73310,
+            "teacher_gap_sse": 413.72766309232617,
+            "midpoint_rounding_sse": 0.004289509248294648,
+            "ties": 7743313
+          },
+          "middle": {
+            "entries": 18036326,
+            "equal": 192134,
+            "teacher_gap_sse": 340.87322358507663,
+            "midpoint_rounding_sse": 0.032305411998095224,
+            "ties": 8382778
+          },
+          "upper_decile": {
+            "entries": 4486002,
+            "equal": 105483,
+            "teacher_gap_sse": 93.29838381707668,
+            "midpoint_rounding_sse": 0.043695371598005295,
+            "ties": 2156412
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 370927,
+            "teacher_gap_sse": 847.8992704944794,
+            "midpoint_rounding_sse": 0.08029029284439516,
+            "ties": 18282503
+          }
+        }
+      },
+      {
+        "layer": 0,
+        "projection": "up_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22564893,
+            "equal": 72852,
+            "teacher_gap_sse": 493.886942448117,
+            "midpoint_rounding_sse": 0.004837357689907358,
+            "ties": 7894168
+          },
+          "middle": {
+            "entries": 18043650,
+            "equal": 197341,
+            "teacher_gap_sse": 407.5145631325431,
+            "midpoint_rounding_sse": 0.04011098400224,
+            "ties": 8235256
+          },
+          "upper_decile": {
+            "entries": 4480225,
+            "equal": 93279,
+            "teacher_gap_sse": 109.24092960357666,
+            "midpoint_rounding_sse": 0.038401275873184204,
+            "ties": 2206969
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 363472,
+            "teacher_gap_sse": 1010.6424351842368,
+            "midpoint_rounding_sse": 0.08334961756533156,
+            "ties": 18336393
+          }
+        }
+      },
+      {
+        "layer": 0,
+        "projection": "down_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22564465,
+            "equal": 71105,
+            "teacher_gap_sse": 522.6564956281609,
+            "midpoint_rounding_sse": 0.004956256969096987,
+            "ties": 7914126
+          },
+          "middle": {
+            "entries": 18042151,
+            "equal": 196748,
+            "teacher_gap_sse": 429.47751123640046,
+            "midpoint_rounding_sse": 0.04137958398951014,
+            "ties": 8179801
+          },
+          "upper_decile": {
+            "entries": 4482152,
+            "equal": 91021,
+            "teacher_gap_sse": 114.43771420791745,
+            "midpoint_rounding_sse": 0.03907690662890673,
+            "ties": 2218859
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 358874,
+            "teacher_gap_sse": 1066.5717210724788,
+            "midpoint_rounding_sse": 0.08541274758751384,
+            "ties": 18312786
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "q_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8395359,
+            "equal": 17387,
+            "teacher_gap_sse": 161.74956454551682,
+            "midpoint_rounding_sse": 0.0010714922748868805,
+            "ties": 2463726
+          },
+          "middle": {
+            "entries": 6713244,
+            "equal": 47108,
+            "teacher_gap_sse": 133.16277092867404,
+            "midpoint_rounding_sse": 0.008199023636154035,
+            "ties": 2811675
+          },
+          "upper_decile": {
+            "entries": 1668613,
+            "equal": 21318,
+            "teacher_gap_sse": 36.26933073548993,
+            "midpoint_rounding_sse": 0.007887103113117383,
+            "ties": 768006
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 85813,
+            "teacher_gap_sse": 331.18166620968077,
+            "midpoint_rounding_sse": 0.0171576190241583,
+            "ties": 6043407
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "k_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8394656,
+            "equal": 16289,
+            "teacher_gap_sse": 150.79206136129454,
+            "midpoint_rounding_sse": 0.001031875795686061,
+            "ties": 2331987
+          },
+          "middle": {
+            "entries": 6713566,
+            "equal": 42762,
+            "teacher_gap_sse": 124.03871936131668,
+            "midpoint_rounding_sse": 0.007751608265202615,
+            "ties": 2683398
+          },
+          "upper_decile": {
+            "entries": 1668994,
+            "equal": 19817,
+            "teacher_gap_sse": 33.331442119158964,
+            "midpoint_rounding_sse": 0.007276638962367608,
+            "ties": 753298
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 78868,
+            "teacher_gap_sse": 308.1622228417702,
+            "midpoint_rounding_sse": 0.016060123023256285,
+            "ties": 5768683
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "v_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396178,
+            "equal": 28235,
+            "teacher_gap_sse": 164.7964244727806,
+            "midpoint_rounding_sse": 0.001783169836490821,
+            "ties": 2942697
+          },
+          "middle": {
+            "entries": 6714083,
+            "equal": 75843,
+            "teacher_gap_sse": 137.53865214972757,
+            "midpoint_rounding_sse": 0.014818891646939392,
+            "ties": 3067607
+          },
+          "upper_decile": {
+            "entries": 1666955,
+            "equal": 33598,
+            "teacher_gap_sse": 37.704846892505884,
+            "midpoint_rounding_sse": 0.01286854688078165,
+            "ties": 819440
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 137676,
+            "teacher_gap_sse": 340.03992351501404,
+            "midpoint_rounding_sse": 0.029470608364211864,
+            "ties": 6829744
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "o_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396358,
+            "equal": 25316,
+            "teacher_gap_sse": 181.0739969901936,
+            "midpoint_rounding_sse": 0.0015263060011393205,
+            "ties": 2797483
+          },
+          "middle": {
+            "entries": 6712676,
+            "equal": 67688,
+            "teacher_gap_sse": 149.23004238746944,
+            "midpoint_rounding_sse": 0.012188724530460604,
+            "ties": 3084458
+          },
+          "upper_decile": {
+            "entries": 1668182,
+            "equal": 34920,
+            "teacher_gap_sse": 39.915296256542206,
+            "midpoint_rounding_sse": 0.014119818806648254,
+            "ties": 817135
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 127924,
+            "teacher_gap_sse": 370.2193356342052,
+            "midpoint_rounding_sse": 0.027834849338248178,
+            "ties": 6699076
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "gate_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22563792,
+            "equal": 67099,
+            "teacher_gap_sse": 711.1792144969654,
+            "midpoint_rounding_sse": 0.006016073378708188,
+            "ties": 7721480
+          },
+          "middle": {
+            "entries": 18045533,
+            "equal": 187112,
+            "teacher_gap_sse": 581.7211498261022,
+            "midpoint_rounding_sse": 0.051178993870280465,
+            "ties": 8184536
+          },
+          "upper_decile": {
+            "entries": 4479443,
+            "equal": 81473,
+            "teacher_gap_sse": 152.95650244876742,
+            "midpoint_rounding_sse": 0.04174531530588865,
+            "ties": 2206508
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 335684,
+            "teacher_gap_sse": 1445.856866771835,
+            "midpoint_rounding_sse": 0.0989403825548773,
+            "ties": 18112524
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "up_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22563838,
+            "equal": 68371,
+            "teacher_gap_sse": 601.6308560041018,
+            "midpoint_rounding_sse": 0.005127929288800748,
+            "ties": 7863738
+          },
+          "middle": {
+            "entries": 18045976,
+            "equal": 192929,
+            "teacher_gap_sse": 495.7624731588294,
+            "midpoint_rounding_sse": 0.0453644148838066,
+            "ties": 8134849
+          },
+          "upper_decile": {
+            "entries": 4478954,
+            "equal": 85850,
+            "teacher_gap_sse": 132.2224158346653,
+            "midpoint_rounding_sse": 0.03864476829767227,
+            "ties": 2215045
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 347150,
+            "teacher_gap_sse": 1229.6157449975965,
+            "midpoint_rounding_sse": 0.08913711247027963,
+            "ties": 18213632
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "projection": "down_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22564070,
+            "equal": 65819,
+            "teacher_gap_sse": 622.7323425492162,
+            "midpoint_rounding_sse": 0.0050184511584222356,
+            "ties": 7775123
+          },
+          "middle": {
+            "entries": 18042603,
+            "equal": 184503,
+            "teacher_gap_sse": 510.13353778922465,
+            "midpoint_rounding_sse": 0.04304360653713957,
+            "ties": 8112967
+          },
+          "upper_decile": {
+            "entries": 4482095,
+            "equal": 84210,
+            "teacher_gap_sse": 134.87404637038708,
+            "midpoint_rounding_sse": 0.038239043205976486,
+            "ties": 2220303
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 334532,
+            "teacher_gap_sse": 1267.7399267088279,
+            "midpoint_rounding_sse": 0.0863011009015383,
+            "ties": 18108393
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "q_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8395332,
+            "equal": 17796,
+            "teacher_gap_sse": 210.39089100478736,
+            "midpoint_rounding_sse": 0.0012762556631034055,
+            "ties": 2464575
+          },
+          "middle": {
+            "entries": 6713492,
+            "equal": 48477,
+            "teacher_gap_sse": 172.42404892985851,
+            "midpoint_rounding_sse": 0.010061834825086565,
+            "ties": 2829960
+          },
+          "upper_decile": {
+            "entries": 1668392,
+            "equal": 22742,
+            "teacher_gap_sse": 45.38280800401761,
+            "midpoint_rounding_sse": 0.009214214926757568,
+            "ties": 770810
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 89015,
+            "teacher_gap_sse": 428.1977479386635,
+            "midpoint_rounding_sse": 0.020552305414947538,
+            "ties": 6065345
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "k_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8394897,
+            "equal": 17078,
+            "teacher_gap_sse": 208.48092914380305,
+            "midpoint_rounding_sse": 0.001162126483526202,
+            "ties": 2387812
+          },
+          "middle": {
+            "entries": 6713023,
+            "equal": 43261,
+            "teacher_gap_sse": 176.93666572896518,
+            "midpoint_rounding_sse": 0.009134057773520486,
+            "ties": 2662351
+          },
+          "upper_decile": {
+            "entries": 1669296,
+            "equal": 19250,
+            "teacher_gap_sse": 51.68244522038003,
+            "midpoint_rounding_sse": 0.008410355713592138,
+            "ties": 707789
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 79589,
+            "teacher_gap_sse": 437.10004009314827,
+            "midpoint_rounding_sse": 0.018706539970638827,
+            "ties": 5757952
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "v_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396046,
+            "equal": 31036,
+            "teacher_gap_sse": 152.44006524745348,
+            "midpoint_rounding_sse": 0.001919696371336866,
+            "ties": 3028680
+          },
+          "middle": {
+            "entries": 6714487,
+            "equal": 83759,
+            "teacher_gap_sse": 128.53869658938493,
+            "midpoint_rounding_sse": 0.016278662918523423,
+            "ties": 3094853
+          },
+          "upper_decile": {
+            "entries": 1666683,
+            "equal": 37024,
+            "teacher_gap_sse": 35.39082509279251,
+            "midpoint_rounding_sse": 0.014050707221031189,
+            "ties": 822467
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 151819,
+            "teacher_gap_sse": 316.3695869296309,
+            "midpoint_rounding_sse": 0.032249066510891475,
+            "ties": 6946000
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "o_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396134,
+            "equal": 28786,
+            "teacher_gap_sse": 172.90787219745363,
+            "midpoint_rounding_sse": 0.0017591896945718857,
+            "ties": 2953256
+          },
+          "middle": {
+            "entries": 6714295,
+            "equal": 77968,
+            "teacher_gap_sse": 140.98078625684138,
+            "midpoint_rounding_sse": 0.01475982609554194,
+            "ties": 3069107
+          },
+          "upper_decile": {
+            "entries": 1666787,
+            "equal": 36802,
+            "teacher_gap_sse": 37.54620024561882,
+            "midpoint_rounding_sse": 0.014397554099559784,
+            "ties": 825512
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 143556,
+            "teacher_gap_sse": 351.43485869991383,
+            "midpoint_rounding_sse": 0.030916569889673607,
+            "ties": 6847875
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "gate_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22564244,
+            "equal": 60945,
+            "teacher_gap_sse": 808.6260098237523,
+            "midpoint_rounding_sse": 0.005442277378250015,
+            "ties": 7458932
+          },
+          "middle": {
+            "entries": 18043706,
+            "equal": 165556,
+            "teacher_gap_sse": 655.6034072220937,
+            "midpoint_rounding_sse": 0.044885288802106516,
+            "ties": 8092047
+          },
+          "upper_decile": {
+            "entries": 4480818,
+            "equal": 75965,
+            "teacher_gap_sse": 168.69026137888432,
+            "midpoint_rounding_sse": 0.04003714397549629,
+            "ties": 2187355
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 302466,
+            "teacher_gap_sse": 1632.9196784247301,
+            "midpoint_rounding_sse": 0.09036471015585282,
+            "ties": 17738334
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "up_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22563968,
+            "equal": 64335,
+            "teacher_gap_sse": 709.9635444992821,
+            "midpoint_rounding_sse": 0.005147334254254324,
+            "ties": 7648404
+          },
+          "middle": {
+            "entries": 18044812,
+            "equal": 178922,
+            "teacher_gap_sse": 582.7170033159782,
+            "midpoint_rounding_sse": 0.04441597134064068,
+            "ties": 8100362
+          },
+          "upper_decile": {
+            "entries": 4479988,
+            "equal": 80311,
+            "teacher_gap_sse": 153.59620375931263,
+            "midpoint_rounding_sse": 0.0386790968477726,
+            "ties": 2204109
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 323568,
+            "teacher_gap_sse": 1446.276751574573,
+            "midpoint_rounding_sse": 0.0882424024426676,
+            "ties": 17952875
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "projection": "down_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22563927,
+            "equal": 64459,
+            "teacher_gap_sse": 677.1975837689065,
+            "midpoint_rounding_sse": 0.004958241334989477,
+            "ties": 7685611
+          },
+          "middle": {
+            "entries": 18042483,
+            "equal": 177514,
+            "teacher_gap_sse": 553.2900066287257,
+            "midpoint_rounding_sse": 0.042567405036834316,
+            "ties": 8076827
+          },
+          "upper_decile": {
+            "entries": 4482358,
+            "equal": 81275,
+            "teacher_gap_sse": 145.90569113194942,
+            "midpoint_rounding_sse": 0.038136716932058334,
+            "ties": 2213009
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 323248,
+            "teacher_gap_sse": 1376.3932815295816,
+            "midpoint_rounding_sse": 0.08566236330388212,
+            "ties": 17975447
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "q_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8395562,
+            "equal": 18836,
+            "teacher_gap_sse": 200.2276499510547,
+            "midpoint_rounding_sse": 0.0012362760939352362,
+            "ties": 2547664
+          },
+          "middle": {
+            "entries": 6713338,
+            "equal": 50141,
+            "teacher_gap_sse": 163.19459704534506,
+            "midpoint_rounding_sse": 0.009466820729710279,
+            "ties": 2908941
+          },
+          "upper_decile": {
+            "entries": 1668316,
+            "equal": 23702,
+            "teacher_gap_sse": 42.643505098127605,
+            "midpoint_rounding_sse": 0.009033777286108833,
+            "ties": 778095
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 92679,
+            "teacher_gap_sse": 406.06575209452734,
+            "midpoint_rounding_sse": 0.019736874109754346,
+            "ties": 6234700
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "k_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8395257,
+            "equal": 17793,
+            "teacher_gap_sse": 181.08643724581248,
+            "midpoint_rounding_sse": 0.0011060248906111724,
+            "ties": 2429522
+          },
+          "middle": {
+            "entries": 6712952,
+            "equal": 46075,
+            "teacher_gap_sse": 148.38009863852085,
+            "midpoint_rounding_sse": 0.00829103563479657,
+            "ties": 2801015
+          },
+          "upper_decile": {
+            "entries": 1669007,
+            "equal": 21169,
+            "teacher_gap_sse": 39.826856216681314,
+            "midpoint_rounding_sse": 0.008129587388921566,
+            "ties": 756984
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 85037,
+            "teacher_gap_sse": 369.29339210101466,
+            "midpoint_rounding_sse": 0.017526647914329306,
+            "ties": 5987521
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "v_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396064,
+            "equal": 28348,
+            "teacher_gap_sse": 178.2377910153095,
+            "midpoint_rounding_sse": 0.0018791868278348947,
+            "ties": 2984561
+          },
+          "middle": {
+            "entries": 6714338,
+            "equal": 77901,
+            "teacher_gap_sse": 147.51284377841512,
+            "midpoint_rounding_sse": 0.01598493849451188,
+            "ties": 3065372
+          },
+          "upper_decile": {
+            "entries": 1666814,
+            "equal": 35115,
+            "teacher_gap_sse": 39.424595046788454,
+            "midpoint_rounding_sse": 0.014184561558067799,
+            "ties": 823219
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 141364,
+            "teacher_gap_sse": 365.1752298405131,
+            "midpoint_rounding_sse": 0.032048686880414574,
+            "ties": 6873152
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "o_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396034,
+            "equal": 25478,
+            "teacher_gap_sse": 210.9032826651006,
+            "midpoint_rounding_sse": 0.0018244236130868926,
+            "ties": 2902184
+          },
+          "middle": {
+            "entries": 6714637,
+            "equal": 69750,
+            "teacher_gap_sse": 173.3712758133188,
+            "midpoint_rounding_sse": 0.015102736884728074,
+            "ties": 3037645
+          },
+          "upper_decile": {
+            "entries": 1666545,
+            "equal": 32664,
+            "teacher_gap_sse": 45.7631231546402,
+            "midpoint_rounding_sse": 0.014373719692230225,
+            "ties": 825710
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 127892,
+            "teacher_gap_sse": 430.03768163305955,
+            "midpoint_rounding_sse": 0.03130088019004519,
+            "ties": 6765539
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "gate_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22563923,
+            "equal": 60122,
+            "teacher_gap_sse": 795.4972152953382,
+            "midpoint_rounding_sse": 0.005268769854210412,
+            "ties": 7501687
+          },
+          "middle": {
+            "entries": 18045115,
+            "equal": 165106,
+            "teacher_gap_sse": 646.8720986943226,
+            "midpoint_rounding_sse": 0.04407655536579114,
+            "ties": 8056872
+          },
+          "upper_decile": {
+            "entries": 4479730,
+            "equal": 75711,
+            "teacher_gap_sse": 167.7599818855524,
+            "midpoint_rounding_sse": 0.038646597415208817,
+            "ties": 2203143
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 300939,
+            "teacher_gap_sse": 1610.129295875213,
+            "midpoint_rounding_sse": 0.08799192263521037,
+            "ties": 17761702
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "up_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22563885,
+            "equal": 62937,
+            "teacher_gap_sse": 711.364705477468,
+            "midpoint_rounding_sse": 0.005150683112614211,
+            "ties": 7682951
+          },
+          "middle": {
+            "entries": 18046392,
+            "equal": 178624,
+            "teacher_gap_sse": 582.8731278575142,
+            "midpoint_rounding_sse": 0.045501963773858733,
+            "ties": 8066853
+          },
+          "upper_decile": {
+            "entries": 4478491,
+            "equal": 79579,
+            "teacher_gap_sse": 152.94435669481754,
+            "midpoint_rounding_sse": 0.03855067864060402,
+            "ties": 2212790
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 321140,
+            "teacher_gap_sse": 1447.1821900297996,
+            "midpoint_rounding_sse": 0.08920332552707697,
+            "ties": 17962594
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "projection": "down_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22563819,
+            "equal": 62868,
+            "teacher_gap_sse": 706.4238228385391,
+            "midpoint_rounding_sse": 0.005000822132692739,
+            "ties": 7691581
+          },
+          "middle": {
+            "entries": 18042650,
+            "equal": 177183,
+            "teacher_gap_sse": 576.3762277991045,
+            "midpoint_rounding_sse": 0.04419583344133571,
+            "ties": 8076257
+          },
+          "upper_decile": {
+            "entries": 4482299,
+            "equal": 79497,
+            "teacher_gap_sse": 151.2966266721487,
+            "midpoint_rounding_sse": 0.03832263872027397,
+            "ties": 2216833
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 319548,
+            "teacher_gap_sse": 1434.0966773097923,
+            "midpoint_rounding_sse": 0.08751929429430241,
+            "ties": 17984671
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "q_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8395607,
+            "equal": 19168,
+            "teacher_gap_sse": 176.2627123002314,
+            "midpoint_rounding_sse": 0.0011737618920929756,
+            "ties": 2539860
+          },
+          "middle": {
+            "entries": 6713119,
+            "equal": 50343,
+            "teacher_gap_sse": 144.62899369864073,
+            "midpoint_rounding_sse": 0.008906401900231536,
+            "ties": 2945706
+          },
+          "upper_decile": {
+            "entries": 1668490,
+            "equal": 23481,
+            "teacher_gap_sse": 38.68334511272134,
+            "midpoint_rounding_sse": 0.00887192493150124,
+            "ties": 777348
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 92992,
+            "teacher_gap_sse": 359.5750511115935,
+            "midpoint_rounding_sse": 0.01895208872382575,
+            "ties": 6262914
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "k_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8395300,
+            "equal": 18536,
+            "teacher_gap_sse": 158.20563358257982,
+            "midpoint_rounding_sse": 0.001059917290284015,
+            "ties": 2462047
+          },
+          "middle": {
+            "entries": 6713542,
+            "equal": 49131,
+            "teacher_gap_sse": 129.83454251288805,
+            "midpoint_rounding_sse": 0.007882593423960622,
+            "ties": 2902193
+          },
+          "upper_decile": {
+            "entries": 1668374,
+            "equal": 23324,
+            "teacher_gap_sse": 34.33276333392496,
+            "midpoint_rounding_sse": 0.008148105326692266,
+            "ties": 778567
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 90991,
+            "teacher_gap_sse": 322.37293942939283,
+            "midpoint_rounding_sse": 0.017090616040936903,
+            "ties": 6142807
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "v_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396323,
+            "equal": 30282,
+            "teacher_gap_sse": 163.3943806427091,
+            "midpoint_rounding_sse": 0.0018296389258200328,
+            "ties": 2990495
+          },
+          "middle": {
+            "entries": 6713399,
+            "equal": 80011,
+            "teacher_gap_sse": 136.493875477463,
+            "midpoint_rounding_sse": 0.014830115487711737,
+            "ties": 3096065
+          },
+          "upper_decile": {
+            "entries": 1667494,
+            "equal": 37471,
+            "teacher_gap_sse": 37.19885815680027,
+            "midpoint_rounding_sse": 0.013986293226480484,
+            "ties": 814876
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 147764,
+            "teacher_gap_sse": 337.0871142769724,
+            "midpoint_rounding_sse": 0.030646047640012254,
+            "ties": 6901436
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "o_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 8396505,
+            "equal": 27071,
+            "teacher_gap_sse": 179.7453454997455,
+            "midpoint_rounding_sse": 0.0016890769760049152,
+            "ties": 2892939
+          },
+          "middle": {
+            "entries": 6712496,
+            "equal": 69690,
+            "teacher_gap_sse": 150.23926684071193,
+            "midpoint_rounding_sse": 0.012476576894489222,
+            "ties": 3077869
+          },
+          "upper_decile": {
+            "entries": 1668215,
+            "equal": 34907,
+            "teacher_gap_sse": 41.7289200425148,
+            "midpoint_rounding_sse": 0.014056146144866943,
+            "ties": 811586
+          },
+          "all": {
+            "entries": 16777216,
+            "equal": 131668,
+            "teacher_gap_sse": 371.71353238297223,
+            "midpoint_rounding_sse": 0.02822180001536108,
+            "ties": 6782394
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "gate_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22565604,
+            "equal": 66247,
+            "teacher_gap_sse": 696.6487380155496,
+            "midpoint_rounding_sse": 0.00557365235194085,
+            "ties": 7548568
+          },
+          "middle": {
+            "entries": 18040765,
+            "equal": 176866,
+            "teacher_gap_sse": 569.1358008568059,
+            "midpoint_rounding_sse": 0.0429029244480299,
+            "ties": 8198191
+          },
+          "upper_decile": {
+            "entries": 4482399,
+            "equal": 82566,
+            "teacher_gap_sse": 149.73960800282657,
+            "midpoint_rounding_sse": 0.03957431345770601,
+            "ties": 2174712
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 325679,
+            "teacher_gap_sse": 1415.524146875182,
+            "midpoint_rounding_sse": 0.08805089025767676,
+            "ties": 17921471
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "up_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22564032,
+            "equal": 71562,
+            "teacher_gap_sse": 617.0014799565845,
+            "midpoint_rounding_sse": 0.005250616288309708,
+            "ties": 7857241
+          },
+          "middle": {
+            "entries": 18045018,
+            "equal": 200526,
+            "teacher_gap_sse": 504.38670658215415,
+            "midpoint_rounding_sse": 0.04562319400658055,
+            "ties": 8171994
+          },
+          "upper_decile": {
+            "entries": 4479718,
+            "equal": 88732,
+            "teacher_gap_sse": 132.47676842403598,
+            "midpoint_rounding_sse": 0.03900015290128067,
+            "ties": 2211286
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 360820,
+            "teacher_gap_sse": 1253.8649549627746,
+            "midpoint_rounding_sse": 0.08987396319617093,
+            "ties": 18240521
+          }
+        }
+      },
+      {
+        "layer": 31,
+        "projection": "down_proj",
+        "slice": {
+          "lower_half": {
+            "entries": 22564997,
+            "equal": 71048,
+            "teacher_gap_sse": 560.6452224997083,
+            "midpoint_rounding_sse": 0.004665611438560271,
+            "ties": 7792922
+          },
+          "middle": {
+            "entries": 18039279,
+            "equal": 186257,
+            "teacher_gap_sse": 470.2788691608148,
+            "midpoint_rounding_sse": 0.03640037946026303,
+            "ties": 8175935
+          },
+          "upper_decile": {
+            "entries": 4484492,
+            "equal": 87772,
+            "teacher_gap_sse": 131.26405066624284,
+            "midpoint_rounding_sse": 0.03726982418447733,
+            "ties": 2199696
+          },
+          "all": {
+            "entries": 45088768,
+            "equal": 345077,
+            "teacher_gap_sse": 1162.188142326766,
+            "midpoint_rounding_sse": 0.07833581508330063,
+            "ties": 18168553
+          }
+        }
+      }
+    ]
+  },
+  "scope": "Across five equally spaced layers, analyze every coefficient of seven dense projections for each same-topology BF16 pair. Rank each row by magnitude of the FP32 midpoint. All cutoff ties stay in the lower bin. No activations are used."
+}

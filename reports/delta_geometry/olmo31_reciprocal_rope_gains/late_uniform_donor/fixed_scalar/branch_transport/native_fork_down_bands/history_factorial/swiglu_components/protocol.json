@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_fork_swiglu_components.py": "700683ce081b865900fbe61ce874e2ed8b7d2a9cb0d9ba20c44a249830e16abc",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_fork_weight_history.py": "e34b49803e0f66659b49ef8cfe9f54986b9181974a29bb71e11bb414d774a825",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/native_fork_down_bands/history_factorial/protocol.json": "0bc6d551c48e5363696e06ae5684c932cc5644b70a94758b88e19dcc2c0128bc",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/native_fork_down_bands/history_factorial/result.json": "4153d31f851ba8d94f3995063ad96c50de39ba650d057f2d590c3a968a658e03"
+  },
+  "depths": [
+    "01-08",
+    "25-32"
+  ],
+  "parts": {
+    "gate_up": [
+      "gate_proj",
+      "up_proj"
+    ],
+    "all_ffn": [
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "design": "Use the frozen forced prefix, donors, early/late bands and two history × current interventions from the down-only study. Add fused gate and up projections as one input-side intervention, and all three physical SwiGLU projections as a second intervention. Neither group changes any tensor shape, the down-only run remains a comparator, and current anchor logits must exactly reproduce the original native trace."
+}

@@ -1,0 +1,1428 @@
+{
+  "protocol_sha256": "e45e8a632609a38abfa0cd79080cc69dc3aa745cad7075180abf12a785d4e872",
+  "cuda_device": "cuda:4",
+  "gpu_initial": {
+    "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+    "values": "NVIDIA H100 80GB HBM3, 535.183.06, 0 %, 531 MiB, 1830 MHz, 29",
+    "processes": [
+      "1630279, [Not Found], 522 MiB"
+    ]
+  },
+  "gpu_final": {
+    "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+    "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 23395 MiB, 1830 MHz, 36",
+    "processes": [
+      "1630279, [Not Found], 23386 MiB"
+    ]
+  },
+  "torch_version": "2.12.0a0+0291f960b6.nv26.04.48445190",
+  "roles": {
+    "dense": {
+      "model_allocated_bytes": 14596023296,
+      "model_and_graph_allocated_bytes": 22987811840
+    },
+    "compact": {
+      "model_allocated_bytes": 14575060992,
+      "model_and_graph_allocated_bytes": 22933294080
+    }
+  },
+  "dates_scope": "Single card, pretokenized, warm weighted repeated requests.",
+  "batch_shape_fallback": false,
+  "decode_eager_fallback": false,
+  "cases": {
+    "short": {
+      "shape": [
+        8,
+        128
+      ],
+      "paired": {
+        "ttft_wall_ms": {
+          "dense": 36.93239390850067,
+          "compact": 37.15272294357419,
+          "compact_change_pct": 0.5965739334942155,
+          "paired_percentile_95_pct": [
+            0.24947203531211493,
+            0.6898261439951536
+          ]
+        },
+        "ttft_cuda_event_ms": {
+          "dense": 36.91084861755371,
+          "compact": 37.13166427612305,
+          "compact_change_pct": 0.598240535884953,
+          "paired_percentile_95_pct": [
+            0.24823636065058885,
+            0.6908322169062675
+          ]
+        },
+        "request_wall_ms": {
+          "dense": 208.80714571103454,
+          "compact": 209.75537365302444,
+          "compact_change_pct": 0.45411661500422973,
+          "paired_percentile_95_pct": [
+            0.34212383794096635,
+            0.4781205859218485
+          ]
+        },
+        "request_cuda_event_ms": {
+          "dense": 208.80136108398438,
+          "compact": 209.74945831298828,
+          "compact_change_pct": 0.45406659424147566,
+          "paired_percentile_95_pct": [
+            0.34212070162007446,
+            0.4781929359097603
+          ]
+        }
+      },
+      "paired_runs": [
+        {
+          "dense": {
+            "ttft_wall_ms": 37.015171721577644,
+            "ttft_cuda_event_ms": 36.991519927978516,
+            "request_wall_ms": 209.04434751719236,
+            "request_cuda_event_ms": 209.03855895996094,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          },
+          "compact": {
+            "ttft_wall_ms": 37.211732007563114,
+            "ttft_cuda_event_ms": 37.18854522705078,
+            "request_wall_ms": 209.75953806191683,
+            "request_cuda_event_ms": 209.75372314453125,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          }
+        },
+        {
+          "compact": {
+            "ttft_wall_ms": 37.07158379256725,
+            "ttft_cuda_event_ms": 37.04985427856445,
+            "request_wall_ms": 209.65813472867012,
+            "request_cuda_event_ms": 209.65219116210938,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          },
+          "dense": {
+            "ttft_wall_ms": 37.01634705066681,
+            "ttft_cuda_event_ms": 36.99359893798828,
+            "request_wall_ms": 209.18946620076895,
+            "request_cuda_event_ms": 209.18255615234375,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          }
+        },
+        {
+          "dense": {
+            "ttft_wall_ms": 36.9222043082118,
+            "ttft_cuda_event_ms": 36.9007682800293,
+            "request_wall_ms": 208.77987332642078,
+            "request_cuda_event_ms": 208.7740478515625,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          },
+          "compact": {
+            "ttft_wall_ms": 37.1162835508585,
+            "ttft_cuda_event_ms": 37.09145736694336,
+            "request_wall_ms": 209.7311206161976,
+            "request_cuda_event_ms": 209.7255096435547,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          }
+        },
+        {
+          "compact": {
+            "ttft_wall_ms": 37.04852145165205,
+            "ttft_cuda_event_ms": 37.0269775390625,
+            "request_wall_ms": 209.6670726314187,
+            "request_cuda_event_ms": 209.66131591796875,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          },
+          "dense": {
+            "ttft_wall_ms": 36.97933070361614,
+            "ttft_cuda_event_ms": 36.95811080932617,
+            "request_wall_ms": 208.83529167622328,
+            "request_cuda_event_ms": 208.82957458496094,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          }
+        },
+        {
+          "dense": {
+            "ttft_wall_ms": 36.94258350878954,
+            "ttft_cuda_event_ms": 36.920928955078125,
+            "request_wall_ms": 208.81446730345488,
+            "request_cuda_event_ms": 208.808837890625,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          },
+          "compact": {
+            "ttft_wall_ms": 37.178787402808666,
+            "ttft_cuda_event_ms": 37.156864166259766,
+            "request_wall_ms": 209.77908186614513,
+            "request_cuda_event_ms": 209.7734375,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          }
+        },
+        {
+          "compact": {
+            "ttft_wall_ms": 37.13591210544109,
+            "ttft_cuda_event_ms": 37.1143684387207,
+            "request_wall_ms": 209.75554175674915,
+            "request_cuda_event_ms": 209.74960327148438,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          },
+          "dense": {
+            "ttft_wall_ms": 36.916754208505154,
+            "ttft_cuda_event_ms": 36.89487838745117,
+            "request_wall_ms": 208.7584137916565,
+            "request_cuda_event_ms": 208.75241088867188,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          }
+        },
+        {
+          "dense": {
+            "ttft_wall_ms": 36.808593198657036,
+            "ttft_cuda_event_ms": 36.787296295166016,
+            "request_wall_ms": 208.6765579879284,
+            "request_cuda_event_ms": 208.67074584960938,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          },
+          "compact": {
+            "ttft_wall_ms": 37.16953378170729,
+            "ttft_cuda_event_ms": 37.14896011352539,
+            "request_wall_ms": 209.82755441218615,
+            "request_cuda_event_ms": 209.82223510742188,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          }
+        },
+        {
+          "compact": {
+            "ttft_wall_ms": 37.175681442022324,
+            "ttft_cuda_event_ms": 37.15436935424805,
+            "request_wall_ms": 209.75520554929972,
+            "request_cuda_event_ms": 209.7493133544922,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          },
+          "dense": {
+            "ttft_wall_ms": 36.92099079489708,
+            "ttft_cuda_event_ms": 36.89945602416992,
+            "request_wall_ms": 208.7998241186142,
+            "request_cuda_event_ms": 208.79388427734375,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46032272384,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          }
+        }
+      ],
+      "isolated_allocations": {
+        "dense": {
+          "allocated_before_request_bytes": 22987811840,
+          "peak_allocated_bytes": 23100026880,
+          "peak_reserved_bytes": 23811063808
+        },
+        "compact": {
+          "allocated_before_request_bytes": 22966849536,
+          "peak_allocated_bytes": 23078016000,
+          "peak_reserved_bytes": 23163043840
+        }
+      },
+      "isolated_runs": {
+        "dense": [
+          {
+            "ttft_wall_ms": 36.67541313916445,
+            "ttft_cuda_event_ms": 36.65129470825195,
+            "request_wall_ms": 208.56307819485664,
+            "request_cuda_event_ms": 208.55731201171875,
+            "allocated_before_request_bytes": 22987811840,
+            "peak_allocated_bytes": 23100026880,
+            "peak_reserved_bytes": 23811063808,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          },
+          {
+            "ttft_wall_ms": 36.49593237787485,
+            "ttft_cuda_event_ms": 36.47296142578125,
+            "request_wall_ms": 208.34774151444435,
+            "request_cuda_event_ms": 208.34201049804688,
+            "allocated_before_request_bytes": 22987811840,
+            "peak_allocated_bytes": 23100026880,
+            "peak_reserved_bytes": 23811063808,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          },
+          {
+            "ttft_wall_ms": 36.70863155275583,
+            "ttft_cuda_event_ms": 36.68694305419922,
+            "request_wall_ms": 208.56643095612526,
+            "request_cuda_event_ms": 208.56092834472656,
+            "allocated_before_request_bytes": 22987811840,
+            "peak_allocated_bytes": 23100026880,
+            "peak_reserved_bytes": 23811063808,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          }
+        ],
+        "compact": [
+          {
+            "ttft_wall_ms": 38.14351372420788,
+            "ttft_cuda_event_ms": 38.12112045288086,
+            "request_wall_ms": 213.33545166999102,
+            "request_cuda_event_ms": 213.33013916015625,
+            "allocated_before_request_bytes": 22966849536,
+            "peak_allocated_bytes": 23078016000,
+            "peak_reserved_bytes": 23163043840,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          },
+          {
+            "ttft_wall_ms": 37.01958525925875,
+            "ttft_cuda_event_ms": 36.99737548828125,
+            "request_wall_ms": 209.67456605285406,
+            "request_cuda_event_ms": 209.66848754882812,
+            "allocated_before_request_bytes": 22966849536,
+            "peak_allocated_bytes": 23078016000,
+            "peak_reserved_bytes": 23163043840,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          },
+          {
+            "ttft_wall_ms": 37.039127200841904,
+            "ttft_cuda_event_ms": 37.01785659790039,
+            "request_wall_ms": 209.68271419405937,
+            "request_cuda_event_ms": 209.67715454101562,
+            "allocated_before_request_bytes": 22966849536,
+            "peak_allocated_bytes": 23078016000,
+            "peak_reserved_bytes": 23163043840,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              3304,
+              791,
+              23709,
+              374,
+              1243,
+              4529,
+              311,
+              279,
+              3838,
+              11,
+              323,
+              279,
+              91624,
+              374,
+              743,
+              1949
+            ]
+          }
+        ]
+      },
+      "same_greedy_ids_every_pair": true
+    },
+    "medium": {
+      "shape": [
+        8,
+        448
+      ],
+      "paired": {
+        "ttft_wall_ms": {
+          "dense": 123.57750628143549,
+          "compact": 124.23635460436344,
+          "compact_change_pct": 0.5331458311090165,
+          "paired_percentile_95_pct": [
+            0.38639794290220575,
+            0.7183031374447202
+          ]
+        },
+        "ttft_cuda_event_ms": {
+          "dense": 123.55606079101562,
+          "compact": 124.20990371704102,
+          "compact_change_pct": 0.529187254627117,
+          "paired_percentile_95_pct": [
+            0.38671893222466114,
+            0.7184868543749667
+          ]
+        },
+        "request_wall_ms": {
+          "dense": 317.2587198205292,
+          "compact": 318.8749388791621,
+          "compact_change_pct": 0.5094325097028563,
+          "paired_percentile_95_pct": [
+            0.4485055175071695,
+            0.5720372599422596
+          ]
+        },
+        "request_cuda_event_ms": {
+          "dense": 317.25315856933594,
+          "compact": 318.86927795410156,
+          "compact_change_pct": 0.50941002196907,
+          "paired_percentile_95_pct": [
+            0.44843603490971606,
+            0.5720039787900477
+          ]
+        }
+      },
+      "paired_runs": [
+        {
+          "dense": {
+            "ttft_wall_ms": 123.42845182865858,
+            "ttft_cuda_event_ms": 123.40569305419922,
+            "request_wall_ms": 317.12421029806137,
+            "request_cuda_event_ms": 317.11859130859375,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          },
+          "compact": {
+            "ttft_wall_ms": 124.22583904117346,
+            "ttft_cuda_event_ms": 124.20435333251953,
+            "request_wall_ms": 318.83974839001894,
+            "request_cuda_event_ms": 318.8343505859375,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          }
+        },
+        {
+          "compact": {
+            "ttft_wall_ms": 124.24687016755342,
+            "ttft_cuda_event_ms": 124.2154541015625,
+            "request_wall_ms": 318.92387848347425,
+            "request_cuda_event_ms": 318.91839599609375,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          },
+          "dense": {
+            "ttft_wall_ms": 123.58275335282087,
+            "ttft_cuda_event_ms": 123.56082916259766,
+            "request_wall_ms": 317.2805402427912,
+            "request_cuda_event_ms": 317.2749328613281,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          }
+        },
+        {
+          "dense": {
+            "ttft_wall_ms": 123.48320055752993,
+            "ttft_cuda_event_ms": 123.46147155761719,
+            "request_wall_ms": 317.2392547130585,
+            "request_cuda_event_ms": 317.23388671875,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          },
+          "compact": {
+            "ttft_wall_ms": 124.46298822760582,
+            "ttft_cuda_event_ms": 124.44159698486328,
+            "request_wall_ms": 319.1840844228864,
+            "request_cuda_event_ms": 319.1785583496094,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          }
+        },
+        {
+          "compact": {
+            "ttft_wall_ms": 124.02632273733616,
+            "ttft_cuda_event_ms": 124.00492858886719,
+            "request_wall_ms": 318.68061516433954,
+            "request_cuda_event_ms": 318.6750183105469,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          },
+          "dense": {
+            "ttft_wall_ms": 123.5722592100501,
+            "ttft_cuda_event_ms": 123.5512924194336,
+            "request_wall_ms": 317.23527517169714,
+            "request_cuda_event_ms": 317.2297668457031,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          }
+        },
+        {
+          "dense": {
+            "ttft_wall_ms": 123.61647468060255,
+            "ttft_cuda_event_ms": 123.59471893310547,
+            "request_wall_ms": 317.278184928,
+            "request_cuda_event_ms": 317.2724304199219,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          },
+          "compact": {
+            "ttft_wall_ms": 124.20675996690989,
+            "ttft_cuda_event_ms": 124.18531036376953,
+            "request_wall_ms": 318.83606500923634,
+            "request_cuda_event_ms": 318.829833984375,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          }
+        },
+        {
+          "compact": {
+            "ttft_wall_ms": 124.05706290155649,
+            "ttft_cuda_event_ms": 124.03520202636719,
+            "request_wall_ms": 318.6554117128253,
+            "request_cuda_event_ms": 318.6495056152344,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          },
+          "dense": {
+            "ttft_wall_ms": 123.68823308497667,
+            "ttft_cuda_event_ms": 123.66681671142578,
+            "request_wall_ms": 317.42415204644203,
+            "request_cuda_event_ms": 317.41851806640625,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          }
+        },
+        {
+          "dense": {
+            "ttft_wall_ms": 123.50235134363174,
+            "ttft_cuda_event_ms": 123.474365234375,
+            "request_wall_ms": 317.38960929214954,
+            "request_cuda_event_ms": 317.3838806152344,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          },
+          "compact": {
+            "ttft_wall_ms": 124.39814303070307,
+            "ttft_cuda_event_ms": 124.37619018554688,
+            "request_wall_ms": 319.2046694457531,
+            "request_cuda_event_ms": 319.1988525390625,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          }
+        },
+        {
+          "compact": {
+            "ttft_wall_ms": 124.27738029509783,
+            "ttft_cuda_event_ms": 124.25545501708984,
+            "request_wall_ms": 318.9101293683052,
+            "request_cuda_event_ms": 318.9042053222656,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          },
+          "dense": {
+            "ttft_wall_ms": 123.66361729800701,
+            "ttft_cuda_event_ms": 123.64163208007812,
+            "request_wall_ms": 317.11123138666153,
+            "request_cuda_event_ms": 317.1053161621094,
+            "allocated_before_request_bytes": 45921105920,
+            "peak_allocated_bytes": 46310710272,
+            "peak_reserved_bytes": 46753906688,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          }
+        }
+      ],
+      "isolated_allocations": {
+        "dense": {
+          "allocated_before_request_bytes": 22987811840,
+          "peak_allocated_bytes": 23377416192,
+          "peak_reserved_bytes": 23811063808
+        },
+        "compact": {
+          "allocated_before_request_bytes": 22966849536,
+          "peak_allocated_bytes": 23356453888,
+          "peak_reserved_bytes": 23756537856
+        }
+      },
+      "isolated_runs": {
+        "dense": [
+          {
+            "ttft_wall_ms": 123.49420506507158,
+            "ttft_cuda_event_ms": 123.47289276123047,
+            "request_wall_ms": 317.2122975811362,
+            "request_cuda_event_ms": 317.20684814453125,
+            "allocated_before_request_bytes": 22987811840,
+            "peak_allocated_bytes": 23377416192,
+            "peak_reserved_bytes": 23811063808,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          },
+          {
+            "ttft_wall_ms": 123.69600683450699,
+            "ttft_cuda_event_ms": 123.67504119873047,
+            "request_wall_ms": 317.303616553545,
+            "request_cuda_event_ms": 317.2979431152344,
+            "allocated_before_request_bytes": 22987811840,
+            "peak_allocated_bytes": 23377416192,
+            "peak_reserved_bytes": 23811063808,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          },
+          {
+            "ttft_wall_ms": 123.46754688769579,
+            "ttft_cuda_event_ms": 123.44364929199219,
+            "request_wall_ms": 317.10888631641865,
+            "request_cuda_event_ms": 317.1031494140625,
+            "allocated_before_request_bytes": 22987811840,
+            "peak_allocated_bytes": 23377416192,
+            "peak_reserved_bytes": 23811063808,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          }
+        ],
+        "compact": [
+          {
+            "ttft_wall_ms": 127.74278223514557,
+            "ttft_cuda_event_ms": 127.72016143798828,
+            "request_wall_ms": 322.4630681797862,
+            "request_cuda_event_ms": 322.45703125,
+            "allocated_before_request_bytes": 22966849536,
+            "peak_allocated_bytes": 23356453888,
+            "peak_reserved_bytes": 23756537856,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          },
+          {
+            "ttft_wall_ms": 124.1679284721613,
+            "ttft_cuda_event_ms": 124.14611053466797,
+            "request_wall_ms": 318.80539283156395,
+            "request_cuda_event_ms": 318.79931640625,
+            "allocated_before_request_bytes": 22966849536,
+            "peak_allocated_bytes": 23356453888,
+            "peak_reserved_bytes": 23756537856,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          },
+          {
+            "ttft_wall_ms": 124.2542015388608,
+            "ttft_cuda_event_ms": 124.23286437988281,
+            "request_wall_ms": 318.8772080466151,
+            "request_cuda_event_ms": 318.8713073730469,
+            "allocated_before_request_bytes": 22966849536,
+            "peak_allocated_bytes": 23356453888,
+            "peak_reserved_bytes": 23756537856,
+            "captured_decode_replays": 15,
+            "greedy_token_ids": [
+              1121,
+              315,
+              279,
+              6355,
+              304,
+              279,
+              4783,
+              315,
+              26667,
+              13,
+              220,
+              578,
+              319,
+              9374,
+              3333,
+              4717
+            ]
+          }
+        ]
+      },
+      "same_greedy_ids_every_pair": true
+    }
+  }
+}

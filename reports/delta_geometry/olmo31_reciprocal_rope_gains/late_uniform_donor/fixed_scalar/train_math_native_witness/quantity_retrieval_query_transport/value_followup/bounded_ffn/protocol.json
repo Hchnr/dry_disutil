@@ -1,0 +1,33 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/fit_olmo31_quantity_bounded_residual.py": "697f14f0b1f263e8ef18701724cd5d7d2b5139d7c9ac2f856e2cfb94422ba805",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/protocol.json": "49ed365edb491a5be36ff38a6d9e2bf27c5cbc6ab000006071b38cfa7dac1e90",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/value_followup/protocol.json": "f73aa3ca752d2c88573e887a22c9188eaad8c1e3361c63c790ddc18f7f19678c",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/value_followup/causal_prefill.json": "619968882a01808071ed22e06e0c5172331ae7bb05a8a22ed9507a2b5e0d9356",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/fit_olmo31_quantity_retrieval_query.py": "cf61333400977336e05f43d2bb3fa5963524f8760cb2676109ea1fabb7d98dd1",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/value_followup/fixed_masked_anchor.json": "68b6b123fe5e14334d165646f47bde74627e7978f940cef317f953a7578447ad",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/value_followup/code31_anchor.json": "85fdfd37bc7e9e74bd3d3c0e28ad811e426066948fa70e9febad1dbc533c8e89",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/value_followup/math31_anchor.json": "2a33d1a5d70ec7953c6eebd4d760be4d999bb546c48ac771e434c9605050a8f9",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/value_followup/fixed_masked_source.json": "eed537fdcc3dfd3652703f37e5be01e0bcc671112da7a811a2b5192018c19651"
+  },
+  "layers": [
+    16,
+    20,
+    24,
+    28,
+    30
+  ],
+  "virtual_alphas": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "physical_alphas": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "matrix_norm_limit": 0.025,
+  "ridge": 0.002,
+  "scope": "Test the complete-layer correction through a constrained RMS preimage on calibrated source only. Use the candidate layer's unmodified residual skip, and solve the weighted least-squares problem for the normalized FFN coordinates inside their L2 ball. The ball is an optimistic set; if the optimum is interior, fill remaining radius using the weakest-gain axis before running the actual BF16 FFN RMS. Select the layer and dose with the largest positive source-only difference from opposite-state control, preserving correct original choices whenever possible. Regress raw FFN down output on actual context features with the net role and 48 neutral code states in the input nullspace. Match physically realized BF16 displacement for both teacher wrong-quantity and native student locator controls. No runtime intervention is part of a compiled checkpoint."
+}

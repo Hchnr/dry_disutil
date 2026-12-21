@@ -1,0 +1,366 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "72be3295296821f1f9cf47d7c3c5f89f3ed4844b3ac21b1893036a1d518bfa3a",
+  "omitted_payload_fields": {
+    "input_ids": 14,
+    "prompt": 14,
+    "question": 2
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_action_advantage_gate.py": "d9446202fcf8d940ce1cc3189978583e30a3e0d7eb0e662f67ad4cf386051841",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_causal_decision_transfer.py": "560c003f3b914819f88714dde2e2383e56dceaad014e0267b593511583bf742d",
+      "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/teacher_skew_reciprocal/formal/transfer_budget/action_advantage_gate/discovery.json": "d0d4762bc68296a86c3a979f87c012ec96da9bc74faf0a0d33b1abfb4cbc9135",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/teacher_skew_reciprocal/formal/transfer_budget/action_advantage_gate/protocol.json": "fc87f2d26a4865777b5863b243b25f9f436a1c09b250ad0babbacc541f8e0ffb",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/teacher_skew_reciprocal/formal/transfer_budget/budgeted_math_router/physical.json": "3f81a73335c18a9e5fb6aa0bf0d57b4f172fe11a5eae1d4bb4040e5f13f5fe48",
+      "src/drydistill/_isolated_python.py": "9d67ddb48d59b445dbfc1885300eeb72e83a55e6dd4367ac91bcb2c7d02535e3",
+      "src/drydistill/code_test.py": "9015bc1798e5eb302019fa77228ba1dedee7a1a3fde7d3a70bfb7c64d928f884",
+      "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619"
+    },
+    "stimuli": {
+      "math": [
+        {
+          "id": "math-train-number_theory-0358/paraphrase",
+          "family": "math-train-number_theory-0358",
+          "variant": "paraphrase",
+          "phase": "plan",
+          "gold": "9/1100",
+          "proposal_role": "math31",
+          "original_winner": 1095,
+          "original_proposal": 779,
+          "old_index": 2
+        },
+        {
+          "id": "math-train-number_theory-0358/parameter_or_format",
+          "family": "math-train-number_theory-0358",
+          "variant": "parameter_or_format",
+          "phase": "plan",
+          "gold": "2/275",
+          "proposal_role": "math31",
+          "original_winner": 1095,
+          "original_proposal": 779,
+          "old_index": 2
+        }
+      ],
+      "code": [
+        {
+          "id": "apps-train-04461/paraphrase",
+          "family": "apps-train-04461",
+          "variant": "paraphrase",
+          "phase": "entry",
+          "tests": [
+            "actual = boxes_packing([883, 807], [772, 887], [950, 957])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = boxes_packing([5, 7, 4, 1, 2], [4, 10, 3, 1, 4], [6, 5, 5, 1, 2])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = boxes_packing([4, 10, 3, 1, 4], [5, 7, 4, 1, 2], [6, 5, 5, 1, 2])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = boxes_packing([6, 4], [5, 3], [4, 5])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = boxes_packing([6, 5], [5, 3], [4, 4])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = boxes_packing([6, 3], [5, 5], [4, 4])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)"
+          ],
+          "extra_tests": [
+            "assert boxes_packing([1, 2], [2, 3], [100, 4]) == False",
+            "assert boxes_packing([1, 1], [2, 3], [3, 4]) == False",
+            "assert boxes_packing([2, 10, 1], [3, 11, 2], [4, 12, 3]) == True"
+          ],
+          "old_signature": "boxes_packing",
+          "reference_check": "passed isolated original+extra assertions",
+          "proposal_role": "math31",
+          "original_winner": 15039,
+          "original_proposal": 326,
+          "old_index": 7
+        },
+        {
+          "id": "apps-train-04461/parameter_or_format",
+          "family": "apps-train-04461",
+          "variant": "parameter_or_format",
+          "phase": "entry",
+          "tests": [
+            "actual = author_transfer_04461([883, 807], [772, 887], [950, 957])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = author_transfer_04461([5, 7, 4, 1, 2], [4, 10, 3, 1, 4], [6, 5, 5, 1, 2])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = author_transfer_04461([4, 10, 3, 1, 4], [5, 7, 4, 1, 2], [6, 5, 5, 1, 2])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = author_transfer_04461([6, 4], [5, 3], [4, 5])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = author_transfer_04461([6, 5], [5, 3], [4, 4])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = author_transfer_04461([6, 3], [5, 5], [4, 4])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)"
+          ],
+          "extra_tests": [
+            "assert author_transfer_04461([1, 2], [2, 3], [100, 4]) == False",
+            "assert author_transfer_04461([1, 1], [2, 3], [3, 4]) == False",
+            "assert author_transfer_04461([2, 10, 1], [3, 11, 2], [4, 12, 3]) == True"
+          ],
+          "old_signature": "boxes_packing",
+          "reference_check": "passed isolated original+extra assertions",
+          "proposal_role": "math31",
+          "original_winner": 15039,
+          "original_proposal": 326,
+          "old_index": 7
+        },
+        {
+          "id": "apps-train-04100/paraphrase",
+          "family": "apps-train-04100",
+          "variant": "paraphrase",
+          "phase": "entry",
+          "tests": [
+            "actual = reverse_alternate('   ')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([''], '')",
+            "actual = reverse_alternate('This is not a test ')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['This si not a test'], 'This si not a test')",
+            "actual = reverse_alternate('Reverse this string, please!')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Reverse siht string, !esaelp'], 'Reverse siht string, !esaelp')",
+            "actual = reverse_alternate('Have a beer')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Have a beer'], 'Have a beer')",
+            "actual = reverse_alternate('This       is a  test ')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['This si a tset'], 'This si a tset')"
+          ],
+          "extra_tests": [
+            "assert reverse_alternate('  ab cd! xy. qrs ') == 'ab !dc xy. srq'",
+            "assert reverse_alternate('one  two') == 'one owt'",
+            "assert reverse_alternate('   ') == ''"
+          ],
+          "old_signature": "reverse_alternate",
+          "reference_check": "passed isolated original+extra assertions",
+          "proposal_role": "if_teacher",
+          "original_winner": 274,
+          "original_proposal": 471,
+          "old_index": 1
+        },
+        {
+          "id": "apps-train-04100/parameter_or_format",
+          "family": "apps-train-04100",
+          "variant": "parameter_or_format",
+          "phase": "entry",
+          "tests": [
+            "actual = author_transfer_04100('   ')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([''], '')",
+            "actual = author_transfer_04100('This is not a test ')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['This si not a test'], 'This si not a test')",
+            "actual = author_transfer_04100('Reverse this string, please!')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Reverse siht string, !esaelp'], 'Reverse siht string, !esaelp')",
+            "actual = author_transfer_04100('Have a beer')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Have a beer'], 'Have a beer')",
+            "actual = author_transfer_04100('This       is a  test ')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['This si a tset'], 'This si a tset')"
+          ],
+          "extra_tests": [
+            "assert author_transfer_04100('  ab cd! xy. qrs ') == 'ab !dc xy. srq'",
+            "assert author_transfer_04100('one  two') == 'one owt'",
+            "assert author_transfer_04100('   ') == ''"
+          ],
+          "old_signature": "reverse_alternate",
+          "reference_check": "passed isolated original+extra assertions",
+          "proposal_role": "if_teacher",
+          "original_winner": 274,
+          "original_proposal": 471,
+          "old_index": 1
+        },
+        {
+          "id": "apps-train-03445/paraphrase",
+          "family": "apps-train-03445",
+          "variant": "paraphrase",
+          "phase": "post_guard",
+          "tests": [
+            "actual = solve(10, 5)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([[5, 5]], [5, 5])",
+            "actual = solve(50, 4)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([-1], -1)",
+            "actual = solve(100, 5)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([[5, 95]], [5, 95])",
+            "actual = solve(1000, 5)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([[5, 995]], [5, 995])",
+            "actual = solve(50, 10)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([[10, 40]], [10, 40])",
+            "actual = solve(10, 3)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([-1], -1)"
+          ],
+          "extra_tests": [
+            "assert solve(5, 5) == -1",
+            "assert solve(12, 6) in ((6, 6), [6, 6])",
+            "assert solve(15, 3) in ((3, 12), [3, 12])",
+            "assert solve(12, 5) == -1"
+          ],
+          "old_signature": "solve",
+          "reference_check": "passed isolated original+extra assertions",
+          "proposal_role": "math31",
+          "original_winner": 369,
+          "original_proposal": 422,
+          "old_index": 12
+        },
+        {
+          "id": "apps-train-03445/parameter_or_format",
+          "family": "apps-train-03445",
+          "variant": "parameter_or_format",
+          "phase": "post_guard",
+          "tests": [
+            "actual = author_transfer_03445(10, 5)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([[5, 5]], [5, 5])",
+            "actual = author_transfer_03445(50, 4)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([-1], -1)",
+            "actual = author_transfer_03445(100, 5)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([[5, 95]], [5, 95])",
+            "actual = author_transfer_03445(1000, 5)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([[5, 995]], [5, 995])",
+            "actual = author_transfer_03445(50, 10)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([[10, 40]], [10, 40])",
+            "actual = author_transfer_03445(10, 3)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([-1], -1)"
+          ],
+          "extra_tests": [
+            "assert author_transfer_03445(5, 5) == -1",
+            "assert author_transfer_03445(12, 6) in ((6, 6), [6, 6])",
+            "assert author_transfer_03445(15, 3) in ((3, 12), [3, 12])",
+            "assert author_transfer_03445(12, 5) == -1"
+          ],
+          "old_signature": "solve",
+          "reference_check": "passed isolated original+extra assertions",
+          "proposal_role": "math31",
+          "original_winner": 369,
+          "original_proposal": 422,
+          "old_index": 12
+        },
+        {
+          "id": "apps-train-03750/paraphrase",
+          "family": "apps-train-03750",
+          "variant": "paraphrase",
+          "phase": "entry",
+          "tests": [
+            "actual = count_letters_and_digits('!@#$%^&`~.')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([0], 0)",
+            "actual = count_letters_and_digits('')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([0], 0)",
+            "actual = count_letters_and_digits('u_n_d_e_r__S_C_O_R_E')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([10], 10)"
+          ],
+          "extra_tests": [
+            "assert count_letters_and_digits('a_3 B!') == 3",
+            "assert count_letters_and_digits('') == 0",
+            "assert count_letters_and_digits('123-Z9') == 5",
+            "assert count_letters_and_digits(' ?_') == 0"
+          ],
+          "old_signature": "count_letters_and_digits",
+          "reference_check": "passed isolated original+extra assertions",
+          "proposal_role": "math31",
+          "original_winner": 12197,
+          "original_proposal": 471,
+          "old_index": 1
+        },
+        {
+          "id": "apps-train-03750/parameter_or_format",
+          "family": "apps-train-03750",
+          "variant": "parameter_or_format",
+          "phase": "entry",
+          "tests": [
+            "actual = author_transfer_03750('!@#$%^&`~.')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([0], 0)",
+            "actual = author_transfer_03750('')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([0], 0)",
+            "actual = author_transfer_03750('u_n_d_e_r__S_C_O_R_E')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([10], 10)"
+          ],
+          "extra_tests": [
+            "assert author_transfer_03750('a_3 B!') == 3",
+            "assert author_transfer_03750('') == 0",
+            "assert author_transfer_03750('123-Z9') == 5",
+            "assert author_transfer_03750(' ?_') == 0"
+          ],
+          "old_signature": "count_letters_and_digits",
+          "reference_check": "passed isolated original+extra assertions",
+          "proposal_role": "math31",
+          "original_winner": 12197,
+          "original_proposal": 471,
+          "old_index": 1
+        },
+        {
+          "id": "apps-train-03255/paraphrase",
+          "family": "apps-train-03255",
+          "variant": "paraphrase",
+          "phase": "entry",
+          "tests": [
+            "actual = only_duplicates('12314256aaeff')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['1212aaff'], '1212aaff')",
+            "actual = only_duplicates('colloquial')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['ollol'], 'ollol')",
+            "actual = only_duplicates('foundersandcoders')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['ondersndoders'], 'ondersndoders')"
+          ],
+          "extra_tests": [
+            "assert only_duplicates('cabbaA') == 'abba'",
+            "assert only_duplicates('aaaa') == 'aaaa'",
+            "assert only_duplicates('abc') == ''",
+            "assert only_duplicates('') == ''"
+          ],
+          "old_signature": "only_duplicates",
+          "reference_check": "passed isolated original+extra assertions",
+          "proposal_role": "math31",
+          "original_winner": 674,
+          "original_proposal": 294,
+          "old_index": 1
+        },
+        {
+          "id": "apps-train-03255/parameter_or_format",
+          "family": "apps-train-03255",
+          "variant": "parameter_or_format",
+          "phase": "entry",
+          "tests": [
+            "actual = author_transfer_03255('12314256aaeff')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['1212aaff'], '1212aaff')",
+            "actual = author_transfer_03255('colloquial')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['ollol'], 'ollol')",
+            "actual = author_transfer_03255('foundersandcoders')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['ondersndoders'], 'ondersndoders')"
+          ],
+          "extra_tests": [
+            "assert author_transfer_03255('cabbaA') == 'abba'",
+            "assert author_transfer_03255('aaaa') == 'aaaa'",
+            "assert author_transfer_03255('abc') == ''",
+            "assert author_transfer_03255('') == ''"
+          ],
+          "old_signature": "only_duplicates",
+          "reference_check": "passed isolated original+extra assertions",
+          "proposal_role": "math31",
+          "original_winner": 674,
+          "original_proposal": 294,
+          "old_index": 1
+        },
+        {
+          "id": "apps-train-03939/paraphrase",
+          "family": "apps-train-03939",
+          "variant": "paraphrase",
+          "phase": "result_string",
+          "tests": [
+            "actual = rps('scissors', 'scissors')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Draw!'], 'Draw!')",
+            "actual = rps('scissors', 'rock')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Player 2 won!'], 'Player 2 won!')",
+            "actual = rps('rock', 'paper')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Player 2 won!'], 'Player 2 won!')",
+            "actual = rps('paper', 'paper')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Draw!'], 'Draw!')",
+            "actual = rps('paper', 'scissors')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Player 2 won!'], 'Player 2 won!')",
+            "actual = rps('rock', 'rock')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Draw!'], 'Draw!')"
+          ],
+          "extra_tests": [
+            "assert rps('rock', 'rock') == 'Draw!'",
+            "assert rps('rock', 'paper') == 'Player 2 won!'",
+            "assert rps('rock', 'scissors') == 'Player 1 won!'",
+            "assert rps('paper', 'rock') == 'Player 1 won!'",
+            "assert rps('paper', 'paper') == 'Draw!'",
+            "assert rps('paper', 'scissors') == 'Player 2 won!'",
+            "assert rps('scissors', 'rock') == 'Player 2 won!'",
+            "assert rps('scissors', 'paper') == 'Player 1 won!'",
+            "assert rps('scissors', 'scissors') == 'Draw!'"
+          ],
+          "old_signature": "rps",
+          "reference_check": "passed isolated original+extra assertions",
+          "proposal_role": "code31",
+          "original_winner": 702,
+          "original_proposal": 2834,
+          "old_index": 35
+        },
+        {
+          "id": "apps-train-03939/parameter_or_format",
+          "family": "apps-train-03939",
+          "variant": "parameter_or_format",
+          "phase": "result_string",
+          "tests": [
+            "actual = author_transfer_03939('scissors', 'scissors')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Equal'], 'Equal')",
+            "actual = author_transfer_03939('scissors', 'rock')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Second player'], 'Second player')",
+            "actual = author_transfer_03939('rock', 'paper')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Second player'], 'Second player')",
+            "actual = author_transfer_03939('paper', 'paper')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Equal'], 'Equal')",
+            "actual = author_transfer_03939('paper', 'scissors')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Second player'], 'Second player')",
+            "actual = author_transfer_03939('rock', 'rock')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in (['Equal'], 'Equal')"
+          ],
+          "extra_tests": [
+            "assert author_transfer_03939('rock', 'rock') == 'Equal'",
+            "assert author_transfer_03939('rock', 'paper') == 'Second player'",
+            "assert author_transfer_03939('rock', 'scissors') == 'First player'",
+            "assert author_transfer_03939('paper', 'rock') == 'First player'",
+            "assert author_transfer_03939('paper', 'paper') == 'Equal'",
+            "assert author_transfer_03939('paper', 'scissors') == 'Second player'",
+            "assert author_transfer_03939('scissors', 'rock') == 'Second player'",
+            "assert author_transfer_03939('scissors', 'paper') == 'First player'",
+            "assert author_transfer_03939('scissors', 'scissors') == 'Equal'"
+          ],
+          "old_signature": "rps",
+          "reference_check": "passed isolated original+extra assertions",
+          "proposal_role": "code31",
+          "original_winner": 702,
+          "original_proposal": 2834,
+          "old_index": 35
+        }
+      ]
+    },
+    "stops": [
+      100257,
+      100265
+    ],
+    "design": "One paraphrase and a parameter/interface-format perturbation per old confirmed family, not anonymous external benchmarks. Count official API and extra author semantic assertions separately. Scan only the original decision's structural phase. A fresh conditional donor sees the exact new receiver native prefix with one stateless layer-RoPE BF16 prefill around that point. Select a one-step alternative among native top4 with at most four logit deficit, chosen by the largest teacher conditional margin over the anchored winner and minimum margin .125. Select one per case before any rollout outcome; old token pairs are a separate diagnostic comparator. Verify under the true same recurrent native cache by zero intervention, chosen one-token intervention, and a second available native alternative matched to its logit deficit when available.",
+    "phase": {
+      "plan": "first eight tokens, immediately after a bare lexical intro clause",
+      "entry": "first substantive statement outside leading comments, within first 32 generated tokens",
+      "post_guard": "first indented statement immediately after a failure return -1, within first 64 tokens",
+      "result_string": "inside first result return string following at least one earlier return, within first 96 tokens"
+    },
+    "decision": "Do not write an intervention model on the basis of member instances of these families alone. A transferable phase claim requires primary success with a different token pair in both math and code on these prompt variants plus genuinely new authored decisions. Supplemental assertion failures, unreachable cases, prior no-op successes and missing matched controls are reported."
+  }
+}

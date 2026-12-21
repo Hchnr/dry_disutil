@@ -1,0 +1,29 @@
+{
+  "protocol_sha256": "d08b18e72b07edc8659870db90330c0ca7b1c871a4a2322915f37a9d360285fe",
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/recover_olmo31_reciprocal_math_reference.py": "e58aa153f0bae007ffee1ac1316d858bc6f713ed014f1582d1cc60db9f3d2c17",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/protocol.json": "d08b18e72b07edc8659870db90330c0ca7b1c871a4a2322915f37a9d360285fe",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/run.log": "fb2d556387fa15c898dcb5e5b579058fee97e44016b6189cf70639cb0959046d",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/construction.json": "84ea3b61934bd34e7322b671f67a12a18bccee82d0fa57ea421cab4863ae7670",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/donor_only.json": "8b8e5f9a9c34bd5e3b4a3190d4b8ba9fca5a544be23f4e549bbfbe11312f2c9e",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/reciprocal.json": "712b4f0d1cda2c91f58cda95809b5c6358c19426950c53275b76ec2389942c5f",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/equal_uniform.json": "105ce092977de32f3808938b44dada41b847301cbca7650486130cf4d537db7e",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/code31.json": "779a55eb1230dfedfe57ba261f478ce8fb12c1edec7912cccba09d54b493ec70"
+  },
+  "reason": "Only the Math teacher hit the generic synthetic truncated-48 preflight top1 guard; it was not scored. The actual generator uses stock SDPA prefill on complete prompts, so the guarded comparison is stock cached next step versus Flash with the exact same stock cache and actual first action. Audit all originally locked 32 full prompts with L2 <.06 and exact next argmax. Failed rows use ordinary B1 SDPA from start to native EOS/length for that row. No weight/input/score or existing arm changes.",
+  "original_failure_excerpt": [
+    "Loading weights: 100%|██████████| 355/355 [00:02<00:00, 133.04it/s]",
+    "Traceback (most recent call last):",
+    "  File \"/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_reciprocal_rope_gains.py\", line 277, in <module>",
+    "    {\"freeze\":freeze,\"run\":run,\"report\":report}[args.stage]()",
+    "  File \"/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context",
+    "    return func(*args, **kwargs)",
+    "           ^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_reciprocal_rope_gains.py\", line 245, in run",
+    "    native_generate(model,plan,tok,role)",
+    "  File \"/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_reciprocal_rope_gains.py\", line 209, in native_generate",
+    "    raise ValueError(\"Native cached preflight failed\")",
+    "ValueError: Native cached preflight failed"
+  ],
+  "same_rows": 32
+}

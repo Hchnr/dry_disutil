@@ -1,0 +1,53 @@
+{
+  "pins": {
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/channel_dose_reallocation/design.json": "1dda7285a6836999fa9f965fc72c3acb10d8615f0b71dba318e1b065ba6254c7",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_channel_dose_prior.py": "904f54b3a6d90bb986bb89162fb9f42a31c81faa3853f2b4256fa3e5449feb5b"
+  },
+  "teachers": {
+    "code31": {
+      "path": "data/models/olmo-code31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      }
+    },
+    "math31": {
+      "path": "data/models/olmo-math31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      }
+    }
+  },
+  "all_layers": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "priors": [
+    "unit",
+    "embedding",
+    "inverse_half_embedding",
+    "tempered",
+    "inverse_tempered"
+  ],
+  "seed": 202612210520,
+  "construction_samples": 0,
+  "model_forwards": 0,
+  "scope": "Keep the two exported checkpoints unchanged. Recompute teacher energy ratios under diagonal Gaussian input priors, normalized to unit mean variance. Embedding prior uses Code's raw embedding column second moment over all vocabulary rows. Inverse half and paired fixed seeded log-variance tilts are stress tests, not estimates of late-layer activity. Pure numerical control increases the Gauss-Hermite order to 64 and uses FP64 for the one-dimensional integral."
+}

@@ -1,0 +1,209 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "38649ed476a23067a00fd6adbd6372b4da0277989ce6d423d7fcab1aa0086856",
+  "omitted_payload_fields": {
+    "input_ids": 9,
+    "prefix": 3,
+    "question": 3
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_layer_arithmetic_transport.py": "e60adc971c96394158555b5d57c5402343befd551aca7b59b0b9e358f6ec48a6",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/protocol.json": "fc883c21ae0bc0b078b12ab19b5110e94f1480ff335ec204b1951ec8891da178",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/semantic_arithmetic_state/protocol.json": "e502c9884cd165ed5f541cd5ba0c703966e80a80a2a85da9f9b531b798143461",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/semantic_arithmetic_state/paired.json": "371093f1ef6eaf7fc3a49a9a87c6e4e3c3d3edd8395b7ec755c614bb2685a2d4",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/semantic_arithmetic_self_control/paired.json": "95203f81f389d64db50ed65b8c3b79d1ef3ba6514645217dff47d11302409375"
+    },
+    "layers": [
+      30,
+      29,
+      27
+    ],
+    "alpha_grid": [
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "cases": [
+      {
+        "question": {
+          "id": "gsm8k-author-train-5129",
+          "author_row_index": 5129,
+          "family": "multiplication",
+          "gold": "96",
+          "verified_author_steps": [
+            [
+              "2",
+              "*",
+              "20",
+              "40"
+            ],
+            [
+              "100",
+              "-",
+              "40",
+              "60"
+            ],
+            [
+              "2",
+              "*",
+              "12",
+              "24"
+            ],
+            [
+              "60",
+              "-",
+              "24",
+              "36"
+            ],
+            [
+              "36",
+              "+",
+              "60",
+              "96"
+            ]
+          ],
+          "source_step_count": 8
+        },
+        "sources": {
+          "right": {
+            "expression": "48 - 12",
+            "expected": 1927,
+            "value": "36"
+          },
+          "wrong": {
+            "expression": "51 - 9",
+            "expected": 2983,
+            "value": "42"
+          }
+        },
+        "recorded_native": 2166
+      },
+      {
+        "question": {
+          "id": "gsm8k-author-train-468",
+          "author_row_index": 468,
+          "family": "multiplication",
+          "gold": "504",
+          "verified_author_steps": [
+            [
+              "6",
+              "*",
+              "8",
+              "48"
+            ],
+            [
+              "4",
+              "*",
+              "18",
+              "72"
+            ],
+            [
+              "5",
+              "*",
+              "80",
+              "400"
+            ],
+            [
+              "400",
+              "-",
+              "40",
+              "360"
+            ],
+            [
+              "480",
+              "+",
+              "24",
+              "504"
+            ]
+          ],
+          "source_step_count": 8
+        },
+        "sources": {
+          "right": {
+            "expression": "5 * 72",
+            "expected": 6843,
+            "value": "360"
+          },
+          "wrong": {
+            "expression": "5 * 80",
+            "expected": 3443,
+            "value": "400"
+          }
+        },
+        "recorded_native": 5332
+      },
+      {
+        "question": {
+          "id": "gsm8k-author-train-5693",
+          "author_row_index": 5693,
+          "family": "additive",
+          "gold": "34",
+          "verified_author_steps": [
+            [
+              "8",
+              "+",
+              "2",
+              "10"
+            ],
+            [
+              "10",
+              "+",
+              "8",
+              "18"
+            ],
+            [
+              "10",
+              "-",
+              "4",
+              "6"
+            ],
+            [
+              "18",
+              "+",
+              "6",
+              "24"
+            ],
+            [
+              "24",
+              "+",
+              "6",
+              "30"
+            ],
+            [
+              "30",
+              "+",
+              "4",
+              "34"
+            ]
+          ],
+          "source_step_count": 7
+        },
+        "sources": {
+          "right": {
+            "expression": "8 + 2",
+            "expected": 605,
+            "value": "10"
+          },
+          "wrong": {
+            "expression": "6 + 2",
+            "expected": 23,
+            "value": "8"
+          }
+        },
+        "recorded_native": 21
+      }
+    ],
+    "gpu": 1,
+    "cap": 1024,
+    "stops": [
+      100257,
+      100265
+    ],
+    "min_whole_fit": 2,
+    "independent_opened": false,
+    "scope": "Actual BF16 greedy decoder state following layers 27, 29 and 30. Verify true and wrong Math3.1 and correct fixed-fusion canonical expression argmax on the same canonical input tokens. Replay common student history from exactly one native token before the target. Replace only this token residual at the selected complete-layer boundary; all later attention, FFN, vocabulary logits and updated continuation caches are native. Correct, wrong and self-correct displacements have equal prequantization residual L2. Pick smallest per-case grid alpha with true top1 and wrong not top1, then one global layer with the most selected cases, ties prefer later layers. Run all three arms and an exact A/A independent native paired trajectory. Require naturally correct full answer and EOS for teacher, failed native and wrong, and at least two such training examples to permit causal physical writeback. Self-correct is diagnostic and is not used for selection."
+  }
+}

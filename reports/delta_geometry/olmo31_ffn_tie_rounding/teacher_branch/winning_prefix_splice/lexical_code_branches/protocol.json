@@ -1,0 +1,57 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_lexical_code_branches.py": "372fbd3f0b715240c5c741034294eea598348f4a0e7b97e5f90f0b2596d47b94",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/physical_pair/output_rows/prefix_guard/confirmation/protocol.json": "f950dfd79d29c76c72150b71f3597da79e6ee8f2c8e7bc4c0e00167bb8e761be",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/physical_pair/output_rows/prefix_guard/pair_guard/margin_floor/confirmation_code_sources.json": "ce5b985e78449f543825ea78670b0abde960c32c97294e27099c5e552dec684e",
+    "src/drydistill/olmo_prefix_splice.py": "12b8706868d670a3b077d06bee19013ff17e990e09ac7154ed856fee04a0efe7",
+    "src/drydistill/code_test.py": "9015bc1798e5eb302019fa77228ba1dedee7a1a3fde7d3a70bfb7c64d928f884"
+  },
+  "cases_sha256": "de43f592e085d33a7812d06da24edf43ec185d09f9dbb95e18a3e53a517712bd",
+  "sources": {
+    "anchor": {
+      "path": "data/models/olmo-math31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      }
+    },
+    "code31": {
+      "path": "data/models/olmo-code31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      }
+    }
+  },
+  "parameters": 7298011136,
+  "batch": 8,
+  "stops": [
+    100257,
+    100265
+  ],
+  "limits": {
+    "math_canonical": 2048,
+    "math_reordered": 2048,
+    "code_completion": 512,
+    "code_closed": 1024
+  },
+  "roles": [
+    "anchor",
+    "code31"
+  ],
+  "arms": [
+    "natural",
+    "prefix",
+    "anchor",
+    "donor",
+    "equiv_a",
+    "equiv_b",
+    "renamed_anchor",
+    "renamed_donor"
+  ],
+  "draws": 30000,
+  "seed": 6193032026,
+  "scope": "Eight independently coded paired families, with opposite Boolean boundary tasks and related length predicates. Evaluate identical intuited code prefixes plus equal-length original Math/Code actions, alternative equivalent spellings and matched variable rename. The full scaffold is forced by decode, with the same physical B8 and stop. Measure natural entry separately. Candidates are assessed jointly on both versions; no outputs are used for selecting spellings, tasks, calling convention, prefix or cutoff."
+}

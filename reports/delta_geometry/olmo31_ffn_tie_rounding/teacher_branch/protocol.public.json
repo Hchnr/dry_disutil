@@ -1,0 +1,263 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "da66589c6a684cc14e0d055f2fdb210805ab8392581a289a6a09ac9375f5dbfd",
+  "omitted_payload_fields": {
+    "ids": 60
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_teacher_ffn_tie_rounding.py": "eae38e25d7bc0d86dab8ce3f69a121851edfa40a8bea4953e393467b71ff49f9",
+      "reports/delta_geometry/olmo31_ffn_tie_rounding/protocol.json": "fd9772c3c0453f8f7dca3a0db2a9b420c81932d93e3448fbaf4e669331ae5be7",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/src/drydistill/bf16_midpoint_rounding.py": "08b934bdae70461178d97533b6c10816c901d8083a7b2bc774c67e40c28893b3"
+    },
+    "models": {
+      "code": {
+        "path": "data/models/olmo-code31",
+        "shards": {
+          "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+          "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+          "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+        }
+      },
+      "math31": {
+        "path": "data/models/olmo-math31",
+        "shards": {
+          "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+          "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+          "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+        }
+      },
+      "half": {
+        "path": "/tmp/dry_disutil_20261218/tf_opd_code31_reference/half",
+        "shards": {
+          "model-00001-of-00003.safetensors": "e3909441a0c0d52ecc5fff722a764d81b39c69b84f2f4bc2851af1a24cd3723d",
+          "model-00002-of-00003.safetensors": "9aaf21814c7047594a930db16a86a156094efae2b673fbed0495a1b2ff0c92d2",
+          "model-00003-of-00003.safetensors": "2ae26e2c32557dfe4f6ac6003a377f88b84c4eb8b94739d3123295c59389a66c"
+        }
+      }
+    },
+    "parameters": 7298011136,
+    "heads": 32,
+    "layers": 32,
+    "fixed_shape": {
+      "physical_batch": 8,
+      "prompt_bucket": 64,
+      "max_prompt": 128
+    },
+    "batch": 8,
+    "caps": {
+      "math": 2048,
+      "code": 1536
+    },
+    "stops": [
+      100257,
+      100265
+    ],
+    "seed": 73182003,
+    "draws": 20000,
+    "construction": "Keep the standard full BF16 parameter midpoint fixed except Q/K RMS gains. At exact BF16 midpoint ties enforce equal scalar rounding error. Among all at most 16 combinations per rotary plane, minimize a zero-data Frobenius objective to the mean full teacher Q/K phase operators. Use separate cosine and sine terms and the RMS under unit input covariance as a fixed per-projection normalizer.",
+    "control": "Shuffle moves among equally eligible ties with the same output row, signed step and step magnitude. Both checkpoints have identical elementwise distance to the exact weight midpoint, and identical per-row signed-step histograms relative to nearest even.",
+    "evaluation": "Reuse the already sealed collateral 60 arithmetic and ordinary program cases, with no examples entering this weight-only map. All five physical arms are compared under identical prompts and fixed numerical geometry. This is a secondary panel with previously reported scores for a different model family pairing.",
+    "layers_changed": [
+      7,
+      15,
+      23,
+      31
+    ],
+    "fit": [
+      {
+        "id": "train-0241"
+      },
+      {
+        "id": "train-0194"
+      },
+      {
+        "id": "train-0341"
+      },
+      {
+        "id": "train-0490"
+      },
+      {
+        "id": "train-0101"
+      },
+      {
+        "id": "train-0446"
+      },
+      {
+        "id": "train-0356"
+      },
+      {
+        "id": "train-0095"
+      },
+      {
+        "id": "train-0591"
+      },
+      {
+        "id": "train-0161"
+      },
+      {
+        "id": "train-0026"
+      },
+      {
+        "id": "train-0000"
+      },
+      {
+        "id": "train-0342"
+      },
+      {
+        "id": "train-0032"
+      },
+      {
+        "id": "train-0311"
+      },
+      {
+        "id": "train-0505"
+      },
+      {
+        "id": "train-0470"
+      },
+      {
+        "id": "train-0322"
+      },
+      {
+        "id": "train-0511"
+      },
+      {
+        "id": "train-0560"
+      },
+      {
+        "id": "train-0332"
+      },
+      {
+        "id": "train-0138"
+      },
+      {
+        "id": "train-0052"
+      },
+      {
+        "id": "train-0579"
+      }
+    ],
+    "held": {
+      "wiki": [
+        {
+          "id": "validation-0001"
+        },
+        {
+          "id": "validation-0050"
+        },
+        {
+          "id": "validation-0029"
+        },
+        {
+          "id": "validation-0023"
+        },
+        {
+          "id": "validation-0042"
+        },
+        {
+          "id": "validation-0010"
+        },
+        {
+          "id": "validation-0017"
+        },
+        {
+          "id": "validation-0024"
+        },
+        {
+          "id": "validation-0014"
+        },
+        {
+          "id": "validation-0039"
+        },
+        {
+          "id": "validation-0018"
+        },
+        {
+          "id": "validation-0055"
+        }
+      ],
+      "math": [
+        {
+          "id": "prealgebra/0864"
+        },
+        {
+          "id": "intermediate_algebra/0296"
+        },
+        {
+          "id": "algebra/0058"
+        },
+        {
+          "id": "counting_and_probability/0210"
+        },
+        {
+          "id": "intermediate_algebra/0607"
+        },
+        {
+          "id": "counting_and_probability/0352"
+        },
+        {
+          "id": "counting_and_probability/0338"
+        },
+        {
+          "id": "intermediate_algebra/0060"
+        },
+        {
+          "id": "intermediate_algebra/0114"
+        },
+        {
+          "id": "counting_and_probability/0371"
+        },
+        {
+          "id": "algebra/0509"
+        },
+        {
+          "id": "counting_and_probability/0220"
+        }
+      ],
+      "code": [
+        {
+          "id": "late-causal-held-middle_garden_jump"
+        },
+        {
+          "id": "late-causal-held-friendly_dictionary_report"
+        },
+        {
+          "id": "late-causal-held-day_second_distinct"
+        },
+        {
+          "id": "late-causal-held-courtyard_clock_downhill"
+        },
+        {
+          "id": "late-causal-held-calm_gate_ordinals"
+        },
+        {
+          "id": "late-causal-held-picnic_repeat_batches"
+        },
+        {
+          "id": "late-causal-held-craft_shared_runs"
+        },
+        {
+          "id": "late-causal-held-showcase_first_ladder_sum"
+        },
+        {
+          "id": "late-causal-held-orange_row_density"
+        },
+        {
+          "id": "late-causal-held-market_weights_convolution"
+        },
+        {
+          "id": "late-causal-held-paint_time_last_max"
+        },
+        {
+          "id": "late-causal-held-tram_paint_pairs"
+        }
+      ]
+    },
+    "width": 64,
+    "method": "Use the first experiment's exact BF16 midpoint ties, the same named 24 unlabeled calibration prefixes and four matrices, but replay both teachers' actual BF16 FFNs on shared pre-gate inputs. Match their mean post-normalized update. Undo the midpoint fixed output gain and use the positive projection of the midpoint update to choose the radial scale of the target, since output RMS normalization absorbs that degree of freedom. Fit two-sweep nearest-tie updates activated by both document halves, as in the linear midpoint experiment. Each rewritten layer must reduce actual native BF16 post-RMS MSE on both calibration halves, otherwise retain the nearest-even layer and its unchanged control.",
+    "test": "Measure held fixed-activation exact midpoint and real BF16 FFN responses; then run all checkpoints on paired full conditional output distributions and the already sealed 60-task panel. The 60 tasks appeared in prior related experiments; they are not new to the project.",
+    "projection_ridge_relative": 1e-05,
+    "prior_fit_labels": "None. Inputs to all three branches are from one midpoint model. Teachers are read only for layer-local calibration, with no generation or full teacher calibration run."
+  }
+}

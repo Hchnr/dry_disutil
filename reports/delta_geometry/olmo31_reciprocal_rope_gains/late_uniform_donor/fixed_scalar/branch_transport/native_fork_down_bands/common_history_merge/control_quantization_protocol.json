@@ -1,0 +1,10 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/recover_olmo31_history_merge_bf16_dose.py": "a511b1df520d209b6b04096744ebeb4b508d75221d7ab5160c0526823e39c869",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/build_olmo31_history_preserving_code_merge.py": "fcaf481495839b375b3768adc951bf4f353f6b66854b633dff0bde40470016b0",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/native_fork_down_bands/common_history_merge/construction_protocol.json": "b745c307edfcd209bee06493d52f7dad84e47e47631c61114f5f2c991048ac28"
+  },
+  "seed": 20261219,
+  "recovery_trigger": "The original 17-step bisection failed its fixed per-layer BF16 dose tolerance during construction, before exporting either checkpoint or seeing scores. BF16 dose can jump in aggregate when many coordinates round at the same scalar.",
+  "solution": "Find the adjacent decoded BF16 matrices around the requested dose. Mix only the coordinates that differ between those monotone endpoints, in fixed seeded order, to achieve the same dose. The native tensors, shape, and per-layer dose tolerance are unchanged. No activations, case identities, or task scores choose the rounding."
+}

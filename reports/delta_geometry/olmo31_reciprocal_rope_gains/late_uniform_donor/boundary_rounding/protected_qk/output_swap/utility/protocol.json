@@ -1,0 +1,197 @@
+{
+  "datasets": {
+    "piqa": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/piqa.jsonl",
+        "sha256": "e1fbce1cb24def23191ca111d1d266332abb98860e0948b71dda41cddd07195f"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 1838
+    },
+    "arc_easy": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/arc_easy.jsonl",
+        "sha256": "4b7fd03ace8e5389f1dce63b632ea5b89d7871265ca21694233f075c0f559b84"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 2376
+    },
+    "hellaswag": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/hellaswag.jsonl",
+        "sha256": "3d34b737c1fe218c8b890cf71e26aff20dea7d8c6b83d0eea6780032535dfa78"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 10042
+    }
+  },
+  "scorer": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_olmo31_topology_utility.py": "0c6e662302206e541d51ef97635853b3d1ca19d95f684721b3270eb3832e00d8",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_rebalanced_fusion_utility.py": "4df1377b8f25786e67ee62aa209320fbeae5aafa9a9a95637bbd289a0a9a3f2e",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/report_query_quality_gate.py": "d2525aa8a4a1b966ec96c7718ce5e927fb3b318fdb80e66111b89548cec1cb74",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498"
+  },
+  "settings": {
+    "context_length": 2048,
+    "tokens_per_batch": 8192,
+    "logits_chunk": 4096,
+    "precision": "BF16",
+    "cross_entropy": "FP32 fused",
+    "rope": "default sliding, YaRN global",
+    "choice_score": "log likelihood per Unicode code point, original repository protocol",
+    "paired_bootstrap": 10000,
+    "seed": 20261218
+  },
+  "gate": {
+    "wiki_test_ppl_upper_relative_percent": 5,
+    "macro_tasks": [
+      "piqa",
+      "arc_easy",
+      "hellaswag"
+    ],
+    "macro_accuracy_lower_pp": -1,
+    "each_core_task_lower_pp": -3,
+    "secondary_tasks": [
+      "boolq_validation",
+      "arc_challenge_test"
+    ]
+  },
+  "reference_outputs": {
+    "results/query_quality_gate/piqa/teacher/piqa.jsonl": "5f5699ec342ae3ff35a2f60c931dccab2dfecf8d4a7740400b24645a75c3a956",
+    "results/query_quality_gate/piqa/teacher/collected.json": "eeb028e1bce79b617637fb059d1522bd72de5e370267463259b4889f9a235553",
+    "results/ifeval_fusion/olmo31_ffn128_topology/utility/piqa/teacher/piqa.jsonl": "9d0755a4d586485bbe84b781858c61bb7990d12562f9e5433479f573fe33c69d",
+    "results/ifeval_fusion/olmo31_ffn128_topology/utility/piqa/teacher/collected.json": "d931e55cddfb2a4de4ddb6ee5b10886fd6c0d0b903231af13c2d591c1a72ad91",
+    "results/query_quality_gate/arc_easy/teacher/arc_easy.jsonl": "e261a1ba4f4d4760e18da78f2b2dfe988a921d60fb643b98342bc8e240703fab",
+    "results/query_quality_gate/arc_easy/teacher/collected.json": "8f3b72a4afe532c8e05f0c4b5875b7b508744eefa6b88a5415217fb74755021b",
+    "results/ifeval_fusion/olmo31_ffn128_topology/utility/arc_easy/teacher/arc_easy.jsonl": "450324c7c4ae023062edda9e18a3379f63ee473762f9ba9319876dadfe3987c7",
+    "results/ifeval_fusion/olmo31_ffn128_topology/utility/arc_easy/teacher/collected.json": "0ec6503db701b75d72e8f3902e50d69070a5e07a33b3f5e2da9359a6adbb7bd1",
+    "results/query_quality_gate/hellaswag/teacher/hellaswag.jsonl": "667333e8440cb248ffb3d63a48fe7934feb932fd4cb2f081f882f284fcb1d0cd",
+    "results/query_quality_gate/hellaswag/teacher/collected.json": "8a48a2bc18dfb55bcbd243e976a44883139c6724dbc6abd234e7a17836b66e94",
+    "results/ifeval_fusion/olmo31_ffn128_topology/utility/hellaswag/teacher/hellaswag.jsonl": "be8776aadf7a6cc2fb3c9a65086b63b6e4eb42f0d49d42d5fc8319d0970f0080",
+    "results/ifeval_fusion/olmo31_ffn128_topology/utility/hellaswag/teacher/collected.json": "b6929576094112391b96ba271938a9dc9d3c820c1b24b5d52e1af52397e611b0"
+  },
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_uniform_protected_qk.py": "01140173abc2540010d3125e5e2ee45c4ac87055e8eb7ce6580d12e6bc29fdfe",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_olmo31_reciprocal_utility.py": "c5ba52a2eabb55f689385f33b7fabc9d5c2aa4e434f15b1e6d317948774240b4",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/utility/protocol.json": "295f05da294500804675f7f72d597179ac8d4f1ded7c5a473d991903a7a5ee48",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/design.json": "6b2d4a89cd13baad96c0969e0bebc9aed8650fec63a77ad7440ab72dd650a9e3",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/checkpoint.json": "e2c6e4f9ef3d29f3b5132a1a109f3f3c22b41cd68303cba6ac4f7d32f172322e",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal_protected_qk/config.json": "2fa659040e0bfd042fa56d471f8c8b574ee921179a3178474e2bc9b30f98d699",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal_protected_qk/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/report_query_quality_gate.py": "d2525aa8a4a1b966ec96c7718ce5e927fb3b318fdb80e66111b89548cec1cb74",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_olmo31_donor_utility.py": "c86f819270d7e61b83630b83dfb4665bd786506b1e31462c22ffff207b192efa",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_rebalanced_fusion_utility.py": "4df1377b8f25786e67ee62aa209320fbeae5aafa9a9a95637bbd289a0a9a3f2e",
+    "reports/delta_geometry/olmo31_ffn128_topology/utility/protocol.json": "0f09036a7b33a53a581747672df9b04417668c7da1d598796761b633176887a9",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/formal/checkpoint.json": "a4bd730a87bc78c5ecf921cd33465efdbe1481d660658d72dce453f4862fb31c",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/formal/protocol.json": "e161318f77ecba46043f2ff493106a086420035641e71108976ece5a4dfca42e",
+    "reports/delta_geometry/olmo31_sequence_weight_balance/donor_only/utility/protocol.json": "efa36c7693416d64a9d50c0822e17844d91298d5e4b753565c903e8efa65ff26",
+    "reports/query_compact/quality_gate_protocol.json": "54435001d293d5af2ddf978a2b77f953d7b3035e095cc07b0ce84ec57c19a85b",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/report_query_quality_gate.py": "d2525aa8a4a1b966ec96c7718ce5e927fb3b318fdb80e66111b89548cec1cb74",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/utility/piqa/uniform_reciprocal_protected_qk/piqa.jsonl": "a9b96725150799746c38945aeb19f92fcc9f5eeb616745a010431bae3a82ba73",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/utility/piqa/uniform_reciprocal_protected_qk/collected.json": "f03d89ed6032288e21cf0eab1547cec6e59e0db7844eae7addd0ee30d4831909",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/utility/arc_easy/uniform_reciprocal_protected_qk/arc_easy.jsonl": "3e92c95dc4680e2e43ca39863a95f8a8f76288a46bbf29a13d3370559883e0b0",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/utility/arc_easy/uniform_reciprocal_protected_qk/collected.json": "0c2e888ea3d57ae55c07ee14470a2b345f498979598b2c6f29d1748f09e01e85",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/utility/hellaswag/uniform_reciprocal_protected_qk/hellaswag.jsonl": "6417a5f2d18448ea38a35286d3317de9477d6164958446e656ac9b740cd4b9e4",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/utility/hellaswag/uniform_reciprocal_protected_qk/collected.json": "844de85e6c20eafdaf7e718300881b454c58bcbcdbb4b64066fb068d3b64800c",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/common_scores/uniform_reciprocal/piqa/uniform_reciprocal/piqa.jsonl": "511d6a6f9e46d407adab13be08d649782f0102cce9616ffffc20abcefc12d731",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/common_scores/uniform_reciprocal/piqa/uniform_reciprocal/collected.json": "cd79ccafaafadf381f012bc800e92df5a22c13d769f8d2d704dec2b771a5d14b",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/common_scores/uniform_reciprocal/arc_easy/uniform_reciprocal/arc_easy.jsonl": "fd94edc1ef086fe8819c63ef6bc74be569e492af1d7ae15aa50fe3592bbb001f",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/common_scores/uniform_reciprocal/arc_easy/uniform_reciprocal/collected.json": "d300b6ac4cae80a0c61c28721107586a51dc44fbd7ade881a3b38c9dacf3278d",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/common_scores/uniform_reciprocal/hellaswag/uniform_reciprocal/hellaswag.jsonl": "2f74d4b1294cfca4cc5ff15f9ab571be89989a70e966bce6ed572a5c539e0bd6",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/common_scores/uniform_reciprocal/hellaswag/uniform_reciprocal/collected.json": "05afb4cb634351a556adc2313f047ceda7f7166460bb2364ce1bb461ff6d95be",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_olmo31_protected_qk_output_swap_utility.py": "f723cf3c11454e8f411dff2d02cea03cab314002bdae53023d7cfbc5d8c126eb",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/utility/protocol.json": "92b0797073d259a59a50a8bec2b03a167cc4c8ffe08a9e428dd8c3256816dfa5",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/checkpoint.json": "ce7188774e649d25d8c993b3a662c8784e1959516db5fc188e3af7a73958d60d",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/formal/protocol.json": "b10a2dc9af6266cf6908463c1847e95c8b73cf4abefa31209c97621ff8061cee",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal_protected_qk_output_swap/config.json": "8d8ed90895363e97e4d97b2c921eaea1d593091135b5559bf9ad5991929dac5e",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal_protected_qk_output_swap/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "data/eval/manifest.json": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+    "data/eval/wiki_test.jsonl": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3",
+    "data/eval/cache/wiki_test.parquet": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/utility/decision.json": "0470f06be122dfd6f2e90c9914cee7d1f2f3e24ba980d15bc7b6dcc29c1ee8a6",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/formal/common/uniform_reciprocal/protocol.json": "0d2305698f0e89bf909c6c221ee5eb7f9aacf5bdf1562891b826e0f0c79dba97",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/formal/common/uniform_reciprocal/decision.json": "bc38283ba1f29594a9c42e61b3007267feef7db8eb5a82ef4564bbc3c0dc005e",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973"
+  },
+  "model_paths": {
+    "uniform_reciprocal_protected_qk_output_swap": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal_protected_qk_output_swap"
+  },
+  "frozen_files": {
+    "uniform_reciprocal_protected_qk_output_swap": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal_protected_qk_output_swap/config.json",
+        "sha256": "8d8ed90895363e97e4d97b2c921eaea1d593091135b5559bf9ad5991929dac5e"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal_protected_qk_output_swap/tokenizer.json",
+        "sha256": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+      }
+    }
+  },
+  "checkpoint_sha256": "3ae843473c95256f881feb43a573b2049182222bf54a0b6bd54020087f71a468",
+  "count": 6936719360,
+  "scope": "Exact original 14,256 common items. Same frozen public base and Code3.1 admission reference, same paired resampling and score. Compare d97b and full fused independently of original gate.",
+  "additional_common_comparators": {
+    "d97b": {
+      "role": "uniform_reciprocal_protected_qk",
+      "protocol": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/utility/protocol.json",
+      "decision": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/utility/decision.json",
+      "result": "results/ifeval_fusion/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/utility",
+      "weights": "d97b9eacac91ca3a065276a6a659e47facf80a3daab97fd49fdf5112edd893ea"
+    },
+    "full_fused": {
+      "role": "uniform_reciprocal",
+      "protocol": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/formal/common/uniform_reciprocal/protocol.json",
+      "decision": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/formal/common/uniform_reciprocal/decision.json",
+      "weights": "e62b0e443ae72f4f505a38a04753ddd16e408c8f7bdc3fa2b81fc5b9e96e5afd",
+      "result": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/common_scores/uniform_reciprocal"
+    }
+  },
+  "wiki_test": {
+    "task": "wiki_test",
+    "data": {
+      "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+      "source_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+      "items": 60,
+      "sha256": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3"
+    },
+    "models": {
+      "full_fused": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal",
+        "sha256": "e62b0e443ae72f4f505a38a04753ddd16e408c8f7bdc3fa2b81fc5b9e96e5afd",
+        "parameters": 7298011136
+      },
+      "d97b": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal_protected_qk",
+        "sha256": "d97b9eacac91ca3a065276a6a659e47facf80a3daab97fd49fdf5112edd893ea"
+      },
+      "uniform_reciprocal_protected_qk_output_swap": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/uniform_reciprocal_protected_qk_output_swap",
+        "sha256": "3ae843473c95256f881feb43a573b2049182222bf54a0b6bd54020087f71a468"
+      }
+    },
+    "upper_relative_ppl_percent_vs_full_fused": 2.0,
+    "scope": "Supplementary original WikiText-2 test, 60 exact articles. Compare to full fused with plus 2% paired PPL upper bound, to d97b descriptively. Independent of common utility and specialty verdicts; no model selection or adjustments."
+  }
+}

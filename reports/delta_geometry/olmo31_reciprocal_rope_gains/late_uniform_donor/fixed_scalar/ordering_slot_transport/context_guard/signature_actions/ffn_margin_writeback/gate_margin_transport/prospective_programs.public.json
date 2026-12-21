@@ -1,0 +1,683 @@
+{
+  "original_file": "prospective_programs.json",
+  "original_sha256": "87cd2bfb6d1734c02b0bcd1eaa62cc159c87679dc7bccd8f698c3a7b60285c9b",
+  "omitted_payload_fields": {
+    "input_ids": 32,
+    "prompt": 32,
+    "question": 32
+  },
+  "public_evidence": [
+    {
+      "id": "drift_latch-visit",
+      "family": "drift_latch",
+      "mode": "visit",
+      "category": "visit",
+      "function": "drift_latch",
+      "task": "humaneval",
+      "tests": [
+        "assert drift_latch([], 0) == []",
+        "assert drift_latch([2], 0) == [0]",
+        "assert drift_latch([0, 0, 0, 0], 1) == [0, 3, 2, 1]",
+        "assert drift_latch([0, -1, -12, 10, -4, -4], 5) == [0, 5, 4, 1, 2]",
+        "assert drift_latch([-1, -12, -5, 0, -2, 13], 0) == [1, 3, 5, 4, 2, 0]",
+        "assert drift_latch([4, -8, -10, 2, 1, -1, -10, 10, -7, 1, -8, -3], 4) == [4, 10, 2, 7, 3, 5, 11, 0, 9, 1, 8, 6]",
+        "assert drift_latch([10, 3, -1, 1, 3, 13, 5, 8, -10, -2], 1) == [6, 7, 1, 9, 4, 3, 2, 8]",
+        "assert drift_latch([10, 8, 3, 7, 0, 8, -7, -5, -11, 2, 2, -8], -3) == [3, 8, 7, 6, 0, 10, 5, 9, 11, 1, 2, 4]",
+        "assert drift_latch([12, 6, -2, -3, 4], -8) == [2, 4, 1, 0, 3]",
+        "assert drift_latch([0, 12, 1, 11, 3, 3, -7, 6, -1, 13, -11, -8, 4, 0, 11], -8) == [5, 0, 12, 9, 4, 13, 6, 1, 14, 2, 8, 10, 3, 11, 7]",
+        "assert drift_latch([-3, -1, 7, 4, -3, 5, -9], -4) == [6, 5, 2, 4, 1, 0, 3]"
+      ]
+    },
+    {
+      "id": "woven_riser-visit",
+      "family": "woven_riser",
+      "mode": "visit",
+      "category": "visit",
+      "function": "woven_riser",
+      "task": "humaneval",
+      "tests": [
+        "assert woven_riser([], 0) == []",
+        "assert woven_riser([2], 0) == [0]",
+        "assert woven_riser([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert woven_riser([-3, -7, -3, 8, 11, -10, 1, 12, -6, -2, -9, -7, 7, 13, -9], -1) == [3, 4, 2, 0, 7, 6, 12, 13]",
+        "assert woven_riser([1, 0, -4, 7, 13, -10], -4) == [1, 0, 3, 4]",
+        "assert woven_riser([1, -6, 10, 9, -5, -6], 7) == [0, 4, 2, 5, 1, 3]",
+        "assert woven_riser([7, 12, 13, 11, 2, -7, -7, 8, 4, -2, -9, -6], 1) == [0, 9, 8, 2, 6, 5, 4, 3, 7, 10, 11, 1]",
+        "assert woven_riser([7, -10, 9, -8, 5, -5, -11, -4, -11, 10, -5, 13, 6, -8], -7) == [2, 0]",
+        "assert woven_riser([11, 1, -10, 1, -11, 13, 9, 10, 0, -6, -2, -4], 2) == [11, 2, 0, 9, 8, 6, 1, 3, 4, 10, 7, 5]",
+        "assert woven_riser([-1, 6, 6, -9, -12, -3, 6], -6) == [1, 2, 0]",
+        "assert woven_riser([11, 9, -6, -7, 0, -1, 5, -10, 7, 9, -12, 1], -6) == [1, 0]"
+      ]
+    },
+    {
+      "id": "interval_crown-visit",
+      "family": "interval_crown",
+      "mode": "visit",
+      "category": "visit",
+      "function": "interval_crown",
+      "task": "humaneval",
+      "tests": [
+        "assert interval_crown([], 0) == []",
+        "assert interval_crown([2], 0) == [0]",
+        "assert interval_crown([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert interval_crown([7, -10, 7, -3, 3, -7, 3, 3, 4, 2, 2, -5, -2], -7) == [2, 4, 0, 6, 3, 7, 8, 1, 9, 5, 10, 11]",
+        "assert interval_crown([2, 7, 0, -1, 1, 3, -9, 2, 5, -5, -11, 2, -11], 7) == [2, 1, 5, 3, 8, 6, 10, 12]",
+        "assert interval_crown([4, 2, 7, 6, -11, 7, 8, 12, 10, -11, -8, -9, 9, 3, 0], 1) == [1, 7, 6, 0, 8, 12, 13, 14, 10, 11]",
+        "assert interval_crown([-12, -11, 3, 5, 4, 0], -7) == [2, 4, 5, 1]",
+        "assert interval_crown([-5, 8, 4, 9, -7, -6, -4, 3, -9, -4, -6, 3, 0], -4) == [2, 0, 7, 4, 6, 5, 11, 9, 12, 10]",
+        "assert interval_crown([5, 5, 6, 5, -10, 11, 11, 11, -12], 1) == [5, 6, 3, 7, 1, 0, 4]",
+        "assert interval_crown([-3, -4, -11, -7, 11, 2, 4, 8, -11, 5, -9, 3, 6, 4, 7], 5) == [0, 7, 1, 6, 5, 9, 2, 12, 11, 14, 13, 8, 10]",
+        "assert interval_crown([-12, 7, 1, 2, -1, 7, 2, 3, -5, -5], -5) == [3, 4, 6, 7, 0, 8, 9]"
+      ]
+    },
+    {
+      "id": "switchback_log-index",
+      "family": "switchback_log",
+      "mode": "index",
+      "category": "index",
+      "function": "switchback_log",
+      "task": "humaneval",
+      "tests": [
+        "assert switchback_log([], 0) == []",
+        "assert switchback_log([2], 0) == [0]",
+        "assert switchback_log([0, 0, 0, 0], 1) == []",
+        "assert switchback_log([-1, 4, 8, 1, -3, 8, 3, 12, -6, 3], 0) == [1, 2, 3, 4, 5, 6, 7, 8, 9]",
+        "assert switchback_log([5, 5, 1, 2, 4, 5, -6, -3], -6) == [0, 1, 2, 3, 4, 5, 6, 7]",
+        "assert switchback_log([-3, -7, 8, -2, 11, -5, -12], -7) == [0, 1, 2, 3, 4, 5, 6]",
+        "assert switchback_log([5, 4, -11, -12, -11, -5, 2, 6, -3], 6) == [0, 1, 2, 3, 4, 5, 6, 7, 8]",
+        "assert switchback_log([6, 5, 0, -6, 4, 13, 10, 4], -1) == [0, 1, 2, 3, 4, 5, 6, 7]",
+        "assert switchback_log([-5, 0, 6, 6, -6, -10, 13, 8, 13], 0) == [0, 2, 3, 4, 5, 6, 7, 8]",
+        "assert switchback_log([3, 1, 5, -4, -10, 7, -6, -12, 11, 8, -8], 4) == [0, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+        "assert switchback_log([-4, 13, 0, -9, 8], 0) == [0, 1, 3, 4]"
+      ]
+    },
+    {
+      "id": "harbor_window-visit",
+      "family": "harbor_window",
+      "mode": "visit",
+      "category": "visit",
+      "function": "harbor_window",
+      "task": "humaneval",
+      "tests": [
+        "assert harbor_window([], 0) == []",
+        "assert harbor_window([2], 0) == [0]",
+        "assert harbor_window([0, 0, 0, 0], 1) == []",
+        "assert harbor_window([8, -12, -5, -5, 13, -3, -12, 6, 13, -8], -7) == [7, 6, 1, 8, 4, 3, 2, 0, 5, 9]",
+        "assert harbor_window([12, -5, 9, -5, 6, 4, 9, 13, 0, -2], -9) == [6, 2, 9, 5, 8, 4, 0, 7, 3, 1]",
+        "assert harbor_window([10, -4, 7, -1, 8, 8, 6, 2, -5], 1) == [8, 2, 5, 4, 1, 0, 6]",
+        "assert harbor_window([-12, 4, -7, -12, -12, -4, 13, -8, 4, -11, -5, 13, -10, 6, -2], 0) == [13, 4, 3, 0, 11, 10, 9, 6, 12, 5, 8, 7, 1, 2]",
+        "assert harbor_window([2, 6, -6, 7, -10, -11, -3, 5, 1, 10, -3], 6) == [2, 1, 5, 3, 4, 9, 7]",
+        "assert harbor_window([-1, 5, -10, -2, -9, -3, -7, -1], -8) == [3, 7, 6, 1, 0, 2, 5, 4]",
+        "assert harbor_window([1, 13, -10, -1, -5, 8, -7, -5], 1) == [7, 4, 1, 0, 5, 2, 6]",
+        "assert harbor_window([-11, -5, -5, 8, -7, 9], 1) == [2, 1, 0, 3, 5, 4]"
+      ]
+    },
+    {
+      "id": "summit_mask-index",
+      "family": "summit_mask",
+      "mode": "index",
+      "category": "index",
+      "function": "summit_mask",
+      "task": "humaneval",
+      "tests": [
+        "assert summit_mask([], 0) == []",
+        "assert summit_mask([2], 0) == [0]",
+        "assert summit_mask([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert summit_mask([5, 11, 1, -6, 11, 6, 0, -10, 12, -3, -12, 3, 10], 9) == [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]",
+        "assert summit_mask([11, 1, -2, -4, -9, 2, 2, 10, -4, -10, -3, -7, 11], -6) == [1, 2, 3, 4, 9]",
+        "assert summit_mask([5, -2, 0, -1, 2, 6, 0, 7, -8], 5) == [0, 1, 2, 3, 4, 5, 6, 7, 8]",
+        "assert summit_mask([13, -11, -7, 5, -4, 6, -9, -4, -12, 9, 5], 0) == [1, 2, 3, 4, 6, 7, 8]",
+        "assert summit_mask([4, 9, 11, -9, 12], -5) == [0, 3]",
+        "assert summit_mask([-12, -7, 5, 10, 5, -2, 13, 4, -5], -8) == [0, 1]",
+        "assert summit_mask([3, 8, -5, -10, 7, 12, -12, -4], -2) == [0, 2, 3, 6, 7]",
+        "assert summit_mask([6, 0, 0, -1, -2, -6, -5], 2) == [0, 1, 2, 3, 4, 5, 6]"
+      ]
+    },
+    {
+      "id": "slope_bend-index",
+      "family": "slope_bend",
+      "mode": "index",
+      "category": "index",
+      "function": "slope_bend",
+      "task": "humaneval",
+      "tests": [
+        "assert slope_bend([], 0) == []",
+        "assert slope_bend([2], 0) == [0]",
+        "assert slope_bend([0, 0, 0, 0], 1) == [0, 1]",
+        "assert slope_bend([-12, 2, -10, -9, -2, 9, 8, -2, 5, -6, 9, 8, 6, -2], 3) == [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12]",
+        "assert slope_bend([9, -9, -10, -10, -7, -2, 7, 4, -1, -5, 7, -4, 6, 7], -3) == [0, 3, 5, 6, 9, 12, 13]",
+        "assert slope_bend([13, -1, 1, 10, -11, -4, 7, -4, -9, 6], -3) == [0, 1, 2, 3, 4, 6, 7, 8, 9]",
+        "assert slope_bend([5, -3, 13, 11, -1, -2], 6) == [0, 2, 3]",
+        "assert slope_bend([5, 8, -4, 0, -10, 12, 10, 10], -6) == [2, 3, 5, 6, 7]",
+        "assert slope_bend([-8, -12, -8, 1, -8, 11, -2, -11, 2, -11, 7], 0) == [0, 4, 5, 7, 8, 10]",
+        "assert slope_bend([3, -5, 1, -8, 2], -6) == [0, 1, 2, 4]",
+        "assert slope_bend([9, 9, -5, 11, 9, -3, 4, -5, -7], -2) == [0, 2, 3, 4, 5, 7]"
+      ]
+    },
+    {
+      "id": "switchback_log-visit",
+      "family": "switchback_log",
+      "mode": "visit",
+      "category": "visit",
+      "function": "switchback_log",
+      "task": "humaneval",
+      "tests": [
+        "assert switchback_log([], 0) == []",
+        "assert switchback_log([2], 0) == [0]",
+        "assert switchback_log([0, 0, 0, 0], 1) == []",
+        "assert switchback_log([-1, 4, 8, 1, -3, 8, 3, 12, -6, 3], 0) == [3, 1, 2, 6, 5, 7, 4, 9, 8]",
+        "assert switchback_log([5, 5, 1, 2, 4, 5, -6, -3], -6) == [0, 1, 3, 2, 5, 4, 7, 6]",
+        "assert switchback_log([-3, -7, 8, -2, 11, -5, -12], -7) == [2, 0, 3, 1, 4, 5, 6]",
+        "assert switchback_log([5, 4, -11, -12, -11, -5, 2, 6, -3], 6) == [2, 3, 1, 0, 6, 5, 7, 4, 8]",
+        "assert switchback_log([6, 5, 0, -6, 4, 13, 10, 4], -1) == [2, 1, 0, 3, 4, 6, 7, 5]",
+        "assert switchback_log([-5, 0, 6, 6, -6, -10, 13, 8, 13], 0) == [3, 2, 0, 7, 6, 4, 5, 8]",
+        "assert switchback_log([3, 1, 5, -4, -10, 7, -6, -12, 11, 8, -8], 4) == [3, 2, 0, 5, 6, 4, 7, 9, 8, 10]",
+        "assert switchback_log([-4, 13, 0, -9, 8], 0) == [0, 3, 1, 4]"
+      ]
+    },
+    {
+      "id": "stream_knot-index",
+      "family": "stream_knot",
+      "mode": "index",
+      "category": "index",
+      "function": "stream_knot",
+      "task": "humaneval",
+      "tests": [
+        "assert stream_knot([], 0) == []",
+        "assert stream_knot([2], 0) == [0]",
+        "assert stream_knot([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert stream_knot([-12, 6, 8, 9, -10, 1, 9, 12, 11, 12, -8, -10], -1) == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]",
+        "assert stream_knot([7, 12, 12, 4, 4, 0, 3, -1, 3, -1, 0, -1], -8) == [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11]",
+        "assert stream_knot([11, 9, -4, 0, 9, 7, -2, 0, 2, 13, -9, 1, 5], -8) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+        "assert stream_knot([6, 11, 11, 8, -7, 3, 1, -1, 7, -3, -5, -2, 11], 2) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+        "assert stream_knot([-10, 7, -8, -3, -6, 1, -8], -8) == [0, 1, 2, 3, 4, 5, 6]",
+        "assert stream_knot([-5, 11, -1, 13, 12, 0, 11], -6) == [0, 1, 2, 3, 4, 5, 6]",
+        "assert stream_knot([13, 11, 3, 9, -5, 4, -5, 6, -12, -12, -9, -9, 10, 6, 11], -9) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]",
+        "assert stream_knot([-7, -7, 0, -1, -5, -9, -2, -2], -9) == [0, 1, 2, 3, 4, 5, 6, 7]"
+      ]
+    },
+    {
+      "id": "summit_mask-visit",
+      "family": "summit_mask",
+      "mode": "visit",
+      "category": "visit",
+      "function": "summit_mask",
+      "task": "humaneval",
+      "tests": [
+        "assert summit_mask([], 0) == []",
+        "assert summit_mask([2], 0) == [0]",
+        "assert summit_mask([0, 0, 0, 0], 1) == [3, 0, 1, 2]",
+        "assert summit_mask([5, 11, 1, -6, 11, 6, 0, -10, 12, -3, -12, 3, 10], 9) == [0, 11, 5, 2, 6, 4, 1, 9, 3, 7, 10]",
+        "assert summit_mask([11, 1, -2, -4, -9, 2, 2, 10, -4, -10, -3, -7, 11], -6) == [3, 2, 1, 4, 9]",
+        "assert summit_mask([5, -2, 0, -1, 2, 6, 0, 7, -8], 5) == [4, 6, 0, 2, 3, 5, 7, 1, 8]",
+        "assert summit_mask([13, -11, -7, 5, -4, 6, -9, -4, -12, 9, 5], 0) == [7, 4, 3, 2, 6, 1, 8]",
+        "assert summit_mask([4, 9, 11, -9, 12], -5) == [3, 0]",
+        "assert summit_mask([-12, -7, 5, 10, 5, -2, 13, 4, -5], -8) == [1, 0]",
+        "assert summit_mask([3, 8, -5, -10, 7, 12, -12, -4], -2) == [7, 0, 2, 3, 6]",
+        "assert summit_mask([6, 0, 0, -1, -2, -6, -5], 2) == [1, 2, 3, 4, 0, 6, 5]"
+      ]
+    },
+    {
+      "id": "woven_riser-index",
+      "family": "woven_riser",
+      "mode": "index",
+      "category": "index",
+      "function": "woven_riser",
+      "task": "humaneval",
+      "tests": [
+        "assert woven_riser([], 0) == []",
+        "assert woven_riser([2], 0) == [0]",
+        "assert woven_riser([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert woven_riser([-3, -7, -3, 8, 11, -10, 1, 12, -6, -2, -9, -7, 7, 13, -9], -1) == [0, 2, 3, 4, 6, 7, 12, 13]",
+        "assert woven_riser([1, 0, -4, 7, 13, -10], -4) == [0, 1, 3, 4]",
+        "assert woven_riser([1, -6, 10, 9, -5, -6], 7) == [0, 1, 2, 3, 4, 5]",
+        "assert woven_riser([7, 12, 13, 11, 2, -7, -7, 8, 4, -2, -9, -6], 1) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]",
+        "assert woven_riser([7, -10, 9, -8, 5, -5, -11, -4, -11, 10, -5, 13, 6, -8], -7) == [0, 2]",
+        "assert woven_riser([11, 1, -10, 1, -11, 13, 9, 10, 0, -6, -2, -4], 2) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]",
+        "assert woven_riser([-1, 6, 6, -9, -12, -3, 6], -6) == [0, 1, 2]",
+        "assert woven_riser([11, 9, -6, -7, 0, -1, 5, -10, 7, 9, -12, 1], -6) == [0, 1]"
+      ]
+    },
+    {
+      "id": "ledger_prism-index",
+      "family": "ledger_prism",
+      "mode": "index",
+      "category": "index",
+      "function": "ledger_prism",
+      "task": "humaneval",
+      "tests": [
+        "assert ledger_prism([], 0) == []",
+        "assert ledger_prism([2], 0) == [0]",
+        "assert ledger_prism([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert ledger_prism([-1, 8, -7, 11, 9, -4], -3) == [0, 2, 5]",
+        "assert ledger_prism([-8, -9, 8, 13, -8, -9, 9, 0, 0, 8, 11, -5, 1, -6], 4) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]",
+        "assert ledger_prism([-8, 6, 10, 11, -2, 10, -12, 0, -11], 7) == [0, 1, 2, 3, 4, 5, 6, 7, 8]",
+        "assert ledger_prism([6, 12, 4, -10, 0, 3, -8, 12, -11, 2, 2, 8], -8) == [3, 4, 5, 6, 8, 9, 10, 11]",
+        "assert ledger_prism([-11, -1, -6, -4, -4, -1, 13, 8, -8, -10, 2, 12, 2, -2, -3], 7) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]",
+        "assert ledger_prism([-6, 6, -8, 6, 5], -1) == [0, 1, 2, 3, 4]",
+        "assert ledger_prism([1, -7, 7, 0, -11, 7, 2, -3, 9, -1, -3, -5, -12, -8, -8], -6) == [1, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14]",
+        "assert ledger_prism([11, 5, 5, 5, -8, 8, -10, 9, 9, 12, 5], 3) == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+      ]
+    },
+    {
+      "id": "woven_shift-visit",
+      "family": "woven_shift",
+      "mode": "visit",
+      "category": "visit",
+      "function": "woven_shift",
+      "task": "humaneval",
+      "tests": [
+        "assert woven_shift([], 0) == []",
+        "assert woven_shift([2], 0) == [0]",
+        "assert woven_shift([0, 0, 0, 0], 1) == [3, 2, 1, 0]",
+        "assert woven_shift([-2, -10, -10, -1, -2, 3, 5, -12, -9, -3, -1, 3], -6) == [2, 6, 10, 8, 11, 0, 5, 9, 1, 3, 7]",
+        "assert woven_shift([2, -5, 7, 5, -10, 0, 7, -6, -6, 6, 3, 4, 4], 2) == [12, 8, 11, 10, 6, 1, 9, 2, 7, 4]",
+        "assert woven_shift([-3, 7, 3, 10, -12, -1, -11, 6, -6, 2, 2, 3, 7, -11, 11], 9) == [10, 11, 2, 3, 9, 6, 1, 5, 8, 0, 7, 13, 4, 14]",
+        "assert woven_shift([-7, -8, -12, 6, -9, -7, 8, -7, 9, 6, -2, 2, 1, -8, 4], -6) == [1, 12, 5, 9, 2, 11, 10, 13, 0, 14, 6, 7, 3]",
+        "assert woven_shift([0, -9, 0, 10, 10, 8, -12, 9, -4, -1, -7, -6, 1, -8], -7) == [4, 11, 5, 9, 10, 12, 2, 1, 8, 6, 7]",
+        "assert woven_shift([-5, 8, 10, 9, -1, -5, -8, -4], 8) == [3, 0, 6, 7, 5, 4, 1]",
+        "assert woven_shift([-11, -9, 10, -9, -10, -7, -10, -8, 8, -9, 11, -8, 3, 5, 1], -2) == [4, 7, 13, 1, 5, 14, 0, 8, 9, 11, 2, 3, 10]",
+        "assert woven_shift([-9, -5, -6, -1, -8, -2, -6, -3, -10, 12, 12, 10, -11, 9], -8) == [10, 7, 6, 1, 3, 5, 4, 8, 0, 13, 12, 9]"
+      ]
+    },
+    {
+      "id": "interval_crown-index",
+      "family": "interval_crown",
+      "mode": "index",
+      "category": "index",
+      "function": "interval_crown",
+      "task": "humaneval",
+      "tests": [
+        "assert interval_crown([], 0) == []",
+        "assert interval_crown([2], 0) == [0]",
+        "assert interval_crown([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert interval_crown([7, -10, 7, -3, 3, -7, 3, 3, 4, 2, 2, -5, -2], -7) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]",
+        "assert interval_crown([2, 7, 0, -1, 1, 3, -9, 2, 5, -5, -11, 2, -11], 7) == [1, 2, 3, 5, 6, 8, 10, 12]",
+        "assert interval_crown([4, 2, 7, 6, -11, 7, 8, 12, 10, -11, -8, -9, 9, 3, 0], 1) == [0, 1, 6, 7, 8, 10, 11, 12, 13, 14]",
+        "assert interval_crown([-12, -11, 3, 5, 4, 0], -7) == [1, 2, 4, 5]",
+        "assert interval_crown([-5, 8, 4, 9, -7, -6, -4, 3, -9, -4, -6, 3, 0], -4) == [0, 2, 4, 5, 6, 7, 9, 10, 11, 12]",
+        "assert interval_crown([5, 5, 6, 5, -10, 11, 11, 11, -12], 1) == [0, 1, 3, 4, 5, 6, 7]",
+        "assert interval_crown([-3, -4, -11, -7, 11, 2, 4, 8, -11, 5, -9, 3, 6, 4, 7], 5) == [0, 1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]",
+        "assert interval_crown([-12, 7, 1, 2, -1, 7, 2, 3, -5, -5], -5) == [0, 3, 4, 6, 7, 8, 9]"
+      ]
+    },
+    {
+      "id": "ledger_prism-visit",
+      "family": "ledger_prism",
+      "mode": "visit",
+      "category": "visit",
+      "function": "ledger_prism",
+      "task": "humaneval",
+      "tests": [
+        "assert ledger_prism([], 0) == []",
+        "assert ledger_prism([2], 0) == [0]",
+        "assert ledger_prism([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert ledger_prism([-1, 8, -7, 11, 9, -4], -3) == [2, 5, 0]",
+        "assert ledger_prism([-8, -9, 8, 13, -8, -9, 9, 0, 0, 8, 11, -5, 1, -6], 4) == [3, 1, 5, 10, 0, 4, 6, 13, 9, 2, 11, 8, 7, 12]",
+        "assert ledger_prism([-8, 6, 10, 11, -2, 10, -12, 0, -11], 7) == [6, 8, 0, 3, 5, 2, 4, 1, 7]",
+        "assert ledger_prism([6, 12, 4, -10, 0, 3, -8, 12, -11, 2, 2, 8], -8) == [11, 8, 3, 5, 6, 9, 10, 4]",
+        "assert ledger_prism([-11, -1, -6, -4, -4, -1, 13, 8, -8, -10, 2, 12, 2, -2, -3], 7) == [0, 9, 6, 8, 11, 2, 4, 3, 7, 14, 13, 1, 5, 12, 10]",
+        "assert ledger_prism([-6, 6, -8, 6, 5], -1) == [2, 1, 3, 0, 4]",
+        "assert ledger_prism([1, -7, 7, 0, -11, 7, 2, -3, 9, -1, -3, -5, -12, -8, -8], -6) == [12, 4, 13, 14, 1, 6, 11, 3, 9, 10, 7]",
+        "assert ledger_prism([11, 5, 5, 5, -8, 8, -10, 9, 9, 12, 5], 3) == [9, 6, 4, 8, 7, 5, 1, 2, 10, 3]"
+      ]
+    },
+    {
+      "id": "pivot_rack-index",
+      "family": "pivot_rack",
+      "mode": "index",
+      "category": "index",
+      "function": "pivot_rack",
+      "task": "humaneval",
+      "tests": [
+        "assert pivot_rack([], 0) == []",
+        "assert pivot_rack([2], 0) == [0]",
+        "assert pivot_rack([0, 0, 0, 0], 1) == [1, 2, 3]",
+        "assert pivot_rack([-1, 4, 11, 2, 13, -2, 4, -5, 2, -11, -3, -9, 13, 6], 6) == [1, 2, 3, 4, 6, 8, 12, 13]",
+        "assert pivot_rack([13, 6, 10, -2, 5, -2, -11, 3, -6, 3, 3], 4) == [0, 1, 2, 4, 7, 9, 10]",
+        "assert pivot_rack([-1, -3, 12, 6, 4, 13, 9, 13, -4, 6, -1, -1, 7, -3, 6], 3) == [2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14]",
+        "assert pivot_rack([-10, 7, -4, -9, 9, 0], 7) == [1, 4]",
+        "assert pivot_rack([-8, 1, -8, 6, 5, 3, -5, 6, 7, -9, 7, 12, -3], 7) == [3, 4, 5, 7, 8, 10, 11]",
+        "assert pivot_rack([-2, -2, -10, 2, 0, 4, 9, 3, 5, -10, -12], 7) == [3, 5, 6, 7, 8]",
+        "assert pivot_rack([-1, -11, 0, 1, 0, 10], 5) == [3, 5]",
+        "assert pivot_rack([6, 12, -8, 7, 7, -7, -10, -11, 5, 8, 4, -7, -2, 9], 5) == [0, 1, 3, 4, 8, 9, 10, 12, 13]"
+      ]
+    },
+    {
+      "id": "sunken_trace-visit",
+      "family": "sunken_trace",
+      "mode": "visit",
+      "category": "visit",
+      "function": "sunken_trace",
+      "task": "humaneval",
+      "tests": [
+        "assert sunken_trace([], 0) == []",
+        "assert sunken_trace([2], 0) == [0]",
+        "assert sunken_trace([0, 0, 0, 0], 1) == [1, 2, 0]",
+        "assert sunken_trace([5, 4, 12, 3, 6, -1, 0, 13, -10, 4, -11, 8], -1) == [11, 4, 7, 5, 2, 0, 3, 6, 8]",
+        "assert sunken_trace([8, -3, 0, 3, -1, 3, -7, 1, 10, 3, 12, 12, 11, -5], 7) == [1, 0, 5, 7, 13, 8, 2, 9, 10, 11, 3]",
+        "assert sunken_trace([-9, 11, 8, 13, 4, 6, 3, 6], -9) == [6, 2, 5, 1, 3, 4]",
+        "assert sunken_trace([-4, 8, -12, -11, -8, 0, -11, 13, 4], -3) == [2, 1, 3, 7, 8, 6, 5, 0, 4]",
+        "assert sunken_trace([5, 0, -11, 3, -6, -4, -3, -3, 0, 0, -10, 7, 6, 1, -4], 1) == [1, 14, 5, 6, 7, 13, 3, 4, 8, 11, 12, 9, 10, 2]",
+        "assert sunken_trace([1, 9, -10, -7, 0], 3) == [4, 3, 1, 0, 2]",
+        "assert sunken_trace([13, -12, -6, -4, -2, -4, -3], -4) == [1, 3, 5, 4, 6, 0]",
+        "assert sunken_trace([-5, 10, -1, -9, -6, -2, 3, -6, -10, 11, 9, -12, 8, 6, 11], -8) == [10, 13, 2, 7, 9, 1, 5, 0, 14, 4, 8, 11, 6]"
+      ]
+    },
+    {
+      "id": "edge_ribbon-visit",
+      "family": "edge_ribbon",
+      "mode": "visit",
+      "category": "visit",
+      "function": "edge_ribbon",
+      "task": "humaneval",
+      "tests": [
+        "assert edge_ribbon([], 0) == []",
+        "assert edge_ribbon([2], 0) == [0]",
+        "assert edge_ribbon([0, 0, 0, 0], 1) == [0, 2, 3]",
+        "assert edge_ribbon([11, -6, -1, -7, -11], 1) == [4, 0, 1, 2, 3]",
+        "assert edge_ribbon([1, 2, -4, 10, -6, 9, 12, -11, -8, -4, -6, 0, 10], 7) == [8, 4, 12, 0, 9, 5, 1, 10, 6, 2, 7, 11, 3]",
+        "assert edge_ribbon([0, 12, -9, -9, 3, -5, 2, 7, 6, -3, 13, -8], 6) == [8, 4, 0, 9, 1, 5, 2, 6, 10, 11, 3, 7]",
+        "assert edge_ribbon([2, -6, -7, 0, -11, -5, -2, 1, 8], 2) == [4, 0, 8, 5, 1, 2, 6, 7, 3]",
+        "assert edge_ribbon([9, -1, -9, -9, -4, 3, -8, -4, 5, -10], -1) == [0, 4, 8, 9, 5, 1, 6, 2, 3, 7]",
+        "assert edge_ribbon([0, 1, 5, 7, -2, 4, -12, 12], 3) == [4, 0, 5, 1, 6, 2, 7, 3]",
+        "assert edge_ribbon([8, 12, 7, 8, -7, -1], -6) == [4, 0, 1, 5, 2, 3]",
+        "assert edge_ribbon([-3, -5, -2, 0, 13, 1, 5, 0, 13], -3) == [4, 8, 0, 1, 5, 2, 6, 7, 3]"
+      ]
+    },
+    {
+      "id": "pivot_rack-visit",
+      "family": "pivot_rack",
+      "mode": "visit",
+      "category": "visit",
+      "function": "pivot_rack",
+      "task": "humaneval",
+      "tests": [
+        "assert pivot_rack([], 0) == []",
+        "assert pivot_rack([2], 0) == [0]",
+        "assert pivot_rack([0, 0, 0, 0], 1) == [1, 2, 3]",
+        "assert pivot_rack([-1, 4, 11, 2, 13, -2, 4, -5, 2, -11, -3, -9, 13, 6], 6) == [6, 8, 4, 3, 2, 1, 12, 13]",
+        "assert pivot_rack([13, 6, 10, -2, 5, -2, -11, 3, -6, 3, 3], 4) == [4, 2, 7, 1, 0, 9, 10]",
+        "assert pivot_rack([-1, -3, 12, 6, 4, 13, 9, 13, -4, 6, -1, -1, 7, -3, 6], 3) == [3, 4, 2, 5, 6, 7, 9, 10, 11, 12, 13, 14]",
+        "assert pivot_rack([-10, 7, -4, -9, 9, 0], 7) == [4, 1]",
+        "assert pivot_rack([-8, 1, -8, 6, 5, 3, -5, 6, 7, -9, 7, 12, -3], 7) == [7, 8, 5, 10, 4, 11, 3]",
+        "assert pivot_rack([-2, -2, -10, 2, 0, 4, 9, 3, 5, -10, -12], 7) == [7, 6, 8, 5, 3]",
+        "assert pivot_rack([-1, -11, 0, 1, 0, 10], 5) == [5, 3]",
+        "assert pivot_rack([6, 12, -8, 7, 7, -7, -10, -11, 5, 8, 4, -7, -2, 9], 5) == [4, 3, 8, 9, 1, 10, 0, 12, 13]"
+      ]
+    },
+    {
+      "id": "crosswalk_rank-index",
+      "family": "crosswalk_rank",
+      "mode": "index",
+      "category": "index",
+      "function": "crosswalk_rank",
+      "task": "humaneval",
+      "tests": [
+        "assert crosswalk_rank([], 0) == []",
+        "assert crosswalk_rank([2], 0) == [0]",
+        "assert crosswalk_rank([0, 0, 0, 0], 1) == [0, 2, 3]",
+        "assert crosswalk_rank([-11, 6, -9, 5, -6, 10, 4, 2, -10, -9, 13, 12], -5) == [0, 2, 4, 6, 7, 8, 9, 10, 11]",
+        "assert crosswalk_rank([-3, -1, 11, -8, 6, -10, 5, 5, 6, 11], 6) == [1, 3, 4, 5, 6, 7, 8, 9]",
+        "assert crosswalk_rank([-2, 2, -7, 5, -11, 11, -11, -3, 8, 6], -9) == [0, 1, 2, 3, 4, 6, 7, 8]",
+        "assert crosswalk_rank([0, 3, -1, -2, 12, -5, -2, 0, 6, 6, 7, 9, 5, -3, -3], 6) == [1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14]",
+        "assert crosswalk_rank([-10, 8, 10, 13, 6, 9, 2, 5, -10, 2, 0, 2], 3) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+        "assert crosswalk_rank([13, 9, 1, -11, 2, 4, -1, 1], -2) == [0, 1, 3, 4, 5, 7]",
+        "assert crosswalk_rank([1, 10, 12, 13, 3, -6], 9) == [0, 2, 3, 4, 5]",
+        "assert crosswalk_rank([11, -7, -11, -10, -5, -6, 9, 6, 8, -10], -3) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+      ]
+    },
+    {
+      "id": "faded_tile-index",
+      "family": "faded_tile",
+      "mode": "index",
+      "category": "index",
+      "function": "faded_tile",
+      "task": "humaneval",
+      "tests": [
+        "assert faded_tile([], 0) == []",
+        "assert faded_tile([2], 0) == [0]",
+        "assert faded_tile([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert faded_tile([-6, -1, 11, 6, 13, 10, -4, 4, -6, -1, 3, 5, 0], 9) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+        "assert faded_tile([1, -12, 0, 1, -7, -3, 0, -5, 12, 3, -9, -9, 6], -1) == [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]",
+        "assert faded_tile([-2, 0, 6, -3, 8, -11, -8, 13, 9, -10, 12, 8, 4], 6) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+        "assert faded_tile([0, -2, -12, 6, 10, -8, -10, -2, -12, 10, -5], -3) == [0, 1, 2, 5, 6, 7, 8, 10]",
+        "assert faded_tile([-1, 9, 5, 5, 9, -9, -8, 4, -7, -12, 1, -6], 0) == [0, 2, 3, 5, 6, 7, 8, 9, 10, 11]",
+        "assert faded_tile([11, 7, -12, 8, -10, 1, 5, 6, 1, -12, 10, -1, -9, -4, -4], 6) == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]",
+        "assert faded_tile([-12, 3, 2, 1, 4, 9], -1) == [0, 1, 2, 3]",
+        "assert faded_tile([-7, -7, -11, 7, 1, 0, -5], -8) == [0, 1, 2, 6]"
+      ]
+    },
+    {
+      "id": "drift_latch-index",
+      "family": "drift_latch",
+      "mode": "index",
+      "category": "index",
+      "function": "drift_latch",
+      "task": "humaneval",
+      "tests": [
+        "assert drift_latch([], 0) == []",
+        "assert drift_latch([2], 0) == [0]",
+        "assert drift_latch([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert drift_latch([0, -1, -12, 10, -4, -4], 5) == [0, 1, 2, 4, 5]",
+        "assert drift_latch([-1, -12, -5, 0, -2, 13], 0) == [0, 1, 2, 3, 4, 5]",
+        "assert drift_latch([4, -8, -10, 2, 1, -1, -10, 10, -7, 1, -8, -3], 4) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]",
+        "assert drift_latch([10, 3, -1, 1, 3, 13, 5, 8, -10, -2], 1) == [1, 2, 3, 4, 6, 7, 8, 9]",
+        "assert drift_latch([10, 8, 3, 7, 0, 8, -7, -5, -11, 2, 2, -8], -3) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]",
+        "assert drift_latch([12, 6, -2, -3, 4], -8) == [0, 1, 2, 3, 4]",
+        "assert drift_latch([0, 12, 1, 11, 3, 3, -7, 6, -1, 13, -11, -8, 4, 0, 11], -8) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]",
+        "assert drift_latch([-3, -1, 7, 4, -3, 5, -9], -4) == [0, 1, 2, 3, 4, 5, 6]"
+      ]
+    },
+    {
+      "id": "sunken_trace-index",
+      "family": "sunken_trace",
+      "mode": "index",
+      "category": "index",
+      "function": "sunken_trace",
+      "task": "humaneval",
+      "tests": [
+        "assert sunken_trace([], 0) == []",
+        "assert sunken_trace([2], 0) == [0]",
+        "assert sunken_trace([0, 0, 0, 0], 1) == [0, 1, 2]",
+        "assert sunken_trace([5, 4, 12, 3, 6, -1, 0, 13, -10, 4, -11, 8], -1) == [0, 2, 3, 4, 5, 6, 7, 8, 11]",
+        "assert sunken_trace([8, -3, 0, 3, -1, 3, -7, 1, 10, 3, 12, 12, 11, -5], 7) == [0, 1, 2, 3, 5, 7, 8, 9, 10, 11, 13]",
+        "assert sunken_trace([-9, 11, 8, 13, 4, 6, 3, 6], -9) == [1, 2, 3, 4, 5, 6]",
+        "assert sunken_trace([-4, 8, -12, -11, -8, 0, -11, 13, 4], -3) == [0, 1, 2, 3, 4, 5, 6, 7, 8]",
+        "assert sunken_trace([5, 0, -11, 3, -6, -4, -3, -3, 0, 0, -10, 7, 6, 1, -4], 1) == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]",
+        "assert sunken_trace([1, 9, -10, -7, 0], 3) == [0, 1, 2, 3, 4]",
+        "assert sunken_trace([13, -12, -6, -4, -2, -4, -3], -4) == [0, 1, 3, 4, 5, 6]",
+        "assert sunken_trace([-5, 10, -1, -9, -6, -2, 3, -6, -10, 11, 9, -12, 8, 6, 11], -8) == [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14]"
+      ]
+    },
+    {
+      "id": "bracket_fan-visit",
+      "family": "bracket_fan",
+      "mode": "visit",
+      "category": "visit",
+      "function": "bracket_fan",
+      "task": "humaneval",
+      "tests": [
+        "assert bracket_fan([], 0) == []",
+        "assert bracket_fan([2], 0) == [0]",
+        "assert bracket_fan([0, 0, 0, 0], 1) == [2, 0, 3, 1]",
+        "assert bracket_fan([-7, 5, -4, -12, -12, -5, 3, 11, -9, 12, 3], -8) == [5, 1, 10, 6, 4, 0, 3, 9, 8, 2, 7]",
+        "assert bracket_fan([-6, 9, 1, 5, -12, 10, -2, 5], 5) == [7, 5, 3, 0, 1, 6, 4, 2]",
+        "assert bracket_fan([3, 5, -2, -8, 10, -4, -11, 2, 13, 11, 8, 7, -10, 5, -7], -5) == [12, 4, 1, 6, 14, 8, 2, 0, 7, 3, 9, 5]",
+        "assert bracket_fan([-5, 0, 1, 9, 7, 10, -5, 4, -1, 3, 13, -2], 3) == [0, 5, 1, 7, 3, 10, 9, 4, 2]",
+        "assert bracket_fan([1, -8, 7, -4, 3, 0, 2, -3, -9, 7], -1) == [4, 2, 9, 7, 1, 8, 0, 3]",
+        "assert bracket_fan([-6, 0, -2, 10, -2, -5, -6, 4], -1) == [5, 3, 1, 6, 0, 7, 4, 2]",
+        "assert bracket_fan([7, 10, 8, 11, 9, -4, -12, 0, -9, 7], -2) == [1, 4, 6, 2, 0, 9, 8, 5, 3]",
+        "assert bracket_fan([-5, 2, 6, -10, -10, 10, -1], -9) == [4, 0, 3, 6, 1, 2]"
+      ]
+    },
+    {
+      "id": "woven_shift-index",
+      "family": "woven_shift",
+      "mode": "index",
+      "category": "index",
+      "function": "woven_shift",
+      "task": "humaneval",
+      "tests": [
+        "assert woven_shift([], 0) == []",
+        "assert woven_shift([2], 0) == [0]",
+        "assert woven_shift([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert woven_shift([-2, -10, -10, -1, -2, 3, 5, -12, -9, -3, -1, 3], -6) == [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11]",
+        "assert woven_shift([2, -5, 7, 5, -10, 0, 7, -6, -6, 6, 3, 4, 4], 2) == [1, 2, 4, 6, 7, 8, 9, 10, 11, 12]",
+        "assert woven_shift([-3, 7, 3, 10, -12, -1, -11, 6, -6, 2, 2, 3, 7, -11, 11], 9) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14]",
+        "assert woven_shift([-7, -8, -12, 6, -9, -7, 8, -7, 9, 6, -2, 2, 1, -8, 4], -6) == [0, 1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14]",
+        "assert woven_shift([0, -9, 0, 10, 10, 8, -12, 9, -4, -1, -7, -6, 1, -8], -7) == [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+        "assert woven_shift([-5, 8, 10, 9, -1, -5, -8, -4], 8) == [0, 1, 3, 4, 5, 6, 7]",
+        "assert woven_shift([-11, -9, 10, -9, -10, -7, -10, -8, 8, -9, 11, -8, 3, 5, 1], -2) == [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 13, 14]",
+        "assert woven_shift([-9, -5, -6, -1, -8, -2, -6, -3, -10, 12, 12, 10, -11, 9], -8) == [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13]"
+      ]
+    },
+    {
+      "id": "faded_tile-visit",
+      "family": "faded_tile",
+      "mode": "visit",
+      "category": "visit",
+      "function": "faded_tile",
+      "task": "humaneval",
+      "tests": [
+        "assert faded_tile([], 0) == []",
+        "assert faded_tile([2], 0) == [0]",
+        "assert faded_tile([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert faded_tile([-6, -1, 11, 6, 13, 10, -4, 4, -6, -1, 3, 5, 0], 9) == [5, 11, 6, 0, 8, 7, 1, 9, 3, 2, 12, 10, 4]",
+        "assert faded_tile([1, -12, 0, 1, -7, -3, 0, -5, 12, 3, -9, -9, 6], -1) == [10, 5, 11, 0, 2, 9, 7, 4, 3, 1, 6]",
+        "assert faded_tile([-2, 0, 6, -3, 8, -11, -8, 13, 9, -10, 12, 8, 4], 6) == [12, 10, 6, 5, 7, 1, 2, 9, 0, 11, 8, 4, 3]",
+        "assert faded_tile([0, -2, -12, 6, 10, -8, -10, -2, -12, 10, -5], -3) == [10, 0, 6, 7, 8, 1, 5, 2]",
+        "assert faded_tile([-1, 9, 5, 5, 9, -9, -8, 4, -7, -12, 1, -6], 0) == [6, 3, 8, 0, 7, 5, 10, 11, 9, 2]",
+        "assert faded_tile([11, 7, -12, 8, -10, 1, 5, 6, 1, -12, 10, -1, -9, -4, -4], 6) == [13, 7, 1, 14, 12, 8, 6, 3, 11, 10, 9, 5, 4, 2]",
+        "assert faded_tile([-12, 3, 2, 1, 4, 9], -1) == [1, 3, 0, 2]",
+        "assert faded_tile([-7, -7, -11, 7, 1, 0, -5], -8) == [0, 1, 6, 2]"
+      ]
+    },
+    {
+      "id": "slope_bend-visit",
+      "family": "slope_bend",
+      "mode": "visit",
+      "category": "visit",
+      "function": "slope_bend",
+      "task": "humaneval",
+      "tests": [
+        "assert slope_bend([], 0) == []",
+        "assert slope_bend([2], 0) == [0]",
+        "assert slope_bend([0, 0, 0, 0], 1) == [0, 1]",
+        "assert slope_bend([-12, 2, -10, -9, -2, 9, 8, -2, 5, -6, 9, 8, 6, -2], 3) == [5, 10, 6, 11, 0, 12, 8, 2, 3, 1, 9, 4]",
+        "assert slope_bend([9, -9, -10, -10, -7, -2, 7, 4, -1, -5, 7, -4, 6, 7], -3) == [3, 9, 0, 5, 13, 6, 12]",
+        "assert slope_bend([13, -1, 1, 10, -11, -4, 7, -4, -9, 6], -3) == [4, 8, 0, 3, 7, 1, 6, 9, 2]",
+        "assert slope_bend([5, -3, 13, 11, -1, -2], 6) == [2, 3, 0]",
+        "assert slope_bend([5, 8, -4, 0, -10, 12, 10, 10], -6) == [2, 5, 3, 6, 7]",
+        "assert slope_bend([-8, -12, -8, 1, -8, 11, -2, -11, 2, -11, 7], 0) == [5, 7, 0, 4, 10, 8]",
+        "assert slope_bend([3, -5, 1, -8, 2], -6) == [1, 2, 4, 0]",
+        "assert slope_bend([9, 9, -5, 11, 9, -3, 4, -5, -7], -2) == [3, 0, 4, 2, 7, 5]"
+      ]
+    },
+    {
+      "id": "stream_knot-visit",
+      "family": "stream_knot",
+      "mode": "visit",
+      "category": "visit",
+      "function": "stream_knot",
+      "task": "humaneval",
+      "tests": [
+        "assert stream_knot([], 0) == []",
+        "assert stream_knot([2], 0) == [0]",
+        "assert stream_knot([0, 0, 0, 0], 1) == [3, 0, 1, 2]",
+        "assert stream_knot([-12, 6, 8, 9, -10, 1, 9, 12, 11, 12, -8, -10], -1) == [3, 9, 4, 5, 1, 2, 10, 6, 11, 7, 8]",
+        "assert stream_knot([7, 12, 12, 4, 4, 0, 3, -1, 3, -1, 0, -1], -8) == [9, 10, 6, 8, 5, 4, 11, 3, 2, 0, 1]",
+        "assert stream_knot([11, 9, -4, 0, 9, 7, -2, 0, 2, 13, -9, 1, 5], -8) == [6, 7, 9, 2, 1, 5, 11, 10, 3, 8, 12, 4, 0]",
+        "assert stream_knot([6, 11, 11, 8, -7, 3, 1, -1, 7, -3, -5, -2, 11], 2) == [6, 3, 4, 8, 5, 7, 10, 9, 11, 12, 0, 2, 1]",
+        "assert stream_knot([-10, 7, -8, -3, -6, 1, -8], -8) == [1, 0, 4, 5, 3, 2, 6]",
+        "assert stream_knot([-5, 11, -1, 13, 12, 0, 11], -6) == [6, 0, 1, 5, 4, 2, 3]",
+        "assert stream_knot([13, 11, 3, 9, -5, 4, -5, 6, -12, -12, -9, -9, 10, 6, 11], -9) == [6, 4, 11, 5, 3, 7, 2, 1, 12, 13, 10, 9, 0, 14, 8]",
+        "assert stream_knot([-7, -7, 0, -1, -5, -9, -2, -2], -9) == [2, 6, 3, 1, 7, 5, 0, 4]"
+      ]
+    },
+    {
+      "id": "bracket_fan-index",
+      "family": "bracket_fan",
+      "mode": "index",
+      "category": "index",
+      "function": "bracket_fan",
+      "task": "humaneval",
+      "tests": [
+        "assert bracket_fan([], 0) == []",
+        "assert bracket_fan([2], 0) == [0]",
+        "assert bracket_fan([0, 0, 0, 0], 1) == [0, 1, 2, 3]",
+        "assert bracket_fan([-7, 5, -4, -12, -12, -5, 3, 11, -9, 12, 3], -8) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
+        "assert bracket_fan([-6, 9, 1, 5, -12, 10, -2, 5], 5) == [0, 1, 2, 3, 4, 5, 6, 7]",
+        "assert bracket_fan([3, 5, -2, -8, 10, -4, -11, 2, 13, 11, 8, 7, -10, 5, -7], -5) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 14]",
+        "assert bracket_fan([-5, 0, 1, 9, 7, 10, -5, 4, -1, 3, 13, -2], 3) == [0, 1, 2, 3, 4, 5, 7, 9, 10]",
+        "assert bracket_fan([1, -8, 7, -4, 3, 0, 2, -3, -9, 7], -1) == [0, 1, 2, 3, 4, 7, 8, 9]",
+        "assert bracket_fan([-6, 0, -2, 10, -2, -5, -6, 4], -1) == [0, 1, 2, 3, 4, 5, 6, 7]",
+        "assert bracket_fan([7, 10, 8, 11, 9, -4, -12, 0, -9, 7], -2) == [0, 1, 2, 3, 4, 5, 6, 8, 9]",
+        "assert bracket_fan([-5, 2, 6, -10, -10, 10, -1], -9) == [0, 1, 2, 3, 4, 6]"
+      ]
+    },
+    {
+      "id": "harbor_window-index",
+      "family": "harbor_window",
+      "mode": "index",
+      "category": "index",
+      "function": "harbor_window",
+      "task": "humaneval",
+      "tests": [
+        "assert harbor_window([], 0) == []",
+        "assert harbor_window([2], 0) == [0]",
+        "assert harbor_window([0, 0, 0, 0], 1) == []",
+        "assert harbor_window([8, -12, -5, -5, 13, -3, -12, 6, 13, -8], -7) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
+        "assert harbor_window([12, -5, 9, -5, 6, 4, 9, 13, 0, -2], -9) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
+        "assert harbor_window([10, -4, 7, -1, 8, 8, 6, 2, -5], 1) == [0, 1, 2, 4, 5, 6, 8]",
+        "assert harbor_window([-12, 4, -7, -12, -12, -4, 13, -8, 4, -11, -5, 13, -10, 6, -2], 0) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]",
+        "assert harbor_window([2, 6, -6, 7, -10, -11, -3, 5, 1, 10, -3], 6) == [1, 2, 3, 4, 5, 7, 9]",
+        "assert harbor_window([-1, 5, -10, -2, -9, -3, -7, -1], -8) == [0, 1, 2, 3, 4, 5, 6, 7]",
+        "assert harbor_window([1, 13, -10, -1, -5, 8, -7, -5], 1) == [0, 1, 2, 4, 5, 6, 7]",
+        "assert harbor_window([-11, -5, -5, 8, -7, 9], 1) == [0, 1, 2, 3, 4, 5]"
+      ]
+    },
+    {
+      "id": "crosswalk_rank-visit",
+      "family": "crosswalk_rank",
+      "mode": "visit",
+      "category": "visit",
+      "function": "crosswalk_rank",
+      "task": "humaneval",
+      "tests": [
+        "assert crosswalk_rank([], 0) == []",
+        "assert crosswalk_rank([2], 0) == [0]",
+        "assert crosswalk_rank([0, 0, 0, 0], 1) == [3, 2, 0]",
+        "assert crosswalk_rank([-11, 6, -9, 5, -6, 10, 4, 2, -10, -9, 13, 12], -5) == [9, 8, 10, 4, 11, 0, 6, 7, 2]",
+        "assert crosswalk_rank([-3, -1, 11, -8, 6, -10, 5, 5, 6, 11], 6) == [5, 6, 3, 1, 9, 7, 4, 8]",
+        "assert crosswalk_rank([-2, 2, -7, 5, -11, 11, -11, -3, 8, 6], -9) == [8, 6, 4, 0, 7, 1, 3, 2]",
+        "assert crosswalk_rank([0, 3, -1, -2, 12, -5, -2, 0, 6, 6, 7, 9, 5, -3, -3], 6) == [13, 12, 3, 5, 9, 6, 11, 7, 14, 1, 8, 4]",
+        "assert crosswalk_rank([-10, 8, 10, 13, 6, 9, 2, 5, -10, 2, 0, 2], 3) == [8, 1, 2, 10, 0, 6, 5, 7, 4, 3, 9]",
+        "assert crosswalk_rank([13, 9, 1, -11, 2, 4, -1, 1], -2) == [7, 4, 5, 1, 3, 0]",
+        "assert crosswalk_rank([1, 10, 12, 13, 3, -6], 9) == [2, 5, 3, 0, 4]",
+        "assert crosswalk_rank([11, -7, -11, -10, -5, -6, 9, 6, 8, -10], -3) == [5, 3, 1, 9, 8, 7, 6, 2, 0, 4]"
+      ]
+    },
+    {
+      "id": "edge_ribbon-index",
+      "family": "edge_ribbon",
+      "mode": "index",
+      "category": "index",
+      "function": "edge_ribbon",
+      "task": "humaneval",
+      "tests": [
+        "assert edge_ribbon([], 0) == []",
+        "assert edge_ribbon([2], 0) == [0]",
+        "assert edge_ribbon([0, 0, 0, 0], 1) == [0, 2, 3]",
+        "assert edge_ribbon([11, -6, -1, -7, -11], 1) == [0, 1, 2, 3, 4]",
+        "assert edge_ribbon([1, 2, -4, 10, -6, 9, 12, -11, -8, -4, -6, 0, 10], 7) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+        "assert edge_ribbon([0, 12, -9, -9, 3, -5, 2, 7, 6, -3, 13, -8], 6) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]",
+        "assert edge_ribbon([2, -6, -7, 0, -11, -5, -2, 1, 8], 2) == [0, 1, 2, 3, 4, 5, 6, 7, 8]",
+        "assert edge_ribbon([9, -1, -9, -9, -4, 3, -8, -4, 5, -10], -1) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]",
+        "assert edge_ribbon([0, 1, 5, 7, -2, 4, -12, 12], 3) == [0, 1, 2, 3, 4, 5, 6, 7]",
+        "assert edge_ribbon([8, 12, 7, 8, -7, -1], -6) == [0, 1, 2, 3, 4, 5]",
+        "assert edge_ribbon([-3, -5, -2, 0, 13, 1, 5, 0, 13], -3) == [0, 1, 2, 3, 4, 5, 6, 7, 8]"
+      ]
+    }
+  ]
+}

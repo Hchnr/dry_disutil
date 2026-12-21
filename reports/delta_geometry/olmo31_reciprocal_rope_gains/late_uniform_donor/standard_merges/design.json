@@ -1,0 +1,67 @@
+{
+  "metadata_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_standard_merges.py": "513220cfe56d544f7d42d51dff8522d1357207c302e7c33cef7d92be46f202eb",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_fixed_late_merge.py": "6db29a5b4a36750478db40b556904a69cdcb8ae88af9d7cb52f5e0e1551b0b43",
+    "src/drydistill/fusion_baselines.py": "9b69eaaedde0ff1839f15e9afe67e0244e5cf6e605b72c80355507f9f8d3d927",
+    "src/drydistill/fusion_export.py": "ef3a5bbd1eec2b93634949e63c20acbb8f39da7bb7c278db01b6982d1d5c3a96",
+    "data/models/olmo-base/config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+    "data/models/olmo-base/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "data/models/olmo-base/source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+    "data/models/olmo-base/model.safetensors.index.json": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95",
+    "data/models/olmo-code31/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+    "data/models/olmo-code31/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "data/models/olmo-code31/source.json": "ea6bf0cdb5fbe6ceb9a5c026f142240aa3713c9349d9290c6bb59364bdad675c",
+    "data/models/olmo-code31/model.safetensors.index.json": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95",
+    "data/models/olmo-math31/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+    "data/models/olmo-math31/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "data/models/olmo-math31/source.json": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+    "data/models/olmo-math31/model.safetensors.index.json": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95"
+  },
+  "checkpoint_provenance": {
+    "base": {
+      "path": "data/models/olmo-base",
+      "repository": "allenai/Olmo-3-1025-7B",
+      "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+      "shards": {
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      }
+    },
+    "code31": {
+      "path": "data/models/olmo-code31",
+      "repository": "allenai/Olmo-3.1-7B-RL-Zero-Code",
+      "revision": "1ca3bb30f0e51b7ef05f7d0fefcf0e6b14eefc90",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      }
+    },
+    "math31": {
+      "path": "data/models/olmo-math31",
+      "repository": "allenai/Olmo-3.1-7B-RL-Zero-Math",
+      "revision": "364820b002fc8e81d11a81c7fc9dd6b49c83cd05",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      }
+    }
+  },
+  "parameters": 7298011136,
+  "task_arithmetic_scale": 1.0,
+  "ties_keep_fraction": 0.2,
+  "ties_scale": 1.0,
+  "construction_text_tokens": 0,
+  "training_forwards": 0,
+  "backwards": 0,
+  "rule": "Use the same public base and two complete expert checkpoints. Task Arithmetic uses the unscaled sum of both complete task deltas. TIES independently keeps 20% of the coordinates of each flattened delta including canonical tie handling, elects the sum sign and averages its agreeing nonzero values. Both write native BF16 once. Fixed scales are repository baseline conventions. No task-based sweep.",
+  "references": {
+    "task_arithmetic": "https://arxiv.org/abs/2212.04089",
+    "ties": "https://arxiv.org/abs/2306.01708",
+    "official_ties": "https://github.com/prateeky2806/ties-merging",
+    "source_code": "https://huggingface.co/allenai/Olmo-3.1-7B-RL-Zero-Code",
+    "source_math": "https://huggingface.co/allenai/Olmo-3.1-7B-RL-Zero-Math"
+  }
+}

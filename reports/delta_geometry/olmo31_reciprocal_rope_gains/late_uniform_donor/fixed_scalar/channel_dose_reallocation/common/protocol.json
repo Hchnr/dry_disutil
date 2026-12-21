@@ -1,0 +1,158 @@
+{
+  "scorer": {
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0"
+  },
+  "settings": {
+    "context_length": 2048,
+    "tokens_per_batch": 8192,
+    "logits_chunk": 4096,
+    "precision": "BF16",
+    "cross_entropy": "FP32 fused",
+    "rope": "default sliding, YaRN global",
+    "choice_score": "log likelihood per Unicode code point, original repository protocol",
+    "paired_bootstrap": 10000,
+    "seed": 20261218
+  },
+  "gate": {
+    "wiki_test_ppl_upper_relative_percent": 5,
+    "macro_tasks": [
+      "piqa",
+      "arc_easy",
+      "hellaswag"
+    ],
+    "macro_accuracy_lower_pp": -1,
+    "each_core_task_lower_pp": -3,
+    "secondary_tasks": [
+      "boolq_validation",
+      "arc_challenge_test"
+    ]
+  },
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_olmo31_channel_dose_utility.py": "fb67b6f75c1c73cf227f9b8a5febc65ae6ef08d1cf670ef5c6d69c502e0d21b4",
+    "reports/query_compact/quality_gate_protocol.json": "54435001d293d5af2ddf978a2b77f953d7b3035e095cc07b0ce84ec57c19a85b",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/common/fixed_masked/protocol.json": "5dfd48f4b4472348419f78801536d4e81034040cfff1977bc56042a580c283bc",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/channel_dose_reallocation/opposite_rank.json": "2f9d2bd31e7bc0043471e6fafdcc8c91530aa712dbaf92c3cf35153a70a4ae5a",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked.json": "9ee411bc4f284a6625eec3892e339cfb87569445b0db1c7fb68cef8651139bb8",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/channel_dose_reallocation/design.json": "1dda7285a6836999fa9f965fc72c3acb10d8615f0b71dba318e1b065ba6254c7",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/common/fixed_masked/decision.json": "479cd8f0ac40884b0bcd5b2ebdd6b22602aa7ec95bfd196edfdc1db681575f63",
+    "results/query_quality_gate/piqa/teacher/collected.json": "eeb028e1bce79b617637fb059d1522bd72de5e370267463259b4889f9a235553",
+    "results/query_quality_gate/piqa/teacher/piqa.jsonl": "5f5699ec342ae3ff35a2f60c931dccab2dfecf8d4a7740400b24645a75c3a956",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/common/fixed_masked/piqa/fixed_masked/collected.json": "a6b5b5c3addb689a7d205b5caeaea0d94381acbb8821989ac702f8b836734ec1",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/common/fixed_masked/piqa/fixed_masked/piqa.jsonl": "b27e76e3270df5ebc959e62aa514c06cff26f6f1fb96802d8a99533e586d646e",
+    "results/query_quality_gate/arc_easy/teacher/collected.json": "8f3b72a4afe532c8e05f0c4b5875b7b508744eefa6b88a5415217fb74755021b",
+    "results/query_quality_gate/arc_easy/teacher/arc_easy.jsonl": "e261a1ba4f4d4760e18da78f2b2dfe988a921d60fb643b98342bc8e240703fab",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/common/fixed_masked/arc_easy/fixed_masked/collected.json": "8b8385e03df09e8de86968edc9ad6bf06502a72b38d86fcbdb31e46299bd8a63",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/common/fixed_masked/arc_easy/fixed_masked/arc_easy.jsonl": "47cc51fc35d3ebfd68610be5d24715c877e7a619c5a71c0c1af62c8e30c91a57",
+    "results/query_quality_gate/hellaswag/teacher/collected.json": "8a48a2bc18dfb55bcbd243e976a44883139c6724dbc6abd234e7a17836b66e94",
+    "results/query_quality_gate/hellaswag/teacher/hellaswag.jsonl": "667333e8440cb248ffb3d63a48fe7934feb932fd4cb2f081f882f284fcb1d0cd",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/common/fixed_masked/hellaswag/fixed_masked/collected.json": "ba5e0e4e1466ce9501e327986dde6e8f1adfba923c4afed2e1f772c720ba0e3e",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/common/fixed_masked/hellaswag/fixed_masked/hellaswag.jsonl": "e1a422180683d4c4cd72b590506b13aa5b9a191ffec773b40e9deb0a9ce763bd",
+    "results/query_quality_gate/wiki_test/teacher/collected.json": "dffe47e5730d46df845f16fa6047f93474c12dab714e2aa7a9780615ce09365f",
+    "results/query_quality_gate/wiki_test/teacher/wiki_test.jsonl": "ead879be9a809cd87181e4a0e6cb0986a2b8ac023163096a11ac5ac02e91fd91"
+  },
+  "datasets": {
+    "piqa": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/piqa.jsonl",
+        "sha256": "e1fbce1cb24def23191ca111d1d266332abb98860e0948b71dda41cddd07195f"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 1838
+    },
+    "arc_easy": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/arc_easy.jsonl",
+        "sha256": "4b7fd03ace8e5389f1dce63b632ea5b89d7871265ca21694233f075c0f559b84"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 2376
+    },
+    "hellaswag": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/hellaswag.jsonl",
+        "sha256": "3d34b737c1fe218c8b890cf71e26aff20dea7d8c6b83d0eea6780032535dfa78"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 10042
+    },
+    "wiki_test": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/wiki_test.jsonl",
+        "sha256": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 60
+    }
+  },
+  "frozen_files": {
+    "opposite_rank": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/channel_dose_reallocation/opposite_rank/config.json",
+        "sha256": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/channel_dose_reallocation/opposite_rank/tokenizer.json",
+        "sha256": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+      },
+      "model.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/channel_dose_reallocation/opposite_rank/model.safetensors",
+        "sha256": "1dd0cb66df65f21282854a1cf4df1c7026bf5bc410e89160bf7a66418e5d9aeb"
+      }
+    },
+    "fixed_masked": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/config.json",
+        "sha256": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/tokenizer.json",
+        "sha256": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+      },
+      "model.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/model.safetensors",
+        "sha256": "33a0a644ffb511bdca87fbd74449644527c1d79aed9050283760bba8be8ad512"
+      }
+    }
+  },
+  "model_paths": {
+    "opposite_rank": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/channel_dose_reallocation/opposite_rank",
+    "fixed_masked": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked"
+  },
+  "matching_inputs": {
+    "teacher": {
+      "piqa": 5514,
+      "arc_easy": 11877,
+      "hellaswag": 50210
+    },
+    "fixed_masked": {
+      "piqa": 5514,
+      "arc_easy": 11877,
+      "hellaswag": 50210
+    }
+  },
+  "wiki_windows": 170,
+  "wiki_target_tokens": 289105,
+  "scope": "Frozen original 14,256 common tasks and all 60 WikiText-2 test documents at the exact native settings. Fixed fusion choices are archive-paired. Score both artifacts freshly on WikiText-2 with verified shared inputs and compare to the same archived OLMo Base. No new fitting, reranking or model selection."
+}

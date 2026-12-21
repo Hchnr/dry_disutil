@@ -1,0 +1,98 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/probe_olmo31_if_prefix_clock.py": "4c7ae84d1ec47a9b583173e5e890632e3aa8a9d1df7a81520b5940ba4eabce7d",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_if_entry_suppression.py": "2426be09e97e978902a6e102806d74e02471afd91aa2c27ed0b06fa960037d76",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/teacher_skew_reciprocal/formal/transfer_budget/if_entry_suppression/protocol.json": "40641accbed84ec9f8f306a33e939380e130c8536d8a72e0df86d5ab8a777d38",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/teacher_skew_reciprocal/formal/transfer_budget/if_entry_suppression/entry_causal_audit.json": "811a039c8c1287d8816b5018fd2ed61bd9d6c118829c540325dfb531e5f325f3",
+    "configs/ifeval_direct_diag.json": "a8363309652825b4047202b826865b11a205dba8a52c02e8edb9beb4d8a3ee4d"
+  },
+  "eligible": [
+    {
+      "key": 70001,
+      "teacher_prefix": [
+        5018,
+        424,
+        52647
+      ],
+      "matched_prefix": [
+        5018,
+        4789,
+        794
+      ],
+      "teacher_length": 6,
+      "matched_replay": 19,
+      "given_prefix_passed": false
+    },
+    {
+      "key": 70002,
+      "teacher_prefix": [
+        5018,
+        85,
+        27587
+      ],
+      "matched_prefix": [
+        5018,
+        14024,
+        29999
+      ],
+      "teacher_length": 10,
+      "matched_replay": 512,
+      "given_prefix_passed": false
+    },
+    {
+      "key": 70097,
+      "teacher_prefix": [
+        57865,
+        16,
+        2355
+      ],
+      "matched_prefix": [
+        57865,
+        220,
+        16
+      ],
+      "teacher_length": 7,
+      "matched_replay": 512,
+      "given_prefix_passed": false
+    },
+    {
+      "key": 70099,
+      "teacher_prefix": [
+        54338,
+        11929,
+        19124
+      ],
+      "matched_prefix": [
+        54338,
+        220,
+        16
+      ],
+      "teacher_length": 7,
+      "matched_replay": 512,
+      "given_prefix_passed": false
+    },
+    {
+      "key": 70096,
+      "teacher_prefix": [
+        2376,
+        11929,
+        19124
+      ],
+      "matched_prefix": [
+        2376,
+        220,
+        16
+      ],
+      "teacher_length": 7,
+      "matched_replay": 213,
+      "given_prefix_passed": false
+    }
+  ],
+  "excluded": [
+    70032,
+    70003,
+    70000,
+    70035
+  ],
+  "rule": "At most three real non-stop output tokens and at most half of the original IF completion. Freeze the longest distinct two-or-three-token teacher prefix not already correct by the upstream scorer. Match the first token and prefix length to the anchor's already archived continuation after forcing just that first token. Replay both with fixed B8 and patch only these early argmax values during normal KV evolution. No official heldout scoring and no weight edit."
+}

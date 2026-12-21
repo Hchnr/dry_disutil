@@ -1,0 +1,25 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/fit_olmo31_quantity_retrieval_query.py": "cf61333400977336e05f43d2bb3fa5963524f8760cb2676109ea1fabb7d98dd1",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/protocol.json": "49ed365edb491a5be36ff38a6d9e2bf27c5cbc6ab000006071b38cfa7dac1e90",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/fixed_masked_guard_geometry.json": "160494e93e2fc99a739dd29d3a33f8371df6539fed3e6d6e0a45af3c2d19e1de",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/fixed_masked_source_geometry.json": "ae27a93eeedfe3c2e26c020abcf751dc43516f1bd9d0d8f1a2630eb67453becc",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/code31_source_geometry.json": "ef0db6e485d77ef707b62e46e694f68c9bbcb630e7ca2c47a2104b12bab7d092",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/math31_source_geometry.json": "fc36fba6d1e8c3dd93bb719ab866f4c6667cf9dce86583cbc0d8a03c26fd45a1",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/code31_anchor_geometry.json": "0de020677d7a7ee709c1c0c4236ab3155164ac59437ec2bdf2d3c1908b93e1b0",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/quantity_retrieval_query_transport/math31_anchor_geometry.json": "74a9e9c773570b19cb6a6c86afc9ad161a1f6db0102ddb20bc4c736e5fa240f7"
+  },
+  "physical_doses": [
+    0.125,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "ridge": 0.01,
+  "neutral_floor": 0.98,
+  "max_control_relative_difference": 0.005,
+  "preserve_net_winners": true,
+  "agreement": "Use anchors on which both teachers natively choose the right digit in both roles. Rank by the geometric mean of positive per-head means of the paired initial-versus-final score changes, each normalized by per-head paired RMS. The student-only control ranks the same response on unanchored original questions using the identical statistic.",
+  "virtual_selection": "Among all registered layer/dose settings, prioritize source base target wins with all incumbent base target wins retained, then better base-versus-foil margin, then smaller dose and earlier layer. The selected source intervention uses only the cached first query. Source labels mark oracle fact positions.",
+  "physical_selection": "Couple both source paraphrases, regress the virtual raw-query offsets in the student's activation coordinates, project away natural net and code prefix guards, apply register doses after the relative Q norm cap, and re-run native prefill. Require an increase in target first choices and preserve all incumbent correct initial and net first choices and at least 98% of neutral choices. Break equal counts using smaller realized Frobenius change. If none are admitted, preserve the best measured mechanism-only checkpoint for the frozen held check with no promotion. Compare both controls at the candidate's dose."
+}
