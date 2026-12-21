@@ -1,0 +1,19 @@
+{
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_bundle_exact_q_counterfactual.py": "66816f45111096bc7ff3f7339985929fa0916b2c9864a60bfa67468dff1f5605",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_bundled_rope_ffn_exchange.py": "b2f7fafe2e4564f714177156ebcc64807e70f15ede5d12ec0176157c3a9f4d2a",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_qwen15b_qk_bundle_query_arithmetic.py": "58e91057c0ab51b5f06037e1d6d98faaa962c7692895e1db961128586a33e79d",
+    "reports/query_compact/qwen15b_rank128_bundled_rope_ffn_exchange/construction.json": "50f754e655e4a6468d22ff2e40bb0c893f81b70f90613811fd11415c5ba82dc1",
+    "reports/query_compact/qwen15b_rank128_bundled_rope_ffn_exchange/generation_probe.json": "31709895bc0c3af0dc8c0f6b469e5e2742621207a6978005716f0e531b51c9af",
+    "reports/query_compact/qwen15b_rank128_bundled_rope_ffn_exchange/plan.json": "f51cab4e544c31cdc47aeab3b4dc1bdc0221c087bba2e2b0b9cdbb8ab0e8b112",
+    "reports/query_compact/qwen15b_rank128_bundled_rope_ffn_exchange/static_rank_transfer.json": "ee17611948ac655f9ae00bfc5de9c65b32a6aaa0d941f7495ee089dce8d4f634",
+    "reports/query_compact/qwen15b_rank128_bundled_rope_ffn_exchange/query_arithmetic_audit/summary.json": "579fda61815ae15d0dc359a7a2e5080638fe2916f274084269e4eb20a8c301d4",
+    "reports/query_compact/qwen15b_rank128_bundled_rope_ffn_exchange/fresh_blind_per_position.csv": "780bf1addb65dbb7e5e5c654ab535056db731f8705991e84bd6a2fc3f2b4c158",
+    "reports/query_compact/qwen15b_rank128_bundled_rope_ffn_exchange/original_probe_per_position.csv": "803690cd34941450f73c5a826971276954e67b6615779c6addcfc0b72d1a1a05"
+  },
+  "physical_parameter_count": 1493945552,
+  "new_texts": 0,
+  "old_confirmatory_status": "Both cohorts previously scored; audit only, no promotion.",
+  "intervention": "Use identical committed Q/K/FFN checkpoint. For each of 12 altered layers, pad the Q projection weight rows by zero transiently and retain the original 1536x1536 BF16 GEMM. Original Q bias slots, all compact K and FFN, RoPE, weights, reference, exact old prompt IDs and full causal scoring procedure are unchanged. Larger transient Q storage only.",
+  "strict": "Do not change original gate. A score on these already observed samples only establishes the arithmetic contribution."
+}

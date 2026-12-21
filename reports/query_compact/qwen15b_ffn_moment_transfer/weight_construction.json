@@ -1,0 +1,240 @@
+{
+  "teacher": "data/models/qwen-1.5b",
+  "configuration": {
+    "models": {
+      "teacher": {
+        "path": "data/models/qwen-1.5b"
+      }
+    },
+    "sequence_length": 512,
+    "quadrature_order": 24,
+    "attention_self_mass": 0.25,
+    "attention_independent_others": 8,
+    "weight_prior_pseudo_documents": 1,
+    "guarded_width_fraction": 0.01
+  },
+  "device": "NVIDIA H100 80GB HBM3",
+  "weight_construction_seconds": 0.8550179293379188,
+  "weight_peak_allocated_bytes": 3607843328,
+  "validation": null,
+  "exports": [
+    {
+      "name": "qwen-1.5b_8576_norm",
+      "parameters": 1494169088,
+      "width": 8576,
+      "shape": "dense",
+      "command": "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/src/drydistill/weight_moments.py --teacher data/models/qwen-1.5b --width 8576 --output /tmp/dry_disutil_20261218/qwen15b_ffn_moment_transfer --report reports/query_compact/qwen15b_ffn_moment_transfer/weight_construction.json --device cuda:6 --methods norm diagonal depth --documents 0 --validation 0",
+      "model_sha256": "ae423d88959d99cc049fc3351cdb80f672a6e9f436d4cd2809b97de0cf1c949a",
+      "calibration_segments": 0,
+      "calibration_tokens": 0,
+      "calibration_raw_sha256": null,
+      "forward_passes": 0,
+      "backward_steps": 0,
+      "seconds_transform_including_shared_work": 1.9639630978927016,
+      "seconds_statistics": 0.0,
+      "seconds_export_and_hash": 8.474030141718686
+    },
+    {
+      "name": "qwen-1.5b_8576_diagonal",
+      "parameters": 1494169088,
+      "width": 8576,
+      "shape": "dense",
+      "command": "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/src/drydistill/weight_moments.py --teacher data/models/qwen-1.5b --width 8576 --output /tmp/dry_disutil_20261218/qwen15b_ffn_moment_transfer --report reports/query_compact/qwen15b_ffn_moment_transfer/weight_construction.json --device cuda:6 --methods norm diagonal depth --documents 0 --validation 0",
+      "model_sha256": "a3bebae43f2fbc68ec7ad9eca32db6f18bf48bdafbc667ef7f1ff901da6ff757",
+      "calibration_segments": 0,
+      "calibration_tokens": 0,
+      "calibration_raw_sha256": null,
+      "forward_passes": 0,
+      "backward_steps": 0,
+      "seconds_transform_including_shared_work": 1.9651878895238042,
+      "seconds_statistics": 0.0,
+      "seconds_export_and_hash": 9.96048732381314
+    },
+    {
+      "name": "qwen-1.5b_8576_depth",
+      "parameters": 1494169088,
+      "width": 8576,
+      "shape": "dense",
+      "command": "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/src/drydistill/weight_moments.py --teacher data/models/qwen-1.5b --width 8576 --output /tmp/dry_disutil_20261218/qwen15b_ffn_moment_transfer --report reports/query_compact/qwen15b_ffn_moment_transfer/weight_construction.json --device cuda:6 --methods norm diagonal depth --documents 0 --validation 0",
+      "model_sha256": "ffdad8e11ad38b47b81955e34dabb0b98f24effee5e543ec3a496ddc242b9ae1",
+      "calibration_segments": 0,
+      "calibration_tokens": 0,
+      "calibration_raw_sha256": null,
+      "forward_passes": 0,
+      "backward_steps": 0,
+      "seconds_transform_including_shared_work": 1.9462873190641403,
+      "seconds_statistics": 0.0,
+      "seconds_export_and_hash": 9.274513840675354
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "mean_norm": 9.707974433898926,
+      "average_variance": 0.06568849831819534,
+      "validation": {}
+    },
+    {
+      "layer": 2,
+      "mean_norm": 62.132843017578125,
+      "average_variance": 0.6398672461509705,
+      "validation": {}
+    },
+    {
+      "layer": 3,
+      "mean_norm": 96.51583862304688,
+      "average_variance": 9.310771942138672,
+      "validation": {}
+    },
+    {
+      "layer": 4,
+      "mean_norm": 59.43428039550781,
+      "average_variance": 4.203574180603027,
+      "validation": {}
+    },
+    {
+      "layer": 5,
+      "mean_norm": 0.6129269599914551,
+      "average_variance": 0.6859809756278992,
+      "validation": {}
+    },
+    {
+      "layer": 6,
+      "mean_norm": 0.8819253444671631,
+      "average_variance": 1.4981107711791992,
+      "validation": {}
+    },
+    {
+      "layer": 7,
+      "mean_norm": 0.3554067015647888,
+      "average_variance": 0.6196726560592651,
+      "validation": {}
+    },
+    {
+      "layer": 8,
+      "mean_norm": 0.3137286305427551,
+      "average_variance": 0.625578761100769,
+      "validation": {}
+    },
+    {
+      "layer": 9,
+      "mean_norm": 0.3139197528362274,
+      "average_variance": 0.6998893618583679,
+      "validation": {}
+    },
+    {
+      "layer": 10,
+      "mean_norm": 0.2962847054004669,
+      "average_variance": 0.7214011549949646,
+      "validation": {}
+    },
+    {
+      "layer": 11,
+      "mean_norm": 0.2946999669075012,
+      "average_variance": 0.7364630699157715,
+      "validation": {}
+    },
+    {
+      "layer": 12,
+      "mean_norm": 0.31598201394081116,
+      "average_variance": 0.7544330358505249,
+      "validation": {}
+    },
+    {
+      "layer": 13,
+      "mean_norm": 0.27203789353370667,
+      "average_variance": 0.7763053774833679,
+      "validation": {}
+    },
+    {
+      "layer": 14,
+      "mean_norm": 0.25253352522850037,
+      "average_variance": 0.7818636894226074,
+      "validation": {}
+    },
+    {
+      "layer": 15,
+      "mean_norm": 0.2598530054092407,
+      "average_variance": 0.962857723236084,
+      "validation": {}
+    },
+    {
+      "layer": 16,
+      "mean_norm": 0.2635807991027832,
+      "average_variance": 0.9222521781921387,
+      "validation": {}
+    },
+    {
+      "layer": 17,
+      "mean_norm": 0.2778007984161377,
+      "average_variance": 0.9331409335136414,
+      "validation": {}
+    },
+    {
+      "layer": 18,
+      "mean_norm": 0.26989609003067017,
+      "average_variance": 0.8417503833770752,
+      "validation": {}
+    },
+    {
+      "layer": 19,
+      "mean_norm": 0.26715990900993347,
+      "average_variance": 0.8091244697570801,
+      "validation": {}
+    },
+    {
+      "layer": 20,
+      "mean_norm": 0.29402029514312744,
+      "average_variance": 0.8233181238174438,
+      "validation": {}
+    },
+    {
+      "layer": 21,
+      "mean_norm": 0.34169575572013855,
+      "average_variance": 0.8655483722686768,
+      "validation": {}
+    },
+    {
+      "layer": 22,
+      "mean_norm": 0.3860729932785034,
+      "average_variance": 1.0860915184020996,
+      "validation": {}
+    },
+    {
+      "layer": 23,
+      "mean_norm": 0.43249741196632385,
+      "average_variance": 1.1879314184188843,
+      "validation": {}
+    },
+    {
+      "layer": 24,
+      "mean_norm": 0.4659566581249237,
+      "average_variance": 1.3280930519104004,
+      "validation": {}
+    },
+    {
+      "layer": 25,
+      "mean_norm": 0.5099614262580872,
+      "average_variance": 1.456926703453064,
+      "validation": {}
+    },
+    {
+      "layer": 26,
+      "mean_norm": 0.5612844824790955,
+      "average_variance": 1.5556515455245972,
+      "validation": {}
+    },
+    {
+      "layer": 27,
+      "mean_norm": 1.0949323177337646,
+      "average_variance": 1.692427635192871,
+      "validation": {}
+    },
+    {
+      "layer": 28,
+      "mean_norm": 0.5850289463996887,
+      "average_variance": 2.7353954315185547,
+      "validation": {}
+    }
+  ]
+}

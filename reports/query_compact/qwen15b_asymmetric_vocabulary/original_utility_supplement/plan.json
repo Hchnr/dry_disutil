@@ -1,0 +1,93 @@
+{
+  "scope": "Supplemental original utility gates on the fixed checkpoint after a strict C4 failure. The original decision stays false; no model selection or tuning.",
+  "references": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_asymmetric_utility_supplement.py": "64491d47402267058a87cd1a50487031208fb81710831274921527756c841359",
+    "reports/query_compact/qwen15b_asymmetric_vocabulary/plan.json": "ea125b25f99e030ddeb4afeff50fac391f5e7a661c98221cf246edf70c4d2444",
+    "reports/query_compact/qwen15b_asymmetric_vocabulary/construction.json": "84d305e8b0328388d47b9075a8d4963fcb77e446d0a1f5849c9115669c5e0b18",
+    "reports/query_compact/qwen15b_asymmetric_vocabulary/fresh_and_languages/decisions.json": "24b9ca1f7cb83f175c01692d86ca359114d450b88544c845b5063c783704b8ed",
+    "reports/query_compact/qwen15b_asymmetric_vocabulary/fresh_and_languages/summary.csv": "8155f65d7233f4767e3ead32de5947cfef71fd55f013c9732d71dcad51944bde",
+    "reports/query_compact/qwen15b_multilingual_subspace/general_quality/protocol.json": "127d418c9196e253a952bb022ff104b7eb28f5fd64fcd47c04244711a104c0ad",
+    "scripts/score_qwen15b_asymmetric_vocabulary.py": "79f5f4a8bdd42bb565d98ce48ad8006963f1aa21d7fc65264bf4d45f2bccb19c",
+    "src/drydistill/qwen_vocab_asymmetric.py": "f13daf409ad52fe823644fbaedde48f85965ae7528ee9604bc35d366800f8996",
+    "src/drydistill/qwen_vocab_subspace.py": "4b6e12d32727f088398c858c0112fcf01745b9c2c22cd6393d992332dbbd3c48",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "scripts/report_query_quality_gate.py": "d2525aa8a4a1b966ec96c7718ce5e927fb3b318fdb80e66111b89548cec1cb74"
+  },
+  "arm": "output_exact_rank448",
+  "checkpoint": "/tmp/dry_disutil_20261218/qwen15b_asymmetric_vocabulary/output_exact_rank448",
+  "parameters": 1505051648,
+  "weight_sha256": {
+    "config.json": "d2f3a37cae5dcc4d2217f3b70067b80ad4d39d4187ff1b8f7d480136da842aa3",
+    "model.safetensors": "53417014946002f80f4575f799f164f72f9a49ec945ed84575c2c06b5a19a14b",
+    "mapping.json": "1bead5b102b076ed30adf60663011ca64f6000cadfe087f88e125063abbfc42a",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "vocabulary.safetensors": "be7b1bb7b5a997d888a24b357f516bc9b2232826bf8d3e7021f3ccb74379c16d",
+    "asymmetric_output.safetensors": "2b87c9c4850907f7bb24ce9c43d3b8694ab637c74f51ae60a26cbd66c28a0e2a"
+  },
+  "previous_decisions": {
+    "fresh_c4_teacher": false,
+    "fresh_c4_paired_fisher": true,
+    "six_confirmation": true,
+    "formal_original_open": false,
+    "summary_sha256": "8155f65d7233f4767e3ead32de5947cfef71fd55f013c9732d71dcad51944bde"
+  },
+  "datasets_and_teacher_raw_references": {
+    "wiki_test": {
+      "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/wiki_test/teacher",
+      "hashes": {
+        "collected.json": "0c31b5c6293f4bc806da44fcf4f947266c0d5a42ea118e7011fa99064eb6b89f",
+        "wiki_test.jsonl": "6c5c793425cf223950724b354a511b163a48688bd759aa70226f0b90e7c00267"
+      },
+      "data": "data/eval/wiki_test.jsonl",
+      "data_sha256": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3",
+      "documents": 60
+    },
+    "piqa": {
+      "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/piqa/teacher",
+      "hashes": {
+        "collected.json": "a888183c7e8020fef82a7fda3f7454ca5b7b1f7104be0a3b70b6a2de952622fc",
+        "piqa.jsonl": "fadf5f0d5ed102dc018d41fce0810714768c3600b2daba46a94baf95fe522eec"
+      },
+      "data": "data/eval/piqa.jsonl",
+      "data_sha256": "e1fbce1cb24def23191ca111d1d266332abb98860e0948b71dda41cddd07195f",
+      "documents": 1838
+    },
+    "arc_easy": {
+      "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/arc_easy/teacher",
+      "hashes": {
+        "collected.json": "a1853497ca6fcce2d3fb8b2469fc56ce869480a20314fa6999210b72ce1a7bfe",
+        "arc_easy.jsonl": "0f1191e8d3d38cd45d3d8cddc41adb132105792dab943138225feff404829aed"
+      },
+      "data": "data/eval/arc_easy.jsonl",
+      "data_sha256": "4b7fd03ace8e5389f1dce63b632ea5b89d7871265ca21694233f075c0f559b84",
+      "documents": 2376
+    },
+    "hellaswag": {
+      "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/hellaswag/teacher",
+      "hashes": {
+        "collected.json": "f50cad3a53d3b5fb3207490c84fa0ba1c357eb11ec635c1d8e07c6706538621a",
+        "hellaswag.jsonl": "ddf76256cb1e341292c96273e23f215ed99db06894be956788ecb73a89dcfd47"
+      },
+      "data": "data/eval/hellaswag.jsonl",
+      "data_sha256": "3d34b737c1fe218c8b890cf71e26aff20dea7d8c6b83d0eea6780032535dfa78",
+      "documents": 10042
+    }
+  },
+  "original_utility_gates": {
+    "wiki_test_ppl_upper_relative_percent": 5,
+    "macro_tasks": [
+      "piqa",
+      "arc_easy",
+      "hellaswag"
+    ],
+    "macro_accuracy_lower_pp": -1,
+    "each_core_task_lower_pp": -3,
+    "secondary_tasks": [
+      "boolq_validation",
+      "arc_challenge_test"
+    ]
+  },
+  "device": "cuda:7",
+  "work": "/tmp/dry_disutil_20261218/qwen15b_asymmetric_utility_supplement",
+  "comparison": "full original teacher only"
+}

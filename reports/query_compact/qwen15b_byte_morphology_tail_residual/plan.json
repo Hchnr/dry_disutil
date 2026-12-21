@@ -1,0 +1,45 @@
+{
+  "previous_fixed_model": {
+    "path": "/tmp/dry_disutil_20261218/qwen15b_morphology_tail_residual/rank128_morphology_tail_residual",
+    "files": {
+      "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+      "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+      "mapping.json": "08644c565d0a27fa3729c3ed0733d130de3143024a394824cce3340362012b42",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocabulary.safetensors": "b66644da3ba049ead571cf4fa686377529a8d2f78dc493898f35bf3138447d72"
+    },
+    "parameters": 1497373952,
+    "physical_directions": 128,
+    "native_output_cache_bytes": 3202752,
+    "cache_bytes_by_name": {
+      "directions": 786432,
+      "indices": 1610880,
+      "correction": 805440
+    },
+    "native_BF16_logical_logits": 151936,
+    "exact_dynamic_carrier_roundtrip": true,
+    "same_persistent_factor_size_bytes": 6836936,
+    "same_persistent_mapping_size_bytes": 2046187,
+    "cpu_dictionary_sha256": "4701ea8252ece69455bdfe30054a008d8371be73935d116ce18dc43cd3dc07b1",
+    "plan_sha256": "f33ada46e610e247d0c105de05fef5c2bb89fd6d3f1534d1a4e8c258fdc45242",
+    "static_evidence_sha256": "7ccc26853be0a9f71ac57a7d3c7f769ebc79b75c239d891b4c3171a8ade29add"
+  },
+  "teacher": {
+    "path": "data/models/qwen-1.5b",
+    "files": {
+      "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+      "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+    }
+  },
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_qwen15b_byte_morphology_tail_residual.py": "7179e02283801ab5d55c85d973fe1bf6f920a1b681d59df01d2e83bbcc317e47",
+    "src/drydistill/qwen_byte_morphology_tail_residual.py": "55aa19cb31a0b4a8bc71396101f200b0fc35be0f8fb772fa06a10ee8159fd677",
+    "src/drydistill/qwen_morphology_tail_residual.py": "c97538cd7856edd1678f1739c5dde2d161a2a445bc993864a55386e640cbc782",
+    "reports/query_compact/qwen15b_morphology_tail_residual/construction.json": "7e0ca5696cbfa9ec18ed1d238affeca898c3726fafd3f43e48aca41b24113c2e",
+    "reports/query_compact/qwen15b_morphology_tail_residual/plan.json": "f33ada46e610e247d0c105de05fef5c2bb89fd6d3f1534d1a4e8c258fdc45242"
+  },
+  "rule": "Fill only absent slots with exact rows sharing normalized four adjacent BPE bytes in the same visible script. Lowest eight exact physical IDs retained per script/gram, order by shared grams, closest byte width, then physical ID. Preserve every existing packed morphology parent; only evaluate added slots for rows still using eight-term global residual. Use the same signed six-bit amplitude fit with the original seven terms fixed. No input IDs from any text or prior scores.",
+  "static_gate": "Positive number of new adopted rows and strictly reduced script reconstruction RMS in both Cyrillic and CJK."
+}

@@ -1,0 +1,57 @@
+{
+  "teacher": "data/models/qwen-1.5b",
+  "teacher_parameters": 1543714304,
+  "parameters": 1494169088,
+  "original_width": 8960,
+  "width": 8576,
+  "model_family": "Qwen/Qwen2.5-1.5B",
+  "source_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "checkpoint_root": "/tmp/dry_disutil_20261218/qwen15b_ffn_moment_transfer",
+  "results": "results/qwen15b_ffn_moment_transfer",
+  "modes": [
+    "norm",
+    "diagonal",
+    "depth"
+  ],
+  "files": {
+    "data/models/qwen-1.5b/source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+    "data/models/qwen-1.5b/config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+    "data/models/qwen-1.5b/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "data/models/qwen-1.5b/model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+    "src/drydistill/weight_moments.py": "8bd53834cc14b6822627b2effe904b32fbad222b44a7f5f69c41afdc9cf7c2a3",
+    "src/drydistill/single_export.py": "219b15409ad9ed58fcee4dc9392167a5bdf22ebc442862c5bde1270f3de73fc1",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716"
+  },
+  "construction": {
+    "calibration_documents": 0,
+    "validation_documents": 0,
+    "attention_self_mass": 0.25
+  },
+  "window": {
+    "context": 2048,
+    "tokens_per_batch": 16384,
+    "logits_chunk": 4096,
+    "fused": true
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261218
+  },
+  "paired_ratio_upper": 1.02,
+  "development": {
+    "wiki_pg19_validation": {
+      "data": "data/pg19",
+      "sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e"
+    },
+    "wiki_c4_validation": {
+      "data": "data/compression_cross_domain",
+      "sha256": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0"
+    }
+  },
+  "independent_cohorts_source": "reports/query_compact/olmo2_bounded_axes/holdout/freeze.json",
+  "independent_cohorts_source_sha256": "625de6355a4ce00fef19708fb47107d4e895f37d1a327690b825f63adb07728f",
+  "definition": "Three same-width, zero-text dense FFN candidates. Use the repository's original Qwen2 pre-RMS weight moments. Norm is raw squared norm sum; diagonal and depth share full propagation, but diagonal clears input off-diagonal covariance only in its channel scoring. No width adjusts after scoring. Each candidate enters frozen 2K PG-19/C4 confirmation only if both development teacher-relative paired 95% PPL upper bounds are <=1.02."
+}

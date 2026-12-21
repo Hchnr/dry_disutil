@@ -1,0 +1,79 @@
+{
+  "same_persistent_parameter_count": 1497373952,
+  "teacher": {
+    "path": "data/models/qwen-1.5b",
+    "files": {
+      "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+      "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+    }
+  },
+  "unmodified_128_axis_anchor": {
+    "path": "/tmp/dry_disutil_20261218/qwen15b_weight_only_rms_response/rank128_rms_weight_only_response",
+    "files": {
+      "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+      "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+      "mapping.json": "e022dd75cb6240ec4a8965a8b488b7d8d3b6b3acd0183024d4a5d8f21aef68b5",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocabulary.safetensors": "c5e9804f455f9d517d2a53d2f0e4ec9e06333ef895698acac8f3f9c8995d34d3"
+    },
+    "exact_parameters": 1497373952,
+    "updated_physical_tail_rows": 12701,
+    "physical_rank": 128,
+    "all_original_basis_bitwise": true,
+    "all_original_exact_rows_and_FFN_bitwise": true,
+    "source_anchor": {
+      "parameters": 1497373952,
+      "path": "/tmp/dry_disutil_20261218/qwen15b_joint_tail_posterior/rank128_joint_tail_posterior",
+      "same_bf16_basis": true,
+      "plan_sha256": "b3e034334ceec975da2a1b3d7bba316f78896c0314c993e1d5ebae63abb73468",
+      "files": {
+        "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+        "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+        "mapping.json": "36d208fa33b10a97b63fc3d400981300270c4b8db0c846f79f4f95d59cf9364d",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "vocabulary.safetensors": "2f2a26218ea5189b72e901696d421716baf64042548941a273d45866f70c93bd"
+      }
+    },
+    "audit_plan_sha256": "ffb082fac81338225e9603baada098faab68ee51b884a97b1cc6386b0f6ab8d0",
+    "audit_summary_sha256": "cb10592e05d49460ac1d1e75e36255e095bc5dc4a1073dbe5de8ac3c8a34fb8c",
+    "export_script_sha256": "2864e42732ae0f108bcb99cb66adaf0d62bdf244ee5467ad92e363ddcbb5fd2e"
+  },
+  "six_term_comparison": {
+    "path": "/tmp/dry_disutil_20261218/qwen15b_six_term_tail_residual/rank128_six_term_adaptive_residual",
+    "parameters": 1497373952,
+    "physical_directions": 128,
+    "native_BF16_logits": 151936,
+    "files": {
+      "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+      "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+      "mapping.json": "03dd61011775cf8552548287518c8883b5aaadaa339a8fb1bc9256c5a39b7e9e",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocabulary.safetensors": "0b1bc5dd0a9cc31f7afa2442aee5fae6b9bcca5cdcd3315b833fde96779b3604"
+    },
+    "native_output_cache_bytes": 2598672,
+    "native_extra_buffer_bytes_by_name": {
+      "directions": 786432,
+      "indices": 1208160,
+      "correction": 604080
+    },
+    "max_verified_input_row_drift_pct": 0.26742976624518633,
+    "cpu_dictionary_sha256": "4701ea8252ece69455bdfe30054a008d8371be73935d116ce18dc43cd3dc07b1",
+    "same_float_tensor_and_serialized_factor_bytes": true,
+    "exact_dynamic_carrier_roundtrip": true,
+    "export_protocol_sha256": "d6149c28c9d0443e6d853945d42d98d7b176e217344bfe18ce7a9eb29ffe05f3"
+  },
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/export_qwen15b_eight_term_tail_residual.py": "e7ebca71ab989e51f2544b0e49bc135162777d99279a2beecc122b72694faa43",
+    "src/drydistill/qwen_eight_term_tail_residual.py": "5581d12941090c738cc15d0719beb6092073386333027892a98495182380e61e",
+    "src/drydistill/qwen_packed_tail_residual.py": "95b6a47846f65742461966c3594cf34cc303117e2470168505fa7eca615c0c78",
+    "src/drydistill/qwen_six_term_tail_residual.py": "007809d871abc86e234149f5b4eb7e058a94b222d384528a19d2a71a1ec16535",
+    "scripts/audit_qwen15b_six_term_tail_residual.py": "77312babe46c728aac0d8914d982503ba03bd4212839ca7dff1922e6355f88ba",
+    "reports/query_compact/qwen15b_packed_tail_residual/plan.json": "587ca95f891a61b017a0a67579c808e3248b4549aed796bb5771dd9b6af7f1ab",
+    "reports/query_compact/qwen15b_six_term_tail_residual/construction.json": "8c91d7726e9e8cf42b92063aaa9e855df2d6837c7bb532d336d58caaf2582dc3"
+  },
+  "terms": 8,
+  "carriers_per_row": 64,
+  "static_rule": "Fixed CPU canonical 256-axis dictionary from the stored exact word matrix and 128 original shared axes. Reuse the two lowest bits of each of the 64 least-impact coefficients (preclear all low bits only for ranking). Select eight residual directions by largest absolute teacher projection for each of all 25170 rows, using the existing row-norm/256 unit and 8-bit signed amplitude. No data or natural test IDs. Verify exact decode, <=1% maximal input row drift and reduced worst teacher relative weight RMS error among groups with at least 128 Unicode script rows, compared with the actually stored former six-term codec under the same CPU dictionary."
+}

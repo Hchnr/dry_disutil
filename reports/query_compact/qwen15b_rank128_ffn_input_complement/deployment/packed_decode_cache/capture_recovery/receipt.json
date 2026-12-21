@@ -1,0 +1,60 @@
+{
+  "observed_runtime": {
+    "cuda_device_index": 0,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "driver": "535.183.06",
+    "vram": "81559 MiB",
+    "python": "3.12.3",
+    "pytorch": "2.12.0a0+0291f960b6.nv26.04.48445190",
+    "torch_cuda": "13.2",
+    "triton": "3.6.0",
+    "cublas_workspace": ":4096:8"
+  },
+  "results_sha256": {
+    "protocol.json": "ba86a9a7a70ed2b7d4d8d962e9d6c8f56c71d159f5267da475247bbc2c182493",
+    "cache_geometry.json": "4eb8d3609849bcb5fbda9d6dd902fa78d2e1eeb393e8c72ada48dd6425a505c9",
+    "exactness.json": "3f828309a9bf6496d0c0f421e9cb842010de574fbc6c2a46537d1d4eae3205b9",
+    "timing.json": "639f9b0200734e4baa235bd4a260cea4f94e2f5d06a2755029cc01069034ec1c"
+  },
+  "observed_helper_sha256": {
+    "scripts/bench_qwen15b_weight_parent_combined.py": "60b070c361ee89f96ca59971b9b31f0f7d841ebef3bfa48910f3683108930274",
+    "scripts/verify_qwen15b_weight_parent_prefill_and_decode.py": "1f42b01ddcaad6d627d14dbdeb8b3008b6fb59aaca387f38e06fa980c94f867c",
+    "scripts/bench_qwen15b_vocab_runtime.py": "5b39e3c033e552ba150a870a42185927a5e07e93c73f9765af61d17e6f6266bc",
+    "scripts/bench_qwen15b_compiled_subspace.py": "d00d7d965220654a73397d6d94e6d9a66024c22147b788e364f2b9e29e98992c",
+    "scripts/bench_qwen15b_weight_parent_runtime.py": "95bfa3ddaf63affe689fc861ab642c003e6cc72c11eba7517930a3f0f8b960b4",
+    "src/drydistill/qwen_parent_residual_input_kernel.py": "a37dde938dd321d678e77f1ab1a0103f0b2fbff13b8d0d60d3d8109e99fd0e9f",
+    "src/drydistill/qwen_parent_residual_input_batch2_kernel.py": "1ae8b233e5e58b379ce5dfd0ce377f75006dd43008118b0e60dc886b138fedce",
+    "src/drydistill/qwen_parent_residual_kernel.py": "42ce38e5ce424bb93afc793b1f0564a9ce67a08ffa9849f774e5e4daab4f9fab"
+  },
+  "registered_storage_bytes": {
+    "teacher": 3087429120,
+    "student_before_cache": 2997520064,
+    "derived_cache": 58971492,
+    "student_with_cache": 3056491556,
+    "difference_vs_teacher": -30937564
+  },
+  "cases": {
+    "b2_en_ru_320": {
+      "matched_rounds": 24,
+      "wall_gate_passed": true,
+      "ttft_gate_passed": true,
+      "request_peak_extra_bytes_median": {
+        "teacher_a": 61049344.0,
+        "teacher_b": 61049344.0,
+        "native_optimized": 61049344.0,
+        "packed_cache": 61049344.0
+      }
+    },
+    "b2_c4_ru_320_mixed": {
+      "matched_rounds": 24,
+      "wall_gate_passed": true,
+      "ttft_gate_passed": false,
+      "request_peak_extra_bytes_median": {
+        "teacher_a": 61049344.0,
+        "teacher_b": 61049344.0,
+        "native_optimized": 61049344.0,
+        "packed_cache": 61049344.0
+      }
+    }
+  }
+}

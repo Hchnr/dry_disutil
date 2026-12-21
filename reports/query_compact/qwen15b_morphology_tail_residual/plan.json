@@ -1,0 +1,46 @@
+{
+  "reference": {
+    "path": "/tmp/dry_disutil_20261218/qwen15b_eight_term_tail_residual/rank128_eight_term_adaptive_residual",
+    "files": {
+      "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+      "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+      "mapping.json": "b978784fbca89255615bb123b03c56ba5dcafd11b1ddce1eb11b8da13258eca0",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocabulary.safetensors": "179feee877cd5af9b2450bd379dc83d8120c773ddbd86f847354ee6e615fa028"
+    },
+    "parameters": 1497373952,
+    "native_output_cache_bytes": 3202752,
+    "cache_bytes_by_name": {
+      "directions": 786432,
+      "indices": 1610880,
+      "correction": 805440
+    },
+    "native_BF16_logical_logits": 151936,
+    "exact_dynamic_carrier_roundtrip": true,
+    "same_persistent_factor_size_bytes": 6836936,
+    "cpu_dictionary_sha256": "4701ea8252ece69455bdfe30054a008d8371be73935d116ce18dc43cd3dc07b1",
+    "physical_directions": 128,
+    "plan_sha256": "6f89bbe4264daf8d312ce1db4e3108392baf03e6791046cd2cac220d906a67c0",
+    "static_evidence_sha256": "3c2f70e7675ea5e1916bcdc68b000339fd2d23e51f62dc2f30af65fcfb8a92f1"
+  },
+  "teacher": {
+    "path": "data/models/qwen-1.5b",
+    "files": {
+      "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+      "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+    }
+  },
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/export_qwen15b_morphology_tail_residual.py": "0658bea8b276e634cd86e3fa9a8257459de5ff7b023af1cf7033c6463e880bce",
+    "src/drydistill/qwen_morphology_tail_residual.py": "c97538cd7856edd1678f1739c5dde2d161a2a445bc993864a55386e640cbc782",
+    "src/drydistill/qwen_eight_term_tail_residual.py": "5581d12941090c738cc15d0719beb6092073386333027892a98495182380e61e",
+    "src/drydistill/qwen_packed_tail_residual.py": "95b6a47846f65742461966c3594cf34cc303117e2470168505fa7eca615c0c78",
+    "reports/query_compact/qwen15b_eight_term_tail_residual/construction.json": "733bb433d0e3e290054eb84fa98b0ac3045feb5de8d9cd5e2a42fed06f52cef9",
+    "reports/query_compact/qwen15b_eight_term_tail_residual/plan.json": "6f89bbe4264daf8d312ce1db4e3108392baf03e6791046cd2cac220d906a67c0"
+  },
+  "new_training_tokens": 0,
+  "parent_rule": "Among existing physically exact token rows deduplicated on NFKC strip+casefold, use four fixed slots: normalized same word, longest exact proper prefix, longest exact proper suffix, and best sibling (longest shared prefix/suffix within adjacent sorted records, shorter length distance, then lower exact ID). Require contiguous letters and minimum three shared characters (one for East Asian wide). Fit a 6-bit signed coefficient of the L2 unit parent from true teacher row minus existing first seven terms. Replace eighth only if this decreases F32 per-row squared residual relative to its actual packed eighth. Reserved signed -128 plus 2-bit slot and 6-bit signed amplitude. Same shared matrices, input and exact softmax terms. No observed natural-test or calibration target identities consulted.",
+  "static_gate": "At least 128 changed rows across all scripts, strictly lower full reconstruction squared error; Input coefficients, basis, checkpoint parameters and BF16 factor file bytes unchanged. No alternate model."
+}

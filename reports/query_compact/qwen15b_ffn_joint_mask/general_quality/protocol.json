@@ -1,0 +1,168 @@
+{
+  "parameters": {
+    "teacher": 1543714304,
+    "uniform": 1512748544,
+    "joint": 1512748544
+  },
+  "model_paths": {
+    "teacher": "data/models/qwen-1.5b",
+    "uniform": "/tmp/dry_disutil_20261218/qwen15b_ffn_joint_mask/uniform",
+    "joint": "/tmp/dry_disutil_20261218/qwen15b_ffn_joint_mask/joint"
+  },
+  "frozen_files": {
+    "teacher": {
+      "source.json": {
+        "sha256": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e"
+      },
+      "config.json": {
+        "sha256": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77"
+      },
+      "tokenizer.json": {
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "model.safetensors": {
+        "sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    "uniform": {
+      "config.json": {
+        "sha256": "b82dacf2b336b663a8aed15a0e34a7ab0fd72a06465c8be217381d12f3007270"
+      },
+      "mapping.json": {
+        "sha256": "aa8fbaa6c7dd196620f8f4dbb2df0f6017344e8e99efefb7b4d3dc2601c02598"
+      },
+      "tokenizer.json": {
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "model.safetensors": {
+        "sha256": "65afe657506a5ea441cfb56cd7a18e4d3d254659c84477cf880062f1018635d7"
+      }
+    },
+    "joint": {
+      "config.json": {
+        "sha256": "b82dacf2b336b663a8aed15a0e34a7ab0fd72a06465c8be217381d12f3007270"
+      },
+      "mapping.json": {
+        "sha256": "b7cb57b64ce3ed591631a6b1770fbb5ac27604abc1c35f448cd2f67103d7ef0a"
+      },
+      "tokenizer.json": {
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "model.safetensors": {
+        "sha256": "fa8087ccaff3eac497343e5a0c5ac17db11115c99944cf452ec7195f4f281b11"
+      }
+    }
+  },
+  "settings": {
+    "context_length": 2048,
+    "tokens_per_batch": 8192,
+    "logits_chunk": 4096,
+    "precision": "BF16",
+    "cross_entropy": "FP32 fused",
+    "rope": "native Qwen2 RoPE",
+    "choice_score": "log likelihood per Unicode code point, original repository protocol",
+    "paired_bootstrap": 10000,
+    "seed": 20261218
+  },
+  "datasets": {
+    "wiki_test": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/wiki_test.jsonl",
+        "sha256": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 60
+    },
+    "piqa": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/piqa.jsonl",
+        "sha256": "e1fbce1cb24def23191ca111d1d266332abb98860e0948b71dda41cddd07195f"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 1838
+    },
+    "arc_easy": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/arc_easy.jsonl",
+        "sha256": "4b7fd03ace8e5389f1dce63b632ea5b89d7871265ca21694233f075c0f559b84"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 2376
+    },
+    "hellaswag": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/hellaswag.jsonl",
+        "sha256": "3d34b737c1fe218c8b890cf71e26aff20dea7d8c6b83d0eea6780032535dfa78"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 10042
+    }
+  },
+  "gate": {
+    "wiki_test_ppl_upper_relative_percent": 5,
+    "macro_tasks": [
+      "piqa",
+      "arc_easy",
+      "hellaswag"
+    ],
+    "macro_accuracy_lower_pp": -1,
+    "each_core_task_lower_pp": -3,
+    "secondary_tasks": [
+      "boolq_validation",
+      "arc_challenge_test"
+    ]
+  },
+  "scorer": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_ffn_joint_mask.py": "8929ffe8d2371d8177b87456a17a8fba7e1c6c15c14092a6922a8c89f483ad8e",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/report_query_frontier.py": "169469fcaaad1532ebc7e27f280b44d6a6fbfcf5e73cfd805be74a0f1ce1ddbc",
+    "scripts/score_qwen15b_ffn_ridge_fold.py": "25d0e36ed3c5a2a5cc9df80f8d3f3c8970dbded737a11378f33b946cef7146ec",
+    "scripts/score_qwen15b_ffn_ridge_general.py": "45d20a364ba3a1aca50e1ae0247b6ad774f0e19e6de09ff9a6878aad0679c80c",
+    "scripts/report_query_quality_gate.py": "d2525aa8a4a1b966ec96c7718ce5e927fb3b318fdb80e66111b89548cec1cb74",
+    "src/drydistill/eval_data.py": "aa6fe92ddb5791158dba294baaa56800740ea29bb8bcdd8b1987dca54899c9c5",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/olmo_rope.py": "native-qwen2"
+  },
+  "source_plan_sha256": "048daf82f9d910e697c20469061257157a2e660387fac85e517f24b70c6f3197",
+  "construction_sha256": "4d6e38312d71836a91accb7fb41b6ed68daeda7fa9a13692cb5089c700f15715",
+  "existing_gate_sha256": "d12c8d9a05eb75c730eec55104c150458b6205b46344ef56cb4abb9e1cea686e",
+  "teacher_cache": "results/qwen15b_ffn_ridge_general",
+  "teacher_cache_hashes": {
+    "wiki_test": {
+      "collected.json": "0c31b5c6293f4bc806da44fcf4f947266c0d5a42ea118e7011fa99064eb6b89f",
+      "wiki_test.jsonl": "6c5c793425cf223950724b354a511b163a48688bd759aa70226f0b90e7c00267"
+    },
+    "piqa": {
+      "collected.json": "a888183c7e8020fef82a7fda3f7454ca5b7b1f7104be0a3b70b6a2de952622fc",
+      "piqa.jsonl": "fadf5f0d5ed102dc018d41fce0810714768c3600b2daba46a94baf95fe522eec"
+    },
+    "arc_easy": {
+      "collected.json": "a1853497ca6fcce2d3fb8b2469fc56ce869480a20314fa6999210b72ce1a7bfe",
+      "arc_easy.jsonl": "0f1191e8d3d38cd45d3d8cddc41adb132105792dab943138225feff404829aed"
+    },
+    "hellaswag": {
+      "collected.json": "f50cad3a53d3b5fb3207490c84fa0ba1c357eb11ec635c1d8e07c6706538621a",
+      "hellaswag.jsonl": "ddf76256cb1e341292c96273e23f215ed99db06894be956788ecb73a89dcfd47"
+    }
+  },
+  "device": "cuda:6",
+  "scope": "Two predeclared physical candidates use the unchanged project general gate independently of their stronger PG/C4 decision"
+}

@@ -1,0 +1,150 @@
+{
+  "source_sha256": {
+    "reports/query_compact/qwen15b_rank128_ffn_weighted_merge_224/probe_per_position.csv": "d8c521c4a9bad9b2f344fbdc2eebc870b47f68b123af40861a60b3e834e7460c",
+    "reports/query_compact/qwen15b_rank128_ffn224_constrained_merges/original_probe_per_position.csv": "74b15be7181bfb38a63a860c153036dd983394f3fad9a5cf1551475f89e7ccc8",
+    "reports/query_compact/qwen15b_rank128_ffn224_constrained_merges/new_blind_probe_per_position.csv": "5f1b10639102457d4cc25f0e7911e0ddb4b36544e06918536d1616db940e9ca3"
+  },
+  "exact_original_scope_pairing": {
+    "same_mask_slice": {
+      "nll": {
+        "positions": 3574,
+        "exact_values": 3574,
+        "max_absolute_diff": 0.0
+      },
+      "reference_nll": {
+        "positions": 3574,
+        "exact_values": 3574,
+        "max_absolute_diff": 0.0
+      },
+      "kl_reference_to_candidate_nats": {
+        "positions": 3574,
+        "exact_values": 3574,
+        "max_absolute_diff": 0.0
+      },
+      "final_hidden_sq_error": {
+        "positions": 3584,
+        "exact_values": 3584,
+        "max_absolute_diff": 0.0
+      },
+      "final_reference_hidden_sq_norm": {
+        "positions": 3584,
+        "exact_values": 3584,
+        "max_absolute_diff": 0.0
+      }
+    },
+    "weighted_merge": {
+      "nll": {
+        "positions": 3574,
+        "exact_values": 438,
+        "max_absolute_diff": 0.23076152801513672
+      },
+      "reference_nll": {
+        "positions": 3574,
+        "exact_values": 3574,
+        "max_absolute_diff": 0.0
+      },
+      "kl_reference_to_candidate_nats": {
+        "positions": 3574,
+        "exact_values": 435,
+        "max_absolute_diff": 0.011838900690740017
+      },
+      "final_hidden_sq_error": {
+        "positions": 3584,
+        "exact_values": 435,
+        "max_absolute_diff": 12.172466612653807
+      },
+      "final_reference_hidden_sq_norm": {
+        "positions": 3584,
+        "exact_values": 3584,
+        "max_absolute_diff": 0.0
+      }
+    }
+  },
+  "untouched_blind_mean_constrained_minus_slice_by_document": {
+    "web": {
+      "1": 0.0017506844244124687,
+      "2": -0.0008388304078745896,
+      "3": -0.0029049344127997758,
+      "4": 0.0021471136069272224
+    },
+    "en": {
+      "1": -0.0008258326997176981,
+      "2": -0.0002779019446119063,
+      "3": -0.0039263338499985565,
+      "4": 6.19504305730373e-05
+    },
+    "ar": {
+      "1": -0.0005038473776806438,
+      "2": 0.0008832253171039709,
+      "3": 0.0004149492925909512,
+      "4": -0.0003832792267477249
+    },
+    "hi": {
+      "1": 0.0006873062020674172,
+      "2": -0.0008717497114119789,
+      "3": 0.000794835562655684,
+      "4": -0.004490545384389549
+    },
+    "ja": {
+      "1": 2.8992544028761923e-05,
+      "2": 0.0005244625232544243,
+      "3": -0.00296030666955345,
+      "4": -0.0010632838407664345
+    },
+    "ru": {
+      "1": -0.00024091027404282096,
+      "2": 0.00016701469278760828,
+      "3": -0.0001256639438889026,
+      "4": 0.0006451280141453596
+    },
+    "zh": {
+      "1": -0.0006663681690435053,
+      "2": 0.0008717691089830124,
+      "3": -0.0010399319614995928,
+      "4": 0.001473123313603448
+    }
+  },
+  "same_numeric_gate_comparison": {
+    "new_blind_probe": {
+      "same_mask_slice": {
+        "mean_nll_macro": 0.0019187554750536874,
+        "max_domain_nll": 0.003738178772832993,
+        "max_kl": 0.002235625348557525,
+        "would_pass_same_gate": true
+      },
+      "all_weighted_merges": {
+        "mean_nll_macro": 0.00156771661248616,
+        "max_domain_nll": 0.0037242443056539724,
+        "max_kl": 0.002048389887293333,
+        "would_pass_same_gate": true
+      },
+      "constrained": {
+        "mean_nll_macro": 0.0015377138735931325,
+        "max_domain_nll": 0.0038409407741496313,
+        "max_kl": 0.002242401726261825,
+        "would_pass_same_gate": true
+      }
+    },
+    "original_probe": {
+      "same_mask_slice": {
+        "mean_nll_macro": 0.00040321666195698334,
+        "max_domain_nll": 0.007916166416404902,
+        "max_kl": 0.0019448028858494886,
+        "would_pass_same_gate": false
+      },
+      "all_weighted_merges": {
+        "mean_nll_macro": 0.00029890693574729496,
+        "max_domain_nll": 0.007438508044773092,
+        "max_kl": 0.001961630708880253,
+        "would_pass_same_gate": false
+      },
+      "constrained": {
+        "mean_nll_macro": -2.0933130589295838e-05,
+        "max_domain_nll": 0.005073660201913513,
+        "max_kl": 0.0019499449358916772,
+        "would_pass_same_gate": false
+      }
+    }
+  },
+  "scope": "Post hoc. Template replay preserving the original pair positions and algebra produces a numeric approximation to the previously archived full-merge tensors. Same physical slice compares separately."
+}

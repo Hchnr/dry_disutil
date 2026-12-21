@@ -1,0 +1,240 @@
+{
+  "source": "data/models/qwen-1.5b",
+  "source_sha256": {
+    "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+    "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+  },
+  "teacher_parameters": 1543714304,
+  "development": {
+    "wiki_pg19_validation": {
+      "task": "wiki_pg19_validation",
+      "data": "data/pg19",
+      "documents": 50,
+      "corpus_sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+      "manifest_sha256": "6a9388ae049066a878dfec74d43f453cfe8dca5967ef0721a4439fa55f3c7607",
+      "teacher_cache": "results/qwen15b_ffn_moment_transfer/wiki_pg19_validation/teacher",
+      "teacher_files": {
+        "collected.json": "59aad768ff4a2670967efdd8fd77206e0e5324d26a8ba668a0741094e6e9f1cf",
+        "wiki_pg19_validation.jsonl": "906d15938917a94185bd105decd58f76d5145be16cffa87d3f8bdf04ac092ab7"
+      }
+    },
+    "wiki_c4_validation": {
+      "task": "wiki_c4_validation",
+      "data": "data/compression_cross_domain",
+      "documents": 128,
+      "corpus_sha256": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0",
+      "manifest_sha256": "7e4d8122003babb56bbf7c91872ce8ff86705cc81fa9bc8b68d722169fa24182",
+      "teacher_cache": "results/qwen15b_ffn_moment_transfer/wiki_c4_validation/teacher",
+      "teacher_files": {
+        "collected.json": "e55fd5755a49c4b4027405a7fe5a2e015770ad5d31a113a9858f1c2f1a634395",
+        "wiki_c4_validation.jsonl": "8d14e0ce25de3f04322d650d24f540911c8830e89728cf206ce2a480dd044b78"
+      }
+    }
+  },
+  "independent": {
+    "pg19_2048": {
+      "task": "wiki_pg19_test",
+      "data": "data/pg19",
+      "documents": 100,
+      "corpus_sha256": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+      "manifest_sha256": "6a9388ae049066a878dfec74d43f453cfe8dca5967ef0721a4439fa55f3c7607",
+      "cached_teacher_reference": "/tmp/dry_disutil_20261218/qwen15b_full_vocab_dedup/raw/independent/pg19_2048/teacher",
+      "cached_teacher_hashes": {
+        "collected.json": "7a3092009a7bcecfa25d808d33b8a99026bfd6780b162999f2e2e91f69e7ce30",
+        "wiki_pg19_test.jsonl": "5b3a08f2f76fe3909461240422ec4935a07206c5f7ae1cec6997ed6d88f4fc05"
+      }
+    },
+    "c4_2048": {
+      "task": "wiki_c4_confirmation",
+      "data": "data/query_frontier_confirmation",
+      "documents": 128,
+      "corpus_sha256": "c1fc0ae2ee6e026892b0a57a97c93da23381bda1925de9757c0face4a9e3e13f",
+      "manifest_sha256": "ecb877b38c98c9873e296adc85b3be69ef5671e876c4539d273d2d94425c4c11",
+      "cached_teacher_reference": "/tmp/dry_disutil_20261218/qwen15b_full_vocab_dedup/raw/independent/c4_2048/teacher",
+      "cached_teacher_hashes": {
+        "collected.json": "6b3e62e79d1cd7149993ff2b35f40803c7a54ac1b985acde0d946defbf0dadaa",
+        "wiki_c4_confirmation.jsonl": "e058ca95b85602c5484df459f82f7852ff69c1b45b52aaaf2d0293b3608b1149"
+      }
+    }
+  },
+  "paired_ratio_upper": 1.02,
+  "parameters": {
+    "kl_fold": 1519797248
+  },
+  "device": "cuda:0",
+  "work": "/tmp/dry_disutil_20261218/qwen15b_ffn_kl_fold",
+  "artifacts": {
+    "anchor_exact": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/anchor_exact",
+    "readout": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/readout"
+  },
+  "starting_files": {
+    "anchor_exact": {
+      "config.json": "982dae43d0d2e337c2a45e0dd4da4e0b55ce414c49b6169ed26beb7ae105a9a9",
+      "mapping.json": "412c9d4afefe2135f0c2c29385338ee6346825cc5c360dd9e6323c0fcb5b7a2c",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "model.safetensors": "14cdd1b7711da4f261a66136b7233230dff5d4fe8c20a6fc957ddc480a0d19d9"
+    },
+    "readout": {
+      "config.json": "27c16702bfa237ae83ce1a633155f20ea32469025f210ca755a210f121c2b5f5",
+      "mapping.json": "46f462fe6c2590241fc058baf2bb3933eff207e44c0a6f9e0a86b0d9cf45c116",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "model.safetensors": "3ca3a0975aa62313ba359b2f259356f39a1ce4e6d61b96bf41630610de101eed"
+    }
+  },
+  "references": {
+    "reports/query_compact/qwen15b_ffn_tied_readout/plan.json": "8487d7f6390fd2832bacd91d94f37ff1473d0ac8a25f045fb292f2a3e1790af3",
+    "reports/query_compact/qwen15b_ffn_tied_readout/construction.json": "d505a1c135f002328b318849c4d2684435722cd456eb679ae6e8e734f903a5ad",
+    "reports/query_compact/qwen15b_ffn_tied_readout/general_quality/protocol.json": "7d72d1867b70d08358f496f4a844288b11fd23ee03e76bd1b70cc1e72213d7ee"
+  },
+  "scorers": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_ffn_kl_fold.py": "94c33cb3e24ae2c8131354bbbe52bf42e75a14553304e816e934f2be0a3af9d5",
+    "scripts/score_qwen15b_ffn_tied_readout.py": "c9df4d76358d8620667a0d2987e4b592b6c33e161a5b57c86410f0b6d45994be",
+    "scripts/score_qwen15b_tied_tail.py": "f8fb758204be27123987bf8a8c8b779e1d30f69a03329ff60c609d9bbf4d2ebc",
+    "scripts/query_folded_kl_repair.py": "56d240df07c6c0112d4b69f8c6b53478791600d41cd615eec09a00798407dfe6",
+    "scripts/report_query_quality_gate.py": "d2525aa8a4a1b966ec96c7718ce5e927fb3b318fdb80e66111b89548cec1cb74",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c",
+    "src/drydistill/qwen_tied_tail.py": "1baac16990f391d2d6c6ee9765e228a201c10bd5d00b1d51d2bf70577ca96467"
+  },
+  "comparison_cache": {
+    "development": {
+      "wiki_pg19_validation": {
+        "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/development/wiki_pg19_validation/readout",
+        "hashes": {
+          "collected.json": "412439dc0809955d102e7da36130865610594e6fd50465ed350b90e30898c7fb",
+          "wiki_pg19_validation.jsonl": "c84ba29279916c2e10238fd639b0aa0bee46db931029164716d0c9c038d6fc77"
+        }
+      },
+      "wiki_c4_validation": {
+        "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/development/wiki_c4_validation/readout",
+        "hashes": {
+          "collected.json": "a2cca0be8b1cc40f0e19b371453f757eb08ba420bba766caa8661e73eddea9a7",
+          "wiki_c4_validation.jsonl": "b563cd2adb07ef9eace9e1f2aba4666c9d46a2ebf2ba6a52602b63b47835dcee"
+        }
+      }
+    },
+    "formal": {
+      "wiki_test": {
+        "teacher": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/wiki_test/teacher",
+          "hashes": {
+            "collected.json": "0c31b5c6293f4bc806da44fcf4f947266c0d5a42ea118e7011fa99064eb6b89f",
+            "wiki_test.jsonl": "6c5c793425cf223950724b354a511b163a48688bd759aa70226f0b90e7c00267"
+          }
+        },
+        "readout": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/wiki_test/readout",
+          "hashes": {
+            "collected.json": "541b099da5f79e6c800640c793685070bb23c305ba02527396309f37407a4cd3",
+            "wiki_test.jsonl": "44108ea621bee257f29b2fac2dc97d9490765d26682cba43972ff7755ebc9c5c"
+          }
+        }
+      },
+      "piqa": {
+        "teacher": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/piqa/teacher",
+          "hashes": {
+            "collected.json": "a888183c7e8020fef82a7fda3f7454ca5b7b1f7104be0a3b70b6a2de952622fc",
+            "piqa.jsonl": "fadf5f0d5ed102dc018d41fce0810714768c3600b2daba46a94baf95fe522eec"
+          }
+        },
+        "readout": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/piqa/readout",
+          "hashes": {
+            "collected.json": "2bc69412fe160bbee33eefb6b4216dab6d4fc2ca43359ee489cec32767871a37",
+            "piqa.jsonl": "9bea345252767208aa419ae363f557fb0141bf0548c4f5c2c641c160659ef2ac"
+          }
+        }
+      },
+      "arc_easy": {
+        "teacher": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/arc_easy/teacher",
+          "hashes": {
+            "collected.json": "a1853497ca6fcce2d3fb8b2469fc56ce869480a20314fa6999210b72ce1a7bfe",
+            "arc_easy.jsonl": "0f1191e8d3d38cd45d3d8cddc41adb132105792dab943138225feff404829aed"
+          }
+        },
+        "readout": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/arc_easy/readout",
+          "hashes": {
+            "collected.json": "f20bf6fbba091ff689e04c6d2b8005ae7321882c144ef9aeb52bac2f935cb0f7",
+            "arc_easy.jsonl": "d648db5b317f2f81dab4ba6c0c5ff5c618da6209516f712eb0200d8e6e83e09e"
+          }
+        }
+      },
+      "hellaswag": {
+        "teacher": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/hellaswag/teacher",
+          "hashes": {
+            "collected.json": "f50cad3a53d3b5fb3207490c84fa0ba1c357eb11ec635c1d8e07c6706538621a",
+            "hellaswag.jsonl": "ddf76256cb1e341292c96273e23f215ed99db06894be956788ecb73a89dcfd47"
+          }
+        },
+        "readout": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/hellaswag/readout",
+          "hashes": {
+            "collected.json": "43bef5a92f5a43ccf335612a607fb776f9188f6e8c5fe216c2b340aeb7260e82",
+            "hellaswag.jsonl": "0f060c8d0b8f3f2f6f482be937137f0ec861cea328d42b208e8e681b8a6444ee"
+          }
+        }
+      }
+    }
+  },
+  "training": {
+    "files": {
+      "data/eval/wiki_train.jsonl": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+      "data/eval/manifest.json": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+      "reports/query_compact/qwen15b_ffn_ridge_fold/plan.json": "63b3964fefe96813c70d53fbcc89a08758b66a9112e24c2f9ce9005ad6986cf5",
+      "reports/query_compact/qwen15b_ffn_joint_mask/plan.json": "048daf82f9d910e697c20469061257157a2e660387fac85e517f24b70c6f3197"
+    },
+    "documents": [
+      {
+        "id": "train-0166",
+        "role": "fit",
+        "token_sha256": "43a586a37c7abd3197e36c7853d5e361921d7305860a78e5795a7e89767e46f1"
+      },
+      {
+        "id": "train-0265",
+        "role": "fit",
+        "token_sha256": "7feb6292cd43c6406450dc2eaf23787d8159a15cbe9098daaf73b49a9ec6f577"
+      },
+      {
+        "id": "train-0358",
+        "role": "fit",
+        "token_sha256": "d00da8566aae194d5fd00ea8dba2769d839b4bc23fb7792027aba25382848170"
+      },
+      {
+        "id": "train-0245",
+        "role": "fit",
+        "token_sha256": "7f9e91a46814529079641aef610a90de1dabd82277d6f56547dbc9e2e2687c90"
+      },
+      {
+        "id": "train-0036",
+        "role": "probe",
+        "token_sha256": "0eb4a1a3bac4c340355a1d1a7350d0e7d90ca3d39e8ba1372be85b0eb81385cf"
+      },
+      {
+        "id": "train-0346",
+        "role": "probe",
+        "token_sha256": "4d71fcbe795b31a445a15156f76bd291024b7bbce33935411d649f696369d4d4"
+      }
+    ],
+    "unique_context_positions": 1536,
+    "targets_per_document": 128,
+    "distinct_token_ids": 635,
+    "ordered_token_sha256": "5e4a33d6b526a9d05c88584e0a9628eef3d0a1266526665e345c6d72e850a6cf"
+  },
+  "rank": 8,
+  "recipient_cap": 64,
+  "epochs": 2,
+  "steps": 8,
+  "teacher_top": 32,
+  "learning_rate": 0.008,
+  "column_cap_relative_norm": 0.05,
+  "layer_frobenius_cap": 0.005,
+  "cublas_workspace_config": ":4096:8",
+  "basis": "top eight singular directions of the actual 32 omitted output columns per layer, weighted by corresponding singular values; only 64 existing recipient features, chosen by positive normalized gate cosine times abs normalized up cosine",
+  "criterion": "use only final next-token logits grouped KL against 1.281862% donor; exact top32 probabilities and complement; single fixed candidate; independent training probes audit BF16 writeback without selecting anything"
+}

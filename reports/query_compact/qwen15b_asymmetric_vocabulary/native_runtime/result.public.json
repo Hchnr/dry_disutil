@@ -1,0 +1,1191 @@
+{
+  "original_file": "result.json",
+  "original_sha256": "67d93a021ec269fd6cf6d2b0e4fc19ae6b9b875ced981205e8130a9972d109ef",
+  "omitted_payload_fields": {
+    "ids": 36,
+    "native_ids": 4
+  },
+  "public_evidence": {
+    "protocol_sha256": "140d48d8ad9f1c3d191caa6fc2a0fdbe6f436b8ffd28e8f83daeceec73698db9",
+    "storage": {
+      "teacher": {
+        "parameters": 1543714304,
+        "device_weight_bytes": 3087428608,
+        "device_tensor_bytes_including_buffers": 3087429120
+      },
+      "rank512_native": {
+        "parameters": 1505051648,
+        "device_weight_bytes": 3010103296,
+        "device_tensor_bytes_including_buffers": 3011319296
+      },
+      "rank448_asymmetric": {
+        "parameters": 1505051648,
+        "device_weight_bytes": 3010103296,
+        "device_tensor_bytes_including_buffers": 3012534784
+      }
+    },
+    "device_start": {
+      "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+      "values": "NVIDIA H100 80GB HBM3, 535.183.06, 94 %, 60038 MiB, 1830 MHz, 46",
+      "processes": [
+        "251949, [Not Found], 28034 MiB",
+        "810254, [Not Found], 22628 MiB",
+        "999188, [Not Found], 9356 MiB"
+      ]
+    },
+    "cases": [
+      {
+        "lang": "en",
+        "context": 64,
+        "source_id": "en-zh-validation-0146",
+        "full_logits_shapes": {
+          "teacher": [
+            32,
+            1,
+            1,
+            151936
+          ],
+          "rank512_native": [
+            32,
+            1,
+            1,
+            151936
+          ],
+          "rank448_asymmetric": [
+            32,
+            1,
+            1,
+            151936
+          ]
+        },
+        "free_greedy_ids": {
+          "teacher": [
+            323,
+            3198,
+            311,
+            220,
+            16,
+            4,
+            323,
+            220,
+            16,
+            13,
+            20,
+            4,
+            15576,
+            13,
+            576,
+            7962,
+            13190,
+            311,
+            18629,
+            22664,
+            92546,
+            11,
+            6643,
+            32,
+            25614,
+            11,
+            323,
+            279,
+            4337,
+            8547,
+            614,
+            678
+          ],
+          "rank512_native": [
+            323,
+            3198,
+            311,
+            220,
+            16,
+            4,
+            323,
+            220,
+            16,
+            13,
+            20,
+            4,
+            15576,
+            13,
+            576,
+            7962,
+            13190,
+            311,
+            18629,
+            22664,
+            11,
+            44960,
+            11,
+            323,
+            386,
+            56916,
+            374,
+            264,
+            4911,
+            15305,
+            1948,
+            279
+          ],
+          "rank448_asymmetric": [
+            323,
+            3198,
+            311,
+            220,
+            16,
+            4,
+            323,
+            220,
+            16,
+            13,
+            20,
+            4,
+            15576,
+            13,
+            576,
+            7962,
+            13190,
+            311,
+            18629,
+            22664,
+            11,
+            44960,
+            11,
+            323,
+            386,
+            56916,
+            374,
+            264,
+            1661,
+            3110,
+            315,
+            1246
+          ]
+        },
+        "deterministic_replay": {
+          "free": {
+            "positions": 32,
+            "bitwise_positions": 32,
+            "mismatched_positions": [],
+            "maximum_absolute_difference": 0.0,
+            "relative_l2": 0.0,
+            "same_ids": true,
+            "optimized_ids": [
+              323,
+              3198,
+              311,
+              220,
+              16,
+              4,
+              323,
+              220,
+              16,
+              13,
+              20,
+              4,
+              15576,
+              13,
+              576,
+              7962,
+              13190,
+              311,
+              18629,
+              22664,
+              11,
+              44960,
+              11,
+              323,
+              386,
+              56916,
+              374,
+              264,
+              1661,
+              3110,
+              315,
+              1246
+            ],
+            "same_final_cache_layers": 28,
+            "total_cache_layers": 28
+          },
+          "forced": {
+            "positions": 32,
+            "bitwise_positions": 32,
+            "mismatched_positions": [],
+            "maximum_absolute_difference": 0.0,
+            "relative_l2": 0.0,
+            "same_ids": true,
+            "optimized_ids": [
+              323,
+              3198,
+              311,
+              323,
+              220,
+              16,
+              20,
+              12,
+              220,
+              17,
+              19,
+              11,
+              553,
+              279,
+              220,
+              11495,
+              5837,
+              16,
+              20,
+              5837,
+              2889,
+              315,
+              5837,
+              1879,
+              553,
+              323,
+              311,
+              17,
+              15,
+              817,
+              2889,
+              315
+            ],
+            "same_final_cache_layers": 28,
+            "total_cache_layers": 28
+          }
+        },
+        "device_before": {
+          "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+          "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 60206 MiB, 1830 MHz, 46",
+          "processes": [
+            "251949, [Not Found], 28034 MiB",
+            "810254, [Not Found], 22628 MiB",
+            "999188, [Not Found], 9524 MiB"
+          ]
+        },
+        "median": {
+          "teacher": {
+            "ttft_ms": 38.522413931787014,
+            "decode_ms_per_token": 34.711676709834606,
+            "wall_ms": 1114.636349491775,
+            "ttft_cuda_ms": 38.47569465637207,
+            "decode_cuda_ms_per_token": 34.71117573399698,
+            "cuda_ms": 1114.5743408203125,
+            "request_peak_extra_bytes": 6147072.0
+          },
+          "rank512_native": {
+            "ttft_ms": 41.335569228976965,
+            "decode_ms_per_token": 37.04361871425664,
+            "wall_ms": 1189.1223634593189,
+            "ttft_cuda_ms": 41.29075050354004,
+            "decode_cuda_ms_per_token": 37.04318729523689,
+            "cuda_ms": 1189.0648803710938,
+            "request_peak_extra_bytes": 6130688.0
+          },
+          "rank448_asymmetric": {
+            "ttft_ms": 40.498176123946905,
+            "decode_ms_per_token": 37.80307763466431,
+            "wall_ms": 1210.8351956121624,
+            "ttft_cuda_ms": 40.45559883117676,
+            "decode_cuda_ms_per_token": 37.802718623991936,
+            "cuda_ms": 1210.7755126953125,
+            "request_peak_extra_bytes": 6130688.0
+          }
+        },
+        "rank448_vs": {
+          "teacher": {
+            "ttft_ms": {
+              "paired_median_percent": 6.689096631448699,
+              "paired_ci95_percent": [
+                2.202653707967106,
+                14.84953460690387
+              ]
+            },
+            "decode_ms_per_token": {
+              "paired_median_percent": 7.980701088000719,
+              "paired_ci95_percent": [
+                1.887687480022049,
+                9.98485774692368
+              ]
+            },
+            "wall_ms": {
+              "paired_median_percent": 7.852662147137613,
+              "paired_ci95_percent": [
+                2.2992084964248316,
+                9.80198609693489
+              ]
+            },
+            "ttft_cuda_ms": {
+              "paired_median_percent": 6.701482574179685,
+              "paired_ci95_percent": [
+                2.2006641008334604,
+                14.846260349284456
+              ]
+            },
+            "decode_cuda_ms_per_token": {
+              "paired_median_percent": 7.981043534518439,
+              "paired_ci95_percent": [
+                1.8866083842179249,
+                9.98678197487779
+              ]
+            },
+            "cuda_ms": {
+              "paired_median_percent": 7.852984002624408,
+              "paired_ci95_percent": [
+                2.297572043445517,
+                9.804529306896548
+              ]
+            },
+            "request_peak_extra_bytes": {
+              "paired_median_percent": -0.2665333999666841,
+              "paired_ci95_percent": [
+                -0.2665333999666841,
+                -0.2665333999666841
+              ]
+            }
+          },
+          "rank512_native": {
+            "ttft_ms": {
+              "paired_median_percent": -6.124870714917607,
+              "paired_ci95_percent": [
+                -15.69652607764214,
+                16.449419360068863
+              ]
+            },
+            "decode_ms_per_token": {
+              "paired_median_percent": 1.649487322114529,
+              "paired_ci95_percent": [
+                0.3316961109655181,
+                3.515834047141453
+              ]
+            },
+            "wall_ms": {
+              "paired_median_percent": 1.507787030120744,
+              "paired_ci95_percent": [
+                -0.10389122962978226,
+                3.5491240552585013
+              ]
+            },
+            "ttft_cuda_ms": {
+              "paired_median_percent": -6.129851277604914,
+              "paired_ci95_percent": [
+                -15.708046876766275,
+                16.432588414671002
+              ]
+            },
+            "decode_cuda_ms_per_token": {
+              "paired_median_percent": 1.6512465017365696,
+              "paired_ci95_percent": [
+                0.32984281713770436,
+                3.516370581576944
+              ]
+            },
+            "cuda_ms": {
+              "paired_median_percent": 1.5058615973872702,
+              "paired_ci95_percent": [
+                -0.10283274221625227,
+                3.5495931035249395
+              ]
+            },
+            "request_peak_extra_bytes": {
+              "paired_median_percent": 0.0,
+              "paired_ci95_percent": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "rows": [
+          {
+            "order": [
+              "teacher",
+              "rank512_native",
+              "rank448_asymmetric"
+            ],
+            "teacher": {
+              "ttft_ms": 35.70308443158865,
+              "decode_ms_per_token": 34.627608714565156,
+              "wall_ms": 1109.1589545831084,
+              "ttft_cuda_ms": 35.658016204833984,
+              "decode_cuda_ms_per_token": 34.62598050025202,
+              "cuda_ms": 1109.0633544921875,
+              "request_peak_extra_bytes": 6147072
+            },
+            "rank512_native": {
+              "ttft_ms": 40.0484474375844,
+              "decode_ms_per_token": 37.410895700656596,
+              "wall_ms": 1199.786214157939,
+              "ttft_cuda_ms": 40.00505447387695,
+              "decode_cuda_ms_per_token": 37.409368699596776,
+              "cuda_ms": 1199.695556640625,
+              "request_peak_extra_bytes": 6130688
+            },
+            "rank448_asymmetric": {
+              "ttft_ms": 37.664853036403656,
+              "decode_ms_per_token": 37.674865415019376,
+              "wall_ms": 1205.5856809020042,
+              "ttft_cuda_ms": 37.625022888183594,
+              "decode_cuda_ms_per_token": 37.674217962449596,
+              "cuda_ms": 1205.52587890625,
+              "request_peak_extra_bytes": 6130688
+            }
+          },
+          {
+            "order": [
+              "teacher",
+              "rank448_asymmetric",
+              "rank512_native"
+            ],
+            "teacher": {
+              "ttft_ms": 38.732911460101604,
+              "decode_ms_per_token": 34.67896472542517,
+              "wall_ms": 1113.7808179482818,
+              "ttft_cuda_ms": 38.68832015991211,
+              "decode_cuda_ms_per_token": 34.678443170362904,
+              "cuda_ms": 1113.719970703125,
+              "request_peak_extra_bytes": 6147072
+            },
+            "rank448_asymmetric": {
+              "ttft_ms": 40.17070680856705,
+              "decode_ms_per_token": 38.55247924765271,
+              "wall_ms": 1235.2975634858012,
+              "ttft_cuda_ms": 40.127071380615234,
+              "decode_cuda_ms_per_token": 38.552108272429436,
+              "cuda_ms": 1235.242431640625,
+              "request_peak_extra_bytes": 6130688
+            },
+            "rank512_native": {
+              "ttft_ms": 42.87068732082844,
+              "decode_ms_per_token": 36.93860880429706,
+              "wall_ms": 1187.9675602540374,
+              "ttft_cuda_ms": 42.82979202270508,
+              "decode_cuda_ms_per_token": 36.93794496597782,
+              "cuda_ms": 1187.9061279296875,
+              "request_peak_extra_bytes": 6130688
+            }
+          },
+          {
+            "order": [
+              "rank512_native",
+              "teacher",
+              "rank448_asymmetric"
+            ],
+            "rank512_native": {
+              "ttft_ms": 38.4943475946784,
+              "decode_ms_per_token": 37.12603572996393,
+              "wall_ms": 1189.4014552235603,
+              "ttft_cuda_ms": 38.45100784301758,
+              "decode_cuda_ms_per_token": 37.12572848412298,
+              "cuda_ms": 1189.3485107421875,
+              "request_peak_extra_bytes": 6130688
+            },
+            "teacher": {
+              "ttft_ms": 38.41583151370287,
+              "decode_ms_per_token": 34.744388694244044,
+              "wall_ms": 1115.4918810352683,
+              "ttft_cuda_ms": 38.367454528808594,
+              "decode_cuda_ms_per_token": 34.74390829763105,
+              "cuda_ms": 1115.4287109375,
+              "request_peak_extra_bytes": 6147072
+            },
+            "rank448_asymmetric": {
+              "ttft_ms": 43.835364282131195,
+              "decode_ms_per_token": 37.23158528127016,
+              "wall_ms": 1198.0145080015063,
+              "ttft_cuda_ms": 43.777503967285156,
+              "decode_cuda_ms_per_token": 37.230130103326616,
+              "cuda_ms": 1197.9114990234375,
+              "request_peak_extra_bytes": 6130688
+            }
+          },
+          {
+            "order": [
+              "rank512_native",
+              "rank448_asymmetric",
+              "teacher"
+            ],
+            "rank512_native": {
+              "ttft_ms": 37.51498181372881,
+              "decode_ms_per_token": 36.97245405806649,
+              "wall_ms": 1183.66105761379,
+              "ttft_cuda_ms": 37.4749755859375,
+              "decode_cuda_ms_per_token": 36.97197501890121,
+              "cuda_ms": 1183.606201171875,
+              "request_peak_extra_bytes": 6130688
+            },
+            "rank448_asymmetric": {
+              "ttft_ms": 44.65184360742569,
+              "decode_ms_per_token": 37.93128985430925,
+              "wall_ms": 1220.5218290910125,
+              "ttft_cuda_ms": 44.59990310668945,
+              "decode_cuda_ms_per_token": 37.931219285534276,
+              "cuda_ms": 1220.4676513671875,
+              "request_peak_extra_bytes": 6130688
+            },
+            "teacher": {
+              "ttft_ms": 38.62899634987116,
+              "decode_ms_per_token": 39.25951023495966,
+              "wall_ms": 1255.6738136336207,
+              "ttft_cuda_ms": 38.58393478393555,
+              "decode_cuda_ms_per_token": 39.259214339717744,
+              "cuda_ms": 1255.61962890625,
+              "request_peak_extra_bytes": 6147072
+            }
+          },
+          {
+            "order": [
+              "rank448_asymmetric",
+              "teacher",
+              "rank512_native"
+            ],
+            "rank448_asymmetric": {
+              "ttft_ms": 40.82564543932676,
+              "decode_ms_per_token": 37.25306990165864,
+              "wall_ms": 1195.6708123907447,
+              "ttft_cuda_ms": 40.78412628173828,
+              "decode_cuda_ms_per_token": 37.25248472152218,
+              "cuda_ms": 1195.6112060546875,
+              "request_peak_extra_bytes": 6130688
+            },
+            "teacher": {
+              "ttft_ms": 37.84233797341585,
+              "decode_ms_per_token": 34.55819517013527,
+              "wall_ms": 1109.1463882476091,
+              "ttft_cuda_ms": 37.80275344848633,
+              "decode_cuda_ms_per_token": 34.55766050277218,
+              "cuda_ms": 1109.09033203125,
+              "request_peak_extra_bytes": 6147072
+            },
+            "rank512_native": {
+              "ttft_ms": 53.5085154697299,
+              "decode_ms_per_token": 37.11237998739366,
+              "wall_ms": 1203.9922950789332,
+              "ttft_cuda_ms": 53.46537780761719,
+              "decode_cuda_ms_per_token": 37.11202510710685,
+              "cuda_ms": 1203.938232421875,
+              "request_peak_extra_bytes": 6130688
+            }
+          },
+          {
+            "order": [
+              "rank448_asymmetric",
+              "rank512_native",
+              "teacher"
+            ],
+            "rank448_asymmetric": {
+              "ttft_ms": 39.3447820097208,
+              "decode_ms_per_token": 37.95935252621289,
+              "wall_ms": 1216.0847103223205,
+              "ttft_cuda_ms": 39.299137115478516,
+              "decode_cuda_ms_per_token": 37.95890561995968,
+              "cuda_ms": 1216.025146484375,
+              "request_peak_extra_bytes": 6130688
+            },
+            "rank512_native": {
+              "ttft_ms": 42.62269102036953,
+              "decode_ms_per_token": 36.97485744111961,
+              "wall_ms": 1188.8432716950774,
+              "ttft_cuda_ms": 42.576446533203125,
+              "decode_cuda_ms_per_token": 36.974349483366936,
+              "cuda_ms": 1188.78125,
+              "request_peak_extra_bytes": 6130688
+            },
+            "teacher": {
+              "ttft_ms": 39.073909632861614,
+              "decode_ms_per_token": 35.09447636503366,
+              "wall_ms": 1127.002676948905,
+              "ttft_cuda_ms": 39.032737731933594,
+              "decode_cuda_ms_per_token": 35.09383269279234,
+              "cuda_ms": 1126.9415283203125,
+              "request_peak_extra_bytes": 6147072
+            }
+          }
+        ],
+        "device_after": {
+          "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+          "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 60206 MiB, 1830 MHz, 44",
+          "processes": [
+            "251949, [Not Found], 28034 MiB",
+            "810254, [Not Found], 22628 MiB",
+            "999188, [Not Found], 9524 MiB"
+          ]
+        }
+      },
+      {
+        "lang": "ru",
+        "context": 320,
+        "source_id": "en-ru-validation-0238",
+        "full_logits_shapes": {
+          "teacher": [
+            32,
+            1,
+            1,
+            151936
+          ],
+          "rank512_native": [
+            32,
+            1,
+            1,
+            151936
+          ],
+          "rank448_asymmetric": [
+            32,
+            1,
+            1,
+            151936
+          ]
+        },
+        "free_greedy_ids": {
+          "teacher": [
+            57393,
+            80768,
+            12646,
+            3187,
+            72,
+            23581,
+            14,
+            1758,
+            1110,
+            16,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "rank512_native": [
+            57393,
+            80768,
+            12646,
+            3187,
+            72,
+            23581,
+            14,
+            1758,
+            1110,
+            16,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "rank448_asymmetric": [
+            57393,
+            80768,
+            12646,
+            3187,
+            72,
+            23581,
+            14,
+            1758,
+            1110,
+            16,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ]
+        },
+        "deterministic_replay": {
+          "free": {
+            "positions": 32,
+            "bitwise_positions": 32,
+            "mismatched_positions": [],
+            "maximum_absolute_difference": 0.0,
+            "relative_l2": 0.0,
+            "same_ids": true,
+            "optimized_ids": [
+              57393,
+              80768,
+              12646,
+              3187,
+              72,
+              23581,
+              14,
+              1758,
+              1110,
+              16,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "same_final_cache_layers": 28,
+            "total_cache_layers": 28
+          },
+          "forced": {
+            "positions": 32,
+            "bitwise_positions": 32,
+            "mismatched_positions": [],
+            "maximum_absolute_difference": 0.0,
+            "relative_l2": 0.0,
+            "same_ids": true,
+            "optimized_ids": [
+              57393,
+              1038,
+              72,
+              23581,
+              14,
+              1758,
+              1110,
+              16,
+              17528,
+              18107,
+              30322,
+              12646,
+              3187,
+              72,
+              23581,
+              14,
+              1758,
+              1110,
+              16,
+              277,
+              337,
+              277,
+              16711,
+              16711,
+              18107,
+              30322,
+              12646,
+              3187,
+              72,
+              23581,
+              14,
+              1758
+            ],
+            "same_final_cache_layers": 28,
+            "total_cache_layers": 28
+          }
+        },
+        "device_before": {
+          "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+          "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 60218 MiB, 1830 MHz, 45",
+          "processes": [
+            "251949, [Not Found], 28034 MiB",
+            "810254, [Not Found], 22628 MiB",
+            "999188, [Not Found], 9536 MiB"
+          ]
+        },
+        "median": {
+          "teacher": {
+            "ttft_ms": 38.28129777684808,
+            "decode_ms_per_token": 35.770305883019205,
+            "wall_ms": 1148.2229987159371,
+            "ttft_cuda_ms": 38.24051284790039,
+            "decode_cuda_ms_per_token": 35.769956527217744,
+            "cuda_ms": 1148.1648559570312,
+            "request_peak_extra_bytes": 30476800.0
+          },
+          "rank512_native": {
+            "ttft_ms": 41.00029869005084,
+            "decode_ms_per_token": 37.9250223387874,
+            "wall_ms": 1218.5897803865373,
+            "ttft_cuda_ms": 40.95267295837402,
+            "decode_cuda_ms_per_token": 37.92431246849799,
+            "cuda_ms": 1218.5206909179688,
+            "request_peak_extra_bytes": 30353920.0
+          },
+          "rank448_asymmetric": {
+            "ttft_ms": 41.0952721722424,
+            "decode_ms_per_token": 37.92847940818437,
+            "wall_ms": 1218.5543747618794,
+            "ttft_cuda_ms": 41.05036926269531,
+            "decode_cuda_ms_per_token": 37.92806120841733,
+            "cuda_ms": 1218.49755859375,
+            "request_peak_extra_bytes": 30353920.0
+          }
+        },
+        "rank448_vs": {
+          "teacher": {
+            "ttft_ms": {
+              "paired_median_percent": 9.501726151524014,
+              "paired_ci95_percent": [
+                2.6143588236075432,
+                19.12359960732268
+              ]
+            },
+            "decode_ms_per_token": {
+              "paired_median_percent": 6.844832232124576,
+              "paired_ci95_percent": [
+                2.8840521262621657,
+                10.310528163356803
+              ]
+            },
+            "wall_ms": {
+              "paired_median_percent": 6.8440667476026835,
+              "paired_ci95_percent": [
+                3.070368557860892,
+                10.475919325600314
+              ]
+            },
+            "ttft_cuda_ms": {
+              "paired_median_percent": 9.512464128642318,
+              "paired_ci95_percent": [
+                2.625196566862442,
+                19.133210042515202
+              ]
+            },
+            "decode_cuda_ms_per_token": {
+              "paired_median_percent": 6.844625732602239,
+              "paired_ci95_percent": [
+                2.8840907797046453,
+                10.31109990833472
+              ]
+            },
+            "cuda_ms": {
+              "paired_median_percent": 6.844060318140666,
+              "paired_ci95_percent": [
+                3.070688901558405,
+                10.47669241309299
+              ]
+            },
+            "request_peak_extra_bytes": {
+              "paired_median_percent": -0.40319193616127347,
+              "paired_ci95_percent": [
+                -0.40319193616127347,
+                -0.40319193616127347
+              ]
+            }
+          },
+          "rank512_native": {
+            "ttft_ms": {
+              "paired_median_percent": 0.5923589482553671,
+              "paired_ci95_percent": [
+                -0.4915575629114044,
+                1.4440685123995323
+              ]
+            },
+            "decode_ms_per_token": {
+              "paired_median_percent": 0.8071735422252924,
+              "paired_ci95_percent": [
+                -1.5289467741820606,
+                2.7739211053091295
+              ]
+            },
+            "wall_ms": {
+              "paired_median_percent": 0.8214252811330813,
+              "paired_ci95_percent": [
+                -1.4933764056029808,
+                2.70552423375795
+              ]
+            },
+            "ttft_cuda_ms": {
+              "paired_median_percent": 0.5958141924846116,
+              "paired_ci95_percent": [
+                -0.48710629069594336,
+                1.4416154934510317
+              ]
+            },
+            "decode_cuda_ms_per_token": {
+              "paired_median_percent": 0.8079214201821117,
+              "paired_ci95_percent": [
+                -1.529342761315966,
+                2.774223175704993
+              ]
+            },
+            "cuda_ms": {
+              "paired_median_percent": 0.8224398595280791,
+              "paired_ci95_percent": [
+                -1.493628858499979,
+                2.7055891766345153
+              ]
+            },
+            "request_peak_extra_bytes": {
+              "paired_median_percent": 0.0,
+              "paired_ci95_percent": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "rows": [
+          {
+            "order": [
+              "teacher",
+              "rank512_native",
+              "rank448_asymmetric"
+            ],
+            "teacher": {
+              "ttft_ms": 36.28743812441826,
+              "decode_ms_per_token": 35.00900841167858,
+              "wall_ms": 1121.566698886454,
+              "ttft_cuda_ms": 36.244895935058594,
+              "decode_cuda_ms_per_token": 35.00853704637097,
+              "cuda_ms": 1121.509521484375,
+              "request_peak_extra_bytes": 30476800
+            },
+            "rank512_native": {
+              "ttft_ms": 39.523717015981674,
+              "decode_ms_per_token": 37.20840027615909,
+              "wall_ms": 1192.9841255769134,
+              "ttft_cuda_ms": 39.48467254638672,
+              "decode_cuda_ms_per_token": 37.20805900327621,
+              "cuda_ms": 1192.9345703125,
+              "request_peak_extra_bytes": 30353920
+            },
+            "rank448_asymmetric": {
+              "ttft_ms": 40.10367300361395,
+              "decode_ms_per_token": 38.275615071817754,
+              "wall_ms": 1226.6477402299643,
+              "ttft_cuda_ms": 40.06131362915039,
+              "decode_cuda_ms_per_token": 38.27502047631048,
+              "cuda_ms": 1226.5869140625,
+              "request_peak_extra_bytes": 30353920
+            }
+          },
+          {
+            "order": [
+              "teacher",
+              "rank448_asymmetric",
+              "rank512_native"
+            ],
+            "teacher": {
+              "ttft_ms": 38.90456072986126,
+              "decode_ms_per_token": 34.92403021382709,
+              "wall_ms": 1121.549497358501,
+              "ttft_cuda_ms": 38.85747146606445,
+              "decode_cuda_ms_per_token": 34.92375724546371,
+              "cuda_ms": 1121.493896484375,
+              "request_peak_extra_bytes": 30476800
+            },
+            "rank448_asymmetric": {
+              "ttft_ms": 40.92969745397568,
+              "decode_ms_per_token": 37.33281139284372,
+              "wall_ms": 1198.246850632131,
+              "ttft_cuda_ms": 40.8809928894043,
+              "decode_cuda_ms_per_token": 37.332302954889116,
+              "cuda_ms": 1198.182373046875,
+              "request_peak_extra_bytes": 30353920
+            },
+            "rank512_native": {
+              "ttft_ms": 41.16052482277155,
+              "decode_ms_per_token": 38.19508484053996,
+              "wall_ms": 1225.2081548795104,
+              "ttft_cuda_ms": 41.112640380859375,
+              "decode_cuda_ms_per_token": 38.19469821068548,
+              "cuda_ms": 1225.1483154296875,
+              "request_peak_extra_bytes": 30353920
+            }
+          },
+          {
+            "order": [
+              "rank512_native",
+              "teacher",
+              "rank448_asymmetric"
+            ],
+            "rank512_native": {
+              "ttft_ms": 40.84007255733013,
+              "decode_ms_per_token": 37.501125806762325,
+              "wall_ms": 1203.3749725669622,
+              "ttft_cuda_ms": 40.79270553588867,
+              "decode_cuda_ms_per_token": 37.50098050025202,
+              "cuda_ms": 1203.3231201171875,
+              "request_peak_extra_bytes": 30353920
+            },
+            "teacher": {
+              "ttft_ms": 38.03306818008423,
+              "decode_ms_per_token": 35.14279566344715,
+              "wall_ms": 1127.4597337469459,
+              "ttft_cuda_ms": 37.99216079711914,
+              "decode_cuda_ms_per_token": 35.14242455267137,
+              "cuda_ms": 1127.4072265625,
+              "request_peak_extra_bytes": 30476800
+            },
+            "rank448_asymmetric": {
+              "ttft_ms": 41.26084689050913,
+              "decode_ms_per_token": 37.52985659746393,
+              "wall_ms": 1204.686401411891,
+              "ttft_cuda_ms": 41.21974563598633,
+              "decode_cuda_ms_per_token": 37.52953314012097,
+              "cuda_ms": 1204.63525390625,
+              "request_peak_extra_bytes": 30353920
+            }
+          },
+          {
+            "order": [
+              "rank512_native",
+              "rank448_asymmetric",
+              "teacher"
+            ],
+            "rank512_native": {
+              "ttft_ms": 45.632065273821354,
+              "decode_ms_per_token": 37.88454998885432,
+              "wall_ms": 1220.0531149283051,
+              "ttft_cuda_ms": 45.58134460449219,
+              "decode_cuda_ms_per_token": 37.88447816910282,
+              "cuda_ms": 1220.0001220703125,
+              "request_peak_extra_bytes": 30353920
+            },
+            "rank448_asymmetric": {
+              "ttft_ms": 45.439353212714195,
+              "decode_ms_per_token": 37.581343744550985,
+              "wall_ms": 1210.4610092937946,
+              "ttft_cuda_ms": 45.39411163330078,
+              "decode_cuda_ms_per_token": 37.58110194052419,
+              "cuda_ms": 1210.408203125,
+              "request_peak_extra_bytes": 30353920
+            },
+            "teacher": {
+              "ttft_ms": 38.52952737361193,
+              "decode_ms_per_token": 37.63513513390095,
+              "wall_ms": 1205.2187165245414,
+              "ttft_cuda_ms": 38.48886489868164,
+              "decode_cuda_ms_per_token": 37.634580550655244,
+              "cuda_ms": 1205.160888671875,
+              "request_peak_extra_bytes": 30476800
+            }
+          },
+          {
+            "order": [
+              "rank448_asymmetric",
+              "teacher",
+              "rank512_native"
+            ],
+            "rank448_asymmetric": {
+              "ttft_ms": 45.57909723371267,
+              "decode_ms_per_token": 40.60669162220532,
+              "wall_ms": 1304.3865375220776,
+              "ttft_cuda_ms": 45.53148651123047,
+              "decode_cuda_ms_per_token": 40.60645712575605,
+              "cuda_ms": 1304.3316650390625,
+              "request_peak_extra_bytes": 30353920
+            },
+            "teacher": {
+              "ttft_ms": 37.88365609943867,
+              "decode_ms_per_token": 36.48718088985451,
+              "wall_ms": 1168.9862636849284,
+              "ttft_cuda_ms": 37.84025573730469,
+              "decode_cuda_ms_per_token": 36.48652107484879,
+              "cuda_ms": 1168.9224853515625,
+              "request_peak_extra_bytes": 30476800
+            },
+            "rank512_native": {
+              "ttft_ms": 45.50882242619991,
+              "decode_ms_per_token": 39.5469777886906,
+              "wall_ms": 1271.4651338756084,
+              "ttft_cuda_ms": 45.46566390991211,
+              "decode_cuda_ms_per_token": 39.5462646484375,
+              "cuda_ms": 1271.3997802734375,
+              "request_peak_extra_bytes": 30353920
+            }
+          },
+          {
+            "order": [
+              "rank448_asymmetric",
+              "rank512_native",
+              "teacher"
+            ],
+            "rank448_asymmetric": {
+              "ttft_ms": 40.76720681041479,
+              "decode_ms_per_token": 38.54930298703332,
+              "wall_ms": 1235.7955994084477,
+              "ttft_cuda_ms": 40.72390365600586,
+              "decode_cuda_ms_per_token": 38.548682428175404,
+              "cuda_ms": 1235.7330322265625,
+              "request_peak_extra_bytes": 30353920
+            },
+            "rank512_native": {
+              "ttft_ms": 40.19611049443483,
+              "decode_ms_per_token": 37.965494688720476,
+              "wall_ms": 1217.1264458447695,
+              "ttft_cuda_ms": 40.15260696411133,
+              "decode_cuda_ms_per_token": 37.96414676789315,
+              "cuda_ms": 1217.041259765625,
+              "request_peak_extra_bytes": 30353920
+            },
+            "teacher": {
+              "ttft_ms": 40.757701732218266,
+              "decode_ms_per_token": 36.39781610259125,
+              "wall_ms": 1169.090000912547,
+              "ttft_cuda_ms": 40.70646286010742,
+              "decode_cuda_ms_per_token": 36.397488501764116,
+              "cuda_ms": 1169.028564453125,
+              "request_peak_extra_bytes": 30476800
+            }
+          }
+        ],
+        "device_after": {
+          "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+          "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 60218 MiB, 1830 MHz, 45",
+          "processes": [
+            "251949, [Not Found], 28034 MiB",
+            "810254, [Not Found], 22628 MiB",
+            "999188, [Not Found], 9536 MiB"
+          ]
+        }
+      }
+    ]
+  }
+}

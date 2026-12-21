@@ -1,0 +1,4149 @@
+{
+  "protocol_sha256": "2346f8676cb35c7aac36ced32bcd1f41ecfd898d56a4d0ef7a3316b5c7adedac",
+  "cases": [
+    {
+      "case": "b1_ru_320",
+      "before": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 57712 MiB, 1830 MHz, 47",
+        "processes": [
+          "251949, [Not Found], 28076 MiB",
+          "810254, [Not Found], 22874 MiB",
+          "2604118, [Not Found], 6742 MiB"
+        ]
+      },
+      "after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 57712 MiB, 1830 MHz, 46",
+        "processes": [
+          "251949, [Not Found], 28076 MiB",
+          "810254, [Not Found], 22874 MiB",
+          "2604118, [Not Found], 6742 MiB"
+        ]
+      },
+      "stage_rows": [
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "embedding_call_ms": 0.35511795431375504,
+              "total_staged_wall_ms": 39.71417434513569,
+              "device_ms": {
+                "embedding": 0.5294079780578613,
+                "body": 38.875328063964844,
+                "head": 0.1637440025806427,
+                "selection": 0.024671999737620354
+              },
+              "ids": [
+                57393
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 2.567421644926071,
+              "total_staged_wall_ms": 40.17134476453066,
+              "device_ms": {
+                "embedding": 5.036479949951172,
+                "body": 34.901119232177734,
+                "head": 0.17520000040531158,
+                "selection": 0.023296000435948372
+              },
+              "ids": [
+                57393
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.17352215945720673,
+              "total_staged_wall_ms": 36.7712527513504,
+              "device_ms": {
+                "embedding": 2.4568960666656494,
+                "body": 34.05644989013672,
+                "head": 0.1746239960193634,
+                "selection": 0.023552000522613525
+              },
+              "ids": [
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "embedding_call_ms": 0.09682122617959976,
+              "total_staged_wall_ms": 39.70145434141159,
+              "device_ms": {
+                "embedding": 2.537247896194458,
+                "body": 36.92630386352539,
+                "head": 0.16422399878501892,
+                "selection": 0.023455999791622162
+              },
+              "ids": [
+                57393
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.17405487596988678,
+              "total_staged_wall_ms": 40.99559597671032,
+              "device_ms": {
+                "embedding": 4.601439952850342,
+                "body": 36.16611099243164,
+                "head": 0.17372800409793854,
+                "selection": 0.023264000192284584
+              },
+              "ids": [
+                57393
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 4.752392880618572,
+              "total_staged_wall_ms": 42.987996712327,
+              "device_ms": {
+                "embedding": 9.28764820098877,
+                "body": 33.44326400756836,
+                "head": 0.17615999281406403,
+                "selection": 0.022816000506281853
+              },
+              "ids": [
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "embedding_call_ms": 2.4095186963677406,
+              "total_staged_wall_ms": 40.29026161879301,
+              "device_ms": {
+                "embedding": 4.737760066986084,
+                "body": 35.308414459228516,
+                "head": 0.17423999309539795,
+                "selection": 0.02348800003528595
+              },
+              "ids": [
+                57393
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.08887983858585358,
+              "total_staged_wall_ms": 37.17518784105778,
+              "device_ms": {
+                "embedding": 2.475167989730835,
+                "body": 34.18147277832031,
+                "head": 0.45792001485824585,
+                "selection": 0.024351999163627625
+              },
+              "ids": [
+                57393
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.17779599875211716,
+              "total_staged_wall_ms": 38.09470124542713,
+              "device_ms": {
+                "embedding": 0.24220800399780273,
+                "body": 37.621185302734375,
+                "head": 0.17865599691867828,
+                "selection": 0.02239999920129776
+              },
+              "ids": [
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "embedding_call_ms": 2.589300274848938,
+              "total_staged_wall_ms": 40.77056050300598,
+              "device_ms": {
+                "embedding": 7.231359958648682,
+                "body": 33.30451202392578,
+                "head": 0.17417599260807037,
+                "selection": 0.022943999618291855
+              },
+              "ids": [
+                57393
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.15428196638822556,
+              "total_staged_wall_ms": 40.92119447886944,
+              "device_ms": {
+                "embedding": 2.4354560375213623,
+                "body": 38.23427200317383,
+                "head": 0.17590400576591492,
+                "selection": 0.02393599972128868
+              },
+              "ids": [
+                57393
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.09606871753931046,
+              "total_staged_wall_ms": 38.923886604607105,
+              "device_ms": {
+                "embedding": 2.4360320568084717,
+                "body": 36.258399963378906,
+                "head": 0.16300800442695618,
+                "selection": 0.024000000208616257
+              },
+              "ids": [
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.18013175576925278,
+              "total_staged_wall_ms": 37.42922376841307,
+              "device_ms": {
+                "embedding": 2.429471969604492,
+                "body": 34.74812698364258,
+                "head": 0.17510400712490082,
+                "selection": 0.022431999444961548
+              },
+              "ids": [
+                57393
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.09120721369981766,
+              "total_staged_wall_ms": 36.735559813678265,
+              "device_ms": {
+                "embedding": 2.4859840869903564,
+                "body": 34.032318115234375,
+                "head": 0.1634880006313324,
+                "selection": 0.02304000034928322
+              },
+              "ids": [
+                57393
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 2.6348652318120003,
+              "total_staged_wall_ms": 41.450830176472664,
+              "device_ms": {
+                "embedding": 5.204736232757568,
+                "body": 36.016353607177734,
+                "head": 0.17472000420093536,
+                "selection": 0.02195199951529503
+              },
+              "ids": [
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.15474390238523483,
+              "total_staged_wall_ms": 40.95478914678097,
+              "device_ms": {
+                "embedding": 4.525951862335205,
+                "body": 36.17232131958008,
+                "head": 0.17590400576591492,
+                "selection": 0.023520000278949738
+              },
+              "ids": [
+                57393
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 4.727291874587536,
+              "total_staged_wall_ms": 45.80197297036648,
+              "device_ms": {
+                "embedding": 9.339360237121582,
+                "body": 31.454208374023438,
+                "head": 4.931327819824219,
+                "selection": 0.023423999547958374
+              },
+              "ids": [
+                57393
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.11233240365982056,
+              "total_staged_wall_ms": 40.87930452078581,
+              "device_ms": {
+                "embedding": 4.571008205413818,
+                "body": 36.069950103759766,
+                "head": 0.16355200111865997,
+                "selection": 0.025087999179959297
+              },
+              "ids": [
+                57393
+              ]
+            }
+          }
+        }
+      ],
+      "diagnostic_medians_ms": {
+        "teacher": {
+          "embedding": 2.4805760383605957,
+          "body": 36.164175033569336,
+          "head": 0.16364800184965134,
+          "selection": 0.02417599968612194,
+          "host_embedding_call_ms": 0.09644497185945511
+        },
+        "student_native_prefill": {
+          "embedding": 6.218048095703125,
+          "body": 34.17219161987305,
+          "head": 0.17496000230312347,
+          "selection": 0.023120000027120113,
+          "host_embedding_call_ms": 2.612082753330469
+        },
+        "student_hinted_prefill": {
+          "embedding": 2.446176052093506,
+          "body": 36.16921615600586,
+          "head": 0.17550400644540787,
+          "selection": 0.02339200023561716,
+          "host_embedding_call_ms": 0.17378851771354675
+        }
+      },
+      "ordinary_rows": [
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.58990578353405,
+              "ttft_cuda_ms": 37.533470153808594,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_native_prefill": {
+              "ttft_ms": 39.94313534349203,
+              "ttft_cuda_ms": 39.898529052734375,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 39.118850603699684,
+              "ttft_cuda_ms": 39.072959899902344,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 39.98029790818691,
+              "ttft_cuda_ms": 39.940032958984375,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 40.65978527069092,
+              "ttft_cuda_ms": 40.6157112121582,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_native_prefill": {
+              "ttft_ms": 45.517864637076855,
+              "ttft_cuda_ms": 45.47225570678711,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 45.49478646367788,
+              "ttft_cuda_ms": 45.45052719116211,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "teacher": {
+              "ttft_ms": 36.839112639427185,
+              "ttft_cuda_ms": 36.7940788269043,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.133860401809216,
+              "ttft_cuda_ms": 37.08601760864258,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 38.007987663149834,
+              "ttft_cuda_ms": 37.967166900634766,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.108962424099445,
+              "ttft_cuda_ms": 37.07353591918945,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "teacher": {
+              "ttft_ms": 38.88510726392269,
+              "ttft_cuda_ms": 38.847679138183594,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 39.009686559438705,
+              "ttft_cuda_ms": 38.96607971191406,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "teacher": {
+              "ttft_ms": 40.68581201136112,
+              "ttft_cuda_ms": 40.64438247680664,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_native_prefill": {
+              "ttft_ms": 45.55036686360836,
+              "ttft_cuda_ms": 45.5109748840332,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 40.70343263447285,
+              "ttft_cuda_ms": 40.6596794128418,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_native_prefill": {
+              "ttft_ms": 44.756838120520115,
+              "ttft_cuda_ms": 44.71161651611328,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "teacher": {
+              "ttft_ms": 37.86535561084747,
+              "ttft_cuda_ms": 37.82038497924805,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 39.35827035456896,
+              "ttft_cuda_ms": 39.317630767822266,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_native_prefill": {
+              "ttft_ms": 39.33717589825392,
+              "ttft_cuda_ms": 39.30147171020508,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "teacher": {
+              "ttft_ms": 36.86498664319515,
+              "ttft_cuda_ms": 36.82592010498047,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 38.5556872934103,
+              "ttft_cuda_ms": 38.51222229003906,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "teacher": {
+              "ttft_ms": 41.26856941729784,
+              "ttft_cuda_ms": 41.22780990600586,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.019032545387745,
+              "ttft_cuda_ms": 39.98134231567383,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 41.65196884423494,
+              "ttft_cuda_ms": 41.60870361328125,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.511043414473534,
+              "ttft_cuda_ms": 38.46192169189453,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "teacher": {
+              "ttft_ms": 40.64194671809673,
+              "ttft_cuda_ms": 40.60028839111328,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 45.457166619598866,
+              "ttft_cuda_ms": 45.415489196777344,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "teacher": {
+              "ttft_ms": 40.67089594900608,
+              "ttft_cuda_ms": 40.62793731689453,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 40.19943531602621,
+              "ttft_cuda_ms": 40.154945373535156,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.90372144430876,
+              "ttft_cuda_ms": 37.856449127197266,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 39.51822128146887,
+              "ttft_cuda_ms": 39.4697265625,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.66469520330429,
+              "ttft_cuda_ms": 40.61849594116211,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 38.29377517104149,
+              "ttft_cuda_ms": 38.247169494628906,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_native_prefill": {
+              "ttft_ms": 39.73973076790571,
+              "ttft_cuda_ms": 39.69308853149414,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 39.611050859093666,
+              "ttft_cuda_ms": 39.571617126464844,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 40.52559658885002,
+              "ttft_cuda_ms": 40.47123336791992,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.55566526949406,
+              "ttft_cuda_ms": 40.50640106201172,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.82397694885731,
+              "ttft_cuda_ms": 37.776798248291016,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 38.70993759483099,
+              "ttft_cuda_ms": 38.666526794433594,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.83294854313135,
+              "ttft_cuda_ms": 38.790687561035156,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_native_prefill": {
+              "ttft_ms": 41.951945051550865,
+              "ttft_cuda_ms": 41.91027069091797,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 41.260418482124805,
+              "ttft_cuda_ms": 41.21516799926758,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "teacher": {
+              "ttft_ms": 38.7035571038723,
+              "ttft_cuda_ms": 38.65974426269531,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.41434309631586,
+              "ttft_cuda_ms": 37.376800537109375,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 41.686697863042355,
+              "ttft_cuda_ms": 41.641151428222656,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.51982019841671,
+              "ttft_cuda_ms": 38.47488021850586,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "teacher": {
+              "ttft_ms": 40.67864641547203,
+              "ttft_cuda_ms": 40.6333122253418,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 40.67050572484732,
+              "ttft_cuda_ms": 40.62134552001953,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "teacher": {
+              "ttft_ms": 40.658420883119106,
+              "ttft_cuda_ms": 40.610721588134766,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_native_prefill": {
+              "ttft_ms": 44.642322696745396,
+              "ttft_cuda_ms": 44.59872055053711,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 37.95467596501112,
+              "ttft_cuda_ms": 37.91507339477539,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "student_native_prefill": {
+              "ttft_ms": 39.37176335602999,
+              "ttft_cuda_ms": 39.33356857299805,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            },
+            "teacher": {
+              "ttft_ms": 40.469723753631115,
+              "ttft_cuda_ms": 40.43040084838867,
+              "ids": [
+                57393
+              ],
+              "request_peak_extra_bytes": 30542336
+            }
+          }
+        }
+      ],
+      "contrasts": {
+        "student_hinted_prefill_vs_student_native_prefill": {
+          "ttft_ms": {
+            "median_pct": -7.487784868452913,
+            "ci95_pct": [
+              -9.188985128503402,
+              -3.2379790523073435
+            ]
+          },
+          "ttft_cuda_ms": {
+            "median_pct": -7.503139271652653,
+            "ci95_pct": [
+              -9.18768919557365,
+              -3.251353407288166
+            ]
+          }
+        },
+        "student_hinted_prefill_vs_teacher": {
+          "ttft_ms": {
+            "median_pct": -0.5647430092054317,
+            "ci95_pct": [
+              -4.713353082300154,
+              2.4337645972313138
+            ]
+          },
+          "ttft_cuda_ms": {
+            "median_pct": -0.5690216367160439,
+            "ci95_pct": [
+              -4.720606621440671,
+              2.4475423451202905
+            ]
+          }
+        },
+        "student_native_prefill_vs_teacher": {
+          "ttft_ms": {
+            "median_pct": 6.656166401144715,
+            "ci95_pct": [
+              2.485171621192239,
+              10.783380405964282
+            ]
+          },
+          "ttft_cuda_ms": {
+            "median_pct": 6.666172707279461,
+            "ci95_pct": [
+              2.483763692645824,
+              10.801977675426865
+            ]
+          }
+        }
+      },
+      "teacher_upper_pct": 2.4337645972313138,
+      "qualified": true
+    },
+    {
+      "case": "b2_en_ru_64",
+      "before": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 57712 MiB, 1830 MHz, 46",
+        "processes": [
+          "251949, [Not Found], 28076 MiB",
+          "810254, [Not Found], 22874 MiB",
+          "2604118, [Not Found], 6742 MiB"
+        ]
+      },
+      "after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 57712 MiB, 1830 MHz, 41",
+        "processes": [
+          "251949, [Not Found], 28076 MiB",
+          "810254, [Not Found], 22874 MiB",
+          "2604118, [Not Found], 6742 MiB"
+        ]
+      },
+      "stage_rows": [
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "embedding_call_ms": 0.31288620084524155,
+              "total_staged_wall_ms": 39.221628569066525,
+              "device_ms": {
+                "embedding": 4.314303874969482,
+                "body": 34.61494445800781,
+                "head": 0.16249600052833557,
+                "selection": 0.02473600022494793
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 4.709966480731964,
+              "total_staged_wall_ms": 42.74458158761263,
+              "device_ms": {
+                "embedding": 9.32585620880127,
+                "body": 33.049983978271484,
+                "head": 0.3078719973564148,
+                "selection": 0.02425600029528141
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.15581026673316956,
+              "total_staged_wall_ms": 36.471023224294186,
+              "device_ms": {
+                "embedding": 2.266239881515503,
+                "body": 33.646175384521484,
+                "head": 0.40140798687934875,
+                "selection": 0.08476799726486206
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "embedding_call_ms": 0.09304191917181015,
+              "total_staged_wall_ms": 36.41154803335667,
+              "device_ms": {
+                "embedding": 0.09411200135946274,
+                "body": 35.75596618652344,
+                "head": 0.5030400156974792,
+                "selection": 0.025536000728607178
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.1487554982304573,
+              "total_staged_wall_ms": 37.47070487588644,
+              "device_ms": {
+                "embedding": 2.311392068862915,
+                "body": 34.16515350341797,
+                "head": 0.9343680143356323,
+                "selection": 0.022911999374628067
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 0.4364233464002609,
+              "total_staged_wall_ms": 37.26270981132984,
+              "device_ms": {
+                "embedding": 0.7628160119056702,
+                "body": 36.13043212890625,
+                "head": 0.30819201469421387,
+                "selection": 0.023520000278949738
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "embedding_call_ms": 2.5698570534586906,
+              "total_staged_wall_ms": 38.80015015602112,
+              "device_ms": {
+                "embedding": 5.047488212585449,
+                "body": 33.3702392578125,
+                "head": 0.3070720136165619,
+                "selection": 0.02457600086927414
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.08762069046497345,
+              "total_staged_wall_ms": 37.8776490688324,
+              "device_ms": {
+                "embedding": 2.4553279876708984,
+                "body": 35.181983947753906,
+                "head": 0.16358399391174316,
+                "selection": 0.024512000381946564
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.15710387378931046,
+              "total_staged_wall_ms": 40.52635841071606,
+              "device_ms": {
+                "embedding": 2.462847948074341,
+                "body": 37.68547058105469,
+                "head": 0.3152320086956024,
+                "selection": 0.022784000262618065
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "embedding_call_ms": 4.689747467637062,
+              "total_staged_wall_ms": 44.33861467987299,
+              "device_ms": {
+                "embedding": 9.320063591003418,
+                "body": 34.630462646484375,
+                "head": 0.3075839877128601,
+                "selection": 0.023391999304294586
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.13332534581422806,
+              "total_staged_wall_ms": 39.5496366545558,
+              "device_ms": {
+                "embedding": 4.582784175872803,
+                "body": 34.5807991027832,
+                "head": 0.3072960078716278,
+                "selection": 0.02396799996495247
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.08492637425661087,
+              "total_staged_wall_ms": 39.4316827878356,
+              "device_ms": {
+                "embedding": 4.6038079261779785,
+                "body": 34.59494400024414,
+                "head": 0.16396799683570862,
+                "selection": 0.026688000187277794
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.15322957187891006,
+              "total_staged_wall_ms": 39.57154043018818,
+              "device_ms": {
+                "embedding": 4.575104236602783,
+                "body": 34.608863830566406,
+                "head": 0.31036800146102905,
+                "selection": 0.025728000327944756
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.11472590267658234,
+              "total_staged_wall_ms": 38.23523875325918,
+              "device_ms": {
+                "embedding": 3.8604800701141357,
+                "body": 34.12566375732422,
+                "head": 0.1626880019903183,
+                "selection": 0.02489599958062172
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 2.4305833503603935,
+              "total_staged_wall_ms": 40.65172001719475,
+              "device_ms": {
+                "embedding": 4.73744010925293,
+                "body": 35.54403305053711,
+                "head": 0.30825600028038025,
+                "selection": 0.02396799996495247
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.15465356409549713,
+              "total_staged_wall_ms": 37.80662268400192,
+              "device_ms": {
+                "embedding": 2.2802560329437256,
+                "body": 35.14601516723633,
+                "head": 0.3081600069999695,
+                "selection": 0.024831999093294144
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 4.695023410022259,
+              "total_staged_wall_ms": 43.34032163023949,
+              "device_ms": {
+                "embedding": 8.719648361206055,
+                "body": 31.788000106811523,
+                "head": 2.7532799243927,
+                "selection": 0.024480000138282776
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.10017957538366318,
+              "total_staged_wall_ms": 37.54441253840923,
+              "device_ms": {
+                "embedding": 2.43503999710083,
+                "body": 34.86659240722656,
+                "head": 0.16342400014400482,
+                "selection": 0.02489599958062172
+              },
+              "ids": [
+                323,
+                3780
+              ]
+            }
+          }
+        }
+      ],
+      "diagnostic_medians_ms": {
+        "teacher": {
+          "embedding": 3.157904028892517,
+          "body": 34.74076843261719,
+          "head": 0.163503997027874,
+          "selection": 0.02489599958062172,
+          "host_embedding_call_ms": 0.09661074727773666
+        },
+        "student_native_prefill": {
+          "embedding": 6.883568286895752,
+          "body": 34.00035095214844,
+          "head": 0.30803200602531433,
+          "selection": 0.02411200013011694,
+          "host_embedding_call_ms": 3.6298022605478764
+        },
+        "student_hinted_prefill": {
+          "embedding": 2.387120008468628,
+          "body": 34.594831466674805,
+          "head": 0.31280000507831573,
+          "selection": 0.024399999529123306,
+          "host_embedding_call_ms": 0.1539415679872036
+        }
+      },
+      "ordinary_rows": [
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 39.122456684708595,
+              "ttft_cuda_ms": 39.07097625732422,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.97180347889662,
+              "ttft_cuda_ms": 40.92710494995117,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 36.401608027517796,
+              "ttft_cuda_ms": 36.356319427490234,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.0866023004055,
+              "ttft_cuda_ms": 37.04243087768555,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 36.166153848171234,
+              "ttft_cuda_ms": 36.10230255126953,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_native_prefill": {
+              "ttft_ms": 37.063502706587315,
+              "ttft_cuda_ms": 37.00284957885742,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 37.33079880475998,
+              "ttft_cuda_ms": 37.29084777832031,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "teacher": {
+              "ttft_ms": 37.11469657719135,
+              "ttft_cuda_ms": 37.070526123046875,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.45059296488762,
+              "ttft_cuda_ms": 37.40467071533203,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 37.80159633606672,
+              "ttft_cuda_ms": 37.7534065246582,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.00438065081835,
+              "ttft_cuda_ms": 37.96192169189453,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "teacher": {
+              "ttft_ms": 36.847454495728016,
+              "ttft_cuda_ms": 36.80268859863281,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 36.97162214666605,
+              "ttft_cuda_ms": 36.925376892089844,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "teacher": {
+              "ttft_ms": 37.18630224466324,
+              "ttft_cuda_ms": 37.138526916503906,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_native_prefill": {
+              "ttft_ms": 38.50094601511955,
+              "ttft_cuda_ms": 38.45872116088867,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 37.75527607649565,
+              "ttft_cuda_ms": 37.704734802246094,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_native_prefill": {
+              "ttft_ms": 41.283304803073406,
+              "ttft_cuda_ms": 41.23168182373047,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "teacher": {
+              "ttft_ms": 39.142124354839325,
+              "ttft_cuda_ms": 39.08790588378906,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 39.34305254369974,
+              "ttft_cuda_ms": 39.29657745361328,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_native_prefill": {
+              "ttft_ms": 44.022396206855774,
+              "ttft_cuda_ms": 43.9672966003418,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "teacher": {
+              "ttft_ms": 39.16918858885765,
+              "ttft_cuda_ms": 39.120479583740234,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 37.522101774811745,
+              "ttft_cuda_ms": 37.47654342651367,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "teacher": {
+              "ttft_ms": 37.8488777205348,
+              "ttft_cuda_ms": 37.800926208496094,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_native_prefill": {
+              "ttft_ms": 42.57107526063919,
+              "ttft_cuda_ms": 42.51523208618164,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 42.98971127718687,
+              "ttft_cuda_ms": 42.93267059326172,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 39.660110138356686,
+              "ttft_cuda_ms": 39.60444641113281,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "teacher": {
+              "ttft_ms": 37.129019387066364,
+              "ttft_cuda_ms": 37.075103759765625,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 41.24957323074341,
+              "ttft_cuda_ms": 41.196990966796875,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "teacher": {
+              "ttft_ms": 37.45709825307131,
+              "ttft_cuda_ms": 37.410465240478516,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.065365351736546,
+              "ttft_cuda_ms": 37.01878356933594,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 39.18267413973808,
+              "ttft_cuda_ms": 39.13724899291992,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 39.19542673975229,
+              "ttft_cuda_ms": 39.15046310424805,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_native_prefill": {
+              "ttft_ms": 38.93874492496252,
+              "ttft_cuda_ms": 38.893150329589844,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 40.0949576869607,
+              "ttft_cuda_ms": 40.04470443725586,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.54669849574566,
+              "ttft_cuda_ms": 40.5010871887207,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.11612259596586,
+              "ttft_cuda_ms": 38.06844711303711,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.086076103150845,
+              "ttft_cuda_ms": 37.04313659667969,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.01577012240887,
+              "ttft_cuda_ms": 39.97516632080078,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.63714635372162,
+              "ttft_cuda_ms": 38.59379196166992,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.506056018173695,
+              "ttft_cuda_ms": 37.45955276489258,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.108675576746464,
+              "ttft_cuda_ms": 37.06499099731445,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_native_prefill": {
+              "ttft_ms": 44.128311797976494,
+              "ttft_cuda_ms": 44.0852165222168,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 44.04245037585497,
+              "ttft_cuda_ms": 43.991233825683594,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "teacher": {
+              "ttft_ms": 39.17256463319063,
+              "ttft_cuda_ms": 39.1255989074707,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 36.42103914171457,
+              "ttft_cuda_ms": 36.374305725097656,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 38.89310918748379,
+              "ttft_cuda_ms": 38.84899139404297,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.151929154992104,
+              "ttft_cuda_ms": 38.108097076416016,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "teacher": {
+              "ttft_ms": 38.95421139895916,
+              "ttft_cuda_ms": 38.90876770019531,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 37.00062073767185,
+              "ttft_cuda_ms": 36.9521598815918,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "teacher": {
+              "ttft_ms": 37.16699033975601,
+              "ttft_cuda_ms": 37.121185302734375,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.969643741846085,
+              "ttft_cuda_ms": 40.916160583496094,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 37.74832654744387,
+              "ttft_cuda_ms": 37.69609451293945,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "student_native_prefill": {
+              "ttft_ms": 39.1142051666975,
+              "ttft_cuda_ms": 39.071041107177734,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            },
+            "teacher": {
+              "ttft_ms": 39.155054837465286,
+              "ttft_cuda_ms": 39.11075210571289,
+              "ids": [
+                323,
+                3780
+              ],
+              "request_peak_extra_bytes": 12157440
+            }
+          }
+        }
+      ],
+      "contrasts": {
+        "student_hinted_prefill_vs_student_native_prefill": {
+          "ttft_ms": {
+            "median_pct": -6.869810832455031,
+            "ci95_pct": [
+              -10.386550356633078,
+              -2.933156498498862
+            ]
+          },
+          "ttft_cuda_ms": {
+            "median_pct": -6.879276047401389,
+            "ci95_pct": [
+              -10.382593682150349,
+              -2.9446523591676375
+            ]
+          }
+        },
+        "student_hinted_prefill_vs_teacher": {
+          "ttft_ms": {
+            "median_pct": -0.9545938861906023,
+            "ci95_pct": [
+              -2.801330693616355,
+              0.22869763521567998
+            ]
+          },
+          "ttft_cuda_ms": {
+            "median_pct": -0.952559355171978,
+            "ci95_pct": [
+              -2.798215955853045,
+              0.22302062711762605
+            ]
+          }
+        },
+        "student_native_prefill_vs_teacher": {
+          "ttft_ms": {
+            "median_pct": 5.098671844194325,
+            "ci95_pct": [
+              1.1266773550726805,
+              11.310817960357266
+            ]
+          },
+          "ttft_cuda_ms": {
+            "median_pct": 5.11757896831041,
+            "ci95_pct": [
+              1.1396831563082799,
+              11.30633413292783
+            ]
+          }
+        }
+      },
+      "teacher_upper_pct": 0.22869763521567998,
+      "qualified": true
+    },
+    {
+      "case": "b2_en_ru_320",
+      "before": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 57756 MiB, 1830 MHz, 46",
+        "processes": [
+          "251949, [Not Found], 28076 MiB",
+          "810254, [Not Found], 22874 MiB",
+          "2604118, [Not Found], 6786 MiB"
+        ]
+      },
+      "after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 57756 MiB, 1830 MHz, 46",
+        "processes": [
+          "251949, [Not Found], 28076 MiB",
+          "810254, [Not Found], 22874 MiB",
+          "2604118, [Not Found], 6786 MiB"
+        ]
+      },
+      "stage_rows": [
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "embedding_call_ms": 0.27556437999010086,
+              "total_staged_wall_ms": 39.57173973321915,
+              "device_ms": {
+                "embedding": 0.29257598519325256,
+                "body": 38.995201110839844,
+                "head": 0.1671999990940094,
+                "selection": 0.023615999147295952
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 2.412073314189911,
+              "total_staged_wall_ms": 40.58677330613136,
+              "device_ms": {
+                "embedding": 4.721951961517334,
+                "body": 35.490047454833984,
+                "head": 0.3096959888935089,
+                "selection": 0.02364799939095974
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.23473333567380905,
+              "total_staged_wall_ms": 39.16796017438173,
+              "device_ms": {
+                "embedding": 3.996256113052368,
+                "body": 34.79129409790039,
+                "head": 0.31094399094581604,
+                "selection": 0.024159999564290047
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "embedding_call_ms": 0.10650325566530228,
+              "total_staged_wall_ms": 37.82601933926344,
+              "device_ms": {
+                "embedding": 2.4320640563964844,
+                "body": 35.161376953125,
+                "head": 0.16566400229930878,
+                "selection": 0.024671999737620354
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.25792885571718216,
+              "total_staged_wall_ms": 38.08090556412935,
+              "device_ms": {
+                "embedding": 2.431583881378174,
+                "body": 35.257728576660156,
+                "head": 0.30963200330734253,
+                "selection": 0.024351999163627625
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 2.575489692389965,
+              "total_staged_wall_ms": 39.27020262926817,
+              "device_ms": {
+                "embedding": 5.063456058502197,
+                "body": 33.8175048828125,
+                "head": 0.3113279938697815,
+                "selection": 0.023072000592947006
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "embedding_call_ms": 2.5840438902378082,
+              "total_staged_wall_ms": 41.11821763217449,
+              "device_ms": {
+                "embedding": 5.16323184967041,
+                "body": 35.5722541809082,
+                "head": 0.310016006231308,
+                "selection": 0.024383999407291412
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.09122490882873535,
+              "total_staged_wall_ms": 38.4964058175683,
+              "device_ms": {
+                "embedding": 2.4379520416259766,
+                "body": 35.809600830078125,
+                "head": 0.16512000560760498,
+                "selection": 0.02425600029528141
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.2361321821808815,
+              "total_staged_wall_ms": 37.867626175284386,
+              "device_ms": {
+                "embedding": 4.58022403717041,
+                "body": 32.89324951171875,
+                "head": 0.3091520071029663,
+                "selection": 0.023840000852942467
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "embedding_call_ms": 4.72369696944952,
+              "total_staged_wall_ms": 42.68290568143129,
+              "device_ms": {
+                "embedding": 9.321663856506348,
+                "body": 32.98332977294922,
+                "head": 0.3117760121822357,
+                "selection": 0.024447999894618988
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.23023225367069244,
+              "total_staged_wall_ms": 37.81270794570446,
+              "device_ms": {
+                "embedding": 4.5447678565979,
+                "body": 32.882015228271484,
+                "head": 0.3118720054626465,
+                "selection": 0.022816000506281853
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.10780710726976395,
+              "total_staged_wall_ms": 37.605348974466324,
+              "device_ms": {
+                "embedding": 4.584415912628174,
+                "body": 32.76780700683594,
+                "head": 0.16681599617004395,
+                "selection": 0.025696000084280968
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.2322690561413765,
+              "total_staged_wall_ms": 36.92135028541088,
+              "device_ms": {
+                "embedding": 4.5781121253967285,
+                "body": 31.958431243896484,
+                "head": 0.3112640082836151,
+                "selection": 0.025407999753952026
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.10811537504196167,
+              "total_staged_wall_ms": 37.07339055836201,
+              "device_ms": {
+                "embedding": 2.4488320350646973,
+                "body": 34.37452697753906,
+                "head": 0.1656000018119812,
+                "selection": 0.02521600015461445
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 2.4547483772039413,
+              "total_staged_wall_ms": 41.3449052721262,
+              "device_ms": {
+                "embedding": 4.746816158294678,
+                "body": 36.20441436767578,
+                "head": 0.3108479976654053,
+                "selection": 0.024639999493956566
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.22874027490615845,
+              "total_staged_wall_ms": 38.40211220085621,
+              "device_ms": {
+                "embedding": 2.4315199851989746,
+                "body": 35.596832275390625,
+                "head": 0.31139200925827026,
+                "selection": 0.02332800067961216
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 4.099646583199501,
+              "total_staged_wall_ms": 41.55407566577196,
+              "device_ms": {
+                "embedding": 6.401887893676758,
+                "body": 34.76899337768555,
+                "head": 0.3104960024356842,
+                "selection": 0.024159999564290047
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.10146759450435638,
+              "total_staged_wall_ms": 37.83970046788454,
+              "device_ms": {
+                "embedding": 2.4318079948425293,
+                "body": 35.165470123291016,
+                "head": 0.16633599996566772,
+                "selection": 0.024320000782608986
+              },
+              "ids": [
+                10560,
+                57393
+              ]
+            }
+          }
+        }
+      ],
+      "diagnostic_medians_ms": {
+        "teacher": {
+          "embedding": 2.4350080490112305,
+          "body": 35.16342353820801,
+          "head": 0.16600000113248825,
+          "selection": 0.02449600026011467,
+          "host_embedding_call_ms": 0.10715518146753311
+        },
+        "student_native_prefill": {
+          "embedding": 5.113343954086304,
+          "body": 35.129520416259766,
+          "head": 0.31067200005054474,
+          "selection": 0.02427199948579073,
+          "host_embedding_call_ms": 2.5797667913138866
+        },
+        "student_hinted_prefill": {
+          "embedding": 4.270511984825134,
+          "body": 33.84227180480957,
+          "head": 0.3111039996147156,
+          "selection": 0.024000000208616257,
+          "host_embedding_call_ms": 0.23350119590759277
+        }
+      },
+      "ordinary_rows": [
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.20973897725344,
+              "ttft_cuda_ms": 37.164894104003906,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 42.67003480345011,
+              "ttft_cuda_ms": 42.62518310546875,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 36.68171726167202,
+              "ttft_cuda_ms": 36.60111999511719,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.27204445749521,
+              "ttft_cuda_ms": 37.22630310058594,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 36.716485396027565,
+              "ttft_cuda_ms": 36.67747116088867,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 37.00634650886059,
+              "ttft_cuda_ms": 36.96316909790039,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 41.57932288944721,
+              "ttft_cuda_ms": 41.53254318237305,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.86174114793539,
+              "ttft_cuda_ms": 37.80924987792969,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.482606410980225,
+              "ttft_cuda_ms": 38.43113708496094,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 42.31590125709772,
+              "ttft_cuda_ms": 42.27171325683594,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.53811772912741,
+              "ttft_cuda_ms": 37.4950065612793,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.303626537323,
+              "ttft_cuda_ms": 37.25836944580078,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 37.631552666425705,
+              "ttft_cuda_ms": 37.58595275878906,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 39.226630702614784,
+              "ttft_cuda_ms": 39.18057632446289,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 39.43720459938049,
+              "ttft_cuda_ms": 39.388126373291016,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 40.999967604875565,
+              "ttft_cuda_ms": 40.951839447021484,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 42.54033416509628,
+              "ttft_cuda_ms": 42.488800048828125,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.09034156054258,
+              "ttft_cuda_ms": 37.04828643798828,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 37.833528593182564,
+              "ttft_cuda_ms": 37.784385681152344,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 38.812391459941864,
+              "ttft_cuda_ms": 38.76374435424805,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.855966947972775,
+              "ttft_cuda_ms": 37.812896728515625,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 38.11643645167351,
+              "ttft_cuda_ms": 38.07411193847656,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.27246355265379,
+              "ttft_cuda_ms": 37.223777770996094,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 42.443918995559216,
+              "ttft_cuda_ms": 42.40047836303711,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 42.46156569570303,
+              "ttft_cuda_ms": 42.41718292236328,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.60103136301041,
+              "ttft_cuda_ms": 37.55305480957031,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.358901463449,
+              "ttft_cuda_ms": 37.31033706665039,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 40.70220421999693,
+              "ttft_cuda_ms": 40.660160064697266,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 38.37733622640371,
+              "ttft_cuda_ms": 38.33628845214844,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 40.71043338626623,
+              "ttft_cuda_ms": 40.66854476928711,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 36.37575637549162,
+              "ttft_cuda_ms": 36.33110427856445,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.98612114042044,
+              "ttft_cuda_ms": 37.941471099853516,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.37883412092924,
+              "ttft_cuda_ms": 40.33478546142578,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 38.564485497772694,
+              "ttft_cuda_ms": 38.502655029296875,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.160379372537136,
+              "ttft_cuda_ms": 40.11372756958008,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 39.351142942905426,
+              "ttft_cuda_ms": 39.292640686035156,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 40.63425585627556,
+              "ttft_cuda_ms": 40.58252716064453,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 42.51851420849562,
+              "ttft_cuda_ms": 42.46976089477539,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.37027104943991,
+              "ttft_cuda_ms": 37.32160186767578,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.43189387023449,
+              "ttft_cuda_ms": 37.38896179199219,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.76480180770159,
+              "ttft_cuda_ms": 38.7174072265625,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.826584212481976,
+              "ttft_cuda_ms": 40.77967834472656,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 40.224469266831875,
+              "ttft_cuda_ms": 40.18102264404297,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 41.99794586747885,
+              "ttft_cuda_ms": 41.93404769897461,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 42.21113305538893,
+              "ttft_cuda_ms": 42.163265228271484,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 42.32982639223337,
+              "ttft_cuda_ms": 42.28771209716797,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.61956188827753,
+              "ttft_cuda_ms": 37.57478332519531,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 41.22329596430063,
+              "ttft_cuda_ms": 41.170433044433594,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 39.54114392399788,
+              "ttft_cuda_ms": 39.48704147338867,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 38.17103896290064,
+              "ttft_cuda_ms": 38.126686096191406,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.33916909247637,
+              "ttft_cuda_ms": 40.291263580322266,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 38.87908346951008,
+              "ttft_cuda_ms": 38.829345703125,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.47347139567137,
+              "ttft_cuda_ms": 40.420833587646484,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.4706881120801,
+              "ttft_cuda_ms": 37.428897857666016,
+              "ids": [
+                10560,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        }
+      ],
+      "contrasts": {
+        "student_hinted_prefill_vs_student_native_prefill": {
+          "ttft_ms": {
+            "median_pct": -4.814323616406418,
+            "ci95_pct": [
+              -10.66164830167693,
+              -2.2685244494034142
+            ]
+          },
+          "ttft_cuda_ms": {
+            "median_pct": -4.8162642385641,
+            "ci95_pct": [
+              -10.67424619763193,
+              -2.2866892938196215
+            ]
+          }
+        },
+        "student_hinted_prefill_vs_teacher": {
+          "ttft_ms": {
+            "median_pct": 1.143970314966758,
+            "ci95_pct": [
+              -0.7391573375671534,
+              3.5751358936066846
+            ]
+          },
+          "ttft_cuda_ms": {
+            "median_pct": 1.1476696414265297,
+            "ci95_pct": [
+              -0.7748562783613244,
+              3.560514619191868
+            ]
+          }
+        },
+        "student_native_prefill_vs_teacher": {
+          "ttft_ms": {
+            "median_pct": 7.035802560972349,
+            "ci95_pct": [
+              3.4112416241758092,
+              11.630406894627809
+            ]
+          },
+          "ttft_cuda_ms": {
+            "median_pct": 7.027729083553192,
+            "ci95_pct": [
+              3.449052670176911,
+              11.65449349930748
+            ]
+          }
+        }
+      },
+      "teacher_upper_pct": 3.5751358936066846,
+      "qualified": true
+    },
+    {
+      "case": "b2_c4_ru_320_mixed",
+      "before": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 57756 MiB, 1830 MHz, 46",
+        "processes": [
+          "251949, [Not Found], 28076 MiB",
+          "810254, [Not Found], 22874 MiB",
+          "2604118, [Not Found], 6786 MiB"
+        ]
+      },
+      "after": {
+        "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+        "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 57756 MiB, 1830 MHz, 46",
+        "processes": [
+          "251949, [Not Found], 28076 MiB",
+          "810254, [Not Found], 22874 MiB",
+          "2604118, [Not Found], 6786 MiB"
+        ]
+      },
+      "stage_rows": [
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "embedding_call_ms": 0.2795020118355751,
+              "total_staged_wall_ms": 40.5728155747056,
+              "device_ms": {
+                "embedding": 2.7820799350738525,
+                "body": 37.50559997558594,
+                "head": 0.16655999422073364,
+                "selection": 0.026016000658273697
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 5.066590383648872,
+              "total_staged_wall_ms": 47.53888212144375,
+              "device_ms": {
+                "embedding": 9.412639617919922,
+                "body": 37.7479362487793,
+                "head": 0.31488001346588135,
+                "selection": 0.02454400062561035
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.7460983470082283,
+              "total_staged_wall_ms": 42.639986611902714,
+              "device_ms": {
+                "embedding": 4.646431922912598,
+                "body": 32.881534576416016,
+                "head": 5.046976089477539,
+                "selection": 0.02470399998128414
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "embedding_call_ms": 0.10943226516246796,
+              "total_staged_wall_ms": 37.5696225091815,
+              "device_ms": {
+                "embedding": 4.575104236602783,
+                "body": 32.751583099365234,
+                "head": 0.16633599996566772,
+                "selection": 0.026559999212622643
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.7076999172568321,
+              "total_staged_wall_ms": 45.04768457263708,
+              "device_ms": {
+                "embedding": 4.652095794677734,
+                "body": 39.99311828613281,
+                "head": 0.31036800146102905,
+                "selection": 0.02393599972128868
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 3.087814897298813,
+              "total_staged_wall_ms": 51.60241760313511,
+              "device_ms": {
+                "embedding": 5.088511943817139,
+                "body": 46.119102478027344,
+                "head": 0.3113279938697815,
+                "selection": 0.024607999250292778
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "embedding_call_ms": 2.8025517240166664,
+              "total_staged_wall_ms": 54.55387942492962,
+              "device_ms": {
+                "embedding": 4.773024082183838,
+                "body": 49.4015998840332,
+                "head": 0.30905601382255554,
+                "selection": 0.02412799932062626
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.12186635285615921,
+              "total_staged_wall_ms": 50.19446834921837,
+              "device_ms": {
+                "embedding": 2.2540159225463867,
+                "body": 47.69353485107422,
+                "head": 0.16950400173664093,
+                "selection": 0.02659199945628643
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.9526023641228676,
+              "total_staged_wall_ms": 40.90754222124815,
+              "device_ms": {
+                "embedding": 2.4533441066741943,
+                "body": 38.07436752319336,
+                "head": 0.3099519908428192,
+                "selection": 0.02393599972128868
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "embedding_call_ms": 2.747420221567154,
+              "total_staged_wall_ms": 43.41456666588783,
+              "device_ms": {
+                "embedding": 4.775775909423828,
+                "body": 38.26793670654297,
+                "head": 0.308896005153656,
+                "selection": 0.023391999304294586
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            },
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.723574310541153,
+              "total_staged_wall_ms": 38.57415169477463,
+              "device_ms": {
+                "embedding": 4.5880961418151855,
+                "body": 33.60550308227539,
+                "head": 0.31174400448799133,
+                "selection": 0.024159999564290047
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.10451860725879669,
+              "total_staged_wall_ms": 37.35276125371456,
+              "device_ms": {
+                "embedding": 2.4201600551605225,
+                "body": 34.70761489868164,
+                "head": 0.16492800414562225,
+                "selection": 0.024992000311613083
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.7328828796744347,
+              "total_staged_wall_ms": 38.13336696475744,
+              "device_ms": {
+                "embedding": 2.5183680057525635,
+                "body": 35.2413444519043,
+                "head": 0.3116160035133362,
+                "selection": 0.024159999564290047
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.10493304580450058,
+              "total_staged_wall_ms": 38.504425436258316,
+              "device_ms": {
+                "embedding": 2.2835841178894043,
+                "body": 35.980831146240234,
+                "head": 0.16572800278663635,
+                "selection": 0.024512000381946564
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 2.760126255452633,
+              "total_staged_wall_ms": 40.64795095473528,
+              "device_ms": {
+                "embedding": 4.815936088562012,
+                "body": 35.447265625,
+                "head": 0.3101760149002075,
+                "selection": 0.023871999233961105
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "embedding_call_ms": 0.7233377546072006,
+              "total_staged_wall_ms": 39.22911733388901,
+              "device_ms": {
+                "embedding": 4.032256126403809,
+                "body": 34.81417465209961,
+                "head": 0.31219199299812317,
+                "selection": 0.024383999407291412
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            },
+            "student_native_prefill": {
+              "embedding_call_ms": 2.892755903303623,
+              "total_staged_wall_ms": 40.85819702595472,
+              "device_ms": {
+                "embedding": 5.132224082946777,
+                "body": 35.348670959472656,
+                "head": 0.3104960024356842,
+                "selection": 0.024383999407291412
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            },
+            "teacher": {
+              "embedding_call_ms": 0.09587500244379044,
+              "total_staged_wall_ms": 37.765792571008205,
+              "device_ms": {
+                "embedding": 2.4374399185180664,
+                "body": 35.081153869628906,
+                "head": 0.16579200327396393,
+                "selection": 0.0244159996509552
+              },
+              "ids": [
+                8887,
+                57393
+              ]
+            }
+          }
+        }
+      ],
+      "diagnostic_medians_ms": {
+        "teacher": {
+          "embedding": 2.4287999868392944,
+          "body": 35.53099250793457,
+          "head": 0.16606400161981583,
+          "selection": 0.02550400048494339,
+          "host_embedding_call_ms": 0.10718265548348427
+        },
+        "student_native_prefill": {
+          "embedding": 4.952224016189575,
+          "body": 38.00793647766113,
+          "head": 0.31033600866794586,
+          "selection": 0.024255999363958836,
+          "host_embedding_call_ms": 2.847653813660145
+        },
+        "student_hinted_prefill": {
+          "embedding": 4.310176134109497,
+          "body": 35.02775955200195,
+          "head": 0.31168000400066376,
+          "selection": 0.024159999564290047,
+          "host_embedding_call_ms": 0.7282285951077938
+        }
+      },
+      "ordinary_rows": [
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.32290863990784,
+              "ttft_cuda_ms": 37.2789421081543,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 42.75301285088062,
+              "ttft_cuda_ms": 42.707969665527344,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.5356480255723,
+              "ttft_cuda_ms": 38.48726272583008,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 38.30468375235796,
+              "ttft_cuda_ms": 38.256256103515625,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.44586743414402,
+              "ttft_cuda_ms": 37.4015998840332,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.17725959420204,
+              "ttft_cuda_ms": 40.133056640625,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 40.48352409154177,
+              "ttft_cuda_ms": 40.44099044799805,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 38.49461954087019,
+              "ttft_cuda_ms": 38.44963073730469,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.28136529773474,
+              "ttft_cuda_ms": 38.23110580444336,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 42.91052836924791,
+              "ttft_cuda_ms": 42.85980987548828,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.642164155840874,
+              "ttft_cuda_ms": 37.60102462768555,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.39442303776741,
+              "ttft_cuda_ms": 37.349246978759766,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 42.45934169739485,
+              "ttft_cuda_ms": 42.39430236816406,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.57805656641722,
+              "ttft_cuda_ms": 37.531585693359375,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.71456287056208,
+              "ttft_cuda_ms": 40.669921875,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 37.223552353680134,
+              "ttft_cuda_ms": 37.178462982177734,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 37.062798626720905,
+              "ttft_cuda_ms": 37.019134521484375,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.321554496884346,
+              "ttft_cuda_ms": 37.2795524597168,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 37.87702973932028,
+              "ttft_cuda_ms": 37.834720611572266,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 41.67453944683075,
+              "ttft_cuda_ms": 41.62249755859375,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.768722511827946,
+              "ttft_cuda_ms": 37.72175979614258,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 39.194097742438316,
+              "ttft_cuda_ms": 39.15129470825195,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 42.11176186800003,
+              "ttft_cuda_ms": 42.0667839050293,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 42.534452863037586,
+              "ttft_cuda_ms": 42.49116897583008,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 42.40942467004061,
+              "ttft_cuda_ms": 42.36025619506836,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 42.40641091018915,
+              "ttft_cuda_ms": 42.35087966918945,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.42602560669184,
+              "ttft_cuda_ms": 37.37776184082031,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 41.37924313545227,
+              "ttft_cuda_ms": 41.33590316772461,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 40.579394437372684,
+              "ttft_cuda_ms": 40.5365104675293,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.967282347381115,
+              "ttft_cuda_ms": 37.92451095581055,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.148441188037395,
+              "ttft_cuda_ms": 37.09321594238281,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.82500233501196,
+              "ttft_cuda_ms": 37.783103942871094,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 41.48639086633921,
+              "ttft_cuda_ms": 41.445377349853516,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.90341969579458,
+              "ttft_cuda_ms": 37.854400634765625,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.28806835412979,
+              "ttft_cuda_ms": 40.24585723876953,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.66684886068106,
+              "ttft_cuda_ms": 37.62486267089844,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_native_prefill",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.418706342577934,
+              "ttft_cuda_ms": 37.369728088378906,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 42.497048154473305,
+              "ttft_cuda_ms": 42.453792572021484,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 37.61057369410992,
+              "ttft_cuda_ms": 37.5681266784668,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "teacher",
+            "student_hinted_prefill",
+            "student_native_prefill"
+          ],
+          "values": {
+            "teacher": {
+              "ttft_ms": 37.29651682078838,
+              "ttft_cuda_ms": 37.25449752807617,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.43049053102732,
+              "ttft_cuda_ms": 38.38639831542969,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 38.80998399108648,
+              "ttft_cuda_ms": 38.7677116394043,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "teacher",
+            "student_hinted_prefill"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 37.58994396775961,
+              "ttft_cuda_ms": 37.548831939697266,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 36.86361666768789,
+              "ttft_cuda_ms": 36.82172775268555,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 39.05149642378092,
+              "ttft_cuda_ms": 39.01161575317383,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_native_prefill",
+            "student_hinted_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_native_prefill": {
+              "ttft_ms": 41.40988364815712,
+              "ttft_cuda_ms": 41.36227035522461,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_hinted_prefill": {
+              "ttft_ms": 38.09480182826519,
+              "ttft_cuda_ms": 38.0513916015625,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 37.76375576853752,
+              "ttft_cuda_ms": 37.713951110839844,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "teacher",
+            "student_native_prefill"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 38.75340800732374,
+              "ttft_cuda_ms": 38.71238327026367,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 38.13951462507248,
+              "ttft_cuda_ms": 38.09414291381836,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 43.20931155234575,
+              "ttft_cuda_ms": 43.16419219970703,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        },
+        {
+          "order": [
+            "student_hinted_prefill",
+            "student_native_prefill",
+            "teacher"
+          ],
+          "values": {
+            "student_hinted_prefill": {
+              "ttft_ms": 37.50939387828112,
+              "ttft_cuda_ms": 37.46809768676758,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "student_native_prefill": {
+              "ttft_ms": 40.47365766018629,
+              "ttft_cuda_ms": 40.42483139038086,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            },
+            "teacher": {
+              "ttft_ms": 38.63127715885639,
+              "ttft_cuda_ms": 38.58515167236328,
+              "ids": [
+                8887,
+                57393
+              ],
+              "request_peak_extra_bytes": 61114880
+            }
+          }
+        }
+      ],
+      "contrasts": {
+        "student_hinted_prefill_vs_student_native_prefill": {
+          "ttft_ms": {
+            "median_pct": -7.5886131579279645,
+            "ci95_pct": [
+              -8.968909342802466,
+              -3.658950184977017
+            ]
+          },
+          "ttft_cuda_ms": {
+            "median_pct": -7.58715658221964,
+            "ci95_pct": [
+              -8.968348629646478,
+              -3.6617918353827443
+            ]
+          }
+        },
+        "student_hinted_prefill_vs_teacher": {
+          "ttft_ms": {
+            "median_pct": 0.5876330203191227,
+            "ci95_pct": [
+              -0.5890628418988353,
+              2.4294578709340153
+            ]
+          },
+          "ttft_cuda_ms": {
+            "median_pct": 0.6025121518204446,
+            "ci95_pct": [
+              -0.5873557021629949,
+              2.4321114720093906
+            ]
+          }
+        },
+        "student_native_prefill_vs_teacher": {
+          "ttft_ms": {
+            "median_pct": 7.319012250784128,
+            "ci95_pct": [
+              4.413536886405945,
+              12.48505350856528
+            ]
+          },
+          "ttft_cuda_ms": {
+            "median_pct": 7.339683107751205,
+            "ci95_pct": [
+              4.41483651370731,
+              12.521150383349955
+            ]
+          }
+        }
+      },
+      "teacher_upper_pct": 2.4294578709340153,
+      "qualified": true
+    }
+  ]
+}

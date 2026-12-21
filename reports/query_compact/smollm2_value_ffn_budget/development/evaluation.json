@@ -1,0 +1,81 @@
+{
+  "models": {
+    "teacher": {
+      "path": "data/models/smollm2-360m",
+      "parameters": 361821120,
+      "files": {
+        "config.json": "34f7801487078de7e434e19162c497e5cc6ff397080e40e8586627cb68a5168a",
+        "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "model.safetensors": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f",
+        "source.json": "3a1fa6c0cca488076709f6b350aa102257b5131fd3322170bb5fadfbca241664"
+      }
+    },
+    "static": {
+      "path": "/tmp/dry_disutil_20261218/smollm2_value_ffn_budget/static",
+      "files": {
+        "config.json": "796c1714f7375c25c4efa6018c40f3343468e66f030af8a90cc9ce31881c9c38",
+        "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+        "mapping.json": "9f625e1181db43e48ca0efee20ef151cf45b5b277794f4d97eeb75498292fa15",
+        "model.safetensors": "ba02af16fa339f603a46d85387ee8d828158d780283450e486bfbaf9c107cf04",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+        "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+        "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79",
+        "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3"
+      },
+      "parameters": 353956800
+    },
+    "conditional": {
+      "path": "/tmp/dry_disutil_20261218/smollm2_value_ffn_budget/conditional",
+      "files": {
+        "config.json": "796c1714f7375c25c4efa6018c40f3343468e66f030af8a90cc9ce31881c9c38",
+        "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+        "mapping.json": "3bd64a3e99d5526d631cf8c823182770faedec2ff98518f08d91057b39623ea6",
+        "model.safetensors": "11b9712b44f0dd92c30a5e4c73ec250e851e0ccc43862a9a6ce5bc72a32a9281",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+        "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+        "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79",
+        "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3"
+      },
+      "parameters": 353956800
+    }
+  },
+  "corpora": {
+    "wikitext2_test": {
+      "path": "data/eval/wiki_test.jsonl",
+      "documents": 60
+    },
+    "c4_hosts": {
+      "path": "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl",
+      "documents": 512
+    }
+  },
+  "checksums": {
+    "scripts/smollm2_value_ffn_budget.py": "572fc55bcd53c545d2b9862dbd56b59931fa1c57fd7c31d73bac3104e1fb1841",
+    "src/drydistill/llama_value_compact.py": "a8a43bcf6f031b7784d2165c3e624442c9a100d61e808c63d5734440f03c8404",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/smollm2_context_vocab_transfer.py": "acd9c910224c7402843346d4afc566e9e08a7e2655428997627e49a352c81718",
+    "scripts/smollm2_ffn_sparse_fold.py": "1efc57c5dbfdc870c0a9f47ef03cdb4065b3c6066ba8c9847c22f9a0a14fe369",
+    "scripts/olmo_bpe_weight_trim.py": "49ed3d52b661ba66b1d0abcdccc336db2cc6da47384fc799c0886fc6043a0f94",
+    "scripts/prepare_olmo_bpe_context_risk.py": "0f5f0fe78e1ccd45af51156af606d255f8cda2c8ad0892a89b9c05adc4b7055a",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c",
+    "data/eval/manifest.json": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+    "data/eval/wiki_test.jsonl": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3",
+    "data/eval/wiki_train.jsonl": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl": "466382e112e233192b049a24d00ad04f956312a5e24fdc2386dbee375c1b127c",
+    "data/smollm2_joint_vocab_ffn/wiki_c4_fresh.jsonl": "46662f13047239702d4dc012b16b42c74397aab8a70712397c52983d19f340c2",
+    "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+    "reports/query_compact/smollm2_joint_vocab_ffn/construction.json": "3cd7b6f5be465fe30730afe8795d29e24641647a6c723622d75779f4eaa90917",
+    "reports/query_compact/smollm2_joint_vocab_ffn/fresh_c4_manifest.json": "74e1d41cb4a149e5d5daacb52192c0ed411759a52611c2d0c8af12c7486d0c4e",
+    "reports/query_compact/smollm2_ffn_sparse_fold/plan.json": "d7d81bd104c5de687c1c936ffa969c08e200522cc46929e0d0a7d1da2fdf02bb",
+    "reports/query_compact/smollm2_value_ffn_budget/plan.json": "92cf2fd869e041bc78ac5b58ab528c047e0c96fd64a1cb77e9516a0f9f1bde84",
+    "reports/query_compact/smollm2_value_ffn_budget/construction.json": "ade7603c76bfa0318a46b36b9b008748ce87a648c84767c58f01c0ea78358b13"
+  },
+  "context": 8192,
+  "byte_limit": 4096,
+  "tokens_per_batch": 8192,
+  "upper_bound_percent": 2.0
+}

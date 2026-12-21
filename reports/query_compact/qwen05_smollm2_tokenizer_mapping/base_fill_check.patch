@@ -1,0 +1,19 @@
+--- frozen_runner.py
++++ corrected_runner.py
+@@ -170,12 +170,14 @@
+             controls[surface] = {"target_id": target_id, "source_ids": ids, "mode": "literal_spelling_only"}
+     exact_lexical = set(matches.values()) - {a["id"] for a in qa.values()}
+     keep = set(exact_lexical) | {x["id"] for x in qa.values()}
+-    if len(keep) > SIZE or any(q_by_bytes[bytes([b])] not in keep for b in range(256)):
+-        raise ValueError("Equal-row visible arm budget or base-byte vocabulary changed")
++    if len(keep) > SIZE:
++        raise ValueError("Exact common lexical and added rows exceed the visible arm budget")
+     for candidate in range(len(qv)):
+         if len(keep) == SIZE:
+             break
+         keep.add(candidate)
++    if len(keep) != SIZE or any(q_by_bytes[bytes([b])] not in keep for b in range(256)):
++        raise ValueError("Equal-row visible arm budget or base-byte vocabulary changed after its fixed fill")
+     assert_contiguous(sv, SIZE)
+     if set(matches) & set(decompositions) or len(matches) + len(decompositions) != SIZE:
+         raise ValueError("Target vocabulary has missing or duplicate row construction")

@@ -1,0 +1,53 @@
+{
+  "old_timing_protocol_sha256": "214bf75cefbe8beef30f97c1331d7dda0c90fd1925e068c6dd4386f370d90e8b",
+  "rank512_construction_sha256": "e98312d77ad9772727588bb5f35aa6c0faacdb0e812f382dbd81397280ec9f43",
+  "cases": [
+    {
+      "language": "en",
+      "context": 64
+    },
+    {
+      "language": "ru",
+      "context": 320
+    }
+  ],
+  "repeats": 8,
+  "warmup": 2,
+  "device": "cuda:7",
+  "code_sha256": "80d70a72868c3633eef0c3ebcfe6980899a1230e47e7ae124aa9fbddf393e786",
+  "scheme": "same eager kernel as the rank1024 exact vocabulary; unchanged models; same no-padding native BF16 request",
+  "inputs": {
+    "teacher": {
+      "path": "data/models/qwen-1.5b",
+      "hashes": {
+        "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+        "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      },
+      "parameters": 1543714304
+    },
+    "rank1024_fused": {
+      "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_layer2_factorial/other_layers",
+      "hashes": {
+        "config.json": "d2f3a37cae5dcc4d2217f3b70067b80ad4d39d4187ff1b8f7d480136da842aa3",
+        "model.safetensors": "53417014946002f80f4575f799f164f72f9a49ec945ed84575c2c06b5a19a14b",
+        "mapping.json": "a106e43659f760602984bcce7913a0106c9debaca1400d519d7de26ccd009b62",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "vocabulary.safetensors": "eb7b0b6d44de5a84f6b20ba87fe429ed7bc112274786899eddf64c3d65b8601c"
+      },
+      "parameters": 1519797248
+    },
+    "rank512_fused": {
+      "path": "/tmp/dry_disutil_20261218/qwen15b_rank512_subspace/rank512",
+      "hashes": {
+        "config.json": "d2f3a37cae5dcc4d2217f3b70067b80ad4d39d4187ff1b8f7d480136da842aa3",
+        "model.safetensors": "53417014946002f80f4575f799f164f72f9a49ec945ed84575c2c06b5a19a14b",
+        "mapping.json": "993fa1b6ee27bf0bbfe67a7448d7a0d1b86a814e72a6c8a872bc7429bd730fb6",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "vocabulary.safetensors": "67c50b1b252f1659d22a8ba1fe61f5382461573069aae03449938a8e439cefb5"
+      },
+      "parameters": 1505051648
+    }
+  }
+}

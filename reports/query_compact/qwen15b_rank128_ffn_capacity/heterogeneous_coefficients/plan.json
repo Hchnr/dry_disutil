@@ -1,0 +1,72 @@
+{
+  "anchor": {
+    "path": "/tmp/dry_disutil_20261218/qwen15b_weight_parent_tail_residual/rank128_weight_parent_tail_residual",
+    "files": {
+      "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+      "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+      "mapping.json": "aad77289d473a4ac05bdc34ea97e4598d969feba2a229c7c109a8edac5234093",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocabulary.safetensors": "945cb41ef69bad08abfa257ffc1beec23a9eddab3fb76ea134c3e67bd0ac7099"
+    },
+    "parameters": 1497373952,
+    "native_BF16_logical_logits": 151936,
+    "native_output_cache_bytes": 3202752,
+    "cache_bytes_by_name": {
+      "directions": 786432,
+      "indices": 1610880,
+      "correction": 805440
+    },
+    "bank_sha256": "480df2f3a697ac5975f03407bc952332f3950fbfc97d4696bc694c450c9c17af",
+    "cpu_dictionary_sha256": "4701ea8252ece69455bdfe30054a008d8371be73935d116ce18dc43cd3dc07b1",
+    "weight_parent_rows": 7973,
+    "existing_morphology_rows": 6856,
+    "same_persistent_factor_size_bytes": 6836936,
+    "same_persistent_mapping_size_bytes": 2046187,
+    "export_protocol_sha256": "ce9972b63d6afde6b1aa3b33be4298341cfcc8f71abff4a4a76e04b912d5fc9b"
+  },
+  "teacher": {
+    "path": "data/models/qwen-1.5b",
+    "files": {
+      "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+      "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+    }
+  },
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_qwen15b_heterogeneous_coefficients.py": "1aa4af1a400e2ee9fe33b5dfa82d4a21b4eff76f05c3f1a0bc9d1e1f582852e9",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/replay_qwen15b_packed_tail_natural.py": "3061d58f428d9b063b63c94560f418db0fe0c58f4e2740b7063b6d15d0ea7b28",
+    "reports/query_compact/qwen15b_weight_parent_tail_residual/construction.json": "3ec1b7d359972218c91bb669cac451ec70cc3509b497291558dfaba036daa4ab",
+    "reports/query_compact/qwen15b_rank128_ffn_capacity/plan.json": "9eb8150baa34d06dda79e2410486bd3c24295eb9e2acf7218466db7385350bca",
+    "reports/query_compact/qwen15b_weight_parent_tail_residual/exact_parent_runtime/native_initialization_replay.json": "11b37ae97887d81792f5333bb13939f3a912f712016d779a8de718e7dd80a479"
+  },
+  "planned_exposure_audit_protocols": {
+    "reports/query_compact/qwen15b_rank96_weight_parent/fresh_capacity_screen/protocol.json": "0c7341efc7ea39ebf1d6374fabc07d11d9875d940ae6389e1c09e27e1f43060b",
+    "reports/query_compact/qwen15b_rank128_ffn_capacity/fresh_capacity_screen/protocol.json": "1f873ea6753c5bf77555e942ff7ec095a7863024521995ff767e474dac6594cf"
+  },
+  "new_calibration_tokens": 0,
+  "codec_arithmetic": {
+    "total_low_rows": 25170,
+    "full_axes": 128,
+    "reduced_axes": 64,
+    "target_removed_coefficients": 854592,
+    "minimum_reduced_rows_if_counting_only_coefficients": 13353,
+    "reduced_rows_with_metadata": 16505,
+    "untouched_full_coefficient_rows": 8665,
+    "omitted_BF16_coefficients": 1056320,
+    "derived_original_8_encoded_words_bytes_per_reduced_row": 16,
+    "derived_original_scale_f32_bytes_per_reduced_row": 4,
+    "resolved_original_parent_index_i32_bytes_per_reduced_row": 4,
+    "reduced_row_mask_bytes": 3147,
+    "retained_axes_mask_bytes": 16,
+    "file_header_and_schema_reserve_bytes": 4096,
+    "net_storage_saving_bytes_if_exported": 1709261,
+    "new_basis_parameter_count": 0
+  },
+  "weight_only_selection": "Keep the 64 existing axes with greatest sum of per-row normalized individual squared coordinate contributions, stable axis ties. Given those exact 64 BF16 vectors, solve for least-squares representation of every original decoded input row in FP64. Round solved coefficients to BF16. Rank each row by max of perturbation RMS normalized by old input row norm or exact teacher row norm; lowest-risk rows have 64 axes, others preserve all original 128 coefficients. Preserve the original encoded output residual identities and gains. No writing-system or exposed target information is used to pick axes or rows.",
+  "native_candidate_static_admittance": {
+    "all_weighted_input_relative_rms_pct_at_most": 12.0,
+    "CJK_and_Cyrillic_input_relative_row_rms_p90_pct_at_most": 20.0,
+    "each_CJK_and_Cyrillic_output_relative_teacher_rms_increase_pp_at_most": 0.5
+  }
+}

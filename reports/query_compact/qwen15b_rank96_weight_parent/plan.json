@@ -1,0 +1,53 @@
+{
+  "anchor": {
+    "path": "/tmp/dry_disutil_20261218/qwen15b_weight_parent_tail_residual/rank128_weight_parent_tail_residual",
+    "files": {
+      "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+      "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+      "mapping.json": "aad77289d473a4ac05bdc34ea97e4598d969feba2a229c7c109a8edac5234093",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocabulary.safetensors": "945cb41ef69bad08abfa257ffc1beec23a9eddab3fb76ea134c3e67bd0ac7099"
+    },
+    "parameters": 1497373952,
+    "native_BF16_logical_logits": 151936,
+    "native_output_cache_bytes": 3202752,
+    "cache_bytes_by_name": {
+      "directions": 786432,
+      "indices": 1610880,
+      "correction": 805440
+    },
+    "bank_sha256": "480df2f3a697ac5975f03407bc952332f3950fbfc97d4696bc694c450c9c17af",
+    "cpu_dictionary_sha256": "4701ea8252ece69455bdfe30054a008d8371be73935d116ce18dc43cd3dc07b1",
+    "weight_parent_rows": 7973,
+    "existing_morphology_rows": 6856,
+    "same_persistent_factor_size_bytes": 6836936,
+    "same_persistent_mapping_size_bytes": 2046187,
+    "export_protocol_sha256": "ce9972b63d6afde6b1aa3b33be4298341cfcc8f71abff4a4a76e04b912d5fc9b"
+  },
+  "teacher": {
+    "path": "data/models/qwen-1.5b",
+    "files": {
+      "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+      "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+    }
+  },
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/export_qwen15b_rank96_weight_parent.py": "293a75b6c81158b39121fe032eef2f71fe6326cf42ef0a5b378a9d7e25e319d2",
+    "reports/query_compact/qwen15b_weight_parent_tail_residual/construction.json": "3ec1b7d359972218c91bb669cac451ec70cc3509b497291558dfaba036daa4ab",
+    "reports/query_compact/qwen15b_weight_parent_tail_residual/plan.json": "229187a2d33dc561d362a0f5e4fdfca620e2550f28c35cfade115b4e78a05043",
+    "reports/query_compact/qwen15b_weight_parent_tail_residual/strict_prior_natural/decision.json": "09054f464a602e79cd6ff068136a8fc39256b3ae5ab561e9141b67b18d8d4fdd",
+    "reports/query_compact/qwen15b_weight_parent_tail_residual/exact_parent_runtime/native_initialization_replay.json": "11b37ae97887d81792f5333bb13939f3a912f712016d779a8de718e7dd80a479",
+    "src/drydistill/qwen_weight_parent_tail_residual.py": "c7fbbf8783cea3e5f2b140faf3861f66c17d132772e763f909d12300c694ea61",
+    "src/drydistill/qwen_packed_tail_residual.py": "95b6a47846f65742461966c3594cf34cc303117e2470168505fa7eca615c0c78",
+    "src/drydistill/qwen_eight_term_tail_residual.py": "5581d12941090c738cc15d0719beb6092073386333027892a98495182380e61e"
+  },
+  "new_training_tokens": 0,
+  "fixed_rank": 96,
+  "parameters": 1496519360,
+  "additional_parameters_removed": 854592,
+  "method": "Keep every FFN/body tensor, exact vocabulary row and logical ID. Whiten old BF16 decoded C B, take its top-96 right subspace and refit the old input matrix into the rounded basis. Clear the usual 64 two-bit carriers. Fit eight existing 256-axis dictionary terms from exact teacher row residuals, retain all previously activated lexical parent IDs with newly fitted coefficients, and use the same four same-script weight neighbors to replace term eight only for a smaller row residual. No held-out row identities, source text or gradient computation.",
+  "preservation": "Do not count carrier byte packing or runtime cache as physical parameter reduction. Keep all logical outputs and new shared input/output factors. Compare the previous bank identities diagnostically after construction.",
+  "scale_reduction_backend": "Identical F32 quadratic form and square-root formula, using NumPy F32 row reductions after the ordinary host PyTorch reduction repeatedly segfaulted. Verify exact coefficient input at initialization."
+}

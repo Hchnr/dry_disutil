@@ -1,0 +1,99 @@
+{
+  "rule": "Identical real 2.173538% mixed budget and native tied vocabulary in two independent checkpoints. 32 layers, five KV groups and each of three group descendants share the reduced 56-dimensional value, with native full-width Q/K and RoPE. True 56-wide values in persistent cache; only the temporary SDPA tensor is zero-padded to 64 to preserve fused execution. Each FFN loses the first 32 channels of the old frozen training ordering, no new ranking. Both fit a shared 56-dimensional group basis in the metric sum O_h.T O_h from the three descendants, with diagonal regularization 5% of mean eigenvalue; use the same value-output factor balancing. In static use V V.T; in conditional use uncentered real O-input state second moment pooled equally across native GQA descendants and the same four fixed 512-position train prefixes. Zero backward, no new text. The static value basis uses no activations, but its shared FFN index prior used the same fixed training positions in the earlier study. Conditional is the only predefined acceptance candidate. Both old development domains must reach paired upper <=2% absolute BPB versus teacher, then run unused paired PG19 and fresh C4 with fixed entities.",
+  "teacher": {
+    "path": "data/models/smollm2-360m",
+    "parameters": 361821120,
+    "files": {
+      "config.json": "34f7801487078de7e434e19162c497e5cc6ff397080e40e8586627cb68a5168a",
+      "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "model.safetensors": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f",
+      "source.json": "3a1fa6c0cca488076709f6b350aa102257b5131fd3322170bb5fadfbca241664"
+    }
+  },
+  "outputs": {
+    "static": "/tmp/dry_disutil_20261218/smollm2_value_ffn_budget/static",
+    "conditional": "/tmp/dry_disutil_20261218/smollm2_value_ffn_budget/conditional"
+  },
+  "value_width": 56,
+  "removed_ffn_per_layer": 32,
+  "parameters": 353956800,
+  "metric_ridge": 0.05,
+  "frozen_ffn_order": "reports/query_compact/smollm2_joint_vocab_ffn/construction.json",
+  "calibration": {
+    "path": "data/eval/wiki_train.jsonl",
+    "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "source_split": "train",
+    "dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "documents": [
+      {
+        "id": "train-0000",
+        "text_sha256": "f3a9ae3686a2c64c70212770b06836d08e81dbb5bf81d7158459008c041935fb",
+        "input_ids_sha256": "36830e2fa334b2f597a7649630a4857ed5c0bf8f409fe48c5c12355ba6b6a684"
+      },
+      {
+        "id": "train-0001",
+        "text_sha256": "65f085f7dfb80e45298333c99c54cb232bfe5d8fae3d7b064ac1f81207eecac3",
+        "input_ids_sha256": "e5866cc698ce1cb09c7ea6cd75daf368adcb27bf349db3a13ac8b089b66f67d6"
+      },
+      {
+        "id": "train-0002",
+        "text_sha256": "630d2265952215dc960026317255ce6cd6edeb00cb387f103c1b4ccdd6e81754",
+        "input_ids_sha256": "a3bfbdc7c79305132302cca8af5ca1218317bb485276a748b89f4ce427907bdc"
+      },
+      {
+        "id": "train-0003",
+        "text_sha256": "230f909aedcfc18015ff6874e35f89d672927ff1c8d96a1536afb1397661cbd2",
+        "input_ids_sha256": "8db525de1a44d8e1abeb28d7f6fe891d17670c4722a05fcb49641b007344b5a6"
+      }
+    ],
+    "tokens_per_document": 512,
+    "total_tokens": 2048,
+    "head_chunk": 256,
+    "prepend_special_tokens": false
+  },
+  "development": {
+    "wikitext2_test": {
+      "path": "data/eval/wiki_test.jsonl",
+      "documents": 60
+    },
+    "c4_hosts": {
+      "path": "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl",
+      "documents": 512
+    }
+  },
+  "holdout": {
+    "pg19_test": {
+      "path": "data/pg19/wiki_pg19_test.jsonl",
+      "documents": 100
+    },
+    "c4_fresh": {
+      "path": "data/smollm2_joint_vocab_ffn/wiki_c4_fresh.jsonl",
+      "documents": 256
+    }
+  },
+  "context": 8192,
+  "byte_limit": 4096,
+  "tokens_per_batch": 8192,
+  "upper_bound_percent": 2.0,
+  "checksums": {
+    "scripts/smollm2_value_ffn_budget.py": "572fc55bcd53c545d2b9862dbd56b59931fa1c57fd7c31d73bac3104e1fb1841",
+    "src/drydistill/llama_value_compact.py": "a8a43bcf6f031b7784d2165c3e624442c9a100d61e808c63d5734440f03c8404",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/smollm2_context_vocab_transfer.py": "acd9c910224c7402843346d4afc566e9e08a7e2655428997627e49a352c81718",
+    "scripts/smollm2_ffn_sparse_fold.py": "1efc57c5dbfdc870c0a9f47ef03cdb4065b3c6066ba8c9847c22f9a0a14fe369",
+    "scripts/olmo_bpe_weight_trim.py": "49ed3d52b661ba66b1d0abcdccc336db2cc6da47384fc799c0886fc6043a0f94",
+    "scripts/prepare_olmo_bpe_context_risk.py": "0f5f0fe78e1ccd45af51156af606d255f8cda2c8ad0892a89b9c05adc4b7055a",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c",
+    "data/eval/manifest.json": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+    "data/eval/wiki_test.jsonl": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3",
+    "data/eval/wiki_train.jsonl": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl": "466382e112e233192b049a24d00ad04f956312a5e24fdc2386dbee375c1b127c",
+    "data/smollm2_joint_vocab_ffn/wiki_c4_fresh.jsonl": "46662f13047239702d4dc012b16b42c74397aab8a70712397c52983d19f340c2",
+    "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+    "reports/query_compact/smollm2_joint_vocab_ffn/construction.json": "3cd7b6f5be465fe30730afe8795d29e24641647a6c723622d75779f4eaa90917",
+    "reports/query_compact/smollm2_joint_vocab_ffn/fresh_c4_manifest.json": "74e1d41cb4a149e5d5daacb52192c0ed411759a52611c2d0c8af12c7486d0c4e",
+    "reports/query_compact/smollm2_ffn_sparse_fold/plan.json": "d7d81bd104c5de687c1c936ffa969c08e200522cc46929e0d0a7d1da2fdf02bb"
+  }
+}

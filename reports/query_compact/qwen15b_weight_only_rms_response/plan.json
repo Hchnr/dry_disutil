@@ -1,0 +1,11 @@
+{
+  "parent_sha256": "ed8a95417e165567464aadd36f28a175aea73ac37519544677b64084bcbaab5f",
+  "input_bfloat16_basis_sha256": "2f2a26218ea5189b72e901696d421716baf64042548941a273d45866f70c93bd",
+  "teacher_checkpoint_sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+  "physical_parameters": 1497373952,
+  "source_code_sha256": "dd81d838f4c678c5d364fd84ca2f056993ad35bd936bc480b96d0d2964a1b210",
+  "teacher_and_student_keep_original_final_RMSNorm": true,
+  "no_corpus_no_scores": true,
+  "input_trust_relative_l2": 0.08,
+  "objective": "The final pre-logit state is Gamma u, where norm(u) <= sqrt(hidden). For teacher row E_i and old compact C_i B, sqrt(hidden)*norm((E_i-C_i B) Gamma) is an all-directions real-arithmetic logit error bound on this final-state ellipsoid. Add the squared response error along the teacher self-maximizing normalized state v_i=Gamma^2 E_i / norm(Gamma E_i), scaled by the same sqrt(hidden). Solve the Gamma-weighted projection plus this one rank-one term analytically for every tail row, retaining all 128 basis directions. Move toward that one solution with at most 8% relative input reconstruction Euclidean norm; round BF16 and keep a row only if both objective components do not increase and the input limit remains satisfied. No row chosen using text, IDs from tests, or frequency."
+}

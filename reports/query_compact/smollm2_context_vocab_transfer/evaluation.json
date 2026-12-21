@@ -1,0 +1,65 @@
+{
+  "corpora": {
+    "wikitext2_test": {
+      "path": "data/eval/wiki_test.jsonl",
+      "documents": 60
+    },
+    "c4_hosts": {
+      "path": "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl",
+      "documents": 512
+    }
+  },
+  "byte_limit": 4096,
+  "tokens_per_batch": 8192,
+  "context": 8192,
+  "checksums": {
+    "data/eval/wiki_test.jsonl": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3",
+    "data/eval/manifest.json": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+    "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl": "466382e112e233192b049a24d00ad04f956312a5e24fdc2386dbee375c1b127c",
+    "data/olmo3_reserved_c4_hosts/manifest.json": "21a5b58c5de84097b171415ef918348a984e4ffcb008b4439fc860bbd3c00eba",
+    "data/olmo3_reserved_c4_hosts/provenance.json": "d118b8e3491a35012a0ef26be38407ea44e1c0523766f0c1c19e9bda70396f6f",
+    "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "scripts/olmo_bpe_weight_trim.py": "49ed3d52b661ba66b1d0abcdccc336db2cc6da47384fc799c0886fc6043a0f94",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/smollm2_context_vocab_transfer.py": "acd9c910224c7402843346d4afc566e9e08a7e2655428997627e49a352c81718",
+    "reports/query_compact/smollm2_context_vocab_transfer/plan.json": "bb645e736b8cb391393887a71625ec1e6bd9860741ed729f49b7842dfcbf3c0d"
+  },
+  "models": {
+    "teacher": {
+      "path": "data/models/smollm2-360m",
+      "parameters": 361821120,
+      "files": {
+        "config.json": "34f7801487078de7e434e19162c497e5cc6ff397080e40e8586627cb68a5168a",
+        "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "model.safetensors": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f",
+        "source.json": "3a1fa6c0cca488076709f6b350aa102257b5131fd3322170bb5fadfbca241664"
+      }
+    },
+    "static": {
+      "path": "/tmp/dry_disutil_20261218/smollm2_context_vocab_transfer/static",
+      "files": {
+        "config.json": "7836b8ef4c3f9925ca178f317eb4624736a7211ef6a41c5776e56eb4227db220",
+        "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+        "mapping.json": "5d1ce4216018961676f475f70411d2041198f7d1e99d867b1f92da17ffa59f80",
+        "model.safetensors": "e16532623cb809414e0c8c785f2cf80bbf869f1a21a981a8394d324aa7a6914e",
+        "merge_graph.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "visibility.json": "be47d00292a7ed40f6297091000f76535d93ac45b1e8d759025ca31948b8adc1"
+      },
+      "parameters": 353956800
+    },
+    "context": {
+      "path": "/tmp/dry_disutil_20261218/smollm2_context_vocab_transfer/context",
+      "files": {
+        "config.json": "7836b8ef4c3f9925ca178f317eb4624736a7211ef6a41c5776e56eb4227db220",
+        "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+        "mapping.json": "085a91804d1eab5a39c104ac59ff3d81f2bf081b746f4ca03a1db8dedb6d8d99",
+        "model.safetensors": "500269940f6549313c1aa98c545af50524e68eae2b331965ec981fed38319953",
+        "merge_graph.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "visibility.json": "fc597671b07db94fb1db1bd09da32d85b3da5edc57469d9ea9f00ee1ff058006"
+      },
+      "parameters": 353956800
+    }
+  }
+}

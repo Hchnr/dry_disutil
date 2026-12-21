@@ -1,0 +1,128 @@
+{
+  "device": "cuda:4",
+  "model_paths": {
+    "teacher": "data/models/qwen-1.5b",
+    "uniform": "/tmp/dry_disutil_20261218/qwen15b_ffn_ridge_fold/uniform"
+  },
+  "frozen_files": {
+    "teacher": {
+      "source.json": {
+        "sha256": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e"
+      },
+      "config.json": {
+        "sha256": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77"
+      },
+      "tokenizer.json": {
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "model.safetensors": {
+        "sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    "uniform": {
+      "config.json": {
+        "sha256": "ad1a405b187af1f84dc8d104df36776b229f910e1b9e940127f268cb06acac76"
+      },
+      "mapping.json": {
+        "sha256": "3f5453647820f0a37b63a9f26a15e15baef7b17f2e197756d606b696f3d3dc18"
+      },
+      "tokenizer.json": {
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "model.safetensors": {
+        "sha256": "a81473a7ad87a324fa2823e41795e678b37bc2b94446f17a67583ea235b8bf1a"
+      }
+    }
+  },
+  "parameters": {
+    "teacher": 1543714304,
+    "uniform": 1527199232
+  },
+  "documents": {
+    "pg19": {
+      "corpus": "data/pg19/wiki_pg19_validation.jsonl",
+      "corpus_sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+      "previous_benchmark_ids_excluded": [
+        "pg19-validation-32629",
+        "pg19-validation-34016"
+      ],
+      "new_ids": [
+        "pg19-validation-42067",
+        "pg19-validation-57843"
+      ],
+      "prefix_token_sha256": {
+        "512": [
+          "82c7d8dfb7e46d5b61a262c31973cddd9ea6ea9ab8640fdcb8caae893888d10f",
+          "194f4f35756b7e267c5dd9cd422d0e61a4bb9fc717c3c941500107cf556b5141"
+        ],
+        "2048": [
+          "f1212682e8d91df6f866f9d17bd7e7445a1f9ab30b929911b40c059f73d18075",
+          "003edbde0ec66c5f670e46d1707004519beccfccae5b2aa313241f480b8e81a0"
+        ]
+      }
+    },
+    "c4": {
+      "corpus": "data/compression_cross_domain/wiki_c4_validation.jsonl",
+      "corpus_sha256": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0",
+      "previous_benchmark_ids_excluded": [
+        "c4-validation-000207",
+        "c4-validation-002596"
+      ],
+      "new_ids": [
+        "c4-validation-044932",
+        "c4-validation-027966"
+      ],
+      "prefix_token_sha256": {
+        "512": [
+          "29cbc604d15202f4fa882cd5e11aad1219e79d5e81780f4df9b20392514ae65d",
+          "53a55c1794509ddb724f7dd46da14fbb150627917c1eb1f871c5c5a815f2e86e"
+        ],
+        "2048": [
+          "ead93c6dc9f514311dc439f7fcda0cc187b910edad2841a993c41437dbc72722",
+          "878142a3fbcc9200535011adeb2a4ff82b9e223b7311e80b59ea5128e554b9fe"
+        ]
+      }
+    }
+  },
+  "registered_quality": {
+    "reports/query_compact/qwen15b_ffn_ridge_fold/plan.json": "63b3964fefe96813c70d53fbcc89a08758b66a9112e24c2f9ce9005ad6986cf5",
+    "reports/query_compact/qwen15b_ffn_ridge_fold/construction.json": "6ddf1759276d837aeebf089fdcb72995d3e927e56fa2b0c47d9e0026464dc25d",
+    "reports/query_compact/qwen15b_ffn_ridge_fold/general_quality/protocol.json": "d12c8d9a05eb75c730eec55104c150458b6205b46344ef56cb4abb9e1cea686e",
+    "reports/query_compact/qwen15b_ffn_ridge_fold/general_quality/quality_gate_decisions.json": "1cdf42b52e34c0d7e76086ddc0387fb860b2d5ab9b99ee5a1165e90146b94a10",
+    "reports/query_compact/qwen15b_ffn_ridge_fold/development/decision.json": "c4354df010339a2e92cc998eb61d09f5baabb5c0be767a0c07d761283c27a440",
+    "reports/query_compact/qwen15b_ffn_ridge_fold/general_quality/quality_gate.csv": "e54f593dcd771422ea8b32c8dcb288ab447ba4e66b7aa4a86f7d3355d2d1378d",
+    "reports/query_compact/qwen15b_full_vocab_dedup/native_runtime/protocol.json": "4db77c2f857fec2b75d88af97691a3b277df87069e5dd4d2b680248990c4c803"
+  },
+  "code_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_qwen15b_ffn_uniform_native.py": "f137eaae4cf6075548dfc14f387330312437696b6178f2ebe9fa6c303592e964",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/bench_olmo_bpe_native.py": "1726ebe088717f41cb4b09dc7a87a9d7824feea40c8a0c62718058f75512e324",
+    "scripts/score_qwen15b_tied_tail.py": "f8fb758204be27123987bf8a8c8b779e1d30f69a03329ff60c609d9bbf4d2ebc",
+    "src/drydistill/eval_data.py": "aa6fe92ddb5791158dba294baaa56800740ea29bb8bcdd8b1987dca54899c9c5",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716"
+  },
+  "cublas_workspace_config": ":4096:8",
+  "torch_deterministic": true,
+  "dtype": "bfloat16",
+  "attention": "native Qwen SDPA/RoPE",
+  "contexts": [
+    512,
+    2048
+  ],
+  "batches": [
+    1,
+    2
+  ],
+  "generated_tokens": 32,
+  "warmup_pairs": 2,
+  "measured_pairs": 9,
+  "pairs_order": "alternate AB/BA, counterbalance case parity",
+  "prompt": "native EOS plus original document token prefix",
+  "free_generation": "native HF generate, min=max=32; one exact token sequence per arm and case",
+  "timed_request": "same native BF16 cached forward and argmax; feed identical 31 fixed words from the verified original teacher 32-step greedy continuation",
+  "timing_boundary": "request from ready common token input to return of 32 decoded token IDs; no text re-encoding",
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261219
+  }
+}

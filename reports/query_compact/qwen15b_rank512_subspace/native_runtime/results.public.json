@@ -1,0 +1,947 @@
+{
+  "original_file": "results.json",
+  "original_sha256": "f9870766cf945c9cdd3a756b822bf93ed32f82d1058dac80e3e0413204f478a1",
+  "omitted_payload_fields": {
+    "ids": 48,
+    "native_ids": 4
+  },
+  "public_evidence": {
+    "protocol_sha256": "bfb4233898023a526bbe9ff8fca04ce1af06e5c97e9ada75430307eddeda2ba1",
+    "storage": {
+      "teacher": {
+        "weight_bytes": 3087428608,
+        "including_buffers_bytes": 3087429120
+      },
+      "rank1024_fused": {
+        "weight_bytes": 3039594496,
+        "including_buffers_bytes": 3040810496
+      },
+      "rank512_fused": {
+        "weight_bytes": 3010103296,
+        "including_buffers_bytes": 3011319296
+      }
+    },
+    "device_start": {
+      "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+      "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 60038 MiB, 1830 MHz, 46",
+      "processes": [
+        "251949, [Not Found], 28012 MiB",
+        "810254, [Not Found], 22620 MiB",
+        "684513, [Not Found], 9386 MiB"
+      ]
+    },
+    "cases": [
+      {
+        "lang": "en",
+        "context": 64,
+        "exact": true,
+        "proof": {
+          "forced": {
+            "positions": 32,
+            "bitwise_positions": 32,
+            "mismatched_positions": [],
+            "maximum_absolute_difference": 0.0,
+            "relative_l2": 0.0,
+            "same_ids": true,
+            "optimized_ids": [
+              323,
+              3198,
+              311,
+              323,
+              220,
+              16,
+              20,
+              12,
+              220,
+              17,
+              19,
+              11,
+              553,
+              279,
+              220,
+              11495,
+              5837,
+              16,
+              20,
+              5837,
+              2889,
+              315,
+              5837,
+              1879,
+              553,
+              323,
+              311,
+              17,
+              15,
+              817,
+              2889,
+              315
+            ],
+            "same_final_cache_layers": 28,
+            "total_cache_layers": 28
+          },
+          "free": {
+            "positions": 32,
+            "bitwise_positions": 32,
+            "mismatched_positions": [],
+            "maximum_absolute_difference": 0.0,
+            "relative_l2": 0.0,
+            "same_ids": true,
+            "optimized_ids": [
+              323,
+              3198,
+              311,
+              220,
+              16,
+              4,
+              323,
+              220,
+              16,
+              13,
+              20,
+              4,
+              15576,
+              13,
+              576,
+              7962,
+              13190,
+              311,
+              18629,
+              22664,
+              11,
+              44960,
+              11,
+              323,
+              386,
+              56916,
+              374,
+              264,
+              4911,
+              15305,
+              1948,
+              279
+            ],
+            "same_final_cache_layers": 28,
+            "total_cache_layers": 28
+          }
+        },
+        "medians": {
+          "teacher": {
+            "ttft_ms": 37.34172787517309,
+            "decode_ms_per_token": 34.056084726246134,
+            "wall_ms": 1094.4014373235404,
+            "request_peak_extra_bytes": 6390272.0
+          },
+          "rank1024_fused": {
+            "ttft_ms": 41.854968294501305,
+            "decode_ms_per_token": 34.60516055084524,
+            "wall_ms": 1113.407216500491,
+            "request_peak_extra_bytes": 6373888.0
+          },
+          "rank512_fused": {
+            "ttft_ms": 39.8315885104239,
+            "decode_ms_per_token": 34.62110341136013,
+            "wall_ms": 1115.1685733348131,
+            "request_peak_extra_bytes": 6373888.0
+          }
+        },
+        "samples": [
+          {
+            "order": [
+              "rank1024_fused",
+              "rank512_fused",
+              "teacher"
+            ],
+            "rank1024_fused": {
+              "ttft_ms": 43.54207683354616,
+              "decode_ms_per_token": 35.1436416348142,
+              "wall_ms": 1132.9949675127864,
+              "ttft_cuda_ms": 43.4936637878418,
+              "decode_cuda_ms_per_token": 35.14347593245968,
+              "cuda_ms": 1132.94140625,
+              "request_peak_extra_bytes": 6373888
+            },
+            "rank512_fused": {
+              "ttft_ms": 39.0924708917737,
+              "decode_ms_per_token": 34.661757970048534,
+              "wall_ms": 1113.6069679632783,
+              "ttft_cuda_ms": 39.048641204833984,
+              "decode_cuda_ms_per_token": 34.66132970010081,
+              "cuda_ms": 1113.5499267578125,
+              "request_peak_extra_bytes": 6373888
+            },
+            "teacher": {
+              "ttft_ms": 37.01989445835352,
+              "decode_ms_per_token": 34.00856965491849,
+              "wall_ms": 1091.2855537608266,
+              "ttft_cuda_ms": 36.97516632080078,
+              "decode_cuda_ms_per_token": 34.00813145791331,
+              "cuda_ms": 1091.2271728515625,
+              "request_peak_extra_bytes": 6390272
+            }
+          },
+          {
+            "order": [
+              "rank512_fused",
+              "teacher",
+              "rank1024_fused"
+            ],
+            "rank512_fused": {
+              "ttft_ms": 39.798326790332794,
+              "decode_ms_per_token": 34.45170432209007,
+              "wall_ms": 1107.801160775125,
+              "ttft_cuda_ms": 39.75107192993164,
+              "decode_cuda_ms_per_token": 34.45142782888105,
+              "cuda_ms": 1107.745361328125,
+              "request_peak_extra_bytes": 6373888
+            },
+            "teacher": {
+              "ttft_ms": 38.75499777495861,
+              "decode_ms_per_token": 34.07386014418256,
+              "wall_ms": 1095.044662244618,
+              "ttft_cuda_ms": 38.71004867553711,
+              "decode_cuda_ms_per_token": 34.07363990045363,
+              "cuda_ms": 1094.992919921875,
+              "request_peak_extra_bytes": 6390272
+            },
+            "rank1024_fused": {
+              "ttft_ms": 39.35454785823822,
+              "decode_ms_per_token": 34.616232218761596,
+              "wall_ms": 1112.4577466398478,
+              "ttft_cuda_ms": 39.311614990234375,
+              "decode_cuda_ms_per_token": 34.615746282762096,
+              "cuda_ms": 1112.3997802734375,
+              "request_peak_extra_bytes": 6373888
+            }
+          },
+          {
+            "order": [
+              "rank512_fused",
+              "rank1024_fused",
+              "teacher"
+            ],
+            "rank512_fused": {
+              "ttft_ms": 39.279526099562645,
+              "decode_ms_per_token": 35.9322281494256,
+              "wall_ms": 1153.1785987317562,
+              "ttft_cuda_ms": 39.23427200317383,
+              "decode_cuda_ms_per_token": 35.93180207283266,
+              "cuda_ms": 1153.1202392578125,
+              "request_peak_extra_bytes": 6373888
+            },
+            "rank1024_fused": {
+              "ttft_ms": 39.34404067695141,
+              "decode_ms_per_token": 34.67782728013493,
+              "wall_ms": 1114.356686361134,
+              "ttft_cuda_ms": 39.299041748046875,
+              "decode_cuda_ms_per_token": 34.67744691910282,
+              "cuda_ms": 1114.2999267578125,
+              "request_peak_extra_bytes": 6373888
+            },
+            "teacher": {
+              "ttft_ms": 38.69119007140398,
+              "decode_ms_per_token": 35.03104897155877,
+              "wall_ms": 1124.6537081897259,
+              "ttft_cuda_ms": 38.64838409423828,
+              "decode_cuda_ms_per_token": 35.030785345262096,
+              "cuda_ms": 1124.6026611328125,
+              "request_peak_extra_bytes": 6390272
+            }
+          },
+          {
+            "order": [
+              "teacher",
+              "rank1024_fused",
+              "rank512_fused"
+            ],
+            "teacher": {
+              "ttft_ms": 37.34055068343878,
+              "decode_ms_per_token": 34.116312230546626,
+              "wall_ms": 1094.9462298303843,
+              "ttft_cuda_ms": 37.29305648803711,
+              "decode_cuda_ms_per_token": 34.115966796875,
+              "cuda_ms": 1094.887939453125,
+              "request_peak_extra_bytes": 6390272
+            },
+            "rank1024_fused": {
+              "ttft_ms": 43.46155654639006,
+              "decode_ms_per_token": 34.45993147550091,
+              "wall_ms": 1111.7194322869182,
+              "ttft_cuda_ms": 43.418846130371094,
+              "decode_cuda_ms_per_token": 34.45971285912298,
+              "cuda_ms": 1111.669921875,
+              "request_peak_extra_bytes": 6373888
+            },
+            "rank512_fused": {
+              "ttft_ms": 39.90286402404308,
+              "decode_ms_per_token": 34.530652777081535,
+              "wall_ms": 1110.3531001135707,
+              "ttft_cuda_ms": 39.86159896850586,
+              "decode_cuda_ms_per_token": 34.530178931451616,
+              "cuda_ms": 1110.297119140625,
+              "request_peak_extra_bytes": 6373888
+            }
+          },
+          {
+            "order": [
+              "teacher",
+              "rank512_fused",
+              "rank1024_fused"
+            ],
+            "teacher": {
+              "ttft_ms": 38.66905625909567,
+              "decode_ms_per_token": 34.03830930830971,
+              "wall_ms": 1093.8566448166966,
+              "ttft_cuda_ms": 38.624576568603516,
+              "decode_cuda_ms_per_token": 34.03784967237903,
+              "cuda_ms": 1093.7979736328125,
+              "request_peak_extra_bytes": 6390272
+            },
+            "rank512_fused": {
+              "ttft_ms": 43.47258806228638,
+              "decode_ms_per_token": 34.55977904940805,
+              "wall_ms": 1114.825738593936,
+              "ttft_cuda_ms": 43.42902374267578,
+              "decode_cuda_ms_per_token": 34.55956243699597,
+              "cuda_ms": 1114.7755126953125,
+              "request_peak_extra_bytes": 6373888
+            },
+            "rank1024_fused": {
+              "ttft_ms": 40.24838004261255,
+              "decode_ms_per_token": 34.4780782057393,
+              "wall_ms": 1109.0688044205308,
+              "ttft_cuda_ms": 40.208351135253906,
+              "decode_cuda_ms_per_token": 34.47760994203629,
+              "cuda_ms": 1109.01416015625,
+              "request_peak_extra_bytes": 6373888
+            }
+          },
+          {
+            "order": [
+              "rank1024_fused",
+              "teacher",
+              "rank512_fused"
+            ],
+            "rank1024_fused": {
+              "ttft_ms": 43.555065989494324,
+              "decode_ms_per_token": 34.69459111652067,
+              "wall_ms": 1119.087390601635,
+              "ttft_cuda_ms": 43.5063362121582,
+              "decode_cuda_ms_per_token": 34.69320186491935,
+              "cuda_ms": 1118.99560546875,
+              "request_peak_extra_bytes": 6373888
+            },
+            "teacher": {
+              "ttft_ms": 35.81024147570133,
+              "decode_ms_per_token": 34.28279293040114,
+              "wall_ms": 1098.5768223181367,
+              "ttft_cuda_ms": 35.75267028808594,
+              "decode_cuda_ms_per_token": 34.282250189012096,
+              "cuda_ms": 1098.50244140625,
+              "request_peak_extra_bytes": 6390272
+            },
+            "rank512_fused": {
+              "ttft_ms": 39.864850230515,
+              "decode_ms_per_token": 37.608198971757965,
+              "wall_ms": 1205.719018355012,
+              "ttft_cuda_ms": 39.81884765625,
+              "decode_cuda_ms_per_token": 37.60785896547379,
+              "cuda_ms": 1205.6624755859375,
+              "request_peak_extra_bytes": 6373888
+            }
+          },
+          {
+            "order": [
+              "rank1024_fused",
+              "rank512_fused",
+              "teacher"
+            ],
+            "rank1024_fused": {
+              "ttft_ms": 43.572576716542244,
+              "decode_ms_per_token": 34.594088882928894,
+              "wall_ms": 1115.989332087338,
+              "ttft_cuda_ms": 43.52230453491211,
+              "decode_cuda_ms_per_token": 34.593978389616936,
+              "cuda_ms": 1115.9356689453125,
+              "request_peak_extra_bytes": 6373888
+            },
+            "rank512_fused": {
+              "ttft_ms": 43.51749364286661,
+              "decode_ms_per_token": 34.58044885267173,
+              "wall_ms": 1115.5114080756903,
+              "ttft_cuda_ms": 43.46713638305664,
+              "decode_cuda_ms_per_token": 34.58015294228831,
+              "cuda_ms": 1115.4517822265625,
+              "request_peak_extra_bytes": 6373888
+            },
+            "teacher": {
+              "ttft_ms": 36.82100772857666,
+              "decode_ms_per_token": 33.95991228641041,
+              "wall_ms": 1089.5782886072993,
+              "ttft_cuda_ms": 36.77385711669922,
+              "decode_cuda_ms_per_token": 33.95985068044355,
+              "cuda_ms": 1089.5291748046875,
+              "request_peak_extra_bytes": 6390272
+            }
+          },
+          {
+            "order": [
+              "rank512_fused",
+              "teacher",
+              "rank1024_fused"
+            ],
+            "rank512_fused": {
+              "ttft_ms": 38.91883883625269,
+              "decode_ms_per_token": 35.083805210888386,
+              "wall_ms": 1126.5168003737926,
+              "ttft_cuda_ms": 38.87187194824219,
+              "decode_cuda_ms_per_token": 35.08362210181452,
+              "cuda_ms": 1126.4642333984375,
+              "request_peak_extra_bytes": 6373888
+            },
+            "teacher": {
+              "ttft_ms": 37.342905066907406,
+              "decode_ms_per_token": 33.98527679664473,
+              "wall_ms": 1090.8864857628942,
+              "ttft_cuda_ms": 37.299713134765625,
+              "decode_cuda_ms_per_token": 33.98478452620968,
+              "cuda_ms": 1090.8280029296875,
+              "request_peak_extra_bytes": 6390272
+            },
+            "rank1024_fused": {
+              "ttft_ms": 39.8580702021718,
+              "decode_ms_per_token": 34.49765018998615,
+              "wall_ms": 1109.2852260917425,
+              "ttft_cuda_ms": 39.80953598022461,
+              "decode_cuda_ms_per_token": 34.497294764364916,
+              "cuda_ms": 1109.2257080078125,
+              "request_peak_extra_bytes": 6373888
+            }
+          }
+        ],
+        "rank512_vs": {
+          "teacher": {
+            "ttft_ms": {
+              "percent": 6.230280191959192,
+              "paired_ci95": [
+                2.692114760095099,
+                12.422159390199305
+              ]
+            },
+            "decode_ms_per_token": {
+              "percent": 1.8739599929088913,
+              "paired_ci95": [
+                1.2144939456965265,
+                3.2323656529762435
+              ]
+            },
+            "wall_ms": {
+              "percent": 2.21276494620104,
+              "paired_ci95": [
+                1.4070892125518375,
+                3.2661798524326713
+              ]
+            },
+            "request_peak_extra_bytes": {
+              "percent": -0.2563897123627923,
+              "paired_ci95": [
+                -0.2563897123627923,
+                -0.2563897123627923
+              ]
+            }
+          },
+          "rank1024_fused": {
+            "ttft_ms": {
+              "percent": -1.26020755717145,
+              "paired_ci95": [
+                -8.472529372058391,
+                1.1276433252216167
+              ]
+            },
+            "decode_ms_per_token": {
+              "percent": 0.22109612148983881,
+              "paired_ci95": [
+                -0.4752911744749344,
+                3.617299489836401
+              ]
+            },
+            "wall_ms": {
+              "percent": 0.23812651958458053,
+              "paired_ci95": [
+                -0.41858541403373417,
+                3.483795883828966
+              ]
+            },
+            "request_peak_extra_bytes": {
+              "percent": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "lang": "ru",
+        "context": 320,
+        "exact": true,
+        "proof": {
+          "forced": {
+            "positions": 32,
+            "bitwise_positions": 32,
+            "mismatched_positions": [],
+            "maximum_absolute_difference": 0.0,
+            "relative_l2": 0.0,
+            "same_ids": true,
+            "optimized_ids": [
+              57393,
+              1038,
+              72,
+              23581,
+              14,
+              1758,
+              1110,
+              16,
+              17528,
+              18107,
+              30322,
+              12646,
+              3187,
+              72,
+              23581,
+              14,
+              1758,
+              1110,
+              16,
+              277,
+              337,
+              277,
+              16711,
+              16711,
+              18107,
+              30322,
+              12646,
+              3187,
+              72,
+              23581,
+              14,
+              1758
+            ],
+            "same_final_cache_layers": 28,
+            "total_cache_layers": 28
+          },
+          "free": {
+            "positions": 32,
+            "bitwise_positions": 32,
+            "mismatched_positions": [],
+            "maximum_absolute_difference": 0.0,
+            "relative_l2": 0.0,
+            "same_ids": true,
+            "optimized_ids": [
+              57393,
+              80768,
+              12646,
+              3187,
+              72,
+              23581,
+              14,
+              1758,
+              1110,
+              16,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "same_final_cache_layers": 28,
+            "total_cache_layers": 28
+          }
+        },
+        "medians": {
+          "teacher": {
+            "ttft_ms": 36.8541469797492,
+            "decode_ms_per_token": 34.40656062335738,
+            "wall_ms": 1104.3268702924252,
+            "request_peak_extra_bytes": 30476800.0
+          },
+          "rank1024_fused": {
+            "ttft_ms": 39.72184332087636,
+            "decode_ms_per_token": 34.857477226685134,
+            "wall_ms": 1120.7203776575625,
+            "request_peak_extra_bytes": 30353920.0
+          },
+          "rank512_fused": {
+            "ttft_ms": 39.29963707923889,
+            "decode_ms_per_token": 35.000247174813865,
+            "wall_ms": 1124.2092079482973,
+            "request_peak_extra_bytes": 30353920.0
+          }
+        },
+        "samples": [
+          {
+            "order": [
+              "rank512_fused",
+              "teacher",
+              "rank1024_fused"
+            ],
+            "rank512_fused": {
+              "ttft_ms": 39.89352658390999,
+              "decode_ms_per_token": 35.02267671208228,
+              "wall_ms": 1125.5965046584606,
+              "ttft_cuda_ms": 39.84636688232422,
+              "decode_cuda_ms_per_token": 35.02250819052419,
+              "cuda_ms": 1125.5440673828125,
+              "request_peak_extra_bytes": 30353920
+            },
+            "teacher": {
+              "ttft_ms": 36.657003685832024,
+              "decode_ms_per_token": 34.48667061785537,
+              "wall_ms": 1105.7437928393483,
+              "ttft_cuda_ms": 36.61705780029297,
+              "decode_cuda_ms_per_token": 34.486328125,
+              "cuda_ms": 1105.6932373046875,
+              "request_peak_extra_bytes": 30476800
+            },
+            "rank1024_fused": {
+              "ttft_ms": 38.96739147603512,
+              "decode_ms_per_token": 34.860958014765096,
+              "wall_ms": 1119.657089933753,
+              "ttft_cuda_ms": 38.92134475708008,
+              "decode_cuda_ms_per_token": 34.86063508064516,
+              "cuda_ms": 1119.6009521484375,
+              "request_peak_extra_bytes": 30353920
+            }
+          },
+          {
+            "order": [
+              "rank512_fused",
+              "rank1024_fused",
+              "teacher"
+            ],
+            "rank512_fused": {
+              "ttft_ms": 45.136663131415844,
+              "decode_ms_per_token": 37.26065453262098,
+              "wall_ms": 1200.2169536426663,
+              "ttft_cuda_ms": 45.096031188964844,
+              "decode_cuda_ms_per_token": 37.26008064516129,
+              "cuda_ms": 1200.158447265625,
+              "request_peak_extra_bytes": 30353920
+            },
+            "rank1024_fused": {
+              "ttft_ms": 40.4762951657176,
+              "decode_ms_per_token": 35.34561825255233,
+              "wall_ms": 1136.1904609948397,
+              "ttft_cuda_ms": 40.43494415283203,
+              "decode_cuda_ms_per_token": 35.345077022429436,
+              "cuda_ms": 1136.13232421875,
+              "request_peak_extra_bytes": 30353920
+            },
+            "teacher": {
+              "ttft_ms": 37.05129027366638,
+              "decode_ms_per_token": 34.42498041136611,
+              "wall_ms": 1104.2256830260158,
+              "ttft_cuda_ms": 37.00966262817383,
+              "decode_cuda_ms_per_token": 34.42472593245968,
+              "cuda_ms": 1104.17626953125,
+              "request_peak_extra_bytes": 30476800
+            }
+          },
+          {
+            "order": [
+              "teacher",
+              "rank1024_fused",
+              "rank512_fused"
+            ],
+            "teacher": {
+              "ttft_ms": 35.658261738717556,
+              "decode_ms_per_token": 34.27898493264952,
+              "wall_ms": 1098.3067946508527,
+              "ttft_cuda_ms": 35.61043167114258,
+              "decode_cuda_ms_per_token": 34.278910975302416,
+              "cuda_ms": 1098.2567138671875,
+              "request_peak_extra_bytes": 30476800
+            },
+            "rank1024_fused": {
+              "ttft_ms": 38.33765909075737,
+              "decode_ms_per_token": 34.78025524846969,
+              "wall_ms": 1116.5255717933178,
+              "ttft_cuda_ms": 38.29100799560547,
+              "decode_cuda_ms_per_token": 34.77985997353831,
+              "cuda_ms": 1116.4666748046875,
+              "request_peak_extra_bytes": 30353920
+            },
+            "rank512_fused": {
+              "ttft_ms": 38.1128154695034,
+              "decode_ms_per_token": 34.97781763754545,
+              "wall_ms": 1122.4251622334123,
+              "ttft_cuda_ms": 38.06729507446289,
+              "decode_cuda_ms_per_token": 34.97758631552419,
+              "cuda_ms": 1122.3724365234375,
+              "request_peak_extra_bytes": 30353920
+            }
+          },
+          {
+            "order": [
+              "teacher",
+              "rank512_fused",
+              "rank1024_fused"
+            ],
+            "teacher": {
+              "ttft_ms": 35.97024269402027,
+              "decode_ms_per_token": 34.3913767907408,
+              "wall_ms": 1102.102923206985,
+              "ttft_cuda_ms": 35.92982482910156,
+              "decode_cuda_ms_per_token": 34.39082582535282,
+              "cuda_ms": 1102.0455322265625,
+              "request_peak_extra_bytes": 30476800
+            },
+            "rank512_fused": {
+              "ttft_ms": 39.2856327816844,
+              "decode_ms_per_token": 35.320330140811784,
+              "wall_ms": 1134.2158671468496,
+              "ttft_cuda_ms": 39.24076843261719,
+              "decode_cuda_ms_per_token": 35.31995022681452,
+              "cuda_ms": 1134.1591796875,
+              "request_peak_extra_bytes": 30353920
+            },
+            "rank1024_fused": {
+              "ttft_ms": 38.86445518583059,
+              "decode_ms_per_token": 34.88685394967756,
+              "wall_ms": 1120.356927625835,
+              "ttft_cuda_ms": 38.818302154541016,
+              "decode_cuda_ms_per_token": 34.88659274193548,
+              "cuda_ms": 1120.302734375,
+              "request_peak_extra_bytes": 30353920
+            }
+          },
+          {
+            "order": [
+              "rank1024_fused",
+              "teacher",
+              "rank512_fused"
+            ],
+            "rank1024_fused": {
+              "ttft_ms": 41.88584350049496,
+              "decode_ms_per_token": 34.828644546289595,
+              "wall_ms": 1121.5738244354725,
+              "ttft_cuda_ms": 41.84080123901367,
+              "decode_cuda_ms_per_token": 34.828506961945564,
+              "cuda_ms": 1121.5245361328125,
+              "request_peak_extra_bytes": 30353920
+            },
+            "teacher": {
+              "ttft_ms": 40.53482599556446,
+              "decode_ms_per_token": 34.43899291056779,
+              "wall_ms": 1108.143606223166,
+              "ttft_cuda_ms": 40.48454284667969,
+              "decode_cuda_ms_per_token": 34.438901839717744,
+              "cuda_ms": 1108.0904541015625,
+              "request_peak_extra_bytes": 30476800
+            },
+            "rank512_fused": {
+              "ttft_ms": 39.313641376793385,
+              "decode_ms_per_token": 34.907462135437996,
+              "wall_ms": 1121.4449675753713,
+              "ttft_cuda_ms": 39.2665901184082,
+              "decode_cuda_ms_per_token": 34.90731713079637,
+              "cuda_ms": 1121.3934326171875,
+              "request_peak_extra_bytes": 30353920
+            }
+          },
+          {
+            "order": [
+              "rank1024_fused",
+              "rank512_fused",
+              "teacher"
+            ],
+            "rank1024_fused": {
+              "ttft_ms": 45.17096932977438,
+              "decode_ms_per_token": 34.9084235908043,
+              "wall_ms": 1127.3321006447077,
+              "ttft_cuda_ms": 45.12422561645508,
+              "decode_cuda_ms_per_token": 34.90825037802419,
+              "cuda_ms": 1127.2799072265625,
+              "request_peak_extra_bytes": 30353920
+            },
+            "rank512_fused": {
+              "ttft_ms": 40.182013995945454,
+              "decode_ms_per_token": 35.294420416316676,
+              "wall_ms": 1134.3090469017625,
+              "ttft_cuda_ms": 40.13545608520508,
+              "decode_cuda_ms_per_token": 35.29415401335685,
+              "cuda_ms": 1134.2542724609375,
+              "request_peak_extra_bytes": 30353920
+            },
+            "teacher": {
+              "ttft_ms": 40.35652615129948,
+              "decode_ms_per_token": 34.418397132427465,
+              "wall_ms": 1107.3268372565508,
+              "ttft_cuda_ms": 40.31324768066406,
+              "decode_cuda_ms_per_token": 34.41796087449597,
+              "cuda_ms": 1107.27001953125,
+              "request_peak_extra_bytes": 30476800
+            }
+          },
+          {
+            "order": [
+              "rank512_fused",
+              "teacher",
+              "rank1024_fused"
+            ],
+            "rank512_fused": {
+              "ttft_ms": 38.53586409240961,
+              "decode_ms_per_token": 34.9769692627653,
+              "wall_ms": 1122.821911238134,
+              "ttft_cuda_ms": 38.49033737182617,
+              "decode_cuda_ms_per_token": 34.97655068674395,
+              "cuda_ms": 1122.7633056640625,
+              "request_peak_extra_bytes": 30353920
+            },
+            "teacher": {
+              "ttft_ms": 35.74477694928646,
+              "decode_ms_per_token": 34.27352846389817,
+              "wall_ms": 1098.2241593301296,
+              "ttft_cuda_ms": 35.70012664794922,
+              "decode_cuda_ms_per_token": 34.27314610635081,
+              "cuda_ms": 1098.1676025390625,
+              "request_peak_extra_bytes": 30476800
+            },
+            "rank1024_fused": {
+              "ttft_ms": 41.22009873390198,
+              "decode_ms_per_token": 34.834313837270585,
+              "wall_ms": 1121.08382768929,
+              "ttft_cuda_ms": 41.172542572021484,
+              "decode_cuda_ms_per_token": 34.83402375252016,
+              "cuda_ms": 1121.02734375,
+              "request_peak_extra_bytes": 30353920
+            }
+          },
+          {
+            "order": [
+              "rank512_fused",
+              "rank1024_fused",
+              "teacher"
+            ],
+            "rank512_fused": {
+              "ttft_ms": 38.51776383817196,
+              "decode_ms_per_token": 34.64727329030152,
+              "wall_ms": 1112.5832358375192,
+              "ttft_cuda_ms": 38.47568130493164,
+              "decode_cuda_ms_per_token": 34.64689783896169,
+              "cuda_ms": 1112.529541015625,
+              "request_peak_extra_bytes": 30353920
+            },
+            "rank1024_fused": {
+              "ttft_ms": 37.27341070771217,
+              "decode_ms_per_token": 34.85399643860517,
+              "wall_ms": 1117.7473003044724,
+              "ttft_cuda_ms": 37.22665786743164,
+              "decode_cuda_ms_per_token": 34.853661321824596,
+              "cuda_ms": 1117.6900634765625,
+              "request_peak_extra_bytes": 30353920
+            },
+            "teacher": {
+              "ttft_ms": 38.191610015928745,
+              "decode_ms_per_token": 34.394724114287285,
+              "wall_ms": 1104.4280575588346,
+              "ttft_cuda_ms": 38.132896423339844,
+              "decode_cuda_ms_per_token": 34.39482264364919,
+              "cuda_ms": 1104.3724365234375,
+              "request_peak_extra_bytes": 30476800
+            }
+          }
+        ],
+        "rank512_vs": {
+          "teacher": {
+            "ttft_ms": {
+              "percent": 7.345963016938528,
+              "paired_ci95": [
+                -0.4324261079850289,
+                9.217035636557668
+              ]
+            },
+            "decode_ms_per_token": {
+              "percent": 2.045546997407466,
+              "paired_ci95": [
+                1.360287236292712,
+                2.7011228882267035
+              ]
+            },
+            "wall_ms": {
+              "percent": 2.217867110229299,
+              "paired_ci95": [
+                1.2003283037962609,
+                2.913788110317306
+              ]
+            },
+            "request_peak_extra_bytes": {
+              "percent": -0.40319193616127347,
+              "paired_ci95": [
+                -0.40319193616127347,
+                -0.40319193616127347
+              ]
+            }
+          },
+          "rank1024_fused": {
+            "ttft_ms": {
+              "percent": 0.24861329886171069,
+              "paired_ci95": [
+                -6.511955875750209,
+                3.3384471848247443
+              ]
+            },
+            "decode_ms_per_token": {
+              "percent": 0.5159633054376167,
+              "paired_ci95": [
+                0.2263010524100162,
+                1.2425201531771624
+              ]
+            },
+            "wall_ms": {
+              "percent": 0.5294277974355555,
+              "paired_ci95": [
+                -0.011488932542280672,
+                1.237011097024543
+              ]
+            },
+            "request_peak_extra_bytes": {
+              "percent": 0.0,
+              "paired_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "device_end": {
+      "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+      "values": "NVIDIA H100 80GB HBM3, 535.183.06, 95 %, 60200 MiB, 1830 MHz, 45",
+      "processes": [
+        "251949, [Not Found], 28012 MiB",
+        "810254, [Not Found], 22620 MiB",
+        "684513, [Not Found], 9548 MiB"
+      ]
+    }
+  }
+}

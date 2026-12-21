@@ -1,0 +1,39 @@
+{
+  "source_hashes": {
+    "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+    "model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "anchor_hashes": {
+    "config.json": "1f0be1098eb2910cea74a95af240413c6444862aff0b204d556dcbf6ba096a29",
+    "model.safetensors": "515f0605ec34b3ec2c7c4dbb1d25b6003d5199ee760b5a343ac28d78c18c8b4b",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "analysis_sha256": "14cb18b7b249a7af5004a97d81396cc47afa7d79f9433ac4eff1c5cfa8b8d652",
+  "source_config_sha256": "1f5a04a9ed9ca120043e9b05c1b4784a592e3661e4c962b319a40ce2e8746ca6",
+  "calibration_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+  "calibration_ids_sha256": "dd172769327e5f4547406e87df68f8a14624541764c5e36599452402a8af5e9a",
+  "seed": 20261220,
+  "local_calibration_tokens": 2048,
+  "global_calibration_tokens": 2048,
+  "directions": "Top-24 output eigenspace and orthogonal remainder of on-student-input FFN output residual ridge in each of the 24 layers.",
+  "ridge": {
+    "local": 0.1,
+    "global": 0.05
+  },
+  "secant_step": 0.5,
+  "categorical_head": 32,
+  "coefficient_limit": 1.0,
+  "global_fit": "One screened Gauss–Newton fit in the span of 48 secants. Use fixed teacher top 32 logits plus the logsumexp of the complementary tail. Compare with the old student and a common coefficient along every local direction, matched for the actual squared BF16 down-weight change after rounding.",
+  "heldout": {
+    "wiki_pg19_validation": {
+      "sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+      "max_docs": 32
+    },
+    "wiki_c4_validation": {
+      "sha256": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0",
+      "max_docs": 32
+    }
+  },
+  "comparison": "Require both full-document PPL 95% upper bounds against anchor and matched local below 1 for an independent formal replication. The full teacher quality qualification requires upper below 1.05 in both groups."
+}

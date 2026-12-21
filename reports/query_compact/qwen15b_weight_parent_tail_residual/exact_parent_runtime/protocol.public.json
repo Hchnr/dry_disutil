@@ -1,0 +1,165 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "b42df94c3e3334fbd674b000e393dc3801e5779015243228edcc5d93652b46fa",
+  "omitted_payload_fields": {
+    "ids": 2
+  },
+  "public_evidence": {
+    "sources_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_qwen15b_weight_parent_runtime.py": "95bfa3ddaf63affe689fc861ab642c003e6cc72c11eba7517930a3f0f8b960b4",
+      "reports/query_compact/qwen15b_rank128_script_repair/exact_native_runtime/protocol.json": "a5441750b7bc6b96818a9eba5be180ecda3b36a2c25c50b11f1416091d552760",
+      "reports/query_compact/qwen15b_weight_parent_tail_residual/strict_prior_natural/decision.json": "09054f464a602e79cd6ff068136a8fc39256b3ae5ab561e9141b67b18d8d4fdd",
+      "reports/query_compact/qwen15b_weight_parent_tail_residual/construction.json": "3ec1b7d359972218c91bb669cac451ec70cc3509b497291558dfaba036daa4ab",
+      "reports/query_compact/qwen15b_weight_parent_tail_residual/plan.json": "229187a2d33dc561d362a0f5e4fdfca620e2550f28c35cfade115b4e78a05043",
+      "scripts/bench_qwen15b_compiled_subspace.py": "d00d7d965220654a73397d6d94e6d9a66024c22147b788e364f2b9e29e98992c",
+      "src/drydistill/qwen_parent_residual_kernel.py": "42ce38e5ce424bb93afc793b1f0564a9ce67a08ffa9849f774e5e4daab4f9fab",
+      "src/drydistill/qwen_morphology_tail_residual.py": "c97538cd7856edd1678f1739c5dde2d161a2a445bc993864a55386e640cbc782",
+      "src/drydistill/qwen_weight_parent_tail_residual.py": "c7fbbf8783cea3e5f2b140faf3861f66c17d132772e763f909d12300c694ea61",
+      "src/drydistill/qwen_vocab_subspace_runtime.py": "e403109bfaf8a272caf70bc0801547a665e87d6c3c2f84e169cf73ef311fee7b"
+    },
+    "cases": [
+      {
+        "context": 64,
+        "document": "en-zh-validation-0146"
+      },
+      {
+        "context": 320,
+        "document": "en-ru-validation-0238"
+      }
+    ],
+    "student": {
+      "path": "/tmp/dry_disutil_20261218/qwen15b_weight_parent_tail_residual/rank128_weight_parent_tail_residual",
+      "files": {
+        "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+        "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+        "mapping.json": "aad77289d473a4ac05bdc34ea97e4598d969feba2a229c7c109a8edac5234093",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "vocabulary.safetensors": "945cb41ef69bad08abfa257ffc1beec23a9eddab3fb76ea134c3e67bd0ac7099"
+      },
+      "parameters": 1497373952,
+      "native_BF16_logical_logits": 151936,
+      "native_output_cache_bytes": 3202752,
+      "cache_bytes_by_name": {
+        "directions": 786432,
+        "indices": 1610880,
+        "correction": 805440
+      },
+      "bank_sha256": "480df2f3a697ac5975f03407bc952332f3950fbfc97d4696bc694c450c9c17af",
+      "cpu_dictionary_sha256": "4701ea8252ece69455bdfe30054a008d8371be73935d116ce18dc43cd3dc07b1",
+      "weight_parent_rows": 7973,
+      "existing_morphology_rows": 6856,
+      "same_persistent_factor_size_bytes": 6836936,
+      "same_persistent_mapping_size_bytes": 2046187,
+      "export_protocol_sha256": "ce9972b63d6afde6b1aa3b33be4298341cfcc8f71abff4a4a76e04b912d5fc9b"
+    },
+    "teacher": {
+      "path": "data/models/qwen-1.5b",
+      "parameters": 1543714304,
+      "sha256": {
+        "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+        "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261219
+    },
+    "orders": [
+      [
+        "teacher",
+        "native",
+        "fused"
+      ],
+      [
+        "teacher",
+        "fused",
+        "native"
+      ],
+      [
+        "native",
+        "teacher",
+        "fused"
+      ],
+      [
+        "native",
+        "fused",
+        "teacher"
+      ],
+      [
+        "fused",
+        "teacher",
+        "native"
+      ],
+      [
+        "fused",
+        "native",
+        "teacher"
+      ],
+      [
+        "fused",
+        "native",
+        "teacher"
+      ],
+      [
+        "fused",
+        "teacher",
+        "native"
+      ],
+      [
+        "native",
+        "fused",
+        "teacher"
+      ],
+      [
+        "native",
+        "teacher",
+        "fused"
+      ],
+      [
+        "teacher",
+        "fused",
+        "native"
+      ],
+      [
+        "teacher",
+        "native",
+        "fused"
+      ],
+      [
+        "teacher",
+        "native",
+        "fused"
+      ],
+      [
+        "teacher",
+        "fused",
+        "native"
+      ],
+      [
+        "native",
+        "teacher",
+        "fused"
+      ],
+      [
+        "native",
+        "fused",
+        "teacher"
+      ],
+      [
+        "fused",
+        "teacher",
+        "native"
+      ],
+      [
+        "fused",
+        "native",
+        "teacher"
+      ]
+    ],
+    "execution": "All arms use native BF16 SDPA, DynamicCache, full logical vocabulary and optionally the same last-output graph wrapper. The fused student changes only logical parent residual expansion. Check forced and free trajectories before any timing.",
+    "fused_multiply_add": true,
+    "native_coefficient_scale_f32_sha256": "2528591c35da697f6e97cbab9e8a5e204bf33923ae0d50d0d82b25e2c7065a3e"
+  }
+}

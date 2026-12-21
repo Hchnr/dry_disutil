@@ -1,0 +1,762 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "3d7aa51ac879b77e2a1a5523e92ffec6d58f8670f63ef7802e3d7569b9aaec1e",
+  "omitted_payload_fields": {
+    "text": 96
+  },
+  "public_evidence": {
+    "roles": [
+      "teacher",
+      "native49k",
+      "cross49k",
+      "scriptwise118",
+      "variable_rank",
+      "zero_bias",
+      "shuffled_bias",
+      "moment_bias"
+    ],
+    "models": {
+      "teacher": {
+        "path": "data/models/qwen",
+        "model_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+        "parameters": 494032768,
+        "vocab_rows": 151936,
+        "boundary_id": 151643,
+        "tokenizer_file_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "cross49k": {
+        "path": "/tmp/dry_disutil_20261218/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/cross_ar",
+        "model_sha256": "3992bad3b5a9dfc75e3b5d396d4bacb44faabe4ba7df03956b3391bf4b92fd2f",
+        "parameters": 401938304,
+        "boundary_id": 0,
+        "changed_physical_rows": 1024,
+        "bitwise_unchanged_rows": 48128,
+        "bitwise_unchanged_body_tensors": 289,
+        "graphs_sha256": {
+          "row_exchange.json": "fd3e128b5dba76d1b3d20d35009971636ad4e774cf31bdcd5f72d630b680ba90",
+          "original_graph.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "promoted_graph.json": "9a5efb3b56e0b4abc3d46026916499ea8991949b84d746cf64c2e314979dc1e4"
+        }
+      },
+      "native49k": {
+        "path": "/tmp/dry_disutil_20261218/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/native_ar",
+        "model_sha256": "46384d95a6c0f724449ae308fc29209732c502ef13006251ccd28d497b402e1a",
+        "parameters": 401938304,
+        "boundary_id": 49130,
+        "changed_physical_rows": 1024,
+        "bitwise_unchanged_rows": 48128,
+        "bitwise_unchanged_body_tensors": 289,
+        "graphs_sha256": {
+          "visibility.json": "51a3b273ffdca6ad430898b163f8050045319b5a676d0138df9ed3bc433fd152",
+          "merge_graph.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        }
+      },
+      "old_rank122": {
+        "plan_sha256": "4a0a2d457dc8844d2bd9100f7a96a76c37cebf9c505bfae96019ee079246246f",
+        "parameters": 401906048,
+        "rank": 122,
+        "exact_count": 32768,
+        "logical_rows": 151936,
+        "model_sha256": "096b4ab6f658aa6792450b1b491bc902465a1ac25686cc98cde953871a4294f3",
+        "vocabulary_sha256": "4f3dae16d5d67180a80d24d3eef4d194a7eab5e61b9deb6422f53154e22c2a8e",
+        "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "weights_bytes": 803844448,
+        "body_tensors_equal_to_teacher": 289,
+        "original_assets_sha256": {
+          "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+          "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "physical_factor_tensor_shapes": {
+          "basis": [
+            122,
+            896
+          ],
+          "coefficients": [
+            119168,
+            122
+          ],
+          "weight": [
+            32768,
+            896
+          ]
+        },
+        "path": "/tmp/dry_disutil_20261218/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/full_id_factor_vocabulary/exact32768_rank122",
+        "storage_manifest_sha256": "b171362a67a8e16e0d4a6d35406154d2408f44d4c14f5bdf287ccc4ab0b6c63f",
+        "fit_weight_error_and_memory": {
+          "rank": 122,
+          "tail_count": 119168,
+          "relative_residual_squared_sum_after_BF16": 0.6223536915381288,
+          "median_row_relative_squared_residual_after_BF16": 0.652567885112064,
+          "unrounded_captured_squared_energy": 0.37764919411555836,
+          "condition_of_actual_basis_gram": 1.0052556265329147,
+          "seconds": 0.299,
+          "peak_temporary_cuda_allocated_bytes": 134509568
+        }
+      },
+      "parent_rank120": {
+        "path": "/tmp/dry_disutil_20261218/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/parent_residual_vocabulary",
+        "protocol_sha256": "db35df0e869f62b1c2bf22e19365ee17a2b9af4975d6e03e344cd6df9a3a9e4f",
+        "parameters": 401785088,
+        "files": {
+          "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+          "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "model.safetensors": "096b4ab6f658aa6792450b1b491bc902465a1ac25686cc98cde953871a4294f3",
+          "vocabulary.safetensors": "3467e6f50f124b4801009be29e10ff5edee904c441fc9f2afff0a1406d066db9",
+          "logical_index.bin": "aafa448fda8b113cc72020e3571f295fd99644e7e50417b185497f54e650efb2",
+          "parent_residual_vocabulary.json": "f4d3bcc44538e756ec3e3a967de4d53dbbb386a1ae751c86e092e5542b99e24e"
+        },
+        "body_tensors_bitwise_equal": 289,
+        "actual_storage_bytes_including_binary_index": 803874832,
+        "index_payload_bytes": 272224,
+        "shape": {
+          "weight": [
+            32768,
+            896
+          ],
+          "basis": [
+            120,
+            896
+          ],
+          "coefficients": [
+            119168,
+            120
+          ],
+          "scales": [
+            119168
+          ]
+        },
+        "weight_residual": {
+          "all_tail": {
+            "rows": 119168,
+            "teacher_weight_energy": 26153.800396069884,
+            "parent_only_squared_residual_fraction": 0.7208096686864764,
+            "parent_and_factors_BF16_squared_residual_fraction": 0.5032528539406247,
+            "old_no_parent_rank122_BF16_squared_residual_fraction": 0.6223536915381288
+          },
+          "lexical_parent": {
+            "rows": 19920,
+            "teacher_weight_energy": 4631.250741109252,
+            "parent_only_squared_residual_fraction": 0.7291926857263162,
+            "parent_and_factors_BF16_squared_residual_fraction": 0.49673956970183153,
+            "old_no_parent_rank122_BF16_squared_residual_fraction": 0.6644451311876461
+          },
+          "global_parent": {
+            "rows": 99248,
+            "teacher_weight_energy": 21522.549654960632,
+            "parent_only_squared_residual_fraction": 0.7190057999766396,
+            "parent_and_factors_BF16_squared_residual_fraction": 0.5046543910698937,
+            "old_no_parent_rank122_BF16_squared_residual_fraction": 0.6132963998047467
+          }
+        },
+        "residual_energy_retained_by_unrounded_subspace": 0.301826523346389,
+        "scales_quantiles": [
+          0.123046875,
+          0.28515625,
+          0.546875,
+          0.9296875,
+          1.765625
+        ],
+        "weight_fit_peak_cuda_extra_bytes": 821049344,
+        "build_seconds_observed": 4.397410192526877
+      },
+      "scriptwise118": {
+        "files": {
+          "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+          "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "model.safetensors": "096b4ab6f658aa6792450b1b491bc902465a1ac25686cc98cde953871a4294f3",
+          "vocabulary.safetensors": "6a352b50b64b6625cde805f543f090a99c426170fa9d271ae90608146f90afc9",
+          "logical_index.bin": "aafa448fda8b113cc72020e3571f295fd99644e7e50417b185497f54e650efb2",
+          "script_index.bin": "dfd9edecc1b10a60fb3aff6134dc9a51e2f88c9a6cc3307183c5a7c6ce9b369f"
+        },
+        "parameters": 401756416,
+        "storage_bytes": 803847280,
+        "rank_each": 118,
+        "group_widths": [
+          98410,
+          17821,
+          2937
+        ],
+        "path": "/tmp/dry_disutil_20261218/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/scriptwise_parent_vocabulary",
+        "protocol_sha256": "098a5fc042da5cc9c202b130907051a986bcd9f3b43b3d89b0ee669d6bab77da",
+        "native49k_tensor_storage_bytes": 803908888,
+        "weight_residual": {
+          "other": {
+            "tails": 98410,
+            "lexical_parent_rows": 15020,
+            "teacher_energy": 21589.82570370329,
+            "pure_parent_residual_energy": 15388.219944902257,
+            "new_error_energy": 10633.114870436335,
+            "old_error_energy": 10629.015389235612,
+            "residual_energy_capture_before_BF16": 0.30901340939257443,
+            "new_bf16_error_fraction": 0.4925058227131701,
+            "old_bf16_error_fraction": 0.4923159424771282
+          },
+          "han": {
+            "tails": 17821,
+            "lexical_parent_rows": 4669,
+            "teacher_energy": 4001.813798073725,
+            "pure_parent_residual_energy": 3043.9786850787123,
+            "new_error_energy": 2098.274042756919,
+            "old_error_energy": 2226.8886984755454,
+            "residual_energy_capture_before_BF16": 0.31068520136819844,
+            "new_bf16_error_fraction": 0.5243307531617099,
+            "old_bf16_error_fraction": 0.556469843636268
+          },
+          "arabic": {
+            "tails": 2937,
+            "lexical_parent_rows": 231,
+            "teacher_energy": 562.1612022980926,
+            "pure_parent_residual_energy": 419.7135684023943,
+            "new_error_energy": 240.54194680330681,
+            "old_error_energy": 306.070772751044,
+            "residual_energy_capture_before_BF16": 0.42689677991924774,
+            "new_bf16_error_fraction": 0.4278878475070512,
+            "old_bf16_error_fraction": 0.5444537465407411
+          }
+        },
+        "manifest_sha256": "7910eed6e2243aa5d5715f11e7b964e1d9faa3d2bcbdc605cfd57092d9f7074a",
+        "original_body_tensor_count": 289,
+        "physical_shapes": {
+          "basis": [
+            3,
+            118,
+            896
+          ],
+          "coefficients": [
+            119168,
+            118
+          ],
+          "scales": [
+            119168
+          ],
+          "weight": [
+            32768,
+            896
+          ]
+        },
+        "actual_fit_peak_extra_cuda_bytes": 449445888,
+        "observed_build_seconds": 1.4491271767765284,
+        "parents_scales_exact_rows_bitwise_preserved": true
+      },
+      "variable_rank": {
+        "files": {
+          "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+          "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "logical_index.bin": "aafa448fda8b113cc72020e3571f295fd99644e7e50417b185497f54e650efb2",
+          "rate_codes.bin": "d4ba7c697efcd5cde44b753fcee17391acd38b707d84301ef06e9f31d7454643",
+          "model.safetensors": "096b4ab6f658aa6792450b1b491bc902465a1ac25686cc98cde953871a4294f3",
+          "vocabulary.safetensors": "179f625f0ccb3da7f32a1eef503f85970955440f6d920197895ffc20c694276c"
+        },
+        "sizes": [
+          38631,
+          8861,
+          7061,
+          9329,
+          34528,
+          7010,
+          1954,
+          1605,
+          2100,
+          5152,
+          2937
+        ],
+        "parameters": 401756402,
+        "total_weight_and_index_bytes": 803877980,
+        "path": "/tmp/dry_disutil_20261218/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/rate_distortion_parent_vocabulary",
+        "protocol_sha256": "cd5e4fe8dd2e08c0e8ff215ea6da455d5d3de240d1ede3e8330903884d494c92",
+        "manifest_sha256": "a20e36fcb5414a7a206a5f05f26b9ef6afa6c4532b6549d4b891b19d571735c6",
+        "fixed_arabic_rows": 2937,
+        "arabic_basis_coeff_scales_parents_reconstruction_bitwise_preserved": true,
+        "parent_rows_exact_and_main_body_preserved": true,
+        "choice_shadow_price": 0.00031221046316431966,
+        "subgroup_errors": {
+          "other": {
+            "rows": 98410,
+            "bins": [
+              38631,
+              8861,
+              7061,
+              9329,
+              34528
+            ],
+            "mean_rank": 117.63582969210447,
+            "before_raw_error_fraction": 0.4925058211763899,
+            "after_raw_error_fraction": 0.4785382745736175,
+            "relative_change_weighted_error": -0.03773478797246621
+          },
+          "han": {
+            "rows": 17821,
+            "bins": [
+              7010,
+              1954,
+              1605,
+              2100,
+              5152
+            ],
+            "mean_rank": 114.1779922563268,
+            "before_raw_error_fraction": 0.5243307639029117,
+            "after_raw_error_fraction": 0.5100024997373245,
+            "relative_change_weighted_error": -0.027362394561910253
+          }
+        },
+        "measured_peak_extra_cuda_bytes": 429914112,
+        "observed_export_seconds": 2.203798216767609
+      }
+    },
+    "docs": {
+      "c4": [
+        {
+          "id": "c4-host-holdout-2-022410",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-032954",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-043215",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-027677",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-043167",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-037567",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-036345",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-037751",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-010673",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-032055",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-008379",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-020828",
+          "bytes": 1534
+        },
+        {
+          "id": "c4-host-holdout-2-044114",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-025824",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-011584",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-001976",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-009880",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-034116",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-012098",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-026026",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-009390",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-023054",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-037989",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-023308",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-034099",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-018683",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-008897",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-012366",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-016737",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-015551",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-033052",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-001067",
+          "bytes": 1536
+        }
+      ],
+      "zh": [
+        {
+          "id": "en-zh-validation-0232",
+          "bytes": 1233
+        },
+        {
+          "id": "en-zh-validation-0040",
+          "bytes": 897
+        },
+        {
+          "id": "en-zh-validation-0109",
+          "bytes": 660
+        },
+        {
+          "id": "en-zh-validation-0166",
+          "bytes": 813
+        },
+        {
+          "id": "en-zh-validation-0003",
+          "bytes": 765
+        },
+        {
+          "id": "en-zh-validation-0133",
+          "bytes": 592
+        },
+        {
+          "id": "en-zh-validation-0085",
+          "bytes": 689
+        },
+        {
+          "id": "en-zh-validation-0082",
+          "bytes": 813
+        },
+        {
+          "id": "en-zh-validation-0214",
+          "bytes": 437
+        },
+        {
+          "id": "en-zh-validation-0135",
+          "bytes": 1095
+        },
+        {
+          "id": "en-zh-validation-0211",
+          "bytes": 770
+        },
+        {
+          "id": "en-zh-validation-0043",
+          "bytes": 918
+        },
+        {
+          "id": "en-zh-validation-0071",
+          "bytes": 648
+        },
+        {
+          "id": "en-zh-validation-0051",
+          "bytes": 448
+        },
+        {
+          "id": "en-zh-validation-0147",
+          "bytes": 1401
+        },
+        {
+          "id": "en-zh-validation-0104",
+          "bytes": 1526
+        },
+        {
+          "id": "en-zh-validation-0167",
+          "bytes": 663
+        },
+        {
+          "id": "en-zh-validation-0149",
+          "bytes": 1535
+        },
+        {
+          "id": "en-zh-validation-0090",
+          "bytes": 633
+        },
+        {
+          "id": "en-zh-validation-0188",
+          "bytes": 1094
+        },
+        {
+          "id": "en-zh-validation-0136",
+          "bytes": 708
+        },
+        {
+          "id": "en-zh-validation-0140",
+          "bytes": 627
+        },
+        {
+          "id": "en-zh-validation-0177",
+          "bytes": 879
+        },
+        {
+          "id": "en-zh-validation-0234",
+          "bytes": 608
+        },
+        {
+          "id": "en-zh-validation-0023",
+          "bytes": 763
+        },
+        {
+          "id": "en-zh-validation-0182",
+          "bytes": 712
+        },
+        {
+          "id": "en-zh-validation-0057",
+          "bytes": 668
+        },
+        {
+          "id": "en-zh-validation-0061",
+          "bytes": 1318
+        },
+        {
+          "id": "en-zh-validation-0030",
+          "bytes": 886
+        },
+        {
+          "id": "en-zh-validation-0202",
+          "bytes": 967
+        },
+        {
+          "id": "en-zh-validation-0037",
+          "bytes": 748
+        },
+        {
+          "id": "en-zh-validation-0216",
+          "bytes": 832
+        }
+      ],
+      "ar": [
+        {
+          "id": "ar-en-validation-0158",
+          "bytes": 431
+        },
+        {
+          "id": "ar-en-validation-0012",
+          "bytes": 548
+        },
+        {
+          "id": "ar-en-validation-0181",
+          "bytes": 469
+        },
+        {
+          "id": "ar-en-validation-0023",
+          "bytes": 735
+        },
+        {
+          "id": "ar-en-validation-0236",
+          "bytes": 734
+        },
+        {
+          "id": "ar-en-validation-0196",
+          "bytes": 291
+        },
+        {
+          "id": "ar-en-validation-0098",
+          "bytes": 397
+        },
+        {
+          "id": "ar-en-validation-0122",
+          "bytes": 978
+        },
+        {
+          "id": "ar-en-validation-0139",
+          "bytes": 516
+        },
+        {
+          "id": "ar-en-validation-0084",
+          "bytes": 1141
+        },
+        {
+          "id": "ar-en-validation-0066",
+          "bytes": 449
+        },
+        {
+          "id": "ar-en-validation-0125",
+          "bytes": 562
+        },
+        {
+          "id": "ar-en-validation-0063",
+          "bytes": 673
+        },
+        {
+          "id": "ar-en-validation-0185",
+          "bytes": 837
+        },
+        {
+          "id": "ar-en-validation-0228",
+          "bytes": 477
+        },
+        {
+          "id": "ar-en-validation-0184",
+          "bytes": 561
+        },
+        {
+          "id": "ar-en-validation-0150",
+          "bytes": 1287
+        },
+        {
+          "id": "ar-en-validation-0072",
+          "bytes": 778
+        },
+        {
+          "id": "ar-en-validation-0152",
+          "bytes": 1536
+        },
+        {
+          "id": "ar-en-validation-0077",
+          "bytes": 767
+        },
+        {
+          "id": "ar-en-validation-0006",
+          "bytes": 1011
+        },
+        {
+          "id": "ar-en-validation-0209",
+          "bytes": 441
+        },
+        {
+          "id": "ar-en-validation-0053",
+          "bytes": 1536
+        },
+        {
+          "id": "ar-en-validation-0073",
+          "bytes": 529
+        },
+        {
+          "id": "ar-en-validation-0213",
+          "bytes": 800
+        },
+        {
+          "id": "ar-en-validation-0207",
+          "bytes": 733
+        },
+        {
+          "id": "ar-en-validation-0118",
+          "bytes": 1071
+        },
+        {
+          "id": "ar-en-validation-0062",
+          "bytes": 404
+        },
+        {
+          "id": "ar-en-validation-0154",
+          "bytes": 786
+        },
+        {
+          "id": "ar-en-validation-0109",
+          "bytes": 560
+        },
+        {
+          "id": "ar-en-validation-0197",
+          "bytes": 1189
+        },
+        {
+          "id": "ar-en-validation-0217",
+          "bytes": 353
+        }
+      ]
+    },
+    "source_files": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_qwen05_vocab_moment_bias.py": "2e2b4948c8e59f076023ca3b968736b4a6558dfa97934d08e70168c79b3db6e9",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_qwen05_rate_distortion_vocabulary.py": "31ea2344f02a15e5458b85261c0065f375f57f51ed3d690db9f533ff76f618c9",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_qwen05_scriptwise_parent_vocabulary.py": "45bcc4b1c0201755c252b7685604877a6bdedf918befdadc53270573f0cf5448",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_qwen05_parent_residual_vocabulary.py": "8d4dcba53d56d3d08d64b0c6060fa922392876f73565bb87dca9f20489c2c4de",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_qwen05_full_id_factor_vocabulary.py": "83bdea633d2a21a601fcdde849e8e3c3564bac2f121f843097569cd3141b9fb0",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_qwen05_smollm2_tokenizer_mapping.py": "2da6a98122396ef63e58e6e36da4d5b96c93f48addf9445d54870c32e1c07e37",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/rate_distortion_parent_vocabulary/construction.json": "27437f703460be977230fcbce735ffec91da197d9d7e1cb5c5a8845a241ca5ac",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/aligned_conditional_readout/protocol.json": "25cf9f1b576182da124f3f07ae0dd9202bbbbe4ba3f876aee464690a2e484a73",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/aligned_conditional_readout/teacher_mass_oracle/protocol.json": "6feada3688effb9d3a124cd320932a863e46cf05cea61fe80b7c429fef2b9b1b",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/full_id_factor_vocabulary/protocol.json": "4a0a2d457dc8844d2bd9100f7a96a76c37cebf9c505bfae96019ee079246246f",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/native_fee_protection/protocol.json": "c0a623e9cc8a3d45019f5585bb0f3fa7d6a80038a4f634204952880e781bec85",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/parent_residual_vocabulary/protocol.json": "db35df0e869f62b1c2bf22e19365ee17a2b9af4975d6e03e344cd6df9a3a9e4f",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/protocol.json": "3386feab38a6a55036aeb1335f33063f2aed162784ba862e00639e99583bc2d8",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/rate_distortion_parent_vocabulary/protocol.json": "cd5e4fe8dd2e08c0e8ff215ea6da455d5d3de240d1ede3e8330903884d494c92",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/scriptwise_parent_vocabulary/protocol.json": "098a5fc042da5cc9c202b130907051a986bcd9f3b43b3d89b0ee669d6bab77da",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/protocol.json": "46636ff7db711667aff7984d8d89359d4f5fb4154d60acd9b64edd40294e576e",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/protocol.json": "a2ce7bfcf1e57b6388085275bb9362a51d990102568bb0e00ccd4267696f10b3",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/same_han_visible_control/protocol.json": "4a2ddca856a6a07f4d7951ff9c7b4853d5c06d173d329dc6b472dd9fcbc8bfe3",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/low_data_group_bias/protocol.json": "6709e13f3ad662b5369d5b93b30859f5586d8aebbff9d0f2bd3b1e3756e95f99",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/omp_external_baseline/protocol.json": "666298cf3f40b60210ed6b210f9954dcd5a1fd08a12807101cd6429d7eae063d",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/protocol.json": "8579a2848aec3fa63887438ad49207ec86b90b512f2c388996659ce2f7791a77",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/static_readout/protocol.json": "17955780917e077f8b381b5f5f639a832f95f668827c35e411f4da5f209e838c",
+      "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl": "466382e112e233192b049a24d00ad04f956312a5e24fdc2386dbee375c1b127c",
+      "data/opus100_envelope_validation/zh.jsonl": "76ff9b7512af12702571bf5d25e05c371d534b0a3045e2b447035d0d6535670a",
+      "data/opus100_envelope_validation/ar.jsonl": "9f065bbed06f5beecb7a8c5062519fcb9be145eefcfc879b6c9c632402c3b506",
+      "data/models/qwen/config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+      "data/models/qwen/generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+      "data/models/qwen/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "data/models/qwen/tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+      "data/models/qwen/merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "data/models/qwen/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "data/opus100_envelope_validation/manifest.json": "ec70a08977d5dc3b61ed6d89b1baae980e954f62526e238dd4b6718f784e8331"
+    },
+    "old_protocols_examined": 15,
+    "stored_parameter_count": 401756402,
+    "maximum_bytes": 803908888,
+    "assessment_sources": {
+      "c4": "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl",
+      "zh": "data/opus100_envelope_validation/zh.jsonl",
+      "ar": "data/opus100_envelope_validation/ar.jsonl"
+    },
+    "abs_logit_bias_cap_nats_before_rounding": 1.3862943611198906,
+    "construction_text_tokens": 0,
+    "construction_teacher_forwards": 0,
+    "construction_backward_calls": 0,
+    "rule": "Keep original body, exact rows, parents, scales, rank assignments and all Arabic effects. In each non-Arabic tail rank bin exchange exactly one BF16 coefficient per row for one BF16 output bias. Form the projection row from its unchanged parent and shortened, otherwise bitwise kept BF16 coefficients. The unnormalized lognormal mass proxy under h=diag(final_RMS_gain)z, z~N(0,I), gives b=0.5(||g*w_source||^2-||g*w_short||^2). Prespecify symmetric clipping in [-ln4,ln4] and round to BF16. No active data, hidden activation or model scores in fit. Controls use all-zero offsets or fixed half-rotation inside each rank and source-ID quartile, which preserves the multiset of physically persisted offsets over these stratified bins."
+  }
+}

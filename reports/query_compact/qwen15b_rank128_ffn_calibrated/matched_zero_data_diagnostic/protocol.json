@@ -1,0 +1,56 @@
+{
+  "zero_data_same_width": {
+    "path": "/tmp/dry_disutil_20261218/qwen15b_rank128_ffn_capacity/rank128_weight_parent_ffn192",
+    "files": {
+      "config.json": "eab317dc8e5dea24a1e5d843f8ec0fb31e2b9b3550210032c0a437a22e78191f",
+      "model.safetensors": "62302137c88af7fbaa8f5428296dd39beef3a53fae783524dbb973a0dc439879",
+      "mapping.json": "70ca55c38ea73d56fc5d18e85b3385798df6cc4bbc927eb21932a122037ad0e8",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocabulary.safetensors": "945cb41ef69bad08abfa257ffc1beec23a9eddab3fb76ea134c3e67bd0ac7099"
+    },
+    "parameters": 1496489216,
+    "native_BF16_logical_logits": 151936,
+    "native_output_cache_bytes": 3202752,
+    "cache_bytes_by_name": {
+      "directions": 786432,
+      "indices": 1610880,
+      "correction": 805440
+    },
+    "original_staged_runtime_sha256": "72d89eebe86764e1abf739b613fb23fe69dfcd6c3e7994728432c53aa39bd9ce",
+    "plan_sha256": "9eb8150baa34d06dda79e2410486bd3c24295eb9e2acf7218466db7385350bca"
+  },
+  "calibrated_same_width": {
+    "path": "/tmp/dry_disutil_20261218/qwen15b_rank128_ffn_calibrated/rank128_weight_parent_ffn192_calibrated",
+    "files": {
+      "config.json": "eab317dc8e5dea24a1e5d843f8ec0fb31e2b9b3550210032c0a437a22e78191f",
+      "model.safetensors": "df60ffbae2afb52c4a7fe7edc2fee52c3e3e0adf90bbfbe1bf8d39dab2085abc",
+      "mapping.json": "70ca55c38ea73d56fc5d18e85b3385798df6cc4bbc927eb21932a122037ad0e8",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocabulary.safetensors": "945cb41ef69bad08abfa257ffc1beec23a9eddab3fb76ea134c3e67bd0ac7099"
+    },
+    "parameters": 1496489216,
+    "native_BF16_logical_logits": 151936,
+    "native_output_cache_bytes": 3202752,
+    "cache_bytes_by_name": {
+      "directions": 786432,
+      "indices": 1610880,
+      "correction": 805440
+    },
+    "original_staged_runtime_sha256": "72d89eebe86764e1abf739b613fb23fe69dfcd6c3e7994728432c53aa39bd9ce",
+    "plan_sha256": "f1f89f671a0c919a8360a60cf2147026976b270c6fc2b618159b7f4e13c4e7d5"
+  },
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/compare_qwen15b_rank128_ffn_calibrated.py": "1a0cd970e7dc7e0fa5b4a77bf5fb1ec74c75942e4f15e14a7fbcb16f6863e7fc",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_rank128_ffn_calibrated.py": "9ce9942955a8fd340fdb3764f5f4131286f7c92326d27ccb644127384e8993c4",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_rank128_ffn_capacity.py": "ec02574e2a77978d510969db1fad0612f5a26f56562d64f1b2a1a0c7e8291672",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_packed_tail_natural.py": "3d1ead9c4ec5de0cd6e08855b23d8a6992a99c106442d56d4fc096b07d3da138",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/replay_qwen15b_packed_tail_natural.py": "3061d58f428d9b063b63c94560f418db0fe0c58f4e2740b7063b6d15d0ea7b28",
+    "reports/query_compact/qwen15b_rank128_ffn_capacity/construction.json": "ed58edcdf214cf8997162bfca4fbb0e036d47b4227b07f5eb3b0a2a8993b4d48",
+    "reports/query_compact/qwen15b_rank128_ffn_calibrated/construction.json": "02b60207de4b6aa5789cee04fb26dd5013da914bf7ae38b46d65133850bb3e3e",
+    "reports/query_compact/qwen15b_rank128_ffn_calibrated/fresh_capacity_screen/decision.json": "c5c983d8c4ea1d731f91b53b153f58f09006247b4be822246ab772234baf2db4",
+    "reports/query_compact/qwen15b_rank128_ffn_calibrated/fresh_capacity_screen/summary.csv": "a41e29f63b52d2765af7fc42bde2668382bbe66b05bd21db0b4bbf55fa0efb6c",
+    "reports/query_compact/qwen15b_rank128_ffn_calibrated/fresh_capacity_screen/per_document.csv": "190bb47a20be0010bd4ab6707dfa61bfb34802c5cedbe723536f804ab932ef62",
+    "reports/query_compact/qwen15b_rank128_ffn_calibrated/fresh_capacity_screen/protocol.json": "2d0f27128a630d03221a7e75f35cadc25100725b4d1942b5a56112cbd5818034"
+  },
+  "scope": "Supplemental BF16 replay after opening only the new primary. Reuse its identical full-softmax inputs and calibrated per-document scores. The primary promotion result is unchanged."
+}

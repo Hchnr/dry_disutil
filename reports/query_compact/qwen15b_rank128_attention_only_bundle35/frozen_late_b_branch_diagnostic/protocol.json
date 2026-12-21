@@ -1,0 +1,17 @@
+{
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_qwen15b_bundle35_frozen_late_b_branch.py": "4e5704b51e17380ae60b399c0407ac20fb021c0630fbd680f49e0694eedd27d0",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_qwen15b_bundle35_two_swap.py": "7b0653e33567553c11391aa0a24fd0fdf9b3aff643b46288f5aec9721ea983c3",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_attention_only_bundle35.py": "e2ce2aa831d252efb3cf7fe0545cd6b10738e32ebb0e47c1bf57e30c63ce7e72",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/diagnose_qwen15b_a_native_readout.py": "eb6c183de6d39f4629d5717b4377d890ebda428c7a1e0bf2e58b391f31a6cc1a",
+    "reports/query_compact/qwen15b_rank128_attention_only_bundle35/two_swap_diagnostic/protocol.json": "285aa2fa68522dc24304406a0276e6a9d4616e83e56a6d144d0fc7512eb58c58",
+    "reports/query_compact/qwen15b_rank128_attention_only_bundle35/two_swap_diagnostic/summary.json": "5460da324aeecd70ac5c6ec95435226342bee028671622f8414959e2d6b6fb7d",
+    "reports/query_compact/qwen15b_rank128_attention_only_bundle35/two_swap_diagnostic/original_probe_per_position.csv": "d1c9163457527c7113dad2e17c573ed31b6423325977221948cea740f3b79a9b",
+    "reports/query_compact/qwen15b_rank128_attention_only_bundle35/two_swap_diagnostic/fresh_blind_per_position.csv": "33ac41dc6af2259a9e0cdd4d474b82912bd09409b455af85dfbabd1ef77eea22",
+    "reports/query_compact/qwen15b_rank128_attention_only_bundle35/plan.json": "d6b7e40357e8447f79f1ba4b88673ca78a7e5b1c0c531de0bdfc3ca1c0a866d5",
+    "reports/query_compact/qwen15b_rank128_attention_only_bundle35/fit_schedule.json": "68a8fce88eebdd257ab5cb476b0c387f1cc2c8d2cbfb5ccae0913c1f63b57f7a",
+    "reports/query_compact/qwen15b_rank128_attention_only_bundle35/static_rank_transfer.json": "6340dcea6804e5b5ee6324e955eb40ef403ad831d1d758e9eb0008f74de9c1dc"
+  },
+  "scope": "Already observed original English and four fresh English texts only, no candidate selection. A restores the fixed first layer-2 plane and deletes one layer-12 plane. B restores a different layer-2 plane and deletes one layer-14 plane. The late effects do not overlap. The earlier B restore is held present when toggling late-B, so at A=0 it matches the true B endpoint. On the common A=0, B-early-present layer-14 input x0, cache native BF16 attention projection delta-B = attention-B(x0)-attention-unablated(x0) in FP32. With A=1 feed the original, unablated attention on its own new input x1 and add the frozen delta-B before native residual and MLP. Only the late B branch increment is replayed. No modifications of candidate on disk.",
+  "checks": "Exact common layer-14 input within each B-off/on pair; A=0 patched native attention output and all measured BF16 vocabulary logits must exactly equal the real B endpoint. All four true endpoints must reproduce their earlier full-vocab per-position NLL and KL on the same inputs. Measure a difference in differences with and without frozen B; report remaining interaction without gate or promotion."
+}

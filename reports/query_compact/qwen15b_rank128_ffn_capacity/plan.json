@@ -1,0 +1,73 @@
+{
+  "anchor": {
+    "path": "/tmp/dry_disutil_20261218/qwen15b_weight_parent_tail_residual/rank128_weight_parent_tail_residual",
+    "files": {
+      "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+      "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+      "mapping.json": "aad77289d473a4ac05bdc34ea97e4598d969feba2a229c7c109a8edac5234093",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocabulary.safetensors": "945cb41ef69bad08abfa257ffc1beec23a9eddab3fb76ea134c3e67bd0ac7099"
+    },
+    "parameters": 1497373952,
+    "native_BF16_logical_logits": 151936,
+    "native_output_cache_bytes": 3202752,
+    "cache_bytes_by_name": {
+      "directions": 786432,
+      "indices": 1610880,
+      "correction": 805440
+    },
+    "bank_sha256": "480df2f3a697ac5975f03407bc952332f3950fbfc97d4696bc694c450c9c17af",
+    "cpu_dictionary_sha256": "4701ea8252ece69455bdfe30054a008d8371be73935d116ce18dc43cd3dc07b1",
+    "weight_parent_rows": 7973,
+    "existing_morphology_rows": 6856,
+    "same_persistent_factor_size_bytes": 6836936,
+    "same_persistent_mapping_size_bytes": 2046187,
+    "export_protocol_sha256": "ce9972b63d6afde6b1aa3b33be4298341cfcc8f71abff4a4a76e04b912d5fc9b"
+  },
+  "teacher": {
+    "path": "data/models/qwen-1.5b",
+    "files": {
+      "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+      "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+    }
+  },
+  "teacher_parameters": 1543714304,
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_rank128_ffn_capacity.py": "ec02574e2a77978d510969db1fad0612f5a26f56562d64f1b2a1a0c7e8291672",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_rank96_weight_parent.py": "242db3d6cd8103690a1821cba0c6e734676d4b3e05a3b2a8352714e198b81e7c",
+    "reports/query_compact/qwen15b_weight_parent_tail_residual/construction.json": "3ec1b7d359972218c91bb669cac451ec70cc3509b497291558dfaba036daa4ab",
+    "reports/query_compact/qwen15b_weight_parent_tail_residual/plan.json": "229187a2d33dc561d362a0f5e4fdfca620e2550f28c35cfade115b4e78a05043",
+    "reports/query_compact/qwen15b_weight_parent_tail_residual/strict_prior_natural/decision.json": "09054f464a602e79cd6ff068136a8fc39256b3ae5ab561e9141b67b18d8d4fdd",
+    "reports/query_compact/qwen15b_weight_parent_tail_residual/exact_parent_runtime/native_initialization_replay.json": "11b37ae97887d81792f5333bb13939f3a912f712016d779a8de718e7dd80a479",
+    "reports/query_compact/qwen15b_rank96_weight_parent/fresh_capacity_screen/protocol.json": "0c7341efc7ea39ebf1d6374fabc07d11d9875d940ae6389e1c09e27e1f43060b",
+    "reports/query_compact/qwen15b_rank96_weight_parent/fresh_capacity_screen/decision.json": "debd8c359dbf06dbb021d30508ed67c8bc16424f7952dcb2c35c64db7fd89ec1",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/qwen_vocab_subspace.py": "4b6e12d32727f088398c858c0112fcf01745b9c2c22cd6393d992332dbbd3c48",
+    "src/drydistill/qwen_morphology_tail_residual.py": "c97538cd7856edd1678f1739c5dde2d161a2a445bc993864a55386e640cbc782"
+  },
+  "new_training_tokens": 0,
+  "hidden_size": 1536,
+  "fixed_rank": 128,
+  "one_indexed_layers": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "removed_full_ffn_channels_per_layer": 16,
+  "additional_parameters_removed": 884736,
+  "parameters": 1496489216,
+  "minimum_target_savings_pct": 3.057233,
+  "method": "Only the middle twelve layers are eligible, with sixteen channels removed from each. Avoid early residual stages and the late blocks whose recovery improved earlier tests. In each actual qualified BF16 layer, apply its original RMS gain to the gate and up weights. Under isotropic unit-variance pre-gain inputs, estimate E[SiLU(gate)^2 * up^2] from the joint Gaussian covariance using 32-node Gauss-Hermite quadrature in FP64. Rank by this moment times squared norm of the matching down column; smaller scores first, stable physical row ties. Use local per-layer ranks with no cross-layer comparison, text or scores.",
+  "preservation": "Same BF16 persistent rank128 input/output factors, exact rows, all logical token IDs, native decoded parent buffers, attention and every retained tensor coefficient. Export actual gate/up row and down column slices; no masking in the deployed forward."
+}

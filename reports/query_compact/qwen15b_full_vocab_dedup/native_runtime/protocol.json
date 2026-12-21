@@ -1,0 +1,105 @@
+{
+  "device": "cuda:6",
+  "models": {
+    "teacher": "data/models/qwen-1.5b",
+    "logical": "/tmp/dry_disutil_20261218/qwen15b_full_vocab_dedup/model"
+  },
+  "parameters": {
+    "teacher": 1543714304,
+    "logical": 1540441088
+  },
+  "arms": [
+    "teacher",
+    "compact_torch",
+    "compact_triton"
+  ],
+  "files": {
+    "teacher": {
+      "source.json": {
+        "sha256": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e"
+      },
+      "config.json": {
+        "sha256": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77"
+      },
+      "tokenizer.json": {
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "model.safetensors": {
+        "sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    "logical": {
+      "config.json": {
+        "sha256": "ea09ec6c3de233f94ebd9d90c94d2f4659aa423162b4ce973d6933b5a370eb91"
+      },
+      "mapping.json": {
+        "sha256": "46cd743274a343e9f10c0001d6b6d2b6348c180597c424ab19eca618cbea5c26"
+      },
+      "tokenizer.json": {
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "model.safetensors": {
+        "sha256": "918792d742967fe4a99d9b8fdacc08b10ff62103ce66214477e288b49b4424f7"
+      }
+    }
+  },
+  "data": {
+    "pg19": {
+      "data": "data/pg19/wiki_pg19_validation.jsonl",
+      "sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+      "ids": [
+        "pg19-validation-32629",
+        "pg19-validation-34016"
+      ]
+    },
+    "c4": {
+      "data": "data/compression_cross_domain/wiki_c4_validation.jsonl",
+      "sha256": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0",
+      "ids": [
+        "c4-validation-000207",
+        "c4-validation-002596"
+      ]
+    }
+  },
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_qwen15b_vocab_runtime.py": "5b39e3c033e552ba150a870a42185927a5e07e93c73f9765af61d17e6f6266bc",
+    "scripts/score_qwen15b_tied_tail.py": "f8fb758204be27123987bf8a8c8b779e1d30f69a03329ff60c609d9bbf4d2ebc",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/qwen_tied_tail.py": "1baac16990f391d2d6c6ee9765e228a201c10bd5d00b1d51d2bf70577ca96467",
+    "src/drydistill/qwen_logical_head_triton.py": "583315ade52c0f5bb6d804886a392894d18699c7d9b1c5deaff6e363b39e4541"
+  },
+  "registrations": {
+    "reports/query_compact/qwen15b_full_vocab_dedup/plan.json": "d269c473188ac62f2d51c7b3c29abde432e28b292d157ccc5c8809bfa6437779",
+    "reports/query_compact/qwen15b_full_vocab_dedup/construction.json": "9a33ad69f98ef0ddb314bf1c382701669bee939c99ab46a999279c63fe41a9e8",
+    "reports/query_compact/qwen15b_full_vocab_dedup/general_quality/protocol.json": "56b9957b42eed9e35dbb6747450b223aefa46b0e13071c0843de207ca67f1d9b"
+  },
+  "requests": {
+    "contexts": [
+      512,
+      2048
+    ],
+    "batches": [
+      1,
+      2
+    ],
+    "min_max_generated_tokens": 32,
+    "dtype": "bfloat16",
+    "attention": "native SDPA",
+    "cache": "native dynamic",
+    "warmup_rounds": 2,
+    "measured_rounds": 9,
+    "order": "rotate arms and reverse every three rounds",
+    "initial_token": "native EOS before real unmodified token prefix",
+    "timing": "wall and CUDA event around native generate; independent prefill with one-logit output"
+  },
+  "kernel_probe_rows": [
+    1,
+    2,
+    32,
+    256
+  ],
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261218
+  }
+}

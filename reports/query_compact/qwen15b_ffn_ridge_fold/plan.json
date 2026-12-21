@@ -1,0 +1,231 @@
+{
+  "source": "data/models/qwen-1.5b",
+  "source_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "source_sha256": {
+    "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+    "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+  },
+  "teacher_parameters": 1543714304,
+  "development": {
+    "wiki_pg19_validation": {
+      "task": "wiki_pg19_validation",
+      "data": "data/pg19",
+      "documents": 50,
+      "corpus_sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+      "manifest_sha256": "6a9388ae049066a878dfec74d43f453cfe8dca5967ef0721a4439fa55f3c7607",
+      "teacher_cache": "results/qwen15b_ffn_moment_transfer/wiki_pg19_validation/teacher",
+      "teacher_files": {
+        "collected.json": "59aad768ff4a2670967efdd8fd77206e0e5324d26a8ba668a0741094e6e9f1cf",
+        "wiki_pg19_validation.jsonl": "906d15938917a94185bd105decd58f76d5145be16cffa87d3f8bdf04ac092ab7"
+      }
+    },
+    "wiki_c4_validation": {
+      "task": "wiki_c4_validation",
+      "data": "data/compression_cross_domain",
+      "documents": 128,
+      "corpus_sha256": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0",
+      "manifest_sha256": "7e4d8122003babb56bbf7c91872ce8ff86705cc81fa9bc8b68d722169fa24182",
+      "teacher_cache": "results/qwen15b_ffn_moment_transfer/wiki_c4_validation/teacher",
+      "teacher_files": {
+        "collected.json": "e55fd5755a49c4b4027405a7fe5a2e015770ad5d31a113a9858f1c2f1a634395",
+        "wiki_c4_validation.jsonl": "8d14e0ce25de3f04322d650d24f540911c8830e89728cf206ce2a480dd044b78"
+      }
+    }
+  },
+  "independent": {
+    "pg19_2048": {
+      "task": "wiki_pg19_test",
+      "data": "data/pg19",
+      "documents": 100,
+      "corpus_sha256": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+      "manifest_sha256": "6a9388ae049066a878dfec74d43f453cfe8dca5967ef0721a4439fa55f3c7607"
+    },
+    "c4_2048": {
+      "task": "wiki_c4_confirmation",
+      "data": "data/query_frontier_confirmation",
+      "documents": 128,
+      "corpus_sha256": "c1fc0ae2ee6e026892b0a57a97c93da23381bda1925de9757c0face4a9e3e13f",
+      "manifest_sha256": "ecb877b38c98c9873e296adc85b3be69ef5671e876c4539d273d2d94425c4c11"
+    }
+  },
+  "window": {
+    "context": 2048,
+    "tokens_per_batch": 16384,
+    "logits_chunk": 4096,
+    "fused": true
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261218
+  },
+  "paired_ratio_upper": 1.02,
+  "prior_protocols": {
+    "reports/query_compact/qwen15b_gqa_value/plan.json": "59f8d402788ae9a9eae3da478ea2325f1ca58044cf1e864e33f20c5fb533c45d",
+    "reports/query_compact/qwen15b_ffn_moment_transfer/development.csv": "2499468a2a57c572f1a0ae61dfc62f9d23b8c0309ae24b01f90d21822ac11658",
+    "reports/query_compact/qwen15b_ffn_moment_transfer_512/development/summary.csv": "d5d024713bbc50cd2c0321a0b635532b29f741ade74d3e2cfadf39534c3c5e21"
+  },
+  "modeled_layers": 28,
+  "parameters": 1527199232,
+  "saved_parameters": 16515072,
+  "device": "cuda:6",
+  "work": "/tmp/dry_disutil_20261218/qwen15b_ffn_ridge_fold",
+  "arms": [
+    "uniform",
+    "allocated",
+    "folded"
+  ],
+  "calibration": {
+    "path": "data/eval/wiki_train.jsonl",
+    "sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "manifest_sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+    "tokens": 4096,
+    "tokens_sha256": "93ade87381077bffb4c430201de358f8c40c686389e63a2a7f80577f32e6ca59",
+    "shape": [
+      16,
+      256
+    ],
+    "segments": [
+      {
+        "id": "train-0538",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "10d35aaef6aabca687287c735cb7dd4b3686f1201c271bd2aa1487596608d85b"
+      },
+      {
+        "id": "train-0587",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "30efdb73835fedbfa533fed652fc8f3c4f9089883014085e1b1b914c377baf45"
+      },
+      {
+        "id": "train-0222",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "20fb0890b78fa6cee46beda135431e523015ca836cb64d2c64767cac7e21464b"
+      },
+      {
+        "id": "train-0316",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "e71b39eaf7cc0395957464510f5c9dc98e76f18d7f3098bd062192b897217324"
+      },
+      {
+        "id": "train-0559",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "c7ead014653e0c792ad489cb9c0b63bfae349ac4d56cf77a9686b598dadadc10"
+      },
+      {
+        "id": "train-0447",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "687898afdbb8937601d32daa01393c013fb8ce6f7fe8ff1c00366e21a8936f98"
+      },
+      {
+        "id": "train-0416",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "93eeab2bb6b3cd92cb2dfb3affe3adce6f8eb1919052e6a7fe6d089ac8e042ff"
+      },
+      {
+        "id": "train-0039",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "ba83a212430de37034ca66a3b1e13401302a7f3c2533e8632b9f1ecc5965c900"
+      },
+      {
+        "id": "train-0174",
+        "group": "fit",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "14221d5ef428f071b36956900d2e165b08024782127b316236135f33beb58075"
+      },
+      {
+        "id": "train-0132",
+        "group": "fit",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "4abdcd3cf6042e6db0b88dcecdb02a023f152731d2904d829e8616286fbfc4f8"
+      },
+      {
+        "id": "train-0397",
+        "group": "fit",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "da3d58ddfc155e0326f3ca45dfc64b8d489ef865f1bae85d67384d966ee6a3f3"
+      },
+      {
+        "id": "train-0088",
+        "group": "fit",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "4a1860dc266685fb8d171072fc630929f1b2589c1572f80692f52503b42dabac"
+      },
+      {
+        "id": "train-0388",
+        "group": "probe",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "fd7fa111e435dc49822df7233b5f7128cb1549d8c251d191faa071d9765c58d9"
+      },
+      {
+        "id": "train-0320",
+        "group": "probe",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "f5d62dcd5e4a52f0f5bcaf88cc77a647949d0404cab58226c7b3318139bd0625"
+      },
+      {
+        "id": "train-0076",
+        "group": "probe",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "1525ef265f968140f504050f31d539bd3a08f7fee68f90773fd9d70d6335a97b"
+      },
+      {
+        "id": "train-0386",
+        "group": "probe",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "beca126ea96ad95cb60b2134ced602a212a1a4394c00414a05bb5d324524e4bf"
+      }
+    ]
+  },
+  "ranking": "mean activation square divided by residual stream squared norm, times down-column squared norm",
+  "uniform_removed": 128,
+  "minimum_per_layer": 64,
+  "maximum_per_layer": 192,
+  "allocation_group": 16,
+  "fold": {
+    "basis": "all retained SwiGLU features, normalize feature RMS and weight rows by residual RMS",
+    "ridge_fraction_of_mean_dual_diagonal": 0.1,
+    "column_delta_norm_cap": 0.03,
+    "minimum_probe_residual_improvement": 0.1,
+    "minimum_improved_probe_documents": 3
+  },
+  "teacher_body_forwards_for_construction": 1,
+  "teacher_logit_forwards_for_construction": 0,
+  "backward_steps": 0,
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_ffn_ridge_fold.py": "25d0e36ed3c5a2a5cc9df80f8d3f3c8970dbded737a11378f33b946cef7146ec",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/olmo2_ffn_variable_budget.py": "39fc8bcc11d511ada305cd20249b92198cf64f498c7186cf750f618e97607c3e",
+    "scripts/score_qwen15b_gqa_value.py": "e1743aac4b0208d10431faf0b6dcaffc384692f2e062229385acbacec83a6641",
+    "scripts/report_query_frontier.py": "169469fcaaad1532ebc7e27f280b44d6a6fbfcf5e73cfd805be74a0f1ce1ddbc",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/eval_data.py": "aa6fe92ddb5791158dba294baaa56800740ea29bb8bcdd8b1987dca54899c9c5",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c"
+  }
+}

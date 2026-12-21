@@ -1,0 +1,17 @@
+{
+  "code_sha256": "508ac47f9d5edae0d1a771b9e83bc08ebfbb41751e19cabfcd075418060ba309",
+  "parent_protocol_sha256": "358273a3249391be7d3769cbbaa4110791cb73b23dba3b0168fd3fc451679b10",
+  "prior_results_sha256": "d98095533b16eaf3bd963ec99e91535eff97c4a30498512dbad7c89e6b3160e9",
+  "shape": {
+    "input_rank": 672,
+    "output_rank": 672
+  },
+  "calibration": {
+    "tokens": 0,
+    "model_forwards": 0,
+    "backward_steps": 0
+  },
+  "derivation": "Approximate SwiGLU by the leading bilinear term using a unit spherical input in pre-RMS-gain coordinates. Directional input scores retain both diagonal gate/up product terms; output scores include the Gaussian gate/up covariance square. Learned RMS gain is the only coordinate scaling. Use the same 672 ranks.",
+  "negative_control": "Deterministically rescale each up row and inverse-scale the paired down column by powers of two. Compare Frobenius change to vanilla Grams.",
+  "development_only": "This analytical follow-up reuses both frozen development sets and requires an independent test to establish generalization."
+}
