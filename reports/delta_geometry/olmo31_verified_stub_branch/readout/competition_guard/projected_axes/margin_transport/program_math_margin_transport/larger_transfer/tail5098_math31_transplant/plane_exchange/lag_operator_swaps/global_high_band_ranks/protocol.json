@@ -1,0 +1,47 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_global_high_band_ranks.py": "01c6739e6b79c2dcb8413990edce9c4c0adff776d043d8c3558072249b8cacc0",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_high_band_shared_factor.py": "b78c49435a6366a805e96624adc7df9fbe26aff8d632ab32066de6072df210b5",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/lag_operator_swaps/shared_high_band_factor/protocol.json": "e524ac90b1ef23fc286bf47bae4fb9d40f0c95a08eef5e58ce5d27dbd44d338b",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/lag_operator_swaps/shared_high_band_factor/spectrum.json": "59c942c28d7fbb28d9c2515fa420f366b52cb117353a4e333ed28a1562d6f278",
+    "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/tail_qk_action_exchange/config.json": "0894b99aff2a358a86f5e088de6c38441a5a5bad67d3faa6f949793b5518ca3e"
+  },
+  "exact_parameter_budget": 25165824,
+  "dense": {
+    "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/output_contract/completion_phase/static_body_transport/shared_row_modes/static_readout/native/fit_standalone",
+    "shards": {
+      "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+      "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+      "model-00003-of-00003.safetensors": "ba3365e9287872a16438e4acd8003ea0ce76a6dd2ed3932318f96550a768e9a3"
+    },
+    "parameters": 7298011136,
+    "metadata": {
+      "config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b",
+      "model.safetensors.index.json": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95"
+    }
+  },
+  "action_config": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/tail_qk_action_exchange/config.json",
+  "catalog": {
+    "balanced_inplace_gain": {
+      "shared_floor": 64,
+      "separate_floor": 32,
+      "new_gains": false
+    },
+    "no_floor_inplace_gain": {
+      "shared_floor": 0,
+      "separate_floor": 0,
+      "new_gains": false
+    },
+    "balanced_explicit_gain": {
+      "shared_floor": 64,
+      "separate_floor": 32,
+      "new_gains": true
+    }
+  },
+  "rank_ranges": "Every integer from the respective floor up to the omitted output row count. Use exact full squared singular spectra of gain-weighted omitted rows in FP64.",
+  "cost": "A shared rank stores one input-direction vector and its Q and K coefficients. A separate rank stores one input vector and only the corresponding side's coefficients. Charge raw BF16 scalar counts: r*(hidden + omitted_output_rows). In-place gains occupy the original already stored norm slots, or pay one new BF16 scalar per omitted row in the explicit sensitivity. The original row-index mask is metadata. No trainable denominator changes.",
+  "allocation": "Optimize captured FP64 squared singular values under the total integer budget. Fractional density bound, then remove ranks whose dual loss exceeds the incumbent optimality gap. Use HiGHS binary selection under one rank per group and exact integer cost. Report an upper bound and discrete assignment. Budget remainder is unused.",
+  "reconstruction": "Measure actual BF16 unweighted coefficient and basis reconstruction in FP32 for the prespecified balanced in-place assignments against the same omitted rows. Run weights only on CPU, with no model forward. No end-to-end or latency claim."
+}

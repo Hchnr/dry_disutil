@@ -1,0 +1,53 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo31_action_decode_pairs.py": "ccbdee4eab090575a3d36c99a4faa447b022bf3ddba0e5007df6f830757b7e38",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo31_action_slot_projection.py": "3165be113865bc424b63b1dce6e600da7dc6cf6b53e5fbfa274cf8a16b00c9b1",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo31_action_tail5098_native.py": "8ef1fc0023f01a28958460e577834e30de5633bd1377ee0f85cfbd101ecc2115",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/native_deployment/protocol.json": "544acf05aaa4ec154faf8c88c1d30dee5ccdf9668716adbf0a9680b0f7ebd814",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/native_deployment/exact_slot_projection/protocol.json": "32c07a0b462fad60291ea4354cefe926a408394f2a6799faf16022bfcd9ce173",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/native_deployment/exact_slot_projection/registration.json": "4fe65bf68c0a170afba7e734e29af7f0288698e642a62afb6672844630dd5f9c",
+    "/tmp/dry_disutil_20261218/olmo3_slot_projection_build/slot_projection_pitched.so": "1e4d0a2f46fcbfc0a668045d9c2d00a36c14e003dc8331a9a8e57b2f44a15f35",
+    "src/drydistill/compact_decode_fusion.py": "55e57b1f398d2627c57226d447938e8bd8ac3f08e4c165560a4e6efb68194847",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "src/drydistill/olmo_fixed_shape_decode.py": "952ef702379e43cf970f6f36d98750ce76c0c62dbc99bb95341ba4b529ee8613"
+  },
+  "role": "action_5098",
+  "existing_native_model": {
+    "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/tail_qk_action_exchange",
+    "shards": {
+      "model.safetensors": "bf3c69be1ec13f03156a1145ab3f78fc23a09682c9f2a682a40c7b7c08e6af6f"
+    },
+    "parameters": 6925971456,
+    "metadata": {
+      "config.json": "0894b99aff2a358a86f5e088de6c38441a5a5bad67d3faa6f949793b5518ca3e",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b"
+    }
+  },
+  "native_cases": [
+    "pg19_short",
+    "pg19_long",
+    "c4_short",
+    "c4_long"
+  ],
+  "rounds_per_mode": 8,
+  "native_fixed_steps": 16,
+  "shape": {
+    "batch": 1,
+    "physical_batch": 1,
+    "prompt_bucket": 64,
+    "max_prompt": 1152,
+    "context": 1216
+  },
+  "short_arms": [
+    "native",
+    "paired_decode"
+  ],
+  "long_arms": [
+    "native",
+    "paired_decode",
+    "slot_prefill",
+    "joint"
+  ],
+  "scope": "Share the same physical Action weights and capture two fixed B1 decode graphs, one native and one reusing CompactDecodePairs. Keep original GEMVs and exact restoring maps. Only long also tests the already qualified projection-dispatch prefill toggle. Check full-vocabulary logits, generated IDs, and every valid prefill/final K/V element bitwise on each same-model path before timing. All measurements share one H100 and one frozen prior four-request workload."
+}

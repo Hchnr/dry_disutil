@@ -1,0 +1,24 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/fit_olmo31_unlabeled_readout_probes.py": "3d23063d5d5429372f0b1ef89be5c5691814fb26e9063b282c9888397b759604",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/unlabeled_probes/capture_protocol.json": "310d6d81b19d94b220b9a462205b795524ae27339bad0edfc41e4cdc1a03c9d6",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/method.json": "e850c0b82f06ccd4fa65acdd15a9b12ce380a7f9594be92c52aa27b714f33f0c",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport.json": "6614bb76f27eb8ec1a27b61394069870e09d525a1465acd15881cc9842b928ad",
+    "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport.safetensors": "1bcb7d8122abd9bfc2028e7eba5f63ce4726015f8e1e641399e7dcc182d43f4a",
+    "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_development_code.json": "ce545ce7b4bf3f66710fce906f7f9cebc0b83fde76ee8b37ad495d2f3c4d5d91",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/fit_olmo31_projected_math_margin_transport.py": "70bf39ec35f33f739df9eda085605a9f81426f3166fd976862adaa5b5aa766f2"
+  },
+  "roles": [
+    "program_unlabeled_exposure",
+    "program_unlabeled_small_gap"
+  ],
+  "rounds": 32,
+  "window": 384,
+  "near_limit": 0.625,
+  "margin_fraction": 0.5,
+  "max_correction_relative_norm": 0.025,
+  "max_total_relative_norm": 0.085,
+  "rank_exposure": "largest(half_parent_gap - seed_gap); earliest (state,column) for ties",
+  "rank_small_gap": "smallest(parent_gap); earliest (state,column) for ties",
+  "scope": "Same admitted head, 514-axis orthogonal complement, exact historical guards, code replay, and at most one new guard per trajectory per 384-token window. The exposure arm uses the frozen seed's deficit toward the half-parent gap. The control ranks the same eligible pairs by the unmodified parent gap alone. Hold the six unlabeled audit questions out of both fits. Admit both arms independently, without reading any external benchmark."
+}

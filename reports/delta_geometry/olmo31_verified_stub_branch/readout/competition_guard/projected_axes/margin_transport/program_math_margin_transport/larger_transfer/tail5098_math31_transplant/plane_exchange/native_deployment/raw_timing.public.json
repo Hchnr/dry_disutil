@@ -1,0 +1,4617 @@
+{
+  "original_file": "raw_timing.json",
+  "original_sha256": "1ac589da42fae1fd4e82617b38de2b2e3b3a68fdbc0ce2b9f5dfb08a9980eea6",
+  "omitted_payload_fields": {
+    "ids": 264
+  },
+  "public_evidence": {
+    "protocol_sha256": "544acf05aaa4ec154faf8c88c1d30dee5ccdf9668716adbf0a9680b0f7ebd814",
+    "gpu_initial": {
+      "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+      "values": "NVIDIA H100 80GB HBM3, 535.183.06, 0 %, 531 MiB, 1830 MHz, 29",
+      "processes": [
+        "2807985, [Not Found], 522 MiB"
+      ]
+    },
+    "torch_version": "2.12.0a0+0291f960b6.nv26.04.48445190",
+    "memory": {
+      "dense": {
+        "before_model_allocated_bytes": 0,
+        "model_allocation_delta_bytes": 14596023296,
+        "parameter_bf16_bytes": 14596022272,
+        "model_and_decoder_allocation_delta_bytes": 15939649536,
+        "live_kv_bytes": 637534208,
+        "prefill_staging_kv_bytes": 603979776
+      },
+      "compact_1612": {
+        "before_model_allocated_bytes": 15939649536,
+        "model_allocation_delta_bytes": 14370140672,
+        "parameter_bf16_bytes": 14360674304,
+        "model_and_decoder_allocation_delta_bytes": 15680211456,
+        "live_kv_bytes": 637534208,
+        "prefill_staging_kv_bytes": 603979776
+      },
+      "pristine_5098": {
+        "before_model_allocated_bytes": 31619860992,
+        "model_allocation_delta_bytes": 13878964736,
+        "parameter_bf16_bytes": 13851942912,
+        "model_and_decoder_allocation_delta_bytes": 15189035520,
+        "live_kv_bytes": 637534208,
+        "prefill_staging_kv_bytes": 603979776
+      },
+      "action_5098": {
+        "before_model_allocated_bytes": 46808896512,
+        "model_allocation_delta_bytes": 13881029120,
+        "parameter_bf16_bytes": 13851942912,
+        "model_and_decoder_allocation_delta_bytes": 15191099904,
+        "live_kv_bytes": 637534208,
+        "prefill_staging_kv_bytes": 603979776
+      }
+    },
+    "validation": {
+      "dense": {
+        "pg19_short": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.0037500723265111446,
+              0.0034174148458987474
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                304,
+                9610,
+                315,
+                279,
+                6671,
+                323,
+                555,
+                813,
+                319,
+                3571,
+                944,
+                3717,
+                449,
+                279,
+                29913,
+                11
+              ],
+              "logits_sha256": "77f0c9a11f41b7ed3cf37faa3a74cd94739c19a73474e88b4d94fa8d6888f528"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                304,
+                279,
+                836,
+                315,
+                279,
+                29913,
+                11,
+                54757,
+                1461,
+                311,
+                319,
+                677,
+                1216,
+                13,
+                578,
+                28185
+              ],
+              "logits_sha256": "88c8f4e7b2b14360c1a17772d968b47dd7951d0ce3ef86de919dff710ceb6875"
+            }
+          }
+        },
+        "pg19_long": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.0054631843231618404,
+              0.009638425894081593
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                319,
+                93772,
+                315,
+                4359,
+                11,
+                358,
+                315,
+                279,
+                1866,
+                11,
+                358,
+                1148,
+                8125,
+                358,
+                617,
+                2728
+              ],
+              "logits_sha256": "2b7b63f9cc3d767d3921961b71356ddf0474c6f016c4988b0305b4802e43ef9d"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                319,
+                93772,
+                315,
+                4359,
+                11,
+                358,
+                4985,
+                539,
+                387,
+                779,
+                1790,
+                42132,
+                520,
+                433,
+                11,
+                439
+              ],
+              "logits_sha256": "1b5b3f026b2b4c02833f3c60f60ebd6b4c9c670f75e71ce35111e7183b20bfa2"
+            }
+          }
+        },
+        "c4_short": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.005442452151328325,
+              0.00283592171035707
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                3723,
+                25725,
+                3967,
+                430,
+                374,
+                1650,
+                304,
+                1628,
+                499,
+                527,
+                7318,
+                311,
+                7055,
+                1990,
+                279,
+                279
+              ],
+              "logits_sha256": "c1f980a4bd320ae89bace303f0d31646142a17da8b39179b16e441b5eeb36f22"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                3723,
+                4273,
+                13,
+                1628,
+                279,
+                13057,
+                8857,
+                315,
+                430,
+                3300,
+                4131,
+                505,
+                25341,
+                13,
+                1628,
+                279
+              ],
+              "logits_sha256": "01eca522214271d0223b66d30ce749f0a18467c785177face37958810e4b1e31"
+            }
+          }
+        },
+        "c4_long": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.00510680815204978,
+              0.0018294771434739232
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                13194,
+                856,
+                2212,
+                11,
+                358,
+                358,
+                1436,
+                553,
+                856,
+                358,
+                574,
+                17339,
+                889,
+                430,
+                433,
+                5828
+              ],
+              "logits_sha256": "0e9f97fcc00dc696d447bb2417cfad9d8bf80398880a7bcced293bf99a30f59d"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                13194,
+                499,
+                11,
+                358,
+                1095,
+                499,
+                1523,
+                11,
+                358,
+                1095,
+                499,
+                733,
+                11,
+                358,
+                1095,
+                499
+              ],
+              "logits_sha256": "200f0d09cbd0190b257147b63a17f313f11d93a098a656706e95f622387fa8bb"
+            }
+          }
+        }
+      },
+      "compact_1612": {
+        "pg19_short": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.0032545537687838078,
+              0.004768087528645992
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                304,
+                9610,
+                315,
+                279,
+                6671,
+                323,
+                555,
+                813,
+                319,
+                3571,
+                944,
+                3717,
+                449,
+                279,
+                29913,
+                11
+              ],
+              "logits_sha256": "7a8d014c5d358f97b37970d2b292f0570b4bf6f0c4fe6f6b306e77936253b36c"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                304,
+                279,
+                836,
+                315,
+                279,
+                29913,
+                11,
+                54757,
+                1461,
+                311,
+                319,
+                677,
+                1216,
+                13,
+                578,
+                28185
+              ],
+              "logits_sha256": "d75cc6b2c6e9005aa2c745bbaac35ddcb68d74c79a8e3bd9e88b8bdb84743efa"
+            }
+          }
+        },
+        "pg19_long": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.0260416679084301,
+              0.007568431086838245
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                319,
+                93772,
+                315,
+                4359,
+                11,
+                358,
+                315,
+                279,
+                1866,
+                11,
+                358,
+                1148,
+                8125,
+                358,
+                617,
+                2728
+              ],
+              "logits_sha256": "1483fc22cc2f22a8cc27d82aa517738b67862f1e7b1514c86ab9ee453d701996"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                319,
+                93772,
+                315,
+                4359,
+                11,
+                358,
+                4985,
+                539,
+                387,
+                779,
+                1790,
+                42132,
+                520,
+                433,
+                11,
+                439
+              ],
+              "logits_sha256": "407fead3b6552d4d31ca3f3b35eb734f7b857499a48b233241f7d408fd484f5d"
+            }
+          }
+        },
+        "c4_short": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.0047671180218458176,
+              0.0025979478377848864
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                3723,
+                25725,
+                3967,
+                430,
+                374,
+                1650,
+                304,
+                1628,
+                499,
+                527,
+                7318,
+                311,
+                7055,
+                1990,
+                279,
+                279
+              ],
+              "logits_sha256": "a36e138c83604cc68aa2306ec18811ee9548216c4ad12a8371ef8b1ee941c91f"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                3723,
+                4273,
+                13,
+                1628,
+                279,
+                13057,
+                8857,
+                315,
+                430,
+                3300,
+                4131,
+                505,
+                25341,
+                13,
+                1628,
+                279
+              ],
+              "logits_sha256": "fc37aefd3fe2f646cad646986ec5b52f0445cf513743d821493e33c384fe77ad"
+            }
+          }
+        },
+        "c4_long": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.0030019404366612434,
+              0.0027386576402932405
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                13194,
+                856,
+                2212,
+                11,
+                358,
+                358,
+                1436,
+                553,
+                856,
+                358,
+                574,
+                17339,
+                889,
+                430,
+                433,
+                5828
+              ],
+              "logits_sha256": "e35745ec311f539cdcc967c5a9386b50a64be0619515a1e90b96e56e8fcb0c89"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                13194,
+                499,
+                11,
+                358,
+                1095,
+                499,
+                1523,
+                11,
+                358,
+                1095,
+                499,
+                733,
+                11,
+                358,
+                1095,
+                499
+              ],
+              "logits_sha256": "d40afeb547f0a09269c976ca44f07d735b5e69aabe49da935c70c2448178c2c8"
+            }
+          }
+        }
+      },
+      "pristine_5098": {
+        "pg19_short": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.004306553862988949,
+              0.00354761048220098
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                304,
+                279,
+                315,
+                279,
+                6671,
+                323,
+                555,
+                813,
+                319,
+                3571,
+                944,
+                3717,
+                11,
+                279,
+                29913,
+                11
+              ],
+              "logits_sha256": "076f9365621fe4d2987169e8066b92af3da9bf9c7ce00bff6751e58f9e783947"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                304,
+                279,
+                836,
+                315,
+                279,
+                29913,
+                11,
+                6688,
+                1461,
+                279,
+                1314,
+                319,
+                998,
+                8343,
+                323,
+                7172
+              ],
+              "logits_sha256": "8a14c07a1ff652e45dd068f64ae90fcc99c9c1b5b80bc40c325a5c88604c117e"
+            }
+          }
+        },
+        "pg19_long": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.034001074731349945,
+              0.029369615018367767
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                319,
+                93772,
+                315,
+                4359,
+                11,
+                358,
+                315,
+                279,
+                1866,
+                11,
+                358,
+                1148,
+                8125,
+                358,
+                617,
+                2728
+              ],
+              "logits_sha256": "11229b13e1c2bfdaa8c6fa4b10ec35b5330606d60b9a2b72ad4eae5175aaf96e"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                319,
+                93772,
+                315,
+                4359,
+                11,
+                358,
+                4985,
+                539,
+                387,
+                779,
+                1790,
+                42132,
+                520,
+                433,
+                11,
+                439
+              ],
+              "logits_sha256": "ad0f404ef1e4e5d9c734c551516b3cf4fa55c6a983fc82d209a31eb40e8bc303"
+            }
+          }
+        },
+        "c4_short": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.003292323322966695,
+              0.0037502339109778404
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                3723,
+                93137,
+                3967,
+                430,
+                374,
+                1650,
+                304,
+                1628,
+                499,
+                527,
+                7318,
+                311,
+                7055,
+                1990,
+                279,
+                279
+              ],
+              "logits_sha256": "fd6d1398faa3f13bc0a6a1ae7e142dba623cb4f9e8f7638ded3f82fe6e679af0"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                3723,
+                4273,
+                1475,
+                1060,
+                13,
+                1628,
+                279,
+                3300,
+                374,
+                539,
+                5108,
+                505,
+                279,
+                1274,
+                13,
+                1102
+              ],
+              "logits_sha256": "c9df1ebf5b3907d87f7e1102bb28ff5a4c4ea6ab86c9f9e51bdc7a180ca32bcc"
+            }
+          }
+        },
+        "c4_long": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.003565665800124407,
+              0.002710101194679737
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                13194,
+                856,
+                2212,
+                11,
+                358,
+                358,
+                1436,
+                553,
+                856,
+                358,
+                574,
+                17339,
+                889,
+                430,
+                358,
+                5828
+              ],
+              "logits_sha256": "ece460f28e7330c2fb06770d7ed18093977ee603ab6cb87e13d3479e88d84489"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                13194,
+                499,
+                11,
+                358,
+                2846,
+                779,
+                14931,
+                13,
+                358,
+                2846,
+                779,
+                14931,
+                13,
+                358,
+                2846,
+                779
+              ],
+              "logits_sha256": "ae0c57ce205c7e661a13a2ed9c95d63415ef30b3ba56704d792db647c18859d2"
+            }
+          }
+        }
+      },
+      "action_5098": {
+        "pg19_short": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.0030022484716027975,
+              0.003870108164846897
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                304,
+                279,
+                315,
+                279,
+                6671,
+                323,
+                555,
+                813,
+                319,
+                3571,
+                944,
+                3717,
+                11,
+                279,
+                29913,
+                11
+              ],
+              "logits_sha256": "1539326cc0fe3182b86b34faffee9edc1f2f960947ad46924cd580685e0858c0"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                304,
+                279,
+                836,
+                315,
+                279,
+                29913,
+                11,
+                54757,
+                1461,
+                311,
+                319,
+                677,
+                1216,
+                13,
+                578,
+                28185
+              ],
+              "logits_sha256": "98c56d59faebe003865aa9b87afc12d0a76551b90a55eac4267d6132760233a0"
+            }
+          }
+        },
+        "pg19_long": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.006940573453903198,
+              0.007937990128993988
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                319,
+                93772,
+                315,
+                4359,
+                11,
+                358,
+                315,
+                279,
+                1866,
+                11,
+                358,
+                1148,
+                8125,
+                358,
+                617,
+                2728
+              ],
+              "logits_sha256": "5b4191eb36958c7e6a939ac3f3b67a281dfacb5f6754d386e646a8cbfdba362e"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                319,
+                93772,
+                315,
+                4359,
+                11,
+                358,
+                690,
+                539,
+                387,
+                779,
+                1790,
+                439,
+                311,
+                2019,
+                11,
+                430
+              ],
+              "logits_sha256": "32bc2dd265ebc87ed4ddb3d9407b984ce87452a02827457d5139d9801debe751"
+            }
+          }
+        },
+        "c4_short": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.002975438255816698,
+              0.018553011119365692
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                3723,
+                93137,
+                3967,
+                430,
+                374,
+                1650,
+                304,
+                1628,
+                499,
+                527,
+                7318,
+                311,
+                7055,
+                1990,
+                279,
+                279
+              ],
+              "logits_sha256": "02fdf02b4cbede467fa77336d2a012059b0dba045abe6ba110b55201883939a5"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                3723,
+                4273,
+                13,
+                1628,
+                279,
+                13057,
+                8857,
+                315,
+                430,
+                3300,
+                4131,
+                505,
+                25341,
+                13,
+                1628,
+                279
+              ],
+              "logits_sha256": "77593cdda8503db846925b0993e8a886ba0ca7bd3d485bcd31950416e236b622"
+            }
+          }
+        },
+        "c4_long": {
+          "stock_sdpa": {
+            "relative_logits": [
+              0.0022564588580280542,
+              0.002677502576261759
+            ],
+            "top1": [
+              true,
+              true
+            ]
+          },
+          "same_weight_graph_vs_direct_flash": {
+            "fixed": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                13194,
+                856,
+                2212,
+                11,
+                358,
+                358,
+                1436,
+                553,
+                856,
+                358,
+                574,
+                17339,
+                889,
+                323,
+                358,
+                5828
+              ],
+              "logits_sha256": "4ec0a3d9f5b7b19f2e8cf364ef9c2ec64a1b6c68fcb97e229ee29dfad6b139aa"
+            },
+            "greedy": {
+              "bitwise_bf16": true,
+              "steps": 16,
+              "ids": [
+                13194,
+                499,
+                11,
+                358,
+                2846,
+                779,
+                14931,
+                13,
+                358,
+                2846,
+                779,
+                14931,
+                11,
+                358,
+                2846,
+                779
+              ],
+              "logits_sha256": "7a4bf7c62a1036592c9a252420a9833c6458b3ff655b999fd0668d42a281d162"
+            }
+          }
+        }
+      }
+    },
+    "paired": {
+      "fixed": {
+        "pg19_short": [
+          {
+            "dense": {
+              "ttft_ms": 32.03751053661108,
+              "tpot_ms": 11.121348850429058,
+              "request_ms": 198.85774329304695,
+              "request_tokens_per_second": 80.45952717275676,
+              "decode_tokens_per_second": 89.91715064863021,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 33.335573971271515,
+              "tpot_ms": 11.494799827535948,
+              "request_ms": 205.75757138431072,
+              "request_tokens_per_second": 77.76141549666454,
+              "decode_tokens_per_second": 86.9958603023679,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 43.85130200535059,
+              "tpot_ms": 12.851513673861822,
+              "request_ms": 236.6240071132779,
+              "request_tokens_per_second": 67.61782202572707,
+              "decode_tokens_per_second": 77.81184577765808,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.57955402135849,
+              "tpot_ms": 12.836583393315474,
+              "request_ms": 235.1283049210906,
+              "request_tokens_per_second": 68.04795367095265,
+              "decode_tokens_per_second": 77.90234904100264,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 32.90134109556675,
+              "tpot_ms": 11.47321363290151,
+              "request_ms": 204.9995455890894,
+              "request_tokens_per_second": 78.04895349412698,
+              "decode_tokens_per_second": 87.15953803320802,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.88160894066095,
+              "tpot_ms": 12.832206301391125,
+              "request_ms": 235.36470346152782,
+              "request_tokens_per_second": 67.97960681736343,
+              "decode_tokens_per_second": 77.92892169225733,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.71718580275774,
+              "tpot_ms": 12.832364191611608,
+              "request_ms": 235.20264867693186,
+              "request_tokens_per_second": 68.02644481260573,
+              "decode_tokens_per_second": 77.92796284987689,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 29.94756679981947,
+              "tpot_ms": 11.09854963918527,
+              "request_ms": 196.42581138759851,
+              "request_tokens_per_second": 81.45568999803135,
+              "decode_tokens_per_second": 90.10186308212148,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 42.340999469161034,
+              "tpot_ms": 12.829727369050184,
+              "request_ms": 234.7869100049138,
+              "request_tokens_per_second": 68.14689967028033,
+              "decode_tokens_per_second": 77.94397895097535,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.3009442165494,
+              "tpot_ms": 12.843412409226099,
+              "request_ms": 234.9521303549409,
+              "request_tokens_per_second": 68.09897818687104,
+              "decode_tokens_per_second": 77.86092730944678,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.293187126517296,
+              "tpot_ms": 11.093766676882902,
+              "request_ms": 196.69968727976084,
+              "request_tokens_per_second": 81.34227471975396,
+              "decode_tokens_per_second": 90.14070956474968,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.50751085579395,
+              "tpot_ms": 11.479495900372664,
+              "request_ms": 204.69994936138391,
+              "request_tokens_per_second": 78.16318494418913,
+              "decode_tokens_per_second": 87.1118391154734,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 42.72088594734669,
+              "tpot_ms": 12.841586209833622,
+              "request_ms": 235.34467909485102,
+              "request_tokens_per_second": 67.98539088088546,
+              "decode_tokens_per_second": 77.87199989626174,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.125613324344158,
+              "tpot_ms": 11.097396227220694,
+              "request_ms": 196.58655673265457,
+              "request_tokens_per_second": 81.38908512324676,
+              "decode_tokens_per_second": 90.11122785244974,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.43784047663212,
+              "tpot_ms": 11.473330110311508,
+              "request_ms": 204.53779213130474,
+              "request_tokens_per_second": 78.22515259052305,
+              "decode_tokens_per_second": 87.15865318834179,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 43.293144553899765,
+              "tpot_ms": 12.82536710302035,
+              "request_ms": 235.67365109920502,
+              "request_tokens_per_second": 67.89049147146672,
+              "decode_tokens_per_second": 77.97047772336293,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "dense": {
+              "ttft_ms": 30.06119094789028,
+              "tpot_ms": 11.097958187262217,
+              "request_ms": 196.53056375682354,
+              "request_tokens_per_second": 81.4122734609236,
+              "decode_tokens_per_second": 90.10666494921193,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.341115176677704,
+              "tpot_ms": 11.475116573274136,
+              "request_ms": 204.46786377578974,
+              "request_tokens_per_second": 78.25190572512109,
+              "decode_tokens_per_second": 87.14508420149977,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.498013004660606,
+              "tpot_ms": 12.824204191565514,
+              "request_ms": 234.8610758781433,
+              "request_tokens_per_second": 68.1253798236943,
+              "decode_tokens_per_second": 77.97754816300419,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.54143498837948,
+              "tpot_ms": 12.830953237911066,
+              "request_ms": 235.00573355704546,
+              "request_tokens_per_second": 68.08344527524537,
+              "decode_tokens_per_second": 77.93653218572592,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 32.770455814898014,
+              "tpot_ms": 11.497247405350208,
+              "request_ms": 205.22916689515114,
+              "request_tokens_per_second": 77.96162817429449,
+              "decode_tokens_per_second": 86.97734029230797,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 43.98350045084953,
+              "tpot_ms": 12.85475871215264,
+              "request_ms": 236.80488113313913,
+              "request_tokens_per_second": 67.56617483321342,
+              "decode_tokens_per_second": 77.79220305820438,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 43.77462808042765,
+              "tpot_ms": 12.861886247992516,
+              "request_ms": 236.70292180031538,
+              "request_tokens_per_second": 67.59527883435987,
+              "decode_tokens_per_second": 77.74909377355752,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.114110559225082,
+              "tpot_ms": 11.093924194574356,
+              "request_ms": 196.52297347784042,
+              "request_tokens_per_second": 81.41541783563605,
+              "decode_tokens_per_second": 90.13942969693848,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 107.38920047879219,
+              "tpot_ms": 12.838715563217798,
+              "request_ms": 299.9699339270592,
+              "request_tokens_per_second": 53.33867894870613,
+              "decode_tokens_per_second": 77.88941152843545,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.57597774267197,
+              "tpot_ms": 12.833543494343758,
+              "request_ms": 235.07913015782833,
+              "request_tokens_per_second": 68.06218820555384,
+              "decode_tokens_per_second": 77.92080187679568,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 54.07867580652237,
+              "tpot_ms": 11.237786089380583,
+              "request_ms": 222.6454671472311,
+              "request_tokens_per_second": 71.8631293284741,
+              "decode_tokens_per_second": 88.98549874916858,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 126.5310412272811,
+              "tpot_ms": 11.471117287874222,
+              "request_ms": 298.5978005453944,
+              "request_tokens_per_second": 53.583783841594624,
+              "decode_tokens_per_second": 87.17546642619288,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 42.68338903784752,
+              "tpot_ms": 12.834981083869934,
+              "request_ms": 235.20810529589653,
+              "request_tokens_per_second": 68.02486665955529,
+              "decode_tokens_per_second": 77.91207431203205,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 29.96141090989113,
+              "tpot_ms": 11.096280564864477,
+              "request_ms": 196.40561938285828,
+              "request_tokens_per_second": 81.4640642679923,
+              "decode_tokens_per_second": 90.12028797887676,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.75996167212725,
+              "tpot_ms": 11.473124908904234,
+              "request_ms": 204.85683530569077,
+              "request_tokens_per_second": 78.10332506662292,
+              "decode_tokens_per_second": 87.1602120555582,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.581746354699135,
+              "tpot_ms": 12.828629836440086,
+              "request_ms": 235.01119390130043,
+              "request_tokens_per_second": 68.08186339719482,
+              "decode_tokens_per_second": 77.95064732162368,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          }
+        ],
+        "pg19_long": [
+          {
+            "dense": {
+              "ttft_ms": 46.69275227934122,
+              "tpot_ms": 13.96174281835556,
+              "request_ms": 256.1188945546746,
+              "request_tokens_per_second": 62.47098648391371,
+              "decode_tokens_per_second": 71.62429597867222,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.15271080285311,
+              "tpot_ms": 14.33661182721456,
+              "request_ms": 266.2018882110715,
+              "request_tokens_per_second": 60.104757736780584,
+              "decode_tokens_per_second": 69.751487454082,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.62257010489702,
+              "tpot_ms": 15.700227891405424,
+              "request_ms": 296.1259884759784,
+              "request_tokens_per_second": 54.03105645115614,
+              "decode_tokens_per_second": 63.69334298309245,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.58561988174915,
+              "tpot_ms": 15.707147866487503,
+              "request_ms": 296.1928378790617,
+              "request_tokens_per_second": 54.018861882585256,
+              "decode_tokens_per_second": 63.66528210596289,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 51.23660247772932,
+              "tpot_ms": 14.34280506024758,
+              "request_ms": 266.378678381443,
+              "request_tokens_per_second": 60.064867418137254,
+              "decode_tokens_per_second": 69.72136871410135,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.917919501662254,
+              "tpot_ms": 15.702646287779013,
+              "request_ms": 296.45761381834745,
+              "request_tokens_per_second": 53.97061587969166,
+              "decode_tokens_per_second": 63.683533442275625,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.64095068722963,
+              "tpot_ms": 15.710975353916487,
+              "request_ms": 296.3055809959769,
+              "request_tokens_per_second": 53.9983079165061,
+              "decode_tokens_per_second": 63.64977205254902,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.64767533540726,
+              "tpot_ms": 13.982352800667286,
+              "request_ms": 256.38296734541655,
+              "request_tokens_per_second": 62.40664177368582,
+              "decode_tokens_per_second": 71.5187217956821,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 60.65015308558941,
+              "tpot_ms": 15.69224645694097,
+              "request_ms": 296.03384993970394,
+              "request_tokens_per_second": 54.04787325253134,
+              "decode_tokens_per_second": 63.72573887008266,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.773217119276524,
+              "tpot_ms": 15.708032809197903,
+              "request_ms": 296.39370925724506,
+              "request_tokens_per_second": 53.98225232274863,
+              "decode_tokens_per_second": 63.6616953979397,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.712467446923256,
+              "tpot_ms": 13.963408830265204,
+              "request_ms": 256.1635999009013,
+              "request_tokens_per_second": 62.460084126666366,
+              "decode_tokens_per_second": 71.61575029104173,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.22809857130051,
+              "tpot_ms": 14.336400727430979,
+              "request_ms": 266.2741094827652,
+              "request_tokens_per_second": 60.08845558090436,
+              "decode_tokens_per_second": 69.75251452664965,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 60.6139674782753,
+              "tpot_ms": 15.712932248910269,
+              "request_ms": 296.3079512119293,
+              "request_tokens_per_second": 53.99787597517512,
+              "decode_tokens_per_second": 63.64184508396595,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.71873338520527,
+              "tpot_ms": 13.954592309892178,
+              "request_ms": 256.03761803358793,
+              "request_tokens_per_second": 62.4908172591305,
+              "decode_tokens_per_second": 71.66099716801591,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.01260356605053,
+              "tpot_ms": 14.335460650424162,
+              "request_ms": 266.04451332241297,
+              "request_tokens_per_second": 60.1403118605569,
+              "decode_tokens_per_second": 69.75708868974586,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.773386619985104,
+              "tpot_ms": 15.697924482325712,
+              "request_ms": 296.2422538548708,
+              "request_tokens_per_second": 54.009851031711385,
+              "decode_tokens_per_second": 63.702688920812406,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "dense": {
+              "ttft_ms": 46.56649008393288,
+              "tpot_ms": 13.956911054750284,
+              "request_ms": 255.92015590518713,
+              "request_tokens_per_second": 62.51949926885655,
+              "decode_tokens_per_second": 71.64909169924432,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.52537301182747,
+              "tpot_ms": 14.337204582989216,
+              "request_ms": 266.5834417566657,
+              "request_tokens_per_second": 60.01873145071259,
+              "decode_tokens_per_second": 69.74860365642536,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.57492829859257,
+              "tpot_ms": 15.69279513011376,
+              "request_ms": 295.966855250299,
+              "request_tokens_per_second": 54.06010746192783,
+              "decode_tokens_per_second": 63.72351080280437,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.71162968873978,
+              "tpot_ms": 15.714375674724579,
+              "request_ms": 296.42726480960846,
+              "request_tokens_per_second": 53.97614153433761,
+              "decode_tokens_per_second": 63.635999335845504,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 51.104895770549774,
+              "tpot_ms": 14.338184085985025,
+              "request_ms": 266.17765706032515,
+              "request_tokens_per_second": 60.11022929837361,
+              "decode_tokens_per_second": 69.74383882945527,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.721566900610924,
+              "tpot_ms": 15.868659193317095,
+              "request_ms": 298.75145480036736,
+              "request_tokens_per_second": 53.556224556936705,
+              "decode_tokens_per_second": 63.017296409084054,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.69772783666849,
+              "tpot_ms": 15.712283613781134,
+              "request_ms": 296.3819820433855,
+              "request_tokens_per_second": 53.98438828733475,
+              "decode_tokens_per_second": 63.64447234919481,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 47.28610906749964,
+              "tpot_ms": 13.974990136921406,
+              "request_ms": 256.9109611213207,
+              "request_tokens_per_second": 62.278385983089066,
+              "decode_tokens_per_second": 71.55640112818664,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 60.62270700931549,
+              "tpot_ms": 15.694772514204184,
+              "request_ms": 296.04429472237825,
+              "request_tokens_per_second": 54.0459663814982,
+              "decode_tokens_per_second": 63.71548227889086,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.8674380928278,
+              "tpot_ms": 15.713325701653957,
+              "request_ms": 296.56732361763716,
+              "request_tokens_per_second": 53.95065041160342,
+              "decode_tokens_per_second": 63.6402515283408,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.8492591753602,
+              "tpot_ms": 13.965283520519733,
+              "request_ms": 256.3285119831562,
+              "request_tokens_per_second": 62.4198996678582,
+              "decode_tokens_per_second": 71.60613664095406,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.449039950966835,
+              "tpot_ms": 14.33335424711307,
+              "request_ms": 266.44935365766287,
+              "request_tokens_per_second": 60.04893530557023,
+              "decode_tokens_per_second": 69.76734006287562,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 60.645440593361855,
+              "tpot_ms": 15.715224544207254,
+              "request_ms": 296.3738087564707,
+              "request_tokens_per_second": 53.985877048761566,
+              "decode_tokens_per_second": 63.632561990252135,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.747502870857716,
+              "tpot_ms": 13.963410320381323,
+              "request_ms": 256.19865767657757,
+              "request_tokens_per_second": 62.45153719813094,
+              "decode_tokens_per_second": 71.61574264851161,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 50.98012927919626,
+              "tpot_ms": 14.336837331453959,
+              "request_ms": 266.03268925100565,
+              "request_tokens_per_second": 60.14298485290193,
+              "decode_tokens_per_second": 69.75039033232763,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.67249923944473,
+              "tpot_ms": 15.68965446203947,
+              "request_ms": 296.0173161700368,
+              "request_tokens_per_second": 54.050892045819914,
+              "decode_tokens_per_second": 63.73626662202552,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          }
+        ],
+        "c4_short": [
+          {
+            "dense": {
+              "ttft_ms": 30.176895670592785,
+              "tpot_ms": 11.100052731732527,
+              "request_ms": 196.6776866465807,
+              "request_tokens_per_second": 81.35137377709322,
+              "decode_tokens_per_second": 90.08966210955263,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.637485302984715,
+              "tpot_ms": 11.474371453126272,
+              "request_ms": 204.7530570998788,
+              "request_tokens_per_second": 78.142911400806,
+              "decode_tokens_per_second": 87.15074320934094,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.7230317145586,
+              "tpot_ms": 12.831438643236956,
+              "request_ms": 235.19461136311293,
+              "request_tokens_per_second": 68.02876948272372,
+              "decode_tokens_per_second": 77.93358389529207,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.6997309550643,
+              "tpot_ms": 12.839817938705286,
+              "request_ms": 235.29700003564358,
+              "request_tokens_per_second": 67.99916699990338,
+              "decode_tokens_per_second": 77.88272425464281,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 34.946379251778126,
+              "tpot_ms": 11.484682684143385,
+              "request_ms": 207.2166195139289,
+              "request_tokens_per_second": 77.21388389373129,
+              "decode_tokens_per_second": 87.07249712529499,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 43.307880870997906,
+              "tpot_ms": 12.847988680005074,
+              "request_ms": 236.027711071074,
+              "request_tokens_per_second": 67.78865044021033,
+              "decode_tokens_per_second": 77.83319435486965,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 44.33203302323818,
+              "tpot_ms": 12.856369776030382,
+              "request_ms": 237.1775796636939,
+              "request_tokens_per_second": 67.4600020064595,
+              "decode_tokens_per_second": 77.78245472251551,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.009246431291103,
+              "tpot_ms": 11.110501363873482,
+              "request_ms": 196.66676688939333,
+              "request_tokens_per_second": 81.35589074385152,
+              "decode_tokens_per_second": 90.00493922367582,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 43.03331859409809,
+              "tpot_ms": 12.83133781204621,
+              "request_ms": 235.50338577479124,
+              "request_tokens_per_second": 67.93957525222413,
+              "decode_tokens_per_second": 77.93419631281068,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.44775325059891,
+              "tpot_ms": 12.83625935514768,
+              "request_ms": 234.9916435778141,
+              "request_tokens_per_second": 68.08752752393866,
+              "decode_tokens_per_second": 77.90431560569657,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.144295655190945,
+              "tpot_ms": 11.103380098938942,
+              "request_ms": 196.69499713927507,
+              "request_tokens_per_second": 81.34421430490568,
+              "decode_tokens_per_second": 90.06266480020456,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.472915947437286,
+              "tpot_ms": 11.4711611221234,
+              "request_ms": 204.5403327792883,
+              "request_tokens_per_second": 78.22418093582058,
+              "decode_tokens_per_second": 87.17513330637381,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 43.5137590393424,
+              "tpot_ms": 12.837276483575502,
+              "request_ms": 236.07290629297495,
+              "request_tokens_per_second": 67.77567257185976,
+              "decode_tokens_per_second": 77.89814305857149,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.22295329719782,
+              "tpot_ms": 11.107267066836357,
+              "request_ms": 196.83195929974318,
+              "request_tokens_per_second": 81.28761232130293,
+              "decode_tokens_per_second": 90.03114753455067,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.87351597100496,
+              "tpot_ms": 11.475533557434877,
+              "request_ms": 205.00651933252811,
+              "request_tokens_per_second": 78.04629848891494,
+              "decode_tokens_per_second": 87.14191762805753,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.655603028833866,
+              "tpot_ms": 12.830941006541252,
+              "request_ms": 235.11971812695265,
+              "request_tokens_per_second": 68.05043884648083,
+              "decode_tokens_per_second": 77.93660648039743,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "dense": {
+              "ttft_ms": 30.110647901892662,
+              "tpot_ms": 11.096498556435108,
+              "request_ms": 196.55812624841928,
+              "request_tokens_per_second": 81.40085737171944,
+              "decode_tokens_per_second": 90.11851755886343,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.419612631201744,
+              "tpot_ms": 11.474769127865633,
+              "request_ms": 204.54114954918623,
+              "request_tokens_per_second": 78.22386857248235,
+              "decode_tokens_per_second": 87.1477228741425,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.709083296358585,
+              "tpot_ms": 12.82828108717998,
+              "request_ms": 235.13329960405827,
+              "request_tokens_per_second": 68.04650820169857,
+              "decode_tokens_per_second": 77.9527664855548,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.54607390612364,
+              "tpot_ms": 12.835377951463064,
+              "request_ms": 235.0767431780696,
+              "request_tokens_per_second": 68.06287931205543,
+              "decode_tokens_per_second": 77.90966528461385,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 32.57910534739494,
+              "tpot_ms": 11.482306135197481,
+              "request_ms": 204.81369737535715,
+              "request_tokens_per_second": 78.11977521541044,
+              "decode_tokens_per_second": 87.09051894502561,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.94484667479992,
+              "tpot_ms": 12.837579349676767,
+              "request_ms": 235.50853691995144,
+              "request_tokens_per_second": 67.9380892482821,
+              "decode_tokens_per_second": 77.89630527387382,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.94290766119957,
+              "tpot_ms": 12.84104281415542,
+              "request_ms": 235.55854987353086,
+              "request_tokens_per_second": 67.92366487478483,
+              "decode_tokens_per_second": 77.87529521337959,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.016127973794937,
+              "tpot_ms": 11.100875834623972,
+              "request_ms": 196.52926549315453,
+              "request_tokens_per_second": 81.41281126681517,
+              "decode_tokens_per_second": 90.08298218064644,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 42.83668473362923,
+              "tpot_ms": 12.831978251536688,
+              "request_ms": 235.31635850667953,
+              "request_tokens_per_second": 67.99357299907322,
+              "decode_tokens_per_second": 77.93030664467074,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.984883300960064,
+              "tpot_ms": 12.83541570107142,
+              "request_ms": 235.51611881703138,
+              "request_tokens_per_second": 67.93590213852895,
+              "decode_tokens_per_second": 77.90943614833809,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 29.969708994030952,
+              "tpot_ms": 11.10716505597035,
+              "request_ms": 196.57718483358622,
+              "request_tokens_per_second": 81.39296538174005,
+              "decode_tokens_per_second": 90.03197440218803,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.872309908270836,
+              "tpot_ms": 11.4713861917456,
+              "request_ms": 204.94310278445482,
+              "request_tokens_per_second": 78.0704487373147,
+              "decode_tokens_per_second": 87.1734229224681,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 42.446947656571865,
+              "tpot_ms": 12.832347800334295,
+              "request_ms": 234.93216466158628,
+              "request_tokens_per_second": 68.10476557370332,
+              "decode_tokens_per_second": 77.92806239041846,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.353962443768978,
+              "tpot_ms": 11.10276790956656,
+              "request_ms": 196.8954810872674,
+              "request_tokens_per_second": 81.26138757297599,
+              "decode_tokens_per_second": 90.06763071561305,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.299429178237915,
+              "tpot_ms": 11.472510484357676,
+              "request_ms": 204.38708644360304,
+              "request_tokens_per_second": 78.28283223957456,
+              "decode_tokens_per_second": 87.16488002895804,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.4564853310585,
+              "tpot_ms": 12.834912538528442,
+              "request_ms": 234.98017340898514,
+              "request_tokens_per_second": 68.09085110407104,
+              "decode_tokens_per_second": 77.91249040444593,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          }
+        ],
+        "c4_long": [
+          {
+            "dense": {
+              "ttft_ms": 46.67543154209852,
+              "tpot_ms": 13.956770114600658,
+              "request_ms": 256.0269832611084,
+              "request_tokens_per_second": 62.4934129840621,
+              "decode_tokens_per_second": 71.64981523582348,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.26737244427204,
+              "tpot_ms": 14.33867538968722,
+              "request_ms": 266.34750328958035,
+              "request_tokens_per_second": 60.071897811650814,
+              "decode_tokens_per_second": 69.74144911037098,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.68485043942928,
+              "tpot_ms": 15.697539038956165,
+              "request_ms": 296.14793602377176,
+              "request_tokens_per_second": 54.02705220513737,
+              "decode_tokens_per_second": 63.704253100968664,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.63498742878437,
+              "tpot_ms": 15.710545020798842,
+              "request_ms": 296.293162740767,
+              "request_tokens_per_second": 54.00057109653499,
+              "decode_tokens_per_second": 63.65151550605802,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 51.20002292096615,
+              "tpot_ms": 14.361078975101313,
+              "request_ms": 266.6162075474858,
+              "request_tokens_per_second": 60.01135545051331,
+              "decode_tokens_per_second": 69.63265098212757,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.93673873692751,
+              "tpot_ms": 15.719091085096201,
+              "request_ms": 296.7231050133705,
+              "request_tokens_per_second": 53.92232599911298,
+              "decode_tokens_per_second": 63.61690981917737,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.701931826770306,
+              "tpot_ms": 15.730382377902666,
+              "request_ms": 296.6576674953103,
+              "request_tokens_per_second": 53.93422032569893,
+              "decode_tokens_per_second": 63.57124550289095,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.79425898939371,
+              "tpot_ms": 13.964764898022016,
+              "request_ms": 256.26573245972395,
+              "request_tokens_per_second": 62.43519118388036,
+              "decode_tokens_per_second": 71.6087959448312,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 60.61912328004837,
+              "tpot_ms": 15.694111461440722,
+              "request_ms": 296.0307952016592,
+              "request_tokens_per_second": 54.04843097185425,
+              "decode_tokens_per_second": 63.7181660431638,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.67678611725569,
+              "tpot_ms": 15.712150993446508,
+              "request_ms": 296.3590510189533,
+              "request_tokens_per_second": 53.98856537361748,
+              "decode_tokens_per_second": 63.645009548157795,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.63179162889719,
+              "tpot_ms": 13.95318036278089,
+              "request_ms": 255.92949707061052,
+              "request_tokens_per_second": 62.51721737094504,
+              "decode_tokens_per_second": 71.66824867163822,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.21403560042381,
+              "tpot_ms": 14.331218289832274,
+              "request_ms": 266.1823099479079,
+              "request_tokens_per_second": 60.10917856686724,
+              "decode_tokens_per_second": 69.77773834548881,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 60.819330625236034,
+              "tpot_ms": 15.70947797348102,
+              "request_ms": 296.4615002274513,
+              "request_tokens_per_second": 53.96990836153927,
+              "decode_tokens_per_second": 63.655838958372,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.748084016144276,
+              "tpot_ms": 13.965190139909586,
+              "request_ms": 256.22593611478806,
+              "request_tokens_per_second": 62.4448884551331,
+              "decode_tokens_per_second": 71.60661544751973,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.14739574491978,
+              "tpot_ms": 14.341777501006922,
+              "request_ms": 266.2740582600236,
+              "request_tokens_per_second": 60.08846714003052,
+              "decode_tokens_per_second": 69.72636410861841,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.69610919803381,
+              "tpot_ms": 15.70015735924244,
+              "request_ms": 296.1984695866704,
+              "request_tokens_per_second": 54.017834806260716,
+              "decode_tokens_per_second": 63.69362912221485,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "dense": {
+              "ttft_ms": 46.880271285772324,
+              "tpot_ms": 13.961289636790752,
+              "request_ms": 256.2996158376336,
+              "request_tokens_per_second": 62.42693711307018,
+              "decode_tokens_per_second": 71.62662089358871,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.114754751324654,
+              "tpot_ms": 14.339981724818548,
+              "request_ms": 266.21448062360287,
+              "request_tokens_per_second": 60.101914676167404,
+              "decode_tokens_per_second": 69.73509584529499,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.58637425303459,
+              "tpot_ms": 15.696494343380133,
+              "request_ms": 296.0337894037366,
+              "request_tokens_per_second": 54.047884304784176,
+              "decode_tokens_per_second": 63.70849300001448,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.784543864429,
+              "tpot_ms": 15.710746559003988,
+              "request_ms": 296.44574224948883,
+              "request_tokens_per_second": 53.97277720566617,
+              "decode_tokens_per_second": 63.65069898138544,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 51.03129707276821,
+              "tpot_ms": 14.334808972974619,
+              "request_ms": 266.0534316673875,
+              "request_tokens_per_second": 60.13829590442099,
+              "decode_tokens_per_second": 69.76025992988798,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.754344798624516,
+              "tpot_ms": 15.710334790249666,
+              "request_ms": 296.4093666523695,
+              "request_tokens_per_second": 53.979400788521254,
+              "decode_tokens_per_second": 63.65236726976893,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 61.15500535815954,
+              "tpot_ms": 15.71416798979044,
+              "request_ms": 296.86752520501614,
+              "request_tokens_per_second": 53.896093851796124,
+              "decode_tokens_per_second": 63.63684037549453,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.80628143250942,
+              "tpot_ms": 13.965743035078049,
+              "request_ms": 256.29242695868015,
+              "request_tokens_per_second": 62.42868815854455,
+              "decode_tokens_per_second": 71.60378058570025,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 60.65076682716608,
+              "tpot_ms": 15.704687125980854,
+              "request_ms": 296.2210737168789,
+              "request_tokens_per_second": 54.01371279645155,
+              "decode_tokens_per_second": 63.67525770988856,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.86691655218601,
+              "tpot_ms": 16.144237977763016,
+              "request_ms": 303.03048621863127,
+              "request_tokens_per_second": 52.79996808128498,
+              "decode_tokens_per_second": 61.94160426632675,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 63.02855256944895,
+              "tpot_ms": 14.222760995229086,
+              "request_ms": 276.3699674978852,
+              "request_tokens_per_second": 57.89341057878306,
+              "decode_tokens_per_second": 70.30983648923315,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 76.18317566812038,
+              "tpot_ms": 14.469093332688013,
+              "request_ms": 293.2195756584406,
+              "request_tokens_per_second": 54.56661603875227,
+              "decode_tokens_per_second": 69.11283084620368,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 60.702791437506676,
+              "tpot_ms": 15.715247330566248,
+              "request_ms": 296.4315013960004,
+              "request_tokens_per_second": 53.97537010962183,
+              "decode_tokens_per_second": 63.6324697260726,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.600935980677605,
+              "tpot_ms": 13.974998953441778,
+              "request_ms": 256.2259202823043,
+              "request_tokens_per_second": 62.44489231367201,
+              "decode_tokens_per_second": 71.55635598482237,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.22580844908953,
+              "tpot_ms": 14.333580496410528,
+              "request_ms": 266.22951589524746,
+              "request_tokens_per_second": 60.09852042962611,
+              "decode_tokens_per_second": 69.76623881593464,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.67188922315836,
+              "tpot_ms": 15.695943124592304,
+              "request_ms": 296.1110360920429,
+              "request_tokens_per_second": 54.0337847962768,
+              "decode_tokens_per_second": 63.7107303500104,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          }
+        ]
+      },
+      "greedy": {
+        "pg19_short": [
+          {
+            "dense": {
+              "ttft_ms": 30.4058026522398,
+              "tpot_ms": 11.104096782704195,
+              "request_ms": 196.96725439280272,
+              "request_tokens_per_second": 81.23177656775343,
+              "decode_tokens_per_second": 90.05685195013842,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.262771390378475,
+              "tpot_ms": 11.479038248459497,
+              "request_ms": 204.44834511727095,
+              "request_tokens_per_second": 78.259376424996,
+              "decode_tokens_per_second": 87.11531213289592,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.68354922533035,
+              "tpot_ms": 12.827150151133537,
+              "request_ms": 235.0908014923334,
+              "request_tokens_per_second": 68.05880918535972,
+              "decode_tokens_per_second": 77.95963937567456,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.585850693285465,
+              "tpot_ms": 12.833386225004991,
+              "request_ms": 235.08664406836033,
+              "request_tokens_per_second": 68.06001278127648,
+              "decode_tokens_per_second": 77.92175677309291,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 32.87803940474987,
+              "tpot_ms": 11.47298744569222,
+              "request_ms": 204.9728510901332,
+              "request_tokens_per_second": 78.05911814616016,
+              "decode_tokens_per_second": 87.16125636269841,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.900506407022476,
+              "tpot_ms": 12.833800973991552,
+              "request_ms": 235.40752101689577,
+              "request_tokens_per_second": 67.96724221420114,
+              "decode_tokens_per_second": 77.91923858150507,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.859481647610664,
+              "tpot_ms": 12.835533730685711,
+              "request_ms": 235.39248760789633,
+              "request_tokens_per_second": 67.97158296169547,
+              "decode_tokens_per_second": 77.90871972930238,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.157266184687614,
+              "tpot_ms": 11.09835139165322,
+              "request_ms": 196.6325370594859,
+              "request_tokens_per_second": 81.37005319297502,
+              "decode_tokens_per_second": 90.10347255287608,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 42.74430684745312,
+              "tpot_ms": 12.836268792549768,
+              "request_ms": 235.28833873569965,
+              "request_tokens_per_second": 68.00167014640222,
+              "decode_tokens_per_second": 77.90425832936786,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.493232525885105,
+              "tpot_ms": 12.870442184309164,
+              "request_ms": 235.54986529052258,
+              "request_tokens_per_second": 67.92616917978668,
+              "decode_tokens_per_second": 77.69740819154894,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.092911794781685,
+              "tpot_ms": 11.104075176020464,
+              "request_ms": 196.65403943508863,
+              "request_tokens_per_second": 81.3611560991162,
+              "decode_tokens_per_second": 90.05702718579623,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.912714406847954,
+              "tpot_ms": 11.49042397737503,
+              "request_ms": 205.2690740674734,
+              "request_tokens_per_second": 77.94647134590126,
+              "decode_tokens_per_second": 87.02899057241302,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 42.65684075653553,
+              "tpot_ms": 12.831163840989271,
+              "request_ms": 235.1242983713746,
+              "request_tokens_per_second": 68.0491132172494,
+              "decode_tokens_per_second": 77.93525298192287,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.44292703270912,
+              "tpot_ms": 11.099782834450403,
+              "request_ms": 196.93966954946518,
+              "request_tokens_per_second": 81.24315449803927,
+              "decode_tokens_per_second": 90.09185268889219,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.14823268353939,
+              "tpot_ms": 11.468098933498064,
+              "request_ms": 204.16971668601036,
+              "request_tokens_per_second": 78.36617623663635,
+              "decode_tokens_per_second": 87.19841063447944,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.413508519530296,
+              "tpot_ms": 12.836685280005137,
+              "request_ms": 234.96378771960735,
+              "request_tokens_per_second": 68.09559956146734,
+              "decode_tokens_per_second": 77.90173071841485,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "dense": {
+              "ttft_ms": 30.32823372632265,
+              "tpot_ms": 11.10298689454794,
+              "request_ms": 196.87303714454174,
+              "request_tokens_per_second": 81.27065154307036,
+              "decode_tokens_per_second": 90.06585430547923,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.58167579770088,
+              "tpot_ms": 11.47487914810578,
+              "request_ms": 204.7048630192876,
+              "request_tokens_per_second": 78.16130874473879,
+              "decode_tokens_per_second": 87.14688730861931,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.79602598398924,
+              "tpot_ms": 12.832819918791452,
+              "request_ms": 235.28832476586103,
+              "request_tokens_per_second": 68.00167418388415,
+              "decode_tokens_per_second": 77.9251954230007,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 43.388877995312214,
+              "tpot_ms": 12.834508468707403,
+              "request_ms": 235.90650502592325,
+              "request_tokens_per_second": 67.82347946802821,
+              "decode_tokens_per_second": 77.91494332939675,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 32.23102353513241,
+              "tpot_ms": 11.477970331907272,
+              "request_ms": 204.4005785137415,
+              "request_tokens_per_second": 78.27766494762807,
+              "decode_tokens_per_second": 87.12341738853684,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.51409322023392,
+              "tpot_ms": 12.828138594826063,
+              "request_ms": 234.93617214262486,
+              "request_tokens_per_second": 68.10360386005921,
+              "decode_tokens_per_second": 77.95363236902719,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 43.77508256584406,
+              "tpot_ms": 12.844930589199066,
+              "request_ms": 236.44904140383005,
+              "request_tokens_per_second": 67.66785733198928,
+              "decode_tokens_per_second": 77.85172469837022,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.981723219156265,
+              "tpot_ms": 11.105649545788765,
+              "request_ms": 197.56646640598774,
+              "request_tokens_per_second": 80.98540350021202,
+              "decode_tokens_per_second": 90.0442604349241,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 42.40214079618454,
+              "tpot_ms": 12.827397510409355,
+              "request_ms": 234.81310345232487,
+              "request_tokens_per_second": 68.13929787035309,
+              "decode_tokens_per_second": 77.95813602786583,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.24030766636133,
+              "tpot_ms": 12.831703759729862,
+              "request_ms": 234.71586406230927,
+              "request_tokens_per_second": 68.16752699660954,
+              "decode_tokens_per_second": 77.93197370549741,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.023159459233284,
+              "tpot_ms": 11.09784028182427,
+              "request_ms": 196.49076368659735,
+              "request_tokens_per_second": 81.42876387574121,
+              "decode_tokens_per_second": 90.10762225851923,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.50959888100624,
+              "tpot_ms": 11.474635576208433,
+              "request_ms": 204.62913252413273,
+              "request_tokens_per_second": 78.19023519592479,
+              "decode_tokens_per_second": 87.1487371741378,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 43.998164124786854,
+              "tpot_ms": 12.834813445806503,
+              "request_ms": 236.5203658118844,
+              "request_tokens_per_second": 67.64745160560736,
+              "decode_tokens_per_second": 77.91309193720524,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.12007847428322,
+              "tpot_ms": 11.101169139146805,
+              "request_ms": 196.6376155614853,
+              "request_tokens_per_second": 81.36795167248694,
+              "decode_tokens_per_second": 90.08060209384904,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.463448122143745,
+              "tpot_ms": 11.479528434574604,
+              "request_ms": 204.6563746407628,
+              "request_tokens_per_second": 78.1798271765788,
+              "decode_tokens_per_second": 87.1115922312759,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.46774781495333,
+              "tpot_ms": 12.835466861724854,
+              "request_ms": 234.99975074082613,
+              "request_tokens_per_second": 68.08517859938455,
+              "decode_tokens_per_second": 77.90912561053648,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          }
+        ],
+        "pg19_long": [
+          {
+            "dense": {
+              "ttft_ms": 47.07297123968601,
+              "tpot_ms": 13.959102022151152,
+              "request_ms": 256.4595015719533,
+              "request_tokens_per_second": 62.38801799866626,
+              "decode_tokens_per_second": 71.63784593114508,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.1876055970788,
+              "tpot_ms": 14.335362426936626,
+              "request_ms": 266.2180420011282,
+              "request_tokens_per_second": 60.101110652493624,
+              "decode_tokens_per_second": 69.757566653562,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.69393828511238,
+              "tpot_ms": 15.689460560679436,
+              "request_ms": 296.0358466953039,
+              "request_tokens_per_second": 54.047508700755635,
+              "decode_tokens_per_second": 63.73705431952052,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.76712720096111,
+              "tpot_ms": 15.71920303006967,
+              "request_ms": 296.55517265200615,
+              "request_tokens_per_second": 53.952860969905466,
+              "decode_tokens_per_second": 63.61645676864623,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 51.1200912296772,
+              "tpot_ms": 14.335456490516663,
+              "request_ms": 266.15193858742714,
+              "request_tokens_per_second": 60.11603779750124,
+              "decode_tokens_per_second": 69.75710893207552,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.7403377071023,
+              "tpot_ms": 15.694578674932322,
+              "request_ms": 296.1590178310871,
+              "request_tokens_per_second": 54.025030597331074,
+              "decode_tokens_per_second": 63.7162692106682,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 61.24270427972078,
+              "tpot_ms": 15.708931970099608,
+              "request_ms": 296.8766838312149,
+              "request_tokens_per_second": 53.894431160840426,
+              "decode_tokens_per_second": 63.65805147691776,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.875035390257835,
+              "tpot_ms": 13.957056465248266,
+              "request_ms": 256.23088236898184,
+              "request_tokens_per_second": 62.4436830255278,
+              "decode_tokens_per_second": 71.64834522880267,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 60.657027177512646,
+              "tpot_ms": 15.72314395258824,
+              "request_ms": 296.50418646633625,
+              "request_tokens_per_second": 53.9621385811919,
+              "decode_tokens_per_second": 63.600511641654634,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.80194562673569,
+              "tpot_ms": 15.723732424279055,
+              "request_ms": 296.6579319909215,
+              "request_tokens_per_second": 53.93417223878457,
+              "decode_tokens_per_second": 63.598131347993274,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 47.26949241012335,
+              "tpot_ms": 13.967725758751234,
+              "request_ms": 256.78537879139185,
+              "request_tokens_per_second": 62.30884357710309,
+              "decode_tokens_per_second": 71.59361640340536,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.273372024297714,
+              "tpot_ms": 14.3334881712993,
+              "request_ms": 266.2756945937872,
+              "request_tokens_per_second": 60.08809788068924,
+              "decode_tokens_per_second": 69.76668819543542,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 60.53811311721802,
+              "tpot_ms": 15.713885053992271,
+              "request_ms": 296.2463889271021,
+              "request_tokens_per_second": 54.009097150335734,
+              "decode_tokens_per_second": 63.63798618635943,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.76162451505661,
+              "tpot_ms": 13.963555234173933,
+              "request_ms": 256.2149530276656,
+              "request_tokens_per_second": 62.447565260847014,
+              "decode_tokens_per_second": 71.61499942025036,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.10240075737238,
+              "tpot_ms": 14.334536530077457,
+              "request_ms": 266.12044870853424,
+              "request_tokens_per_second": 60.123151293510105,
+              "decode_tokens_per_second": 69.76158579677472,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.629574581980705,
+              "tpot_ms": 15.69818283120791,
+              "request_ms": 296.1023170500994,
+              "request_tokens_per_second": 54.03537587749731,
+              "decode_tokens_per_second": 63.70164054988612,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "dense": {
+              "ttft_ms": 46.74692451953888,
+              "tpot_ms": 13.959935307502747,
+              "request_ms": 256.1459541320801,
+              "request_tokens_per_second": 62.46438697114731,
+              "decode_tokens_per_second": 71.63356978184214,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.218755543231964,
+              "tpot_ms": 14.348290674388409,
+              "request_ms": 266.4431156590581,
+              "request_tokens_per_second": 60.05034117854138,
+              "decode_tokens_per_second": 69.6947129587354,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.86992099881172,
+              "tpot_ms": 15.691770426928997,
+              "request_ms": 296.2464774027467,
+              "request_tokens_per_second": 54.00908102022095,
+              "decode_tokens_per_second": 63.72767207222696,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.78596971929073,
+              "tpot_ms": 15.719032473862171,
+              "request_ms": 296.5714568272233,
+              "request_tokens_per_second": 53.94989852081849,
+              "decode_tokens_per_second": 63.6171470262444,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 51.084076054394245,
+              "tpot_ms": 14.337603064874807,
+              "request_ms": 266.14812202751637,
+              "request_tokens_per_second": 60.116899860543825,
+              "decode_tokens_per_second": 69.74666514864434,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 61.231798492372036,
+              "tpot_ms": 15.699390570322672,
+              "request_ms": 296.7226570472121,
+              "request_tokens_per_second": 53.922407406368734,
+              "decode_tokens_per_second": 63.69674004354978,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.67203264683485,
+              "tpot_ms": 15.714264288544655,
+              "request_ms": 296.3859969750047,
+              "request_tokens_per_second": 53.983656998982106,
+              "decode_tokens_per_second": 63.636450401879614,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.740262769162655,
+              "tpot_ms": 13.962874809900919,
+              "request_ms": 256.18338491767645,
+              "request_tokens_per_second": 62.45526034071858,
+              "decode_tokens_per_second": 71.61848928781565,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 60.695924796164036,
+              "tpot_ms": 15.692064724862576,
+              "request_ms": 296.07689566910267,
+              "request_tokens_per_second": 54.0400153947902,
+              "decode_tokens_per_second": 63.7264768871107,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.98463572561741,
+              "tpot_ms": 15.710649639368057,
+              "request_ms": 296.64438031613827,
+              "request_tokens_per_second": 53.93663612622146,
+              "decode_tokens_per_second": 63.65109164513351,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.74443602561951,
+              "tpot_ms": 13.961612743635973,
+              "request_ms": 256.1686271801591,
+              "request_tokens_per_second": 62.45885835484245,
+              "decode_tokens_per_second": 71.62496327337422,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.00399348884821,
+              "tpot_ms": 14.335863975187143,
+              "request_ms": 266.04195311665535,
+              "request_tokens_per_second": 60.140890609776285,
+              "decode_tokens_per_second": 69.75512614592493,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 60.81345584243536,
+              "tpot_ms": 15.710721723735332,
+              "request_ms": 296.47428169846535,
+              "request_tokens_per_second": 53.96758163419077,
+              "decode_tokens_per_second": 63.65079959943706,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.65845166891813,
+              "tpot_ms": 13.964374363422394,
+              "request_ms": 256.12406712025404,
+              "request_tokens_per_second": 62.46972484818369,
+              "decode_tokens_per_second": 71.6107985918332,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.12533923238516,
+              "tpot_ms": 14.339540402094523,
+              "request_ms": 266.218445263803,
+              "request_tokens_per_second": 60.10101961246588,
+              "decode_tokens_per_second": 69.73724205651206,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 61.238719150424004,
+              "tpot_ms": 15.696131500105063,
+              "request_ms": 296.68069165199995,
+              "request_tokens_per_second": 53.93003471478911,
+              "decode_tokens_per_second": 63.70996573221284,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          }
+        ],
+        "c4_short": [
+          {
+            "dense": {
+              "ttft_ms": 29.863636009395123,
+              "tpot_ms": 11.100225212673346,
+              "request_ms": 196.36701419949532,
+              "request_tokens_per_second": 81.48007986588371,
+              "decode_tokens_per_second": 90.08826225059653,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.18376822769642,
+              "tpot_ms": 11.472575614849726,
+              "request_ms": 204.2724024504423,
+              "request_tokens_per_second": 78.32678231647907,
+              "decode_tokens_per_second": 87.16438518876552,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.34816413372755,
+              "tpot_ms": 12.832381265858809,
+              "request_ms": 234.8338831216097,
+              "request_tokens_per_second": 68.13326845050862,
+              "decode_tokens_per_second": 77.92785916208318,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.95823536813259,
+              "tpot_ms": 12.829377191762129,
+              "request_ms": 235.39889324456453,
+              "request_tokens_per_second": 67.96973332995671,
+              "decode_tokens_per_second": 77.94610642846403,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 32.219541259109974,
+              "tpot_ms": 11.4772850026687,
+              "request_ms": 204.37881629914045,
+              "request_tokens_per_second": 78.28599993739806,
+              "decode_tokens_per_second": 87.12861968379106,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.38873440772295,
+              "tpot_ms": 12.824488431215286,
+              "request_ms": 234.75606087595224,
+              "request_tokens_per_second": 68.15585480646901,
+              "decode_tokens_per_second": 77.97581988268338,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.396821081638336,
+              "tpot_ms": 12.840042263269424,
+              "request_ms": 234.9974550306797,
+              "request_tokens_per_second": 68.08584372929123,
+              "decode_tokens_per_second": 77.88136358870308,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.0713824108243,
+              "tpot_ms": 11.099528335034847,
+              "request_ms": 196.564307436347,
+              "request_tokens_per_second": 81.3982976292949,
+              "decode_tokens_per_second": 90.0939183914305,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 43.480830267071724,
+              "tpot_ms": 12.83449288457632,
+              "request_ms": 235.99822353571653,
+              "request_tokens_per_second": 67.79712050492839,
+              "decode_tokens_per_second": 77.91503793669453,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.79131907969713,
+              "tpot_ms": 12.835279976328215,
+              "request_ms": 235.32051872462034,
+              "request_tokens_per_second": 67.99237094459967,
+              "decode_tokens_per_second": 77.91025998998659,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.157417990267277,
+              "tpot_ms": 11.098883921901384,
+              "request_ms": 196.64067681878805,
+              "request_tokens_per_second": 81.36668495473404,
+              "decode_tokens_per_second": 90.09914934119672,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.62392710894346,
+              "tpot_ms": 11.475119988123575,
+              "request_ms": 204.7507269307971,
+              "request_tokens_per_second": 78.14380070751972,
+              "decode_tokens_per_second": 87.14505826823351,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 43.47297549247742,
+              "tpot_ms": 12.834075714151064,
+              "request_ms": 235.98411120474339,
+              "request_tokens_per_second": 67.80117491095898,
+              "decode_tokens_per_second": 77.91757055768211,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 30.21391946822405,
+              "tpot_ms": 11.100989704330763,
+              "request_ms": 196.72876503318548,
+              "request_tokens_per_second": 81.33025181803492,
+              "decode_tokens_per_second": 90.08205814386766,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.58773498237133,
+              "tpot_ms": 11.474456886450449,
+              "request_ms": 204.70458827912807,
+              "request_tokens_per_second": 78.16141364737246,
+              "decode_tokens_per_second": 87.15009432654234,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.854770086705685,
+              "tpot_ms": 12.835582407812277,
+              "request_ms": 235.38850620388985,
+              "request_tokens_per_second": 67.97273264541239,
+              "decode_tokens_per_second": 77.90842427152802,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "dense": {
+              "ttft_ms": 30.026933178305626,
+              "tpot_ms": 11.099688646694025,
+              "request_ms": 196.522262878716,
+              "request_tokens_per_second": 81.41571222327327,
+              "decode_tokens_per_second": 90.09261717425235,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.193644903600216,
+              "tpot_ms": 11.477037146687508,
+              "request_ms": 204.34920210391283,
+              "request_tokens_per_second": 78.29734510959285,
+              "decode_tokens_per_second": 87.13050129742058,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 43.07742137461901,
+              "tpot_ms": 12.840264601012072,
+              "request_ms": 235.68139038980007,
+              "request_tokens_per_second": 67.88826208780061,
+              "decode_tokens_per_second": 77.88001502096614,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.74114314466715,
+              "tpot_ms": 12.835353116194407,
+              "request_ms": 235.27143988758326,
+              "request_tokens_per_second": 68.00655450421469,
+              "decode_tokens_per_second": 77.90981603289876,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 32.329839654266834,
+              "tpot_ms": 11.475909811755022,
+              "request_ms": 204.46848683059216,
+              "request_tokens_per_second": 78.25166727651506,
+              "decode_tokens_per_second": 87.13906055410774,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.30713751167059,
+              "tpot_ms": 12.829441763460636,
+              "request_ms": 234.74876396358013,
+              "request_tokens_per_second": 68.1579733577737,
+              "decode_tokens_per_second": 77.94571411891722,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.414551600813866,
+              "tpot_ms": 12.83969928820928,
+              "request_ms": 235.01004092395306,
+              "request_tokens_per_second": 68.08219741205629,
+              "decode_tokens_per_second": 77.88344396183031,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 29.964548535645008,
+              "tpot_ms": 11.118394074340662,
+              "request_ms": 196.74045965075493,
+              "request_tokens_per_second": 81.32541739712563,
+              "decode_tokens_per_second": 89.94104663980455,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 43.94126031547785,
+              "tpot_ms": 12.82944567501545,
+              "request_ms": 236.3829454407096,
+              "request_tokens_per_second": 67.68677820715783,
+              "decode_tokens_per_second": 77.94569035413885,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 42.45652165263891,
+              "tpot_ms": 12.831000921626886,
+              "request_ms": 234.9215354770422,
+              "request_tokens_per_second": 68.10784702011114,
+              "decode_tokens_per_second": 77.93624255099863,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 29.927648603916168,
+              "tpot_ms": 11.09765482445558,
+              "request_ms": 196.39247097074986,
+              "request_tokens_per_second": 81.46951826062107,
+              "decode_tokens_per_second": 90.10912808319908,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.15423319488764,
+              "tpot_ms": 11.474777075151602,
+              "request_ms": 204.27588932216167,
+              "request_tokens_per_second": 78.32544532343972,
+              "decode_tokens_per_second": 87.14766251672809,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 42.911713011562824,
+              "tpot_ms": 12.831973532835642,
+              "request_ms": 235.39131600409746,
+              "request_tokens_per_second": 67.9719212739415,
+              "decode_tokens_per_second": 77.93033530197887,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 29.989986680448055,
+              "tpot_ms": 11.112643964588642,
+              "request_ms": 196.6796461492777,
+              "request_tokens_per_second": 81.3505632802297,
+              "decode_tokens_per_second": 89.98758559948313,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 32.440364360809326,
+              "tpot_ms": 11.47695438315471,
+              "request_ms": 204.59468010812998,
+              "request_tokens_per_second": 78.20340192395945,
+              "decode_tokens_per_second": 87.13112961987102,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 42.57027432322502,
+              "tpot_ms": 12.83068439612786,
+              "request_ms": 235.03054026514292,
+              "request_tokens_per_second": 68.07625928932497,
+              "decode_tokens_per_second": 77.93816519263676,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62030074368,
+              "request_incremental_peak_bytes": 30077952,
+              "peak_reserved_bytes": 62390272000
+            }
+          }
+        ],
+        "c4_long": [
+          {
+            "dense": {
+              "ttft_ms": 46.52205854654312,
+              "tpot_ms": 13.959040679037571,
+              "request_ms": 255.90766873210669,
+              "request_tokens_per_second": 62.52254994651752,
+              "decode_tokens_per_second": 71.63816074422004,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.15560721606016,
+              "tpot_ms": 14.342228323221207,
+              "request_ms": 266.28903206437826,
+              "request_tokens_per_second": 60.08508828156252,
+              "decode_tokens_per_second": 69.72417238546682,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.796068981289864,
+              "tpot_ms": 15.698672893146673,
+              "request_ms": 296.27616237848997,
+              "request_tokens_per_second": 54.00366965588056,
+              "decode_tokens_per_second": 63.699651990108954,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.67622825503349,
+              "tpot_ms": 15.712668063739935,
+              "request_ms": 296.3662492111325,
+              "request_tokens_per_second": 53.98725409046674,
+              "decode_tokens_per_second": 63.64291512704302,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 51.00452993065119,
+              "tpot_ms": 14.34018878887097,
+              "request_ms": 266.10736176371574,
+              "request_tokens_per_second": 60.126108101461895,
+              "decode_tokens_per_second": 69.73408891074521,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 61.152759939432144,
+              "tpot_ms": 15.703541475037733,
+              "request_ms": 296.70588206499815,
+              "request_tokens_per_second": 53.92545603964449,
+              "decode_tokens_per_second": 63.67990313456329,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.714696533977985,
+              "tpot_ms": 15.715236527224382,
+              "request_ms": 296.4432444423437,
+              "request_tokens_per_second": 53.97323197598418,
+              "decode_tokens_per_second": 63.63251346981919,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.75706196576357,
+              "tpot_ms": 13.972157302002111,
+              "request_ms": 256.33942149579525,
+              "request_tokens_per_second": 62.41724314830932,
+              "decode_tokens_per_second": 71.570909086223,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 60.507556423544884,
+              "tpot_ms": 15.696523090203604,
+              "request_ms": 295.95540277659893,
+              "request_tokens_per_second": 54.062199405352814,
+              "decode_tokens_per_second": 63.70837632342366,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.6286209076643,
+              "tpot_ms": 15.718735940754414,
+              "request_ms": 296.4096600189805,
+              "request_tokens_per_second": 53.97934736329256,
+              "decode_tokens_per_second": 63.618347160300054,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.606711111962795,
+              "tpot_ms": 13.963892062505087,
+              "request_ms": 256.0650920495391,
+              "request_tokens_per_second": 62.48411242601,
+              "decode_tokens_per_second": 71.61327196771546,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.26736965030432,
+              "tpot_ms": 14.336481069525083,
+              "request_ms": 266.31458569318056,
+              "request_tokens_per_second": 60.079322949414056,
+              "decode_tokens_per_second": 69.75212363134843,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 60.76745316386223,
+              "tpot_ms": 15.712906296054522,
+              "request_ms": 296.46104760468006,
+              "request_tokens_per_second": 53.96999076025466,
+              "decode_tokens_per_second": 63.64195020058752,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.86474800109863,
+              "tpot_ms": 13.962109262744585,
+              "request_ms": 256.2963869422674,
+              "request_tokens_per_second": 62.42772358552254,
+              "decode_tokens_per_second": 71.6224161537199,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.20193865150213,
+              "tpot_ms": 14.338541341324648,
+              "request_ms": 266.28005877137184,
+              "request_tokens_per_second": 60.08711307119549,
+              "decode_tokens_per_second": 69.74210111023862,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.773628763854504,
+              "tpot_ms": 15.702630517383417,
+              "request_ms": 296.31308652460575,
+              "request_tokens_per_second": 53.99694015428294,
+              "decode_tokens_per_second": 63.683597400636884,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "dense": {
+              "ttft_ms": 46.671124175190926,
+              "tpot_ms": 13.985300064086914,
+              "request_ms": 256.45062513649464,
+              "request_tokens_per_second": 62.3901774132314,
+              "decode_tokens_per_second": 71.50364993368406,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.299167796969414,
+              "tpot_ms": 14.337697252631187,
+              "request_ms": 266.3646265864372,
+              "request_tokens_per_second": 60.06803607913713,
+              "decode_tokens_per_second": 69.74620696614895,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.607644729316235,
+              "tpot_ms": 15.698743859926859,
+              "request_ms": 296.0888026282191,
+              "request_tokens_per_second": 54.03784222157917,
+              "decode_tokens_per_second": 63.6993640333628,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.78500859439373,
+              "tpot_ms": 15.715488667289415,
+              "request_ms": 296.51733860373497,
+              "request_tokens_per_second": 53.95974507036285,
+              "decode_tokens_per_second": 63.63149254667616,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "compact_1612": {
+              "ttft_ms": 51.71856191009283,
+              "tpot_ms": 14.338059475024542,
+              "request_ms": 266.78945403546095,
+              "request_tokens_per_second": 59.9723855571642,
+              "decode_tokens_per_second": 69.74444496773775,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.788633301854134,
+              "tpot_ms": 15.695490005115667,
+              "request_ms": 296.22098337858915,
+              "request_tokens_per_second": 54.01372926897278,
+              "decode_tokens_per_second": 63.712569640964865,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.79847365617752,
+              "tpot_ms": 15.71453840782245,
+              "request_ms": 296.51654977351427,
+              "request_tokens_per_second": 53.95988862079079,
+              "decode_tokens_per_second": 63.63534034841365,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.790109016001225,
+              "tpot_ms": 13.961954476932684,
+              "request_ms": 256.2194261699915,
+              "request_tokens_per_second": 62.446475035755604,
+              "decode_tokens_per_second": 71.6232101782136,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "pristine_5098": {
+              "ttft_ms": 60.52910257130861,
+              "tpot_ms": 15.696900524199009,
+              "request_ms": 295.98261043429375,
+              "request_tokens_per_second": 54.05722983699374,
+              "decode_tokens_per_second": 63.70684444730713,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "action_5098": {
+              "ttft_ms": 60.80224644392729,
+              "tpot_ms": 15.712679674228033,
+              "request_ms": 296.4924415573478,
+              "request_tokens_per_second": 53.96427617499743,
+              "decode_tokens_per_second": 63.64286809971706,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 47.0484122633934,
+              "tpot_ms": 13.965075214703878,
+              "request_ms": 256.52454048395157,
+              "request_tokens_per_second": 62.37220021840747,
+              "decode_tokens_per_second": 71.60720473220913,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.077498123049736,
+              "tpot_ms": 14.33723233640194,
+              "request_ms": 266.1359831690788,
+              "request_tokens_per_second": 60.11964188185346,
+              "decode_tokens_per_second": 69.74846864000526,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          },
+          {
+            "action_5098": {
+              "ttft_ms": 60.80520711839199,
+              "tpot_ms": 15.709722476700941,
+              "request_ms": 296.4510442689061,
+              "request_tokens_per_second": 53.97181190391304,
+              "decode_tokens_per_second": 63.65484823064813,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "dense": {
+              "ttft_ms": 46.74707259982824,
+              "tpot_ms": 13.963512579600016,
+              "request_ms": 256.1997612938285,
+              "request_tokens_per_second": 62.45126817916914,
+              "decode_tokens_per_second": 71.61521818377915,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "compact_1612": {
+              "ttft_ms": 51.22827831655741,
+              "tpot_ms": 14.341536909341812,
+              "request_ms": 266.3513319566846,
+              "request_tokens_per_second": 60.0710343081821,
+              "decode_tokens_per_second": 69.72753382858279,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            },
+            "pristine_5098": {
+              "ttft_ms": 60.82929950207472,
+              "tpot_ms": 15.705480116109053,
+              "request_ms": 296.4115012437105,
+              "request_tokens_per_second": 53.979012058795746,
+              "decode_tokens_per_second": 63.67204266326782,
+              "tokens": 16,
+              "finished": "cap",
+              "before_allocated_bytes": 61999996416,
+              "peak_allocated_bytes": 62124468736,
+              "request_incremental_peak_bytes": 124472320,
+              "peak_reserved_bytes": 62390272000
+            }
+          }
+        ]
+      }
+    },
+    "solo": {
+      "dense": {
+        "pg19_short": {
+          "ttft_ms": 29.50491476804018,
+          "tpot_ms": 11.09881717711687,
+          "request_ms": 195.98717242479324,
+          "request_tokens_per_second": 81.63799600782407,
+          "decode_tokens_per_second": 90.09969116905204,
+          "tokens": 16,
+          "finished": "cap",
+          "before_allocated_bytes": 15939649536,
+          "peak_allocated_bytes": 15967966208,
+          "request_incremental_peak_bytes": 28316672,
+          "peak_reserved_bytes": 16164847616
+        },
+        "pg19_long": {
+          "ttft_ms": 46.927906572818756,
+          "tpot_ms": 13.954183955987295,
+          "request_ms": 256.2406659126282,
+          "request_tokens_per_second": 62.44129885868939,
+          "decode_tokens_per_second": 71.66309424858427,
+          "tokens": 16,
+          "finished": "cap",
+          "before_allocated_bytes": 15939649536,
+          "peak_allocated_bytes": 16064121856,
+          "request_incremental_peak_bytes": 124472320,
+          "peak_reserved_bytes": 16164847616
+        },
+        "c4_short": {
+          "ttft_ms": 29.544692486524582,
+          "tpot_ms": 11.096429576476416,
+          "request_ms": 195.9911361336708,
+          "request_tokens_per_second": 81.63634496759896,
+          "decode_tokens_per_second": 90.11907777254079,
+          "tokens": 16,
+          "finished": "cap",
+          "before_allocated_bytes": 15939649536,
+          "peak_allocated_bytes": 15967966208,
+          "request_incremental_peak_bytes": 28316672,
+          "peak_reserved_bytes": 16164847616
+        },
+        "c4_long": {
+          "ttft_ms": 46.95949610322714,
+          "tpot_ms": 13.963878837724527,
+          "request_ms": 256.41767866909504,
+          "request_tokens_per_second": 62.398193771373585,
+          "decode_tokens_per_second": 71.61333979054736,
+          "tokens": 16,
+          "finished": "cap",
+          "before_allocated_bytes": 15939649536,
+          "peak_allocated_bytes": 16064121856,
+          "request_incremental_peak_bytes": 124472320,
+          "peak_reserved_bytes": 16164847616
+        }
+      },
+      "action_5098": {
+        "pg19_short": {
+          "ttft_ms": 42.75885969400406,
+          "tpot_ms": 13.008655980229378,
+          "request_ms": 237.88869939744473,
+          "request_tokens_per_second": 67.2583440933801,
+          "decode_tokens_per_second": 76.87189218623394,
+          "tokens": 16,
+          "finished": "cap",
+          "before_allocated_bytes": 15224655360,
+          "peak_allocated_bytes": 15254127104,
+          "request_incremental_peak_bytes": 29471744,
+          "peak_reserved_bytes": 15351152640
+        },
+        "pg19_long": {
+          "ttft_ms": 64.41545113921165,
+          "tpot_ms": 15.712337692578634,
+          "request_ms": 300.10051652789116,
+          "request_tokens_per_second": 53.31546971367165,
+          "decode_tokens_per_second": 63.644253297351625,
+          "tokens": 16,
+          "finished": "cap",
+          "before_allocated_bytes": 15224655360,
+          "peak_allocated_bytes": 15349627392,
+          "request_incremental_peak_bytes": 124972032,
+          "peak_reserved_bytes": 15512633344
+        },
+        "c4_short": {
+          "ttft_ms": 42.2813193872571,
+          "tpot_ms": 12.844507520397505,
+          "request_ms": 234.94893219321966,
+          "request_tokens_per_second": 68.09990516084474,
+          "decode_tokens_per_second": 77.85428895673631,
+          "tokens": 16,
+          "finished": "cap",
+          "before_allocated_bytes": 15224655360,
+          "peak_allocated_bytes": 15254127104,
+          "request_incremental_peak_bytes": 29471744,
+          "peak_reserved_bytes": 15512633344
+        },
+        "c4_long": {
+          "ttft_ms": 60.79796887934208,
+          "tpot_ms": 15.713508427143097,
+          "request_ms": 296.50059528648853,
+          "request_tokens_per_second": 53.96279216417855,
+          "decode_tokens_per_second": 63.63951148380247,
+          "tokens": 16,
+          "finished": "cap",
+          "before_allocated_bytes": 15224655360,
+          "peak_allocated_bytes": 15349627392,
+          "request_incremental_peak_bytes": 124972032,
+          "peak_reserved_bytes": 15512633344
+        }
+      }
+    },
+    "gpu_final": {
+      "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+      "values": "NVIDIA H100 80GB HBM3, 535.183.06, 87 %, 15559 MiB, 1830 MHz, 33",
+      "processes": [
+        "2807985, [Not Found], 15550 MiB"
+      ]
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "scorer": {
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0"
+  },
+  "settings": {
+    "context_length": 2048,
+    "tokens_per_batch": 8192,
+    "logits_chunk": 4096,
+    "precision": "BF16",
+    "cross_entropy": "FP32 fused",
+    "rope": "default sliding, YaRN global",
+    "choice_score": "log likelihood per Unicode code point, original repository protocol",
+    "paired_bootstrap": 10000,
+    "seed": 20261218
+  },
+  "gate": {
+    "wiki_test_ppl_upper_relative_percent": 5,
+    "macro_tasks": [
+      "piqa",
+      "arc_easy",
+      "hellaswag"
+    ],
+    "macro_accuracy_lower_pp": -1,
+    "each_core_task_lower_pp": -3,
+    "secondary_tasks": [
+      "boolq_validation",
+      "arc_challenge_test"
+    ]
+  },
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_olmo31_shared_qk_utility.py": "e7de3887fc7792090fa34880a1aa771ec1c6ba29afc8b8247a644afa15be51f7",
+    "reports/query_compact/quality_gate_protocol.json": "54435001d293d5af2ddf978a2b77f953d7b3035e095cc07b0ce84ec57c19a85b",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/native_deployment/protocol.json": "544acf05aaa4ec154faf8c88c1d30dee5ccdf9668716adbf0a9680b0f7ebd814",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/lag_operator_swaps/shared_high_band_factor/physical/protocol.json": "69dfea3fd724d508322b6c686f3cd17cc10c0f33dd71b986e2e5c3b25d84d928",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/lag_operator_swaps/shared_high_band_factor/physical/checkpoint.json": "7183dfd99b3c660d70aadbe65a6eaa5f63ce74c276529989a5bdbab3ab293130",
+    "results/query_quality_gate/wiki_test/teacher/collected.json": "dffe47e5730d46df845f16fa6047f93474c12dab714e2aa7a9780615ce09365f",
+    "results/query_quality_gate/wiki_test/teacher/wiki_test.jsonl": "ead879be9a809cd87181e4a0e6cb0986a2b8ac023163096a11ac5ac02e91fd91",
+    "results/query_quality_gate/piqa/teacher/collected.json": "eeb028e1bce79b617637fb059d1522bd72de5e370267463259b4889f9a235553",
+    "results/query_quality_gate/piqa/teacher/piqa.jsonl": "5f5699ec342ae3ff35a2f60c931dccab2dfecf8d4a7740400b24645a75c3a956",
+    "results/query_quality_gate/arc_easy/teacher/collected.json": "8f3b72a4afe532c8e05f0c4b5875b7b508744eefa6b88a5415217fb74755021b",
+    "results/query_quality_gate/arc_easy/teacher/arc_easy.jsonl": "e261a1ba4f4d4760e18da78f2b2dfe988a921d60fb643b98342bc8e240703fab",
+    "results/query_quality_gate/hellaswag/teacher/collected.json": "8a48a2bc18dfb55bcbd243e976a44883139c6724dbc6abd234e7a17836b66e94",
+    "results/query_quality_gate/hellaswag/teacher/hellaswag.jsonl": "667333e8440cb248ffb3d63a48fe7934feb932fd4cb2f081f882f284fcb1d0cd"
+  },
+  "datasets": {
+    "wiki_test": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/wiki_test.jsonl",
+        "sha256": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 60
+    },
+    "piqa": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/piqa.jsonl",
+        "sha256": "e1fbce1cb24def23191ca111d1d266332abb98860e0948b71dda41cddd07195f"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 1838
+    },
+    "arc_easy": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/arc_easy.jsonl",
+        "sha256": "4b7fd03ace8e5389f1dce63b632ea5b89d7871265ca21694233f075c0f559b84"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 2376
+    },
+    "hellaswag": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/hellaswag.jsonl",
+        "sha256": "3d34b737c1fe218c8b890cf71e26aff20dea7d8c6b83d0eea6780032535dfa78"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 10042
+    }
+  },
+  "frozen_files": {
+    "shared_gain_weighted_high_rows": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/lag_operator_swaps/shared_high_band_factor/shared_gain_weighted_high_rows/config.json",
+        "sha256": "df6f24d5574d55454b4858bea457165bf2bdd194d13fc3924953e3ce086a6834"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/lag_operator_swaps/shared_high_band_factor/shared_gain_weighted_high_rows/tokenizer.json",
+        "sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      },
+      "generation_config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/lag_operator_swaps/shared_high_band_factor/shared_gain_weighted_high_rows/generation_config.json",
+        "sha256": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b"
+      },
+      "model.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/lag_operator_swaps/shared_high_band_factor/shared_gain_weighted_high_rows/model.safetensors",
+        "sha256": "5d34ef79846d3371c9cb0933cbaa9dabffb19937c1fc23b21515886ba9d508fa"
+      },
+      "shared_qk_residual.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/lag_operator_swaps/shared_high_band_factor/shared_gain_weighted_high_rows/shared_qk_residual.safetensors",
+        "sha256": "bc30ee58dd64b81dc59b46a94bb8877b4d4ca513ef87f3f91f66031c9239830c"
+      }
+    },
+    "dense_same_head_math": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/config.json",
+        "sha256": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/tokenizer.json",
+        "sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      },
+      "generation_config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/generation_config.json",
+        "sha256": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b"
+      },
+      "model.safetensors.index.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/model.safetensors.index.json",
+        "sha256": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95"
+      },
+      "model-00001-of-00003.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/model-00001-of-00003.safetensors",
+        "sha256": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf"
+      },
+      "model-00002-of-00003.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/model-00002-of-00003.safetensors",
+        "sha256": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9"
+      },
+      "model-00003-of-00003.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/model-00003-of-00003.safetensors",
+        "sha256": "57a9c783a7dd33372adb69b0309c8bee41de4e739ee081d5b6e2b7796e8184b6"
+      }
+    }
+  },
+  "model_paths": {
+    "shared_gain_weighted_high_rows": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/plane_exchange/lag_operator_swaps/shared_high_band_factor/shared_gain_weighted_high_rows",
+    "dense_same_head_math": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport"
+  },
+  "parameters": {
+    "shared_gain_weighted_high_rows": 6925921528,
+    "dense_same_head_math": 7298011136
+  },
+  "scope": "Exact original public common-base PPL and three choice score settings. Include a fresh same-conditions WikiText-2 run of the dense same-output-head Math teacher. The two complete BF16 factor files are required; no scored data enter construction."
+}

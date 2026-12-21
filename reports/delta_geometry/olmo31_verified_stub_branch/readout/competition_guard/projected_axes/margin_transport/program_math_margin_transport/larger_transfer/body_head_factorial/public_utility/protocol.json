@@ -1,0 +1,298 @@
+{
+  "datasets": {
+    "piqa": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/piqa.jsonl",
+        "sha256": "e1fbce1cb24def23191ca111d1d266332abb98860e0948b71dda41cddd07195f"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 1838
+    },
+    "arc_easy": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/arc_easy.jsonl",
+        "sha256": "4b7fd03ace8e5389f1dce63b632ea5b89d7871265ca21694233f075c0f559b84"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 2376
+    },
+    "hellaswag": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/hellaswag.jsonl",
+        "sha256": "3d34b737c1fe218c8b890cf71e26aff20dea7d8c6b83d0eea6780032535dfa78"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 10042
+    }
+  },
+  "scorer": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_olmo31_topology_utility.py": "0c6e662302206e541d51ef97635853b3d1ca19d95f684721b3270eb3832e00d8",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_rebalanced_fusion_utility.py": "4df1377b8f25786e67ee62aa209320fbeae5aafa9a9a95637bbd289a0a9a3f2e",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/report_query_quality_gate.py": "d2525aa8a4a1b966ec96c7718ce5e927fb3b318fdb80e66111b89548cec1cb74",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498"
+  },
+  "settings": {
+    "context_length": 2048,
+    "tokens_per_batch": 8192,
+    "logits_chunk": 4096,
+    "precision": "BF16",
+    "cross_entropy": "FP32 fused",
+    "rope": "default sliding, YaRN global",
+    "choice_score": "log likelihood per Unicode code point, original repository protocol",
+    "paired_bootstrap": 10000,
+    "seed": 20261218
+  },
+  "gate": {
+    "wiki_test_ppl_upper_relative_percent": 5,
+    "macro_tasks": [
+      "piqa",
+      "arc_easy",
+      "hellaswag"
+    ],
+    "macro_accuracy_lower_pp": -1,
+    "each_core_task_lower_pp": -3,
+    "secondary_tasks": [
+      "boolq_validation",
+      "arc_challenge_test"
+    ]
+  },
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_body_head_factorial_utility.py": "4a27f10f99b8d5a71aa85ef4bca470034472bec11fafabb2c20ff511863332d9",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/body_head_factorial/protocol.json": "6255ae0d82db4959db264d20d3a23d496c205701cc1235dcaa54db865f7e4c81",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/body_head_factorial/structural_models.json": "8a8e8a4cbe90d9229aa2da4d7525a03558c0cccddb0aeac57e739b5d9311d02a",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/natural_sources/ffn_factorial_replay/composition/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_sensitive_compact/first_margin_guard/role_readout_fit_transfer/original_utility/protocol.json": "bc6432c4d013bd703666b9430a0e4a239bdfdcb00adf57e78362f0abc2fcdd73",
+    "reports/delta_geometry/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/original_utility/protocol.json": "d33ae5a05ff0a65ffc6613aba8f8f9abcf9a9bdb18d5f670f85071062551a0ce"
+  },
+  "frozen_files": {
+    "olmo_base_5098__two_line": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/tail5098_transfer/two_line_tail5098/config.json",
+        "sha256": "69bbb2305d9c44d8c0b292630366e1b1eaf5a404b144225a3991d073444289f0"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/tail5098_transfer/two_line_tail5098/tokenizer.json",
+        "sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      },
+      "mapping.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/tail5098_transfer/two_line_tail5098/mapping.json",
+        "sha256": "864ff1c25519a7b3f323f8994ea1acc1f5a330c1527dec181b8d4332a601963c"
+      },
+      "model.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/tail5098_transfer/two_line_tail5098/model.safetensors",
+        "sha256": "83a185a1fe2e012cd11299f429c7a8d85714c28e5241ee7fed9cb2aa70977eb7"
+      }
+    },
+    "olmo_base_5098__margin": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/tail5098_transfer/margin_transport_tail5098/config.json",
+        "sha256": "69bbb2305d9c44d8c0b292630366e1b1eaf5a404b144225a3991d073444289f0"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/tail5098_transfer/margin_transport_tail5098/tokenizer.json",
+        "sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      },
+      "mapping.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/tail5098_transfer/margin_transport_tail5098/mapping.json",
+        "sha256": "6f3ea50f769147b6684673f15eb947ad9d5a57b5dbdc2b91c17ae57dde8f6e32"
+      },
+      "model.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/tail5098_transfer/margin_transport_tail5098/model.safetensors",
+        "sha256": "604132ebb1c0b4e6aac68311f92c1f94cec22f8c1a47ba38659fc8e132bc090a"
+      }
+    },
+    "math31_1612__two_line": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_sensitive_compact/first_margin_guard/role_readout_fit_transfer/role_readout_fit_first_margin/config.json",
+        "sha256": "4782c93457df6c0d39dcd986f1d1383673f85b76303d8eea77c81ae1ddbdb667"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_sensitive_compact/first_margin_guard/role_readout_fit_transfer/role_readout_fit_first_margin/tokenizer.json",
+        "sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      },
+      "mapping.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_sensitive_compact/first_margin_guard/role_readout_fit_transfer/role_readout_fit_first_margin/mapping.json",
+        "sha256": "7fa3302c36e49139888139f90c8c7ad9cadc5ed99e5f7a00c40483574ae73a9f"
+      },
+      "model.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_sensitive_compact/first_margin_guard/role_readout_fit_transfer/role_readout_fit_first_margin/model.safetensors",
+        "sha256": "14b2e29996f1f036c40e333324bb738cf422965d6ed135749da63fa80449ca7d"
+      }
+    },
+    "math31_1612__margin": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/program_math_margin_transport_larger_compact/config.json",
+        "sha256": "4782c93457df6c0d39dcd986f1d1383673f85b76303d8eea77c81ae1ddbdb667"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/program_math_margin_transport_larger_compact/tokenizer.json",
+        "sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      },
+      "mapping.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/program_math_margin_transport_larger_compact/mapping.json",
+        "sha256": "26cd2977b52a6d7cb03a12c8f769dd8eba495dc40d8fa3027207902a39f5132c"
+      },
+      "model.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/program_math_margin_transport_larger_compact/model.safetensors",
+        "sha256": "a923ffa440ec46c5b1cf0784bed1c17c49065a0bb32ef772e4b4090f8f2f59c9"
+      }
+    },
+    "math31_5098__two_line": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/two_line_math31_tail5098/config.json",
+        "sha256": "dca0fa934a8903af484fbbf657c04706603a07902d0df9a0d182140efd1766c9"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/two_line_math31_tail5098/tokenizer.json",
+        "sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      },
+      "mapping.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/two_line_math31_tail5098/mapping.json",
+        "sha256": "e047cf4e67910962c0ad2199494fc0f615b9bd647c0fa556594d32cf307ac9a3"
+      },
+      "model.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/two_line_math31_tail5098/model.safetensors",
+        "sha256": "79c01c7f293189faf13a6105c56fdc00b3f04a293d1a48461b03f3a00aabf495"
+      }
+    },
+    "math31_5098__margin": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/margin_math31_tail5098/config.json",
+        "sha256": "dca0fa934a8903af484fbbf657c04706603a07902d0df9a0d182140efd1766c9"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/margin_math31_tail5098/tokenizer.json",
+        "sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      },
+      "mapping.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/margin_math31_tail5098/mapping.json",
+        "sha256": "b8513d3b3db783948d5d6ca42c22792eaebcc5d8c7b3e7c47917ea256a36259b"
+      },
+      "model.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/margin_math31_tail5098/model.safetensors",
+        "sha256": "bfd4ec72469c0a35df09faaa36aed607ea0656b34de6290821730c82d1cfde4b"
+      }
+    }
+  },
+  "model_paths": {
+    "olmo_base_5098__two_line": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/tail5098_transfer/two_line_tail5098",
+    "olmo_base_5098__margin": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/tail5098_transfer/margin_transport_tail5098",
+    "math31_1612__two_line": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_sensitive_compact/first_margin_guard/role_readout_fit_transfer/role_readout_fit_first_margin",
+    "math31_1612__margin": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport_larger_transfer/program_math_margin_transport_larger_compact",
+    "math31_5098__two_line": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/two_line_math31_tail5098",
+    "math31_5098__margin": "/tmp/dry_disutil_20261218/olmo31_verified_stub_branch/readout/competition_guard/projected_axes/margin_transport/program_math_margin_transport/larger_transfer/tail5098_math31_transplant/margin_math31_tail5098"
+  },
+  "parameters": {
+    "olmo_base_5098__two_line": 6925971456,
+    "olmo_base_5098__margin": 6925971456,
+    "math31_1612__two_line": 7180337152,
+    "math31_1612__margin": 7180337152,
+    "math31_5098__two_line": 6925971456,
+    "math31_5098__margin": 6925971456
+  },
+  "shard_identities": {
+    "olmo_base_5098__two_line": {
+      "device": 1048729,
+      "inode": 107443270314,
+      "bytes": 13851984568,
+      "mtime_ns": 1797823432921402829
+    },
+    "olmo_base_5098__margin": {
+      "device": 1048729,
+      "inode": 109590829044,
+      "bytes": 13851984568,
+      "mtime_ns": 1797823432901403051
+    },
+    "math31_1612__two_line": {
+      "device": 1048729,
+      "inode": 77376400714,
+      "bytes": 14360715976,
+      "mtime_ns": 1797814683373005379
+    },
+    "math31_1612__margin": {
+      "device": 1048729,
+      "inode": 21540066938,
+      "bytes": 14360715976,
+      "mtime_ns": 1797822302719455059
+    },
+    "math31_5098__two_line": {
+      "device": 1048729,
+      "inode": 10808907092,
+      "bytes": 13851984568,
+      "mtime_ns": 1797824227680279352
+    },
+    "math31_5098__margin": {
+      "device": 1048729,
+      "inode": 12995586544,
+      "bytes": 13851984568,
+      "mtime_ns": 1797824247480047204
+    }
+  },
+  "contrasts": {
+    "head_on_math31_1612": {
+      "math31_1612/margin": 1,
+      "math31_1612/two_line": -1
+    },
+    "head_on_olmo_base_5098": {
+      "olmo_base_5098/margin": 1,
+      "olmo_base_5098/two_line": -1
+    },
+    "head_on_math31_5098": {
+      "math31_5098/margin": 1,
+      "math31_5098/two_line": -1
+    },
+    "math31_5098_minus_olmo_base_5098_at_two_line": {
+      "math31_5098/two_line": 1,
+      "olmo_base_5098/two_line": -1
+    },
+    "math31_5098_minus_olmo_base_5098_at_margin": {
+      "math31_5098/margin": 1,
+      "olmo_base_5098/margin": -1
+    },
+    "head_interaction_math31_5098_minus_olmo_base_5098": {
+      "math31_5098/margin": 1,
+      "math31_5098/two_line": -1,
+      "olmo_base_5098/margin": -1,
+      "olmo_base_5098/two_line": 1
+    },
+    "math31_5098_minus_math31_1612_at_two_line": {
+      "math31_5098/two_line": 1,
+      "math31_1612/two_line": -1
+    },
+    "math31_5098_minus_math31_1612_at_margin": {
+      "math31_5098/margin": 1,
+      "math31_1612/margin": -1
+    },
+    "head_interaction_math31_5098_minus_math31_1612": {
+      "math31_5098/margin": 1,
+      "math31_5098/two_line": -1,
+      "math31_1612/margin": -1,
+      "math31_1612/two_line": 1
+    }
+  },
+  "cohorts": {
+    "short": [
+      "piqa",
+      "arc_easy"
+    ],
+    "long": [
+      "hellaswag"
+    ]
+  },
+  "scope": "Original 14,256 PIQA, ARC-Easy and HellaSwag choice scores, identical corpus, exact tokenizer, and standard BF16 likelihood scorer with FP32 cross entropy. Weight each of the three tasks equally. Reuse both authenticated 1.612 archives and directly score only the four 5.098 cells. Paired bootstrap draws use the empirical signed contrast within each task and fixed seeds for every cell. Body/head comparison is repeated here as a general utility endpoint, independent of held free-generation math/code. Do not select or tune checkpoints based on these scores."
+}
