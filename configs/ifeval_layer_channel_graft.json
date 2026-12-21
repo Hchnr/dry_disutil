@@ -1,0 +1,31 @@
+{
+  "phase": "code-if-attention-anchor-signed-swiglu-channel-graft-v1",
+  "candidate": "code-if-graft-attn-ffn-channels",
+  "attention_anchor": "code-if-graft-attention",
+  "branch_plan_sha256": "236dcdc8875dce7028ee2d59a52f86c1a64f1d0ddda27ad1b6e07c513c3afb3a",
+  "branch_decision_sha256": "fe08c8060c162b957f27aae420bb0fbe79ebcfe2f6dbbcbe1d316da108ceb769",
+  "attention_manifest_sha256": "75b5f4bab177b0bcdf47fee2af06fc7a5d42af9d60e9e10ac662f91fd82a38f1",
+  "attention_coding_sha256": "cc5296367590d7736c88ba0e342c5a2625cad2d2933dbc250237718a904aac7a",
+  "attention_instruction_sha256": "be65c1aad106cff72ed16aaa01d988f2d1b192efbccccc7ea387b04a93b3af95",
+  "calibration_token_cap": 2048,
+  "channels_per_layer": 1376,
+  "guard_floor_in_uniform_units": 1.0,
+  "comparison_seed": 20261218,
+  "sequences": [
+    {"id":"heather_post","partition":"if_fit","prompt":"Use two separate lines for a garden sign. The first says HEATHER CLOSED. The second says FOLLOW THE BLACK POSTS.","response":"HEATHER CLOSED\nFOLLOW THE BLACK POSTS"},
+    {"id":"trout_forms","partition":"if_fit","prompt":"Put the fish names minnow and trout in a one-key JSON list field named species. Output only the object.","response":"{\"species\":[\"minnow\",\"trout\"]}"},
+    {"id":"saffron_clock","partition":"if_fit","prompt":"Tell the baker to check the saffron loaf after noon. Begin with Reminder and end with a proper period.","response":"Reminder: Check the saffron loaf after noon."},
+    {"id":"opal_dispatch","partition":"if_fit","prompt":"Print the dispatch word OPAL inside curly braces, then a newline and READY. Do not add surrounding prose.","response":"{OPAL}\nREADY"},
+    {"id":"indigo_mark","partition":"if_probe","prompt":"Give the package label as INDIGO in square brackets and a trailing exclamation mark.","response":"[INDIGO]!"},
+    {"id":"birch_welcome","partition":"if_probe","prompt":"Write two short sentences thanking the birch grove volunteers. Start the second with Together.","response":"Thank you, birch grove volunteers. Together we cleared the trail."},
+    {"id":"fern_sort","partition":"code_fit","prompt":"# Sort fern records by the integer height, then by the fern name.\ndef fern_sort(records):\n","response":"    return sorted(records, key=lambda row: (row[1], row[0]))\n"},
+    {"id":"beacon_offset","partition":"code_fit","prompt":"# Shift each beacon coordinate by a common offset.\n# Example: assert beacon_offset([(1, 4)], 2) == [(3, 6)]\n","response":"def beacon_offset(coords, offset):\n    return [(x + offset, y + offset) for x, y in coords]\n"},
+    {"id":"tide_tag","partition":"code_fit","prompt":"# Keep the first value recorded for each tidal marker.\ndef tide_tag(observations):\n","response":"    markers = {}\n    for tag, value in observations:\n        markers.setdefault(tag, value)\n    return markers\n"},
+    {"id":"trail_steps","partition":"code_probe","prompt":"# Compute the total ascent of a footpath from an array of elevations.\ndef trail_steps(elevations):\n","response":"    return sum(max(0, b - a) for a, b in zip(elevations, elevations[1:]))\n"},
+    {"id":"orchard_crates","partition":"code_probe","prompt":"# Return how many of the crates are occupied, and how many are empty.\n# Example: assert orchard_crates([[2], [], []]) == (1, 2)\n","response":"def orchard_crates(crates):\n    filled = sum(bool(crate) for crate in crates)\n    return filled, len(crates) - filled\n"},
+    {"id":"kiln_fit","partition":"math_fit","prompt":"A pottery kiln has eight shelves with six bowls each. Nine bowls crack. How many good bowls remain?","response":"Okay, first calculate how many bowls went in."},
+    {"id":"bus_fit","partition":"math_fit","prompt":"A shuttle takes 27 workers and leaves 15 at a depot. It picks up 22 more. How many are riding now?","response":"Okay, count the passengers after each stop."},
+    {"id":"anchor_probe","partition":"math_probe","prompt":"Marina crews collect 59 anchors in spring and 86 in autumn. They return 42. How many do they keep?","response":"Okay, add the collections and account for returns."},
+    {"id":"locket_probe","partition":"math_probe","prompt":"Three craft tables hold 18 lockets each. Seven lockets are given away. How many are still on the tables?","response":"Okay, first find the total across the tables."}
+  ]
+}

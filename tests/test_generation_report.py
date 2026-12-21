@@ -12,12 +12,12 @@ from drydistill.generation_report import TEACHERS, approved_decoders, compare, d
 def test_approved_decoders_only_differ_in_verify():
     """Recover the original file from the published single-hunk diff without invoking patch."""
     root = Path(__file__).resolve().parents[1]
-    current = (root / "src/drydistill/olmo_decode.py").read_text()
+    audited = (Path(__file__).parent / "fixtures/olmo_decode_shared_yarn.py.txt").read_text()
     lines = (root / "reports/f/decode/verification.diff").read_text().splitlines(keepends=True)
     assert lines[2].startswith("@@") and all(line[0] in " +-" for line in lines[3:])
     before, after = ["".join(s[1:] for s in lines[3:] if s[0] != sign) for sign in "+-"]
-    assert current.count(after) == 1
-    original = current.replace(after, before)
+    assert audited.count(after) == 1
+    original = audited.replace(after, before)
 
     def without_verifier(source):
         tree = ast.parse(source)
@@ -25,13 +25,15 @@ def test_approved_decoders_only_differ_in_verify():
         decoder.body.remove(next(n for n in decoder.body if getattr(n, "name", "") == "verify"))
         return ast.dump(tree)
 
-    assert without_verifier(original) == without_verifier(current)
+    assert without_verifier(original) == without_verifier(audited)
     approved = approved_decoders()
-    assert set(approved) == {sha256(src.encode()).hexdigest() for src in (original, current)}
+    assert set(approved) == {sha256(src.encode()).hexdigest() for src in (original, audited)}
+    active = root / "src/drydistill/olmo_decode.py"
+    assert sha256(active.read_bytes()).hexdigest() not in approved
     assert len(set(approved.values())) == 1
     # ast.dump formatting changes across Python minor releases.
     if sys.version_info[:2] == (3, 12):
-        assert set(approved.values()) == {sha256(without_verifier(current).encode()).hexdigest()}
+        assert set(approved.values()) == {sha256(without_verifier(audited).encode()).hexdigest()}
 
 
 def test_gate_requires_strict_improvement_in_both_tasks():

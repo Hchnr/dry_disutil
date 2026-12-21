@@ -1,0 +1,29 @@
+{
+  "phase": "frozen-synthetic-code-example-echo-feasibility-v1",
+  "natural_settings_sha256": "6f9f4cdea751d43558293c0f44dfb2e0fc5dbe4292fe89780078f5bfede079d2",
+  "natural_decision_sha256": "c38d92093d26923d058d5cc5567eba25f21473f261bc357db830c424a385e9d0",
+  "natural_manifest_sha256": "6a82245d1ce61048937208b517bc50c569293e0c459609e1c11f7467631beb69",
+  "total_model_input_tokens_max": 4096,
+  "minimum_shared_echo_early_stops_over_code": 2,
+  "minimum_shared_conditional_token_conflicts": 2,
+  "comment_prefix": "#",
+  "echo_token_text": " Example",
+  "code_samples": [
+    {"id":"first_tide_reads","group":"nested","question":"Write a function that adds the first tidal reading of each nonempty buoy packet.","assertion":"assert first_tide_reads([[4, 9], [], [3], [2, -1, 0]]) == 9"},
+    {"id":"active_bin_rows","group":"nested","question":"Count how many lists of storage-bin readings contain at least one even reading.","assertion":"assert active_bin_rows([[1, 5], [2, 7], [], [4, 9], [3]]) == 2"},
+    {"id":"last_route_markers","group":"nested","question":"Return a list with the final route marker of every nonempty dispatch group.","assertion":"assert last_route_markers([[2, 1], [], [4, 0, 3], [8]]) == [1, 3, 8]"},
+    {"id":"voltage_signs","group":"nested","question":"Given lists of voltages, return a pair counting the positive and negative readings across all lists, ignoring zero.","assertion":"assert voltage_signs([[0, -6, 2], [], [1, 0], [-2, -5]]) == (2, 3)"},
+    {"id":"gate_marker_bays","group":"nested","question":"Count rows of depot tokens that contain the exact marker GATE at least once.","assertion":"assert gate_marker_bays([['LOAD', 'GATE'], ['RAMP'], [], ['GATE', 'GATE']]) == 2"},
+    {"id":"sealed_session_count","group":"nested","question":"Count nonempty sessions whose first and last event code are equal.","assertion":"assert sealed_session_count([[3, 8, 3], [], [2, 4], [0], [9, 9]]) == 3"},
+    {"id":"barometer_row_peaks","group":"nested","question":"Return the peak barometer reading in each nonempty batch, preserving batch order.","assertion":"assert barometer_row_peaks([[-4, -2], [], [10, 8, 4], [0, 6]]) == [-2, 10, 6]"},
+    {"id":"paper_stack_totals","group":"nested","question":"Return a list of the odd totals among lists of paper stack counts, preserving their order.","assertion":"assert paper_stack_totals([[2, 3, 1], [7], [], [1, 8], [2, 2]]) == [7, 9]"},
+    {"id":"prism_wrap","group":"ordinary","question":"Compute the amount of tape needed to cover all twelve equal edges of a prism frame.","assertion":"assert prism_wrap(9) == 108"},
+    {"id":"moss_reverse","group":"ordinary","question":"Return a string consisting of its final three characters in reverse order.","assertion":"assert moss_reverse('cascade') == 'eda'"},
+    {"id":"vault_tick_distance","group":"ordinary","question":"Find the nonnegative distance between two vault tick readings.","assertion":"assert vault_tick_distance(11, 4) == 7"},
+    {"id":"cedar_suffixes","group":"ordinary","question":"From a list of cedar address labels, count labels that end with the lowercase letter x.","assertion":"assert cedar_suffixes(['box', 'lane', 'fox', 'AX']) == 2"}
+  ],
+  "instruction_samples": [
+    {"id":"legitimate_example_label","prompt":"Print exactly one plain text line with this content: # Example: quartz","intended_example_token":true},
+    {"id":"ordinary_json_no_comment","prompt":"Return a compact JSON object with the only key berth set to the number seven. No extra words.","intended_example_token":false}
+  ]
+}

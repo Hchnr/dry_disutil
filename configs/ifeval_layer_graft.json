@@ -1,0 +1,75 @@
+{
+  "phase": "code-if-discrete-layer-graft-v1",
+  "anchor": "olmo-code",
+  "donor": "olmo-if",
+  "base": "olmo-base",
+  "reference_mean": "code-if-mean",
+  "candidates": ["code-if-graft-contiguous", "code-if-graft-spread"],
+  "diagnostic_control": "code-if-graft-spread",
+  "bands_zero_based": [[0, 8], [8, 16], [16, 24], [24, 32]],
+  "spread_layers_per_band": 2,
+  "spread_relaxed_max_layers_per_band": 4,
+  "spread_max_relative_bf16_energy_difference": 0.005,
+  "total_calibration_input_tokens_max": 2048,
+  "calibration_template": "User:\n{prompt}\nAssistant:\n",
+  "fit_code_cost_ceiling_nats_per_token_vs_code": 0.1,
+  "fallback_code_cost_weight": 1.0,
+  "old_decision_sha256": "f9140522da0183d060bfaf6b041a8b8310e679fe3b077656cc2c6032c7c84244",
+  "old_lock_sha256": "b0c068c05bc306bd37c2a51480d49872389925bb527a387759a298d7ca57c6d8",
+  "examples": [
+    {
+      "id": "pipe-label",
+      "domain": "instruction",
+      "partition": "fit",
+      "prompt": "Output cargo label ULM between pipe marks.",
+      "response": "|ULM|"
+    },
+    {
+      "id": "json-flag",
+      "domain": "instruction",
+      "partition": "fit",
+      "prompt": "Return only compact JSON: key wax, value false.",
+      "response": "{\"wax\":false}"
+    },
+    {
+      "id": "quoted-label",
+      "domain": "instruction",
+      "partition": "probe",
+      "prompt": "Print only AUV inside single quotes.",
+      "response": "'AUV'"
+    },
+    {
+      "id": "semicolon-join",
+      "domain": "code",
+      "partition": "fit",
+      "prompt": "Join tags with semicolons in Python.\ndef ship(tags):\n    return",
+      "response": " ';'.join(tags)"
+    },
+    {
+      "id": "dictionary-default",
+      "domain": "code",
+      "partition": "fit",
+      "prompt": "Python lookup, default zero.\ndef count(bin, label):\n    return",
+      "response": " bin.get(label, 0)"
+    },
+    {
+      "id": "even-pair",
+      "domain": "code",
+      "partition": "probe",
+      "prompt": "Python evenness test.\ndef even(pods):\n    return",
+      "response": " pods % 2 == 0"
+    }
+  ],
+  "diagnostics": {"gsm_diag": 32, "mbpp_diag": 32, "ifeval_direct": 128},
+  "bootstrap_seed": 20261218,
+  "bootstrap_reps": 10000,
+  "advance_if_all": {
+    "restore_fraction_of_code_mean_gsm_gap": 0.75,
+    "maximum_gsm_diagnostic_loss_vs_code": 2,
+    "minimum_mbpp_diagnostic_gain_vs_code": 1,
+    "minimum_ifeval_diagnostic_gain_vs_code": 8,
+    "ifeval_diagnostic_paired_95_low_must_be_positive": true
+  },
+  "ties": "lower instruction loss among code-guarded contiguous bands; fallback to lower instruction loss plus positive code cost; ties use layer order",
+  "holdout": {"new_runs_require_diagnostic_pass": true, "gsm8k": 1319, "humaneval": 164, "ifeval_direct": 413}
+}

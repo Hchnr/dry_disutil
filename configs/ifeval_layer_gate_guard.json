@@ -1,0 +1,31 @@
+{
+  "phase": "natural-entry-code-gate-restoration-with-instruction-null-v1",
+  "candidate": "code-if-graft-instruction-guarded-code-gate",
+  "gate_reference": "code-if-graft-natural-entry-code-gate",
+  "gate_plan_sha256": "737ba649ed7638820f227c616e4688fa73aa5b2b4555416131435d2d510ad683",
+  "gate_decision_sha256": "d5093eb8e2f609e356d8e51893d50be6ca8700c7fa79dfff6fc761d2a59b1998",
+  "gate_energy_sha256": "3345363bc9024d7a79c7da7d4c10d5c4543248d598a3930e7d8d0d69448b6027",
+  "gate_manifest_sha256": "d5a1e689df845ffc2dfa609b8a20e4b70e5b0e35c2d346afd97ceef1563243b1",
+  "gate_coding_sha256": "bc59c2fa795a3347b86ae26c98ec440484e5b34bcc21f3ae62077ff569d5bc2a",
+  "gate_ifeval_sha256": "e9df9dd82bef0216fe694328c7c7926773ba1cd274ff4cc0600273b843bd394c",
+  "calibration_input_tokens_max": 1024,
+  "prompt_tail_positions": 20,
+  "continuation_head_positions": 12,
+  "instruction_relative_singular_cutoff": 0.01,
+  "max_projected_scale": 1.5,
+  "maximum_code_error_relative_to_gate_donor_effect": 0.45,
+  "maximum_instruction_displacement_relative_to_gate_donor_effect": 0.7,
+  "samples": [
+    {"id":"tide_json","partition":"instruction_fit","prompt":"Write one compact JSON object with tide set to ebb and station set to zero.","response":"{\"tide\":\"ebb\",\"station\":0}"},
+    {"id":"mint_numbered","partition":"instruction_fit","prompt":"Write mint and willow on separate numbered lines. Keep the response lowercase.","response":"1. mint\n2. willow"},
+    {"id":"crane_label","partition":"instruction_fit","prompt":"Print the cargo label HYDRA in curly braces. Output only the bracketed label.","response":"{HYDRA}"},
+    {"id":"closing_notice","partition":"instruction_fit","prompt":"Write a single sentence telling visitors the observatory closes at dusk. End with a period.","response":"The observatory closes at dusk."},
+    {"id":"cobalt_tag","partition":"instruction_probe","prompt":"Give just the label cobalt enclosed in double angle brackets.","response":"<<cobalt>>"},
+    {"id":"three_port_json","partition":"instruction_probe","prompt":"Return only JSON with port set to north and depth set to five.","response":"{\"port\":\"north\",\"depth\":5}"},
+    {"id":"silk_colons","partition":"instruction_probe","prompt":"Print exactly two lines. The first is loom followed by a colon, the second is silk followed by a colon.","response":"loom:\nsilk:"},
+    {"id":"beacon_spacing","partition":"code_probe","prompt":"# Return the spacing between the farthest and nearest beacons.\n# Example: assert beacon_spacing([1, 9, 4]) == 8\n","response":"def beacon_spacing(values):\n    return max(values) - min(values)\n"},
+    {"id":"warm_nozzle","partition":"code_probe","prompt":"# Count nozzles with a reading strictly above the thermal threshold.\ndef warm_nozzle(readings, threshold):\n","response":"    count = 0\n    for value in readings:\n        if value > threshold:\n            count += 1\n    return count\n"},
+    {"id":"dusty_cartons","partition":"code_probe","prompt":"# Return the label of the first dusty carton, or None when there are none.\ndef dusty_carton(cartons):\n","response":"    for label, dusty in cartons:\n        if dusty:\n            return label\n    return None\n"},
+    {"id":"ridge_tags","partition":"code_probe","prompt":"# Pair each ridge name with its integer elevation.\n# Example: assert ridge_tags(['Alto', 'Cada'], [12, 8]) == {'Alto': 12, 'Cada': 8}\n","response":"def ridge_tags(names, elevations):\n    return dict(zip(names, elevations))\n"}
+  ]
+}

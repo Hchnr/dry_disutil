@@ -1,0 +1,87 @@
+{
+  "candidate": "math31-code-residual-protected",
+  "control": "math31-code-residual-unprotected",
+  "sources": {
+    "olmo-math31": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+    "olmo-code": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c"
+  },
+  "layers": [12, 17, 22, 27],
+  "calibration_token_cap": 2048,
+  "ridge_scale": 0.04,
+  "math_loss_weight": 4.0,
+  "donor_weight_norm_cap": 1.0,
+  "energy_matching_steps": 12,
+  "batch": 16,
+  "bootstrap_seed": 20261221,
+  "bootstrap_reps": 10000,
+  "fit_code": [
+    {"id":"silver-hinges","question":"Define silver_hinges(values). Clamp each integer to the closed interval from minus two to two, then return the sum of the clamped values.","tests":["assert silver_hinges([-5, 1, 4]) == 1","assert silver_hinges([]) == 0"],"reference":"def silver_hinges(values):\n    return sum(max(-2, min(2, x)) for x in values)\n"},
+    {"id":"violet-packets","question":"Implement violet_packets(names). Return tuples giving each distinct string and its frequency, in order of its first appearance.","tests":["assert violet_packets(['z','j','z']) == [('z',2),('j',1)]","assert violet_packets([]) == []"],"reference":"def violet_packets(names):\n    counts = {}\n    for name in names:\n        counts[name] = counts.get(name, 0) + 1\n    return list(counts.items())\n"},
+    {"id":"lapel-queue","question":"Implement lapel_queue(entries). Rotate a sequence right by one position; produce a fresh list, also for empty input.","tests":["assert lapel_queue([2,3,4]) == [4,2,3]","assert lapel_queue([]) == []"],"reference":"def lapel_queue(entries):\n    items = list(entries)\n    return items[-1:] + items[:-1]\n"},
+    {"id":"reedfold-lot","question":"Define reedfold_lot(text). Return the input split on vertical bars, except that empty substrings must be left out.","tests":["assert reedfold_lot('p||r|') == ['p','r']","assert reedfold_lot('') == []"],"reference":"def reedfold_lot(text):\n    return [field for field in text.split('|') if field]\n"},
+    {"id":"inkshift-run","question":"Implement inkshift_run(zones). Produce a list of indexes where an element is lower than the one just before it. The first index cannot qualify.","tests":["assert inkshift_run([7,6,6,8,3]) == [1,4]","assert inkshift_run([]) == []"],"reference":"def inkshift_run(zones):\n    return [i for i in range(1, len(zones)) if zones[i] < zones[i-1]]\n"},
+    {"id":"papery-trough","question":"Define papery_trough(numbers, ceiling). Return the number of elements for which the value plus its own index is less than the ceiling.","tests":["assert papery_trough([1,4,2],4) == 1","assert papery_trough([],4) == 0"],"reference":"def papery_trough(numbers, ceiling):\n    return sum(value + i < ceiling for i, value in enumerate(numbers))\n"}
+  ],
+  "fit_math": [
+    ["juniper-spindles","A juniper workbench holds seven cartons with sixteen spindles in each carton. The carpenter removes 25 spindles for a repair. How many spindles remain?","7 * 16 = 112 spindles. After removing 25 there are 112 - 25 = 87 left.\n#### 87\n","87"],
+    ["garnet-pump","A garnet pump moves 180 liters in twelve minutes at a steady rate. In the next nine minutes it runs at half that rate. How much liquid does it move in the second period?","The initial rate is 180 / 12 = 15 liters per minute. At half the rate, nine minutes moves 15 * 9 / 2 = 67.5 liters.\n#### 67.5\n","67.5"],
+    ["dapple-stitch","Dapple Stitch cuts 145 centimeters from a bolt twice, leaving 62 centimeters on the bolt. How long was the original material?","The two cuts consume 145 * 2 = 290 centimeters. Add the 62 left, so 290 + 62 = 352 centimeters.\n#### 352\n","352"],
+    ["umber-loft","An umber loft seats 184 birds. Three quarters of the spaces fill before dusk. Seven filled spaces become vacant after dusk. How many places are filled now?","Before dusk 184 * 3 / 4 = 138 are filled. Then 138 - 7 = 131.\n#### 131\n","131"],
+    ["carob-index","A carob index contains 114 pages. Staff scan 46 on Monday and split the rest evenly across four days. How many pages are scanned on each of those four days?","After Monday 114 - 46 = 68 remain. That gives 68 / 4 = 17 pages a day.\n#### 17\n","17"],
+    ["ochre-level","An ochre gauge reads 37 units in the morning. Three identical adjustments each add 11 units. A final adjustment subtracts 4 units. What is the final reading?","The additions contribute 3 * 11 = 33 units. Compute 37 + 33 - 4 = 66.\n#### 66\n","66"]
+  ],
+  "probe_code": [
+    {"id":"amber-frames","question":"Create amber_frames(records). Each record is a string. Return zero-based indexes of strings that begin and end with the same character, skipping empty strings.","tests":["assert amber_frames(['e','ab','ada','']) == [0,2]","assert amber_frames([]) == []"],"reference":"def amber_frames(records):\n    return [i for i, s in enumerate(records) if s and s[0] == s[-1]]\n"},
+    {"id":"mint-column","question":"Define mint_column(rows, n). Collect entry n from rows having that zero-based position; skip shorter rows. The column index is never negative.","tests":["assert mint_column([[2,3],[1],[4,5]],1) == [3,5]","assert mint_column([[]],0) == []"],"reference":"def mint_column(rows, n):\n    return [row[n] for row in rows if len(row) > n]\n"},
+    {"id":"wasp-hatch","question":"Define wasp_hatch(values). Return a fresh list of the products of each consecutive pair. Adjacent pairs share one element when possible.","tests":["assert wasp_hatch([2,3,7,4]) == [6,21,28]","assert wasp_hatch([9]) == []"],"reference":"def wasp_hatch(values):\n    return [a * b for a, b in zip(values, values[1:])]\n"}
+  ],
+  "probe_math": [
+    ["coral-sifter","A coral sifter receives 163 stones. It rejects 37 and then divides what remains among six trays equally. How many stones are in one tray?","After rejection 163 - 37 = 126 remain. Each tray has 126 / 6 = 21 stones.\n#### 21\n","21"],
+    ["beech-tether","A beech tether is 2.4 meters long. It is attached to another tether of 3.7 meters. The attachment overlaps by 0.3 meters. How long is the combination?","Add 2.4 and 3.7 then subtract the shared length. The length is 2.4 + 3.7 - 0.3 = 5.8 meters.\n#### 5.8\n","5.8"],
+    ["flax-terminal","A flax terminal serves 22 vehicles before dawn. At noon it serves three times as many, and in the afternoon it serves 18 fewer than at noon. What is the total number served?","Noon has 22 * 3 = 66; afternoon has 66 - 18 = 48. The total is 22 + 66 + 48 = 136 vehicles.\n#### 136\n","136"]
+  ],
+  "development_math": [
+    ["lapis-press","A lapis press stamps 46 coins in each of six rounds. Inspectors remove 53 coins across all rounds combined. How many coins pass inspection?","223"],
+    ["rye-window","A rye display carries 196 loaves. Till noon the bakery sells five sevenths of them. Then it gives away 13 loaves from those still on display. How many remain?","43"],
+    ["locust-gravel","Two locust carts contain 91 and 117 kilograms of gravel. The crew removes one eighth of their total combined weight. How many kilograms stay in the carts?","182"],
+    ["sedge-bracket","A sedge rack requires 13 screws at each of fourteen brackets. The cabinetmaker begins with 215 screws and uses no others. How many screws remain?","33"],
+    ["tulip-shaft","A tulip shaft moves 32 meters east, then 17 west, then twice its first distance east. How many meters east of the initial position is it?","79"],
+    ["wreath-sand","The wreath sand table holds 48 kilograms. A bucket adds three and a half kilograms six times. After this, the caretaker removes five kilograms. How many kilograms are on the table?","64"],
+    ["lark-loom","A lark loom makes 17 strips every 25 minutes. On a shift it runs for 150 minutes and 11 strips are faulty. How many usable strips are produced?","91"],
+    ["clover-stiles","A clover gate registers 61 entries before 8 a.m., 28 more afterward, and 47 exits. It started empty. How many entrants are still inside?","42"],
+    ["acorn-keywell","An acorn keywell issues 130 keys to 10 buildings equally. Three of the buildings return all of their keys. How many keys remain issued?","91"],
+    ["aspen-file","An aspen file contains 92 forms. An inspector labels thirty-six as closed. She puts three eighths of the remaining forms into one folder. How many go into that folder?","21"],
+    ["salmon-reel","A salmon reel is wound with 76 meters initially. Two identical sections are unwound, leaving 34 meters. How many meters were unwound per section?","21"],
+    ["dove-groove","A dove groove was 14 centimeters deep before each of three additions of 2.5 centimeters. A later pass removes 1.5 centimeters of depth. What is the resulting depth?","20"]
+  ],
+  "independent_math": [
+    ["spelt-disc","A spelt disc earns 59 credits on each of four days. A subscription then deducts 71 credits from that total. How many credits remain?","165"],
+    ["tansy-yoke","Eight tansy yokes require 94 centimeters of rope apiece. The rigger collects 920 centimeters. After making the yokes, how much is unused?","168"],
+    ["marble-gutter","A marble gutter empties 33 liters from a barrel initially holding 96. It then empties twelve fewer liters than in the first operation. How many liters are left?","42"],
+    ["tamarind-paint","A tamarind painter buys 42 liters of teal and 33 liters of buff. The painter uses two fifths of the total liquid mixed together. How many liters of the mixture stay unused?","45"],
+    ["wren-letters","A wren carrier bundles 168 letters into seven identical stacks. It handles four of these stacks at the first stop and two at the second. How many letters remain on it?","24"],
+    ["quince-slide","A quince slide uses 330 centimeters of track over five same-length components. After the test they shorten each component by 6 centimeters. How much track remains altogether?","300"],
+    ["teak-inspector","A teak inspector checks 23 boxes in the first hour and 18 boxes in the second. In each of the next three hours she checks six more boxes than in the second hour. How many boxes are checked in all?","113"],
+    ["oyster-dial","An oyster dial starts at 200. A first movement decreases the reading by one quarter. The machine then decreases that new reading by one fifth. What reading remains?","120"],
+    ["sequoia-pallet","A sequoia pallet has 17 columns of 14 bricks. Staff remove 53 bricks and later add 26 bricks. How many bricks are there now?","211"],
+    ["topaz-index","A topaz index holds 250 cards. Two bundles of 42 and one of 39 are moved to a separate desk. How many cards remain in the index?","127"],
+    ["citrine-aisle","A citrine aisle has 10 groups of 16 seats and eleven stray seats. Four groups are reserved in full. How many seats are unreserved?","107"],
+    ["spruce-post","A spruce post receives 135 letters in the morning and 93 at night. Staff set aside one sixth of all letters for review. How many do they distribute?","190"]
+  ],
+  "development_code": [
+    {"id":"russet-endpoints","question":"Implement russet_endpoints(groups). From each nonempty list take the sum of its first and last elements. An empty inner list contributes zero; a singleton contributes twice its value.","tests":["assert russet_endpoints([[2,4,7],[],[6]]) == [9,0,12]","assert russet_endpoints([[-3,8]]) == [5]","assert russet_endpoints([]) == []"]},
+    {"id":"thread-oddkey","question":"Write thread_oddkey(values). Find all values occurring an odd number of times and return them in ascending numeric order.","tests":["assert thread_oddkey([3,2,3,5,5,5]) == [2,5]","assert thread_oddkey([4,4]) == []","assert thread_oddkey([-2,7]) == [-2,7]"]},
+    {"id":"chestnut-trim","question":"Define chestnut_trim(text). Drop only the repeated trailing occurrences of its last character, retaining exactly one such character. Other positions stay as they were.","tests":["assert chestnut_trim('abbbaa') == 'abbba'","assert chestnut_trim('zzzz') == 'z'","assert chestnut_trim('') == ''"]},
+    {"id":"sorrel-stack","question":"Implement sorrel_stack(values, width). Return a list of sums for consecutive chunks of width, including a shorter chunk at the end. Width is positive.","tests":["assert sorrel_stack([1,5,7,0,2],2) == [6,7,2]","assert sorrel_stack([2,3],10) == [5]","assert sorrel_stack([],3) == []"]},
+    {"id":"spindle-cursor","question":"Write spindle_cursor(steps). Begin at zero and process signed integer moves. Return the lowest position ever reached, considering the starting point.","tests":["assert spindle_cursor([4,-6,1]) == -2","assert spindle_cursor([2,4]) == 0","assert spindle_cursor([]) == 0"]},
+    {"id":"marsh-sockets","question":"Define marsh_sockets(rows). Return a new list containing the first elements of all nonempty rows in reverse row order. Leave the rows intact.","tests":["assert marsh_sockets([[1,2],[],[5],[9,0]]) == [9,5,1]","assert marsh_sockets([[],[]]) == []","assert marsh_sockets([[3]]) == [3]"]}
+  ],
+  "independent_code": [
+    {"id":"orbit-ruler","question":"Write orbit_ruler(values). Keep an integer if it strictly exceeds all earlier integers. The first integer is kept. Preserve their order and return a list.","tests":["assert orbit_ruler([4,4,3,8,6,11]) == [4,8,11]","assert orbit_ruler([-3,-2,-4]) == [-3,-2]","assert orbit_ruler([]) == []"]},
+    {"id":"mesh-fan","question":"Define mesh_fan(scores, cutoff). Return a tuple containing the count of values below the cutoff and the count strictly above it, ignoring equal values.","tests":["assert mesh_fan([1,4,4,9],4) == (1,1)","assert mesh_fan([2,2],2) == (0,0)","assert mesh_fan([],7) == (0,0)"]},
+    {"id":"chalk-tents","question":"Implement chalk_tents(text, mark). Return a list of the lengths of maximal consecutive occurrences of the character mark within text. Exclude zero length runs.","tests":["assert chalk_tents('xx-xxx-x','x') == [2,3,1]","assert chalk_tents('aa','x') == []","assert chalk_tents('aabbaa','a') == [2,2]"]},
+    {"id":"cairn-fares","question":"Write cairn_fares(prices). Starting with the first price, give every third purchase a discount of exactly two, floored at zero, and sum all adjusted prices.","tests":["assert cairn_fares([4,7,1,6,4,5]) == 24","assert cairn_fares([2,2,2]) == 4","assert cairn_fares([]) == 0"]},
+    {"id":"lunar-tag","question":"Implement lunar_tag(items). Items are pairs consisting of a string and an integer. Find the key whose total associated integer is greatest. Break a tie using the alphabetically earliest key; empty input returns None.","tests":["assert lunar_tag([('q',2),('r',5),('q',4)]) == 'q'","assert lunar_tag([('z',3),('b',3)]) == 'b'","assert lunar_tag([]) is None"]},
+    {"id":"gypsum-bridge","question":"Define gypsum_bridge(values). Return the sum of the absolute differences between successive entries. With fewer than two entries return zero.","tests":["assert gypsum_bridge([4,1,-2,3]) == 11","assert gypsum_bridge([]) == 0","assert gypsum_bridge([7]) == 0"]}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "phase": "code-anchored-final-output-layer-rope-v1",
+  "anchor": "olmo-code",
+  "donor": "olmo-if",
+  "base": "olmo-base",
+  "reference_mean": "code-if-mean",
+  "candidates": ["code-if-final-blend", "code-if-final-private", "code-if-final-counter"],
+  "diagnostic_control": "code-if-final-blend",
+  "projection_keys": [
+    "model.layers.31.self_attn.o_proj.weight",
+    "model.layers.31.mlp.down_proj.weight"
+  ],
+  "aliases": {
+    "code-if-final-blend": "whole-matrix interpolation",
+    "code-if-final-private": "rank64 residual output interpolation off the protected Code basis",
+    "code-if-final-counter": "rank64 interpolation into the protected Code basis"
+  },
+  "base_coefficient_cap": 0.5,
+  "projected_coefficient_cap": 1.0,
+  "output_rank": 64,
+  "svd_oversample": 32,
+  "svd_power_iterations": 6,
+  "energy_binary_steps": 22,
+  "maximum_relative_bf16_budget_error": 0.0005,
+  "old_decision_sha256": "f9140522da0183d060bfaf6b041a8b8310e679fe3b077656cc2c6032c7c84244",
+  "old_lock_sha256": "b0c068c05bc306bd37c2a51480d49872389925bb527a387759a298d7ca57c6d8",
+  "diagnostics": {"gsm_diag": 32, "mbpp_diag": 32, "ifeval_direct": 128},
+  "bootstrap_seed": 20261218,
+  "bootstrap_reps": 10000,
+  "advance_if_all": {
+    "restore_fraction_of_code_mean_gsm_gap": 0.75,
+    "maximum_gsm_diagnostic_loss_vs_code": 2,
+    "minimum_mbpp_diagnostic_gain_vs_code": 1,
+    "minimum_ifeval_diagnostic_gain_vs_code": 8,
+    "ifeval_diagnostic_paired_95_low_must_be_positive": true
+  },
+  "ties": "higher mean accuracy across the three diagnostics first, config order for exact ties",
+  "holdout": {
+    "new_runs_require_diagnostic_pass": true,
+    "gsm8k": 1319,
+    "humaneval": 164,
+    "ifeval_direct": 413
+  }
+}

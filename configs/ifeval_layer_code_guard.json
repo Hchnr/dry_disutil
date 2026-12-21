@@ -1,0 +1,46 @@
+{
+  "phase": "code-if-output-graft-with-anchored-code-input-nullspace-v1",
+  "candidate": "code-if-graft-attn-ffn-code-guard",
+  "output_reference": "code-if-graft-attn-ffn-output25",
+  "calibration_tokens_max": 512,
+  "relative_activation_singular_cutoff": 0.000001,
+  "max_projected_scale": 1.5,
+  "output_plan_sha256": "df68603e2dc1c4cf2c224e47d50dda799e6bef34edee2f0fc6547bf2e80c8bea",
+  "output_decision_sha256": "ee4cf714a567bf8d644dcc6cec3b9123caa81ca5dd184432c9a176d34cd57c54",
+  "output_energy_sha256": "c2b1be37a149968ad947f89cdc0caa3f8a11d5474e75ac55ab4da196c44ab43f",
+  "output_manifest_sha256": "43124ed157dc0414d24f99968309dd2733500a1b809a05cf79257215c98d82f4",
+  "output_coding_sha256": "e5ce39d3461029f1d0fb989e82f204d2bbdb2634a1df90f55a5195a503fa9502",
+  "output_ifeval_sha256": "6198108a05ad425eee1796daeba400dfb8daff7acf8a12615d3c74f67ab73007",
+  "snippets": [
+    {
+      "id": "beacon_bins",
+      "partition": "fit",
+      "code": "def beacon_bins(pulse_ids, slot_count):\n    bins = [0] * slot_count\n    for pulse in pulse_ids:\n        bins[pulse % slot_count] += 1\n    return bins\n"
+    },
+    {
+      "id": "winter_ledger",
+      "partition": "fit",
+      "code": "def winter_ledger(notes):\n    return {key: subtotal for key, subtotal in notes if subtotal >= 0}\n"
+    },
+    {
+      "id": "relay_prefix",
+      "partition": "fit",
+      "code": "def relay_prefix(signals):\n    running = 0\n    tally = []\n    for amperes in signals:\n        running += amperes\n        tally.append(running)\n    return tally\n"
+    },
+    {
+      "id": "recurring_bay",
+      "partition": "fit",
+      "code": "def recurring_bay(shipments):\n    bays = set()\n    for route, bay in shipments:\n        if bay in bays:\n            return route\n        bays.add(bay)\n    return None\n"
+    },
+    {
+      "id": "order_pelagic",
+      "partition": "probe",
+      "code": "def order_pelagic(events):\n    return sorted(events, key=lambda event: (event[1], event[0].lower()))\n"
+    },
+    {
+      "id": "spool_gauges",
+      "partition": "probe",
+      "code": "def spool_gauges(gauges):\n    latest = {}\n    for serial, tick in gauges:\n        if serial not in latest or tick > latest[serial]:\n            latest[serial] = tick\n    return latest\n"
+    }
+  ]
+}

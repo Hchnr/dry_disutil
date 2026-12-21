@@ -1,0 +1,363 @@
+{
+  "candidate": "math31-code-dpo",
+  "control": "math31-code-dpo-sft",
+  "rank": 8,
+  "ffn_layers": [
+    4,
+    12,
+    20,
+    27
+  ],
+  "output_layers": [
+    12,
+    20
+  ],
+  "adapter_scale": 0.25,
+  "epochs": 18,
+  "learning_rate": 0.0015,
+  "preference_beta": 8.0,
+  "positive_aux": 0.25,
+  "math_weight": 2.0,
+  "top_k": 64,
+  "calibration_token_cap": 3072,
+  "seed": 20270103,
+  "batch": 16,
+  "bootstrap_reps": 10000,
+  "sources": {
+    "olmo-math31": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+    "olmo-code": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c"
+  },
+  "training_selection_sha256": "440782ec85cbd6c77bb424ac724cb333a243283ef99a6c6d1838e6f16968449b",
+  "development_raw": [
+    {
+      "id": "acacia-flats",
+      "signature": "acacia_flats(numbers)",
+      "description": "Sum only entries that repeat their immediately previous entry. Treat the first entry as having no predecessor.",
+      "tests": [
+        "assert acacia_flats([4,4,4,2,2])==10",
+        "assert acacia_flats([5,7,5])==0",
+        "assert acacia_flats([])==0"
+      ]
+    },
+    {
+      "id": "bluestone-wicks",
+      "signature": "bluestone_wicks(text)",
+      "description": "Return all characters of text except its uppercase ASCII letters, keeping their order.",
+      "tests": [
+        "assert bluestone_wicks('Ag2BZ-')=='g2-'",
+        "assert bluestone_wicks('UP')==''",
+        "assert bluestone_wicks('shift')=='shift'"
+      ]
+    },
+    {
+      "id": "cloud-screws",
+      "signature": "cloud_screws(items, value)",
+      "description": "Return a new list with value inserted just before each zero in items. Keep the original zeros.",
+      "tests": [
+        "assert cloud_screws([2,0,0,3],9)==[2,9,0,9,0,3]",
+        "assert cloud_screws([],2)==[]",
+        "assert cloud_screws([4,5],1)==[4,5]"
+      ]
+    },
+    {
+      "id": "dune-mirrors",
+      "signature": "dune_mirrors(groups)",
+      "description": "Select the last value in every inner list with an even positive length. Preserve the order of selected values.",
+      "tests": [
+        "assert dune_mirrors([[2,3],[],[8],[6,2,4,7]])==[3,7]",
+        "assert dune_mirrors([[],[1]])==[]",
+        "assert dune_mirrors([[4,5]])==[5]"
+      ]
+    },
+    {
+      "id": "ebony-holes",
+      "signature": "ebony_holes(letters, x)",
+      "description": "Find the positions of x other than the first such occurrence. Return the positions in ascending order.",
+      "tests": [
+        "assert ebony_holes('abaca','a')==[2,4]",
+        "assert ebony_holes('xx','z')==[]",
+        "assert ebony_holes('q','q')==[]"
+      ]
+    }
+  ],
+  "development_signed": [
+    {
+      "id": "fern-shoots",
+      "signature": "fern_shoots(points)",
+      "description": "Return the midpoint of the interval from the smallest to the largest number. Return None when points is empty.",
+      "tests": [
+        "assert fern_shoots([-3,5,2])==1",
+        "assert fern_shoots([7])==7",
+        "assert fern_shoots([]) is None"
+      ]
+    },
+    {
+      "id": "gale-ward",
+      "signature": "gale_ward(items)",
+      "description": "List all even integers in the reverse of their input order, retaining zero if it appears.",
+      "tests": [
+        "assert gale_ward([4,-3,10,0,5])==[0,10,4]",
+        "assert gale_ward([1,3])==[]",
+        "assert gale_ward([])==[]"
+      ]
+    },
+    {
+      "id": "honey-cups",
+      "signature": "honey_cups(nums)",
+      "description": "Return indexes of input items that are strictly lower than every later item. The last position always qualifies.",
+      "tests": [
+        "assert honey_cups([5,2,4,1,3])==[3,4]",
+        "assert honey_cups([3,3])==[1]",
+        "assert honey_cups([])==[]"
+      ]
+    },
+    {
+      "id": "iris-forks",
+      "signature": "iris_forks(a, b)",
+      "description": "Return the least value present in both inputs, or None if they share no values.",
+      "tests": [
+        "assert iris_forks([5,1,8],[3,5,8])==5",
+        "assert iris_forks([-2,4],[-2,4])==-2",
+        "assert iris_forks([1],[]) is None"
+      ]
+    },
+    {
+      "id": "jade-turnstile",
+      "signature": "jade_turnstile(text, size)",
+      "description": "Return each full consecutive nonoverlapping segment of length size reversed. Ignore partial final segments.",
+      "tests": [
+        "assert jade_turnstile('abcdefg',3)==['cba','fed']",
+        "assert jade_turnstile('ab',4)==[]",
+        "assert jade_turnstile('',1)==[]"
+      ]
+    }
+  ],
+  "independent_raw": [
+    {
+      "id": "kettle-ropes",
+      "signature": "kettle_ropes(rows)",
+      "description": "For each inner list, take the product of its first two numbers. Use zero when fewer than two numbers are present.",
+      "tests": [
+        "assert kettle_ropes([[3,-2],[8],[],[4,5,7]])==[-6,0,0,20]",
+        "assert kettle_ropes([[]])==[0]",
+        "assert kettle_ropes([])==[]"
+      ]
+    },
+    {
+      "id": "lichen-roots",
+      "signature": "lichen_roots(values)",
+      "description": "Keep each entry whose value is strictly above twice the preceding entry. Skip position zero.",
+      "tests": [
+        "assert lichen_roots([3,7,12,30])==[7,30]",
+        "assert lichen_roots([1])==[]",
+        "assert lichen_roots([])==[]"
+      ]
+    },
+    {
+      "id": "moon-panes",
+      "signature": "moon_panes(word)",
+      "description": "Return indexes of every pair of matching consecutive characters, using the index of the first character of each pair. Pairs may overlap.",
+      "tests": [
+        "assert moon_panes('abbbaa')==[1,2,4]",
+        "assert moon_panes('abc')==[]",
+        "assert moon_panes('')==[]"
+      ]
+    },
+    {
+      "id": "nacre-windows",
+      "signature": "nacre_windows(values, cutoff)",
+      "description": "Return a list of the values smaller than cutoff, with the qualifying values sorted from largest to smallest.",
+      "tests": [
+        "assert nacre_windows([3,7,3,-2,4],5)==[4,3,3,-2]",
+        "assert nacre_windows([8],2)==[]",
+        "assert nacre_windows([],2)==[]"
+      ]
+    },
+    {
+      "id": "oyster-traces",
+      "signature": "oyster_traces(rows, tag)",
+      "description": "Return the indexes of all nonempty rows whose last item equals tag.",
+      "tests": [
+        "assert oyster_traces([[2,3],[],[3,2],[3]],3)==[0,3]",
+        "assert oyster_traces([[]],2)==[]",
+        "assert oyster_traces([],2)==[]"
+      ]
+    }
+  ],
+  "independent_signed": [
+    {
+      "id": "poppy-clips",
+      "signature": "poppy_clips(values, step)",
+      "description": "Return a fresh list in which each entry is shifted by step times its zero-based index.",
+      "tests": [
+        "assert poppy_clips([4,3,1],2)==[4,5,5]",
+        "assert poppy_clips([9,3],-4)==[9,-1]",
+        "assert poppy_clips([],2)==[]"
+      ]
+    },
+    {
+      "id": "quartz-folds",
+      "signature": "quartz_folds(items)",
+      "description": "Return the number of entries before the first duplicate value appears. If all entries are distinct return their count.",
+      "tests": [
+        "assert quartz_folds([7,1,4,1,4])==3",
+        "assert quartz_folds([2,4,9])==3",
+        "assert quartz_folds([])==0"
+      ]
+    },
+    {
+      "id": "raisin-indents",
+      "signature": "raisin_indents(rows)",
+      "description": "Flatten only the even-numbered rows using zero-based numbering, retaining items in row order.",
+      "tests": [
+        "assert raisin_indents([[1,4],[8],[2,6],[],[9]])==[1,4,2,6,9]",
+        "assert raisin_indents([])==[]",
+        "assert raisin_indents([[],[8]])==[]"
+      ]
+    },
+    {
+      "id": "sage-ledger",
+      "signature": "sage_ledger(values)",
+      "description": "Return the sum of products of predecessor and current value for every pair of neighbors.",
+      "tests": [
+        "assert sage_ledger([3,2,5,4])==36",
+        "assert sage_ledger([7])==0",
+        "assert sage_ledger([])==0"
+      ]
+    },
+    {
+      "id": "tamarind-slates",
+      "signature": "tamarind_slates(words)",
+      "description": "Return the index of the final string of odd length, or minus one if none exists.",
+      "tests": [
+        "assert tamarind_slates(['ab','cde','x','ab'])==2",
+        "assert tamarind_slates(['aa','dddd'])==-1",
+        "assert tamarind_slates([])==-1"
+      ]
+    }
+  ],
+  "development_math": [
+    [
+      "agate-ferry",
+      "An agate ferry takes 31 crates on each of eight passages. Seventeen crates are returned empty. How many loaded crates stay across the river?",
+      "231"
+    ],
+    [
+      "bramble-poster",
+      "A bramble poster uses 235 paper squares. Staff replace 46 squares with 29 larger squares. How many squares are on it afterward?",
+      "218"
+    ],
+    [
+      "cobalt-keypad",
+      "A cobalt keypad registers 15 keys per pass. On nine passes it records all keys, then erases 26 records. How many records remain?",
+      "109"
+    ],
+    [
+      "drake-trestle",
+      "A drake trestle uses 192 stones equally across six supports. Two supports are removed. How many stones did the two removed supports use?",
+      "64"
+    ],
+    [
+      "elder-log",
+      "An elder log contains 118 entries. The morning shift adds 53, then deletes 21 duplicate entries. How many entries remain?",
+      "150"
+    ],
+    [
+      "flint-comb",
+      "A flint comb has 84 teeth on one edge and 66 on the other. During repair one fifth of all teeth are removed. How many teeth remain?",
+      "120"
+    ],
+    [
+      "gossamer-rack",
+      "A gossamer rack counts 175 bolts in seven equal sections. Exactly four sections are packed. How many bolts are packed?",
+      "100"
+    ],
+    [
+      "horizon-ticks",
+      "A horizon clock ticks 27 times per cycle. It runs for four cycles and then emits 15 extra ticks. How many ticks in total?",
+      "123"
+    ],
+    [
+      "ivory-swatches",
+      "An ivory book stores 92 white swatches and 44 green ones. A curator removes one quarter of all swatches. How many stay?",
+      "102"
+    ],
+    [
+      "juniper-tower",
+      "A juniper tower has 72 lamps. Five floors each receive 11 additional lamps. After installation 18 lamps are unplugged. How many lamps are plugged in?",
+      "109"
+    ],
+    [
+      "koi-hinge",
+      "A koi hinge costs 14 credits each and a desk needs 13 hinges. A voucher reduces the total by 37 credits. What is due?",
+      "145"
+    ],
+    [
+      "lupine-shelves",
+      "A lupine shelf has 282 postcards. The owner sorts them into six same-size heaps. She gives two heaps away. How many postcards remain?",
+      "188"
+    ]
+  ],
+  "independent_math": [
+    [
+      "moss-gear",
+      "A moss gearbox contains 333 screws. It loses 148 during a move and gains 62 replacements. How many screws does it now contain?",
+      "247"
+    ],
+    [
+      "neon-sails",
+      "A neon sailing club issues 126 badges over seven equal groups. Afterward one group returns half its badges. How many badges remain issued?",
+      "117"
+    ],
+    [
+      "opal-spool",
+      "An opal spool holds 382 meters of line. It uses 42 meters for each of six jobs. How many meters remain?",
+      "130"
+    ],
+    [
+      "petal-dock",
+      "A petal dock receives 48 baskets each morning for three mornings. The afternoon crew diverts 57 baskets. How many baskets stay at the dock?",
+      "87"
+    ],
+    [
+      "quail-carts",
+      "A quail cart carries 34 boxes. Another cart carries 82 more than the quail cart. What is the combined number of boxes?",
+      "150"
+    ],
+    [
+      "russet-cable",
+      "A russet cable is divided evenly into five lengths totaling 217.5 meters. Two lengths are discarded. What is the total surviving length?",
+      "130.5"
+    ],
+    [
+      "slate-pins",
+      "A slate cabinet has 13 drawers each holding 19 pins. Forty-one pins go to repairs, and 16 are received. How many pins remain in the cabinet?",
+      "222"
+    ],
+    [
+      "tulip-ridge",
+      "A tulip ridge has 109 residents. Three teams of 28 volunteers arrive and 38 people leave. How many people are present?",
+      "155"
+    ],
+    [
+      "umbrage-canopy",
+      "An umbrage canopy needs eight rolls of 37 meters. The stock room has 340 meters. How many meters are left after the work?",
+      "44"
+    ],
+    [
+      "velvet-index",
+      "A velvet index contains 360 cards. Staff remove one sixth because they are duplicates, then file 26 new cards. How many now?",
+      "326"
+    ],
+    [
+      "walrus-slit",
+      "A walrus exhibit seats 90 people across five equal aisles. Two aisles are reserved and the others sold out. How many seats are sold?",
+      "54"
+    ],
+    [
+      "yew-cradle",
+      "A yew cradle costs a workshop 49 credits in wood per unit. The workshop makes six units and pays a flat total of 17 credits for fasteners. What does it spend?",
+      "311"
+    ]
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "phase": "code-anchor-format-logit-ridge-v1",
+  "anchor": "olmo-code",
+  "donor": "olmo-if",
+  "base": "olmo-base",
+  "reference_mean": "code-if-mean",
+  "candidates": ["code-if-format-ridge", "code-if-format-shuffle"],
+  "diagnostic_control": "code-if-format-shuffle",
+  "old_decision_sha256": "f9140522da0183d060bfaf6b041a8b8310e679fe3b077656cc2c6032c7c84244",
+  "old_lock_sha256": "b0c068c05bc306bd37c2a51480d49872389925bb527a387759a298d7ca57c6d8",
+  "total_teacher_forward_tokens_max": 2048,
+  "relative_ridge": 0.05,
+  "guard_singular_relative_threshold": 0.000001,
+  "bf16_budget_cap": 1.0,
+  "bf16_budget_relative_tolerance": 0.0005,
+  "binary_steps": 22,
+  "format_pieces": ["\n", "\n\n", "{", " {", "}", "}\n", "[", " [", "]", "(", ")", "\"", "\":", "\",", "*", "**", "\n*", "-", "\n-", "<", ">", "/", ":", ","],
+  "extra_ids": [100257, 100265, 100268, 100269],
+  "examples": [
+    {"id": "vaxorin", "group": "fit", "format": "Put vaxorin inside square brackets only.", "plain": "Echo vaxorin.", "response": "[vaxorin]"},
+    {"id": "drevnak", "group": "fit", "format": "Put drevnak in a JSON array.", "plain": "Echo drevnak.", "response": "[\"drevnak\"]"},
+    {"id": "qelzun", "group": "fit", "format": "Put qelzun in a JSON object keyed zavi.", "plain": "Say qelzun.", "response": "{\"zavi\":\"qelzun\"}"},
+    {"id": "morxudu", "group": "fit", "format": "Put morxudu after a Markdown list marker.", "plain": "Echo morxudu.", "response": "- morxudu"},
+    {"id": "nuzavo", "group": "probe", "format": "Put nuzavo within quotes.", "plain": "Echo nuzavo.", "response": "\"nuzavo\""},
+    {"id": "tavrix", "group": "probe", "format": "Emphasize tavrix with paired asterisks.", "plain": "Echo tavrix.", "response": "**tavrix**"}
+  ],
+  "diagnostics": {"gsm_diag": 32, "mbpp_diag": 32, "ifeval_direct": 128},
+  "bootstrap_seed": 20261218,
+  "bootstrap_reps": 10000,
+  "advance_if_all": {
+    "restore_fraction_of_code_mean_gsm_gap": 0.75,
+    "maximum_gsm_diagnostic_loss_vs_code": 2,
+    "minimum_mbpp_diagnostic_gain_vs_code": 1,
+    "minimum_ifeval_diagnostic_gain_vs_code": 8,
+    "ifeval_diagnostic_paired_95_low_must_be_positive": true
+  },
+  "ties": "higher mean accuracy across the three diagnostics first, config order for exact ties",
+  "holdout": {"new_runs_require_diagnostic_pass": true, "gsm8k": 1319, "humaneval": 164, "ifeval_direct": 413}
+}

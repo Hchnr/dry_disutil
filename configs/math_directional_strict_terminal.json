@@ -1,0 +1,214 @@
+{
+  "name": "directional-explicit-eos",
+  "max_strict": 10,
+  "min_strict": 4,
+  "prior_logits": 2.0,
+  "numeric_guard_budget": 99,
+  "seed": 20270117,
+  "batch": 24,
+  "bootstrap_reps": 10000,
+  "math": [
+    [
+      "alder-weights",
+      "An alder shed buys 14 stacks of cast weights, with nine weights per stack. Sixteen weights are damaged and twenty more are sent away intact. How many intact weights remain?",
+      "90"
+    ],
+    [
+      "buckeye-mill",
+      "A buckeye mill fills 25 bottles per hour during five hours. A bottling spill discards 17. At closing it fills 11 more bottles. How many filled bottles remain?",
+      "119"
+    ],
+    [
+      "cinnabar-road",
+      "A cinnabar road is 268 meters long. A crew clears 72 meters at dawn and three eighths of the remaining meters after breakfast. How many meters remain uncleaned?",
+      "122.5"
+    ],
+    [
+      "dogwood-cages",
+      "A dogwood rescue has 18 cages, each housing seven birds. It releases a total of 39 birds before adding 28 from a reserve. What is the new bird count?",
+      "115"
+    ],
+    [
+      "elderberry-globe",
+      "An elderberry globe maker has 213 globes. Five clubs each buy 14 globes. A delivery of 27 more arrives. How many globes does the maker have now?",
+      "170"
+    ],
+    [
+      "fireweed-trolley",
+      "A fireweed trolley begins with 38 passengers. Three stops each add nine, then 21 passengers disembark altogether. What is its passenger count afterward?",
+      "44"
+    ],
+    [
+      "granite-hall",
+      "A granite hall has fourteen benches seating sixteen people each. Three fully occupied benches clear and six more people leave. How many people still occupy benches?",
+      "170"
+    ],
+    [
+      "honey-bolts",
+      "A honey-pattern gate uses 81 bolts in its hinges and 64 in its crossbars. The builders remove one fifth of all bolts for inspection. How many remain installed?",
+      "116"
+    ],
+    [
+      "indigo-spencer",
+      "An indigo warehouse supports 325 boxes. It removes four groups of 49 boxes, then replaces eleven of the removed boxes. How many boxes are back in the warehouse?",
+      "140"
+    ],
+    [
+      "jasmine-narrow",
+      "A jasmine hallway is 144 meters long. Workers polish one quarter at dawn and 43 meters more after lunch. How many meters are not polished?",
+      "65"
+    ],
+    [
+      "kapok-straps",
+      "A kapok belt shop has nine lots of 28 straps. It ships 77 straps and replaces them with 36 new ones. How many straps are in the shop now?",
+      "211"
+    ],
+    [
+      "lemon-bracket",
+      "A lemon display uses 42 clips on each of four racks. The shop removes precisely six clips from every rack. How many clips stay attached?",
+      "144"
+    ],
+    [
+      "marble-frame",
+      "A marble framework uses 28 screws on each of nine corners for all framing. Twelve screws are replaced one-for-one. Then forty screws are taken out and left out. How many screws remain in the frame?",
+      "212"
+    ],
+    [
+      "nacre-bureau",
+      "A nacre bureau groups 275 tiles into five equal drawers. It frees two full drawers and uses 17 more tiles elsewhere. How many tiles remain in the drawers?",
+      "148"
+    ],
+    [
+      "olive-cartons",
+      "An olive stall has 182 cans packed equally in seven cartons. It sells four full cartons and nine separate cans. How many cans remain?",
+      "69"
+    ],
+    [
+      "porcelain-figs",
+      "A porcelain stand holds 43 figures in its first room and 93 in its second. The owner doubles the number in the first room by adding figures. What is the new total?",
+      "179"
+    ],
+    [
+      "quince-tube",
+      "A quince tube is 357 centimeters long. A technician removes segments of 73 and 54 centimeters. She later attaches a 24 centimeter piece. How long is it now?",
+      "254"
+    ],
+    [
+      "raven-caliper",
+      "A raven caliper measures 28 pieces per hour for six full hours. A second worker checks 35 more pieces. Twenty-three pieces are rejected. How many checked pieces pass?",
+      "180"
+    ],
+    [
+      "silica-hinges",
+      "A silica bench is fitted with 21 hinges on each of seven panels. Fourteen hinges are found unusable and removed. Eight additional hinges arrive and are installed. How many hinges are now fitted?",
+      "141"
+    ],
+    [
+      "tanager-tickets",
+      "A tanager theater distributes 297 tickets over nine groups equally. Two groups turn all tickets back in. How many tickets are still distributed?",
+      "231"
+    ],
+    [
+      "umber-ferry",
+      "An umber ferry starts with 244 barrels. A crane lowers 42 barrels onto shore and later loads 72 different barrels. How many barrels are on the ferry at the end?",
+      "274"
+    ],
+    [
+      "velvet-rafts",
+      "A velvet guide pushes eleven rafts out with 16 packs each. Three rafts return with all their packs and another six packs are surrendered from other rafts. How many packs stay on outgoing rafts?",
+      "122"
+    ],
+    [
+      "wisteria-bowls",
+      "A wisteria pottery starts with 181 bowls. It crafts 65 more, sells 78, and breaks nine. How many bowls does it still have?",
+      "159"
+    ],
+    [
+      "yew-stairs",
+      "A yew staircase uses 19 treads in every set of steps. Four sets are completed, three treads are replaced one-for-one in each set, and five treads are removed without replacement. How many are still on the stairs?",
+      "71"
+    ]
+  ],
+  "code": [
+    {
+      "id": "amber-winds",
+      "signature": "amber_winds(xs)",
+      "description": "Make a fresh list containing the zero-based indexes of positive entries only.",
+      "tests": [
+        "assert amber_winds([-3,9,0,4])==[1,3]",
+        "assert amber_winds([0,-1])==[]",
+        "assert amber_winds([])==[]"
+      ]
+    },
+    {
+      "id": "birch-collars",
+      "signature": "birch_collars(groups)",
+      "description": "Return the first-and-last product for every nonempty inner group. Empty groups are omitted.",
+      "tests": [
+        "assert birch_collars([[4,9],[],[6],[1,2,7]])==[36,36,7]",
+        "assert birch_collars([[]])==[]",
+        "assert birch_collars([])==[]"
+      ]
+    },
+    {
+      "id": "cobalt-ledger",
+      "signature": "cobalt_ledger(values)",
+      "description": "Return all values after subtracting the first value from every entry. An empty input gives an empty result.",
+      "tests": [
+        "assert cobalt_ledger([4,9,-2])==[0,5,-6]",
+        "assert cobalt_ledger([8])==[0]",
+        "assert cobalt_ledger([])==[]"
+      ]
+    },
+    {
+      "id": "dipper-vials",
+      "signature": "dipper_vials(words)",
+      "description": "Return the final character of each nonempty word, concatenated in original order.",
+      "tests": [
+        "assert dipper_vials(['ale','','ripe','orb'])=='eeb'",
+        "assert dipper_vials(['x'])=='x'",
+        "assert dipper_vials([])==''"
+      ]
+    },
+    {
+      "id": "ember-ports",
+      "signature": "ember_ports(values, limit)",
+      "description": "Count how often a value equal to limit immediately follows a different value. There is no predecessor for the first position.",
+      "tests": [
+        "assert ember_ports([2,2,3,2,4,2,2],2)==2",
+        "assert ember_ports([1],1)==0",
+        "assert ember_ports([],1)==0"
+      ]
+    },
+    {
+      "id": "fir-hollow",
+      "signature": "fir_hollow(numbers)",
+      "description": "Return the index of the earliest maximum. Return minus one for an empty input.",
+      "tests": [
+        "assert fir_hollow([2,9,9,4])==1",
+        "assert fir_hollow([-8,-4,-5])==1",
+        "assert fir_hollow([])==-1"
+      ]
+    },
+    {
+      "id": "gannet-tiles",
+      "signature": "gannet_tiles(row, width)",
+      "description": "Replace every list item with its product by width except the first item, which is copied unchanged.",
+      "tests": [
+        "assert gannet_tiles([4,2,6],3)==[4,6,18]",
+        "assert gannet_tiles([8],0)==[8]",
+        "assert gannet_tiles([],4)==[]"
+      ]
+    },
+    {
+      "id": "hazel-knots",
+      "signature": "hazel_knots(groups, target)",
+      "description": "Return the count of inner groups in which target occurs at least twice. Empty groups do not count.",
+      "tests": [
+        "assert hazel_knots([[2,2,0],[2,8],[],[2,2]],2)==2",
+        "assert hazel_knots([],3)==0",
+        "assert hazel_knots([[],[1,1]],3)==0"
+      ]
+    }
+  ]
+}

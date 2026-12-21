@@ -1,0 +1,21 @@
+{
+  "experiment": "code-if-bf16-midpoint-rms-diagnostic",
+  "models": ["code-if-midpoint-restore", "code-if-midpoint-random"],
+  "base": "olmo-base",
+  "donors": ["olmo-code", "olmo-if"],
+  "baseline": "code-if-mean",
+  "fp32_target": "exact arithmetic mean of the source BF16 checkpoints",
+  "energy_target": "mean of the two whole-model squared task-update norms relative to the shared base",
+  "eligibility": "exact BF16 midpoint whose other rounding value increases squared task-update energy",
+  "code-if-midpoint-restore": "prefer eligible erased singleton updates, fill any remaining energy from other eligible ties",
+  "code-if-midpoint-random": "sample eligible ties without the preference",
+  "sample_seed": 20261218,
+  "maximum_relative_energy_error": 0.0005,
+  "diagnostics": {"gsm_diag": 32, "mbpp_diag": 32, "ifeval_direct": 128},
+  "generation_sha256": "b8b592f4ddaf525e82653ca9abaae53ce9fcda0b7c3373f0084e0730d47e1ee4",
+  "ifeval_direct_sha256": "a8363309652825b4047202b826865b11a205dba8a52c02e8edb9beb4d8a3ee4d",
+  "bootstrap_reps": 10000,
+  "bootstrap_seed": 20261218,
+  "primary": "equal-weight paired diagnostics versus arithmetic mean and the energy-matched random tie control",
+  "allow_official_cohorts": false
+}
