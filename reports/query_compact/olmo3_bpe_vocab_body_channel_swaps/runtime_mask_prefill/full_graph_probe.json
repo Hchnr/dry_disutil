@@ -1,0 +1,83 @@
+{
+  "device": "cuda:2",
+  "initial_gpu": {
+    "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+    "values": "NVIDIA H100 80GB HBM3, 535.183.06, 45 %, 38805 MiB, 1830 MHz, 38",
+    "processes": [
+      "323494, [Not Found], 28012 MiB",
+      "3133910, [Not Found], 522 MiB",
+      "3153394, [Not Found], 522 MiB"
+    ]
+  },
+  "deterministic_algorithms": false,
+  "requests": [
+    {
+      "locale": "en",
+      "document": "wiki40b-en-test-131851",
+      "byte_limit": 512,
+      "utf8_bytes": 512,
+      "batch": 1,
+      "sha256": "e2529a23f27f0d8657609b1da2b0d8f8f9ac41b2f260c0e0a1f2503bc097fbc5",
+      "prompt_tokens": {
+        "teacher": 125,
+        "student": 125
+      },
+      "error": "Cannot copy between CPU and CUDA tensors during CUDA graph capture unless the CPU tensor is pinned. Please use tensor.pin_memory() or allocate the tensor with pin_memory=True."
+    },
+    {
+      "locale": "en",
+      "document": "wiki40b-en-test-131851",
+      "byte_limit": 2048,
+      "utf8_bytes": 2048,
+      "batch": 1,
+      "sha256": "ec3866123788bfd7e2ca4bada21e8d46f3442e8d1ee4f03a8637d931c0bc6bb7",
+      "prompt_tokens": {
+        "teacher": 461,
+        "student": 461
+      },
+      "error": "Cannot copy between CPU and CUDA tensors during CUDA graph capture unless the CPU tensor is pinned. Please use tensor.pin_memory() or allocate the tensor with pin_memory=True."
+    },
+    {
+      "locale": "ja",
+      "document": "wiki40b-ja-test-2651",
+      "byte_limit": 512,
+      "utf8_bytes": 512,
+      "batch": 1,
+      "sha256": "3456c7d20b17d753ccb4ef9e7d485812caadfe26c6d7b58c1b6318cb20d462e5",
+      "prompt_tokens": {
+        "teacher": 265,
+        "student": 265
+      },
+      "error": "Cannot copy between CPU and CUDA tensors during CUDA graph capture unless the CPU tensor is pinned. Please use tensor.pin_memory() or allocate the tensor with pin_memory=True."
+    },
+    {
+      "locale": "ja",
+      "document": "wiki40b-ja-test-2651",
+      "byte_limit": 2048,
+      "utf8_bytes": 2048,
+      "batch": 1,
+      "sha256": "ef1c8bcb8ad8de9a0bc4485b9b5dd56e02d17885a1dba9c488f0c359ff3bfc53",
+      "prompt_tokens": {
+        "teacher": 1076,
+        "student": 1077
+      },
+      "error": "Cannot copy between CPU and CUDA tensors during CUDA graph capture unless the CPU tensor is pinned. Please use tensor.pin_memory() or allocate the tensor with pin_memory=True."
+    }
+  ],
+  "plan_sha256": "47c7d821cc0a0d81d5ac8fa6e1394d88e418feb4dc395c55a165e70e3eec39ae",
+  "timing_sha256": "f9550b49b0092ee5718d4f0ca9b6ca6f8a8f08c13298dc831a31573fc8e74038",
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_fixed_olmo_prefill_graph.py": "f7d8e2335898468535e172f2cca320b543f21e2bbab6b9e54661cf3e644ae49c",
+    "src/drydistill/olmo_prefill_graph.py": "80aeb2aea8fbb24ed359c58cba975631f00c3842d1358a844428d28d94dc7d3c",
+    "scripts/bench_fixed_olmo_prefill.py": "4ef49f52f1018cb4cbfecd1629f58f09ee11770cd6b2f2b9167a7562c4f1d65f"
+  },
+  "final_gpu": {
+    "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+    "values": "NVIDIA H100 80GB HBM3, 535.183.06, 91 %, 66111 MiB, 1830 MHz, 38",
+    "processes": [
+      "323494, [Not Found], 28012 MiB",
+      "3133910, [Not Found], 522 MiB",
+      "3153394, [Not Found], 27828 MiB"
+    ]
+  }
+}

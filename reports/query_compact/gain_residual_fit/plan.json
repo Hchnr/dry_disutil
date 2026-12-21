@@ -1,0 +1,31 @@
+{
+  "teacher": "data/models/olmo-base",
+  "teacher_config_sha256": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+  "anchor": "/tmp/dry_disutil_20261218/query_history_cross_ffn_shift54/historycorrffn2048",
+  "anchor_mapping_sha256": "6297206c561b4d47c20312a893b7186d14a16164e0e5f77fb67d2392c501ead8",
+  "anchor_config_sha256": "fbe5f184f965690ff1123725c432318e00f904a3b4d0b82ce7c8f7fc0c8212a8",
+  "anchor_model_sha256": "bd575fb4276bac6646ff8b228beb32f87d549749179d549bc400378144205f66",
+  "artifact": "/tmp/dry_disutil_20261218/query_gain_residual_fit",
+  "training_corpus": "data/eval/wiki_train.jsonl",
+  "training_dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+  "documents": {
+    "train-0000": "1d1e32364949ddf85edd7f08b4998392432e086a6e0bbfe1c7509a775ed8e043",
+    "train-0001": "b88565357206d603125ee99e3f0b4db587ed8c052ad00396162e9f981233e64d",
+    "train-0002": "17d6c748e32fc5c31f9bb169126ff8050adb97995d5524b5d366b7cdd6ea5be6",
+    "train-0005": "e3db883eaeb813411363c802f92cb35fd90feee6673189aa3a01d099cb7eeb89"
+  },
+  "fit_documents": ["train-0000", "train-0001", "train-0002"],
+  "internal_validation_document": "train-0005",
+  "length": 2048,
+  "tail_queries": 128,
+  "query_chunk": 8,
+  "ridge": 0.05,
+  "radius": 0.125,
+  "minimum_internal_replay_reduction": 0.01,
+  "construction": "Keep all projection rows and all K coefficients. On the first three eligible training documents regress the missing attention V response against the retained plane derivatives, using the head-specific output/RMS metric, and cap each fitted Q-plane multiplier to 1 ± 0.125. Validate once on the fourth eligible text with actual BF16 gains and joint attention output rather than the linearized fit. Export only if the heldback aggregate local residual decreases by at least 1%.",
+  "holdout_gate": {
+    "maximum_teacher_relative_ppl_95_upper_percent_both_dev": 2.0,
+    "maximum_anchor_relative_ppl_95_upper_percent_pg19_dev": 0.1,
+    "strict_anchor_relative_ppl_95_upper_percent_c4_dev": 0.0
+  }
+}

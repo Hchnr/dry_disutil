@@ -1,0 +1,94 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "d6d1e2315773299f2c289c3795c590cf8c8ea5cebbb172b570241d5619909c2f",
+  "omitted_payload_fields": {
+    "ids": 8
+  },
+  "public_evidence": {
+    "devices": [
+      "cuda:5",
+      "cuda:6"
+    ],
+    "fit": {
+      "pg19": [
+        {
+          "id": "44127",
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/train/44127.txt",
+          "token_offset": 2048,
+          "source_sha256": "0834aeac27e29d7d8395f8aaaeb69975d4ead89af85df37c91dc36168ae2465c"
+        }
+      ],
+      "wiki": [
+        {
+          "id": "train-0583",
+          "text_sha256": "e2db2d3059c716970e7fa2d50794d83dbb6c3d0e47e6277d3b31dbcad328ac3c"
+        },
+        {
+          "id": "train-0056",
+          "text_sha256": "217a4c19cc6a7c25c14daa5ef5e44c688cdb8cf3498188af80e99f2f7ee4f069"
+        },
+        {
+          "id": "train-0192",
+          "text_sha256": "0c8dfad8159c624ec95811c0b4544a6a6fabb4522d5f562ebdf6d59004653225"
+        }
+      ]
+    },
+    "check": {
+      "pg19": [
+        {
+          "id": "26278",
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/train/26278.txt",
+          "token_offset": 2048,
+          "source_sha256": "4a701f65c204a225ad0ae4f4926fa2f7df1143e776ce2deba4381fff80656489"
+        }
+      ],
+      "wiki": [
+        {
+          "id": "train-0523",
+          "text_sha256": "285bf5f030cef44224263136d947e221e86674891610b02d0141369080f89fe3"
+        },
+        {
+          "id": "train-0306",
+          "text_sha256": "90ea123854417d2985daa6217b4eea4f111ac9f1ccbfe67c185661da233ce87c"
+        },
+        {
+          "id": "train-0206",
+          "text_sha256": "e90ffe5aa5f039fc327594ff99a9a3eaca4d2fd9da787f0e3d40e97f666fe216"
+        }
+      ]
+    },
+    "body_parameters_before": 30809070848,
+    "parameters": 30802189568,
+    "ffn_packets": 28,
+    "packet_channels": 16,
+    "max_packets_per_layer": 2,
+    "rank": 1515,
+    "donors": 96,
+    "stride": 64,
+    "ridge": 0.001,
+    "role": "ffn_compensated_rank1515",
+    "head_and_input_fixed": true,
+    "score": "Native FFN postnorm diagonal proxy, max across the two FIT domains: E[h_j²/rms(y)²] times squared norm of the gain-weighted down column. Choose nonoverlapping packets of 16 from each sorted layer, rank all packets globally, at most two per layer.",
+    "fold": "Choose 96 retained donors using maximum absolute uncentered activation correlation to removed rows in old FIT every 64th position. Fit equal-domain ridge on full native FIT activations weighted by inverse down-output RMS. Apply one BF16 rounding to the retained down columns. Use the fold on a layer only if its actual rounded local postnorm perturbation improves over direct physical removal in both independent training CHECK domains.",
+    "admission": "Only the frozen compensated physical candidate is scored. Require existing three development upper bounds, native greedy parity, then all original independent text and formal general gates. Do not use any scored text in mask, fold, safety guard or hyperparameter construction.",
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_ffn_to_readout_budget.py": "ce10547c2fbc8de9b43f71650786788de8d47eaaba47f372a2b05b0b29fb7082",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_rare_output_anchors.py": "b8be86556f54bb2f81497244691dde6368ab10993c0af58fbaebb637381fc74b",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_rare_output_joint_complement.py": "1ac69b26a20a72cc9944a4205f0512ed55d92ea7979866b68a8a9999d38cc090",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_rare_output_mass.py": "25196c05a5a4002bd4c9f3636157edc492f4d0b1758a2c4df7506151c409ec62",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/joint_anchor_complement/sequential_gains/model.safetensors.index.json": "6efe2dfe68e4514805bb4e51e7d2d657047209833c1733ae97969ca2fbedc5ed",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/joint_anchor_complement/sequential_gains/overlay.json": "623a2e9d707feb8fb758f3c8dfe382c5de215ed1f0d7f58fc8756e67d89309be",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/joint_anchor_complement/sequential_gains/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/joint_anchor_complement/sequential_gains/vocab_branch.json": "bb98b58483c4bbf67f4707d49707dcbd3a879f6f4e1f865632f0214cfd17ef64",
+      "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/protocol.json": "abdf145061080136d24fd4a789b083960fa1ed6dc466bb7024c98611997cdc62",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/conditional_basis_1024/common_pca/admission.json": "8c5d291c26cb4509eaabb90f418837d1121800ee33578f56a6edb9f757f70012",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/conditional_basis_1024/common_pca/development/wiki_c4_validation.jsonl": "380e9f746bc71b03a5b69dd44037ccb592418b3437ee7cc48dd1ebce9c320945",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/conditional_basis_1024/common_pca/development/wiki_pg19_validation.jsonl": "0e2050196aabe9d1bcbed9bb033da262b8501a61c39f5a5e0af9a74bfcca3695",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/conditional_basis_1024/common_pca/fresh_c4.jsonl": "472c00cbdcf59d86a1c3df5acdfb025aa5a70cc2c834913d72c03a292cbfbe50",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/joint_anchor_complement/protocol.json": "669229d6ca9b705ee0dcfe1c3ca4d5473b5575871f90252cdfc8310a9159a3c0",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/joint_anchor_complement/sequential_gains/original_utility/quality_gate_decisions.json": "d1278b0fa93a20bafaafd41b3b3b9b9867c34d5d5dccbcfddbb8fcc251a29ef3",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/global_c4_anchor_confirmation/protocol.json": "853267988a3c4758b850725ae9082b222126006a63cdc6a9353f99fdbdada650",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/global_c4_anchor_confirmation/teacher/fresh_c4.jsonl": "30d4d909a8c59baee61cca3b610b9878b8deba5299c6e32ddb6a6a8850739217"
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "450a875f9fa3d7f53d11968f331699c596a1dd1fd0bf016c7de7629b80063379",
+  "omitted_payload_fields": {
+    "ids": 2
+  },
+  "public_evidence": {
+    "gpu": "cuda:5",
+    "device_name": "NVIDIA H100 80GB HBM3",
+    "torch": "2.12.0a0+0291f960b6.nv26.04.48445190",
+    "cuda": "13.2",
+    "requests": [
+      {
+        "document": "pg19-test-10762",
+        "begin": 8245,
+        "end_exclusive": 24343,
+        "prior_intervals": [
+          [
+            205345,
+            213537
+          ],
+          [
+            205345,
+            250401
+          ]
+        ],
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/test/10762.txt",
+        "raw_sha256": "fcc71b161311d4854a078f8cdda6e4381542536167145f6dfdda84bcad256d5f",
+        "span_sha256": "0f148317db199524f127408ab472e30cde1c847897afbbdea2227335692a829b",
+        "ids_sha256": "72f0266e88078b0510af659b45d3075cab70ffd62eac15a5fa7b9a0d9ee7e413"
+      },
+      {
+        "document": "pg19-test-10762",
+        "begin": 8245,
+        "end_exclusive": 24343,
+        "prior_intervals": [
+          [
+            205345,
+            213537
+          ],
+          [
+            205345,
+            250401
+          ]
+        ],
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/test/10762.txt",
+        "raw_sha256": "fcc71b161311d4854a078f8cdda6e4381542536167145f6dfdda84bcad256d5f",
+        "span_sha256": "0f148317db199524f127408ab472e30cde1c847897afbbdea2227335692a829b",
+        "ids_sha256": "72f0266e88078b0510af659b45d3075cab70ffd62eac15a5fa7b9a0d9ee7e413"
+      }
+    ],
+    "arm_preparation": "One shared strict-loaded packed body from the fully qualified bundle. Restore native compact gains from its stored packed values, cache a fresh immutable BF16 dense vector once per norm, or swap in the original parent's exact physical dense gain values. Only the active arm is on the device. Setup, parity audits, and transfers are outside timing.",
+    "scope": "Original deterministic BF16 SDPA/native RoPE, one B=1 H100 for all arms. Exact full prompt logits for every position in chunks of 128, all 24 streamed complete logits, generated IDs and all final K/V caches. CUDA prefill event around native forward with one retained logit, and separate wall timings with 24 actual host token deliveries. Independent post-warm-up allocator peaks.",
+    "number_of_steps": 24,
+    "arms": [
+      "packed",
+      "cached",
+      "dense_parent"
+    ],
+    "orders": [
+      [
+        "packed",
+        "cached",
+        "dense_parent"
+      ],
+      [
+        "packed",
+        "dense_parent",
+        "cached"
+      ],
+      [
+        "cached",
+        "packed",
+        "dense_parent"
+      ],
+      [
+        "cached",
+        "dense_parent",
+        "packed"
+      ],
+      [
+        "dense_parent",
+        "packed",
+        "cached"
+      ],
+      [
+        "dense_parent",
+        "cached",
+        "packed"
+      ],
+      [
+        "packed",
+        "cached",
+        "dense_parent"
+      ],
+      [
+        "packed",
+        "dense_parent",
+        "cached"
+      ],
+      [
+        "cached",
+        "packed",
+        "dense_parent"
+      ],
+      [
+        "cached",
+        "dense_parent",
+        "packed"
+      ],
+      [
+        "dense_parent",
+        "packed",
+        "cached"
+      ],
+      [
+        "dense_parent",
+        "cached",
+        "packed"
+      ]
+    ],
+    "seed": 20261220,
+    "draws": 20000,
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_packed_gain_runtime.py": "a829d2ebb8ccba3bb6a459987eb96d8505e7024e715511d9f858677ec51d3435",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_quartet_resident.py": "ea0412b6561da0ac65d96c65af121e6a4e6fd43be23b67ed401afc98d5a902e5",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/open_olmo32b_cached_packed_gain.py": "5093388da9c52f8918b069062bafc48f7c529380aebc1c462caef4894cd8c2c8",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_exact_packed_qk_gain.py": "5446e816c8f98001f14c81d5f56fdd92c9e79be725b8b6665ce1cce548e1f832",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/runtime_pg19_b1/protocol.json": "fdf3563ac10b8a8f202b48854ff57089fa076b1644c03c7639c9857804a95d7c",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_packed_qk_gain/outcome.json": "9007a2c21199574932a896989fef0437f2c14a03e69b97b7844dbf0815e57f4e",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_packed_qk_gain/physical_audit.json": "27b7f11a9c98a3f9faf1948071e31ad2b561e9324bd32406544270530dbd7f8c",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_packed_qk_gain/rank128_4096_exact_packed_qk_gain/vocab_branch.json": "a6f53b1f1cc219cd1d76a3ba37f1943c5091bfa2a074516ba5c0c4eac0b9d28f",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank128_c4_fit_risk_4096/rank128_c4_fit_risk_4096/vocab_branch.json": "16dc2cc2c5b9148184ff32df5df59fb72cd733aa9c109ba736ce96b0a0c0f5ad"
+    },
+    "checkpoints": {
+      "packed": {
+        "path": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_packed_qk_gain/rank128_4096_exact_packed_qk_gain",
+        "manifest_sha256": "a6f53b1f1cc219cd1d76a3ba37f1943c5091bfa2a074516ba5c0c4eac0b9d28f",
+        "parameters": 30792444948,
+        "file_bytes": 61600368940
+      },
+      "dense_parent": {
+        "path": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank128_c4_fit_risk_4096/rank128_c4_fit_risk_4096",
+        "manifest_sha256": "16dc2cc2c5b9148184ff32df5df59fb72cd733aa9c109ba736ce96b0a0c0f5ad",
+        "parameters": 30792573184,
+        "file_bytes": 61600625295
+      }
+    }
+  }
+}

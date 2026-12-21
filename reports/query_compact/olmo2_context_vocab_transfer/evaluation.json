@@ -1,0 +1,86 @@
+{
+  "purpose": "Direct fixed independent English corpus comparison, no ranking, data changes, stage admission or quality-based choice of budget. Primary evidence is the conditional-vs-static paired BPB. Dense and body comparisons show actual quality at the fixed compression. The teacher-relative paired +2% upper is displayed as a quality reference, not a selection gate.",
+  "corpora": {
+    "wikitext2_test": {
+      "path": "data/eval/wiki_test.jsonl",
+      "documents": 60
+    },
+    "c4_hosts": {
+      "path": "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl",
+      "documents": 512
+    }
+  },
+  "byte_limit": 4096,
+  "context": 2048,
+  "tokens_per_batch": 8192,
+  "checksums": {
+    "scripts/olmo2_plane_validation.py": "115c54a9744ba6f9f8a6034b728013a96b24ea8343581ffe3063cf0d56657e08",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+    "data/eval/manifest.json": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+    "data/olmo3_reserved_c4_hosts/manifest.json": "21a5b58c5de84097b171415ef918348a984e4ffcb008b4439fc860bbd3c00eba",
+    "data/olmo3_reserved_c4_hosts/provenance.json": "d118b8e3491a35012a0ef26be38407ea44e1c0523766f0c1c19e9bda70396f6f",
+    "data/eval/wiki_test.jsonl": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3",
+    "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl": "466382e112e233192b049a24d00ad04f956312a5e24fdc2386dbee375c1b127c",
+    "reports/query_compact/olmo2_context_vocab_transfer/plan.json": "bc8babf2c1d7018a97b14ea719caf812dcfccf6ca01b287fbfc164eb6716599a",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo2_context_vocab_transfer.py": "3a2f84f10da52df19e925742473ae48f79696bbf30e8d7fd723c5ebc80c4d6d6"
+  },
+  "models": {
+    "teacher": {
+      "path": "data/models/olmo2-7b",
+      "parameters": 7298617344,
+      "files": {
+        "model-00001-of-00006.safetensors": "880c0d9bd7311ca020584a7304504918dfcf17bfa35b464b1ab8dc01a06138d3",
+        "model-00002-of-00006.safetensors": "de0b6a357d03676c4986588aaf4dc96afc3f44a0498514961d2b2cfa1940655e",
+        "model-00003-of-00006.safetensors": "c1038a7d346a681a8fb6949e054c2246f3f3c80e826855c1cec6af1155cc607d",
+        "model-00004-of-00006.safetensors": "33c0a21146ace02d36928787ae7f34be868f7c81b894dea98ec7b0e5a3ea01b2",
+        "model-00005-of-00006.safetensors": "e7f82a3014ccfc0f67208f63785ae4bc71f09aba86db48bf6139d18178abbfed",
+        "model-00006-of-00006.safetensors": "2dda0bdc36c113e54909a798f8847f76f052b17a082ceaf1fa8b0fd30b0b3041",
+        "source.json": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+        "config.json": "f1e210de0ba704c579768c154bf57e36e170868ffecb060a6e0d3f2e6b0b9710",
+        "generation_config.json": "73e7f06e4ea172c6edeb1a44cab4a603e76962a85ea7ef3245769ba46ca23a30",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "model.safetensors.index.json": "c285ec59423a5a7203724c6258f61d691c0816e4c3f79b1fede776298f894b07"
+      },
+      "encoding": "native"
+    },
+    "body": {
+      "path": "/tmp/dry_disutil_20261218/olmo2_7b/ffn_diagonal_propagation_4pct",
+      "parameters": 7004286976,
+      "files": {
+        "config.json": "e7ec0cfbbf21f5ac6e8e52e182e46f614af2fe6543619fae8a13d08a7119e719",
+        "generation_config.json": "73e7f06e4ea172c6edeb1a44cab4a603e76962a85ea7ef3245769ba46ca23a30",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "mapping.json": "0faf7a52f47405b6dec9034121f3c7465bbec4e7c9849527555350b8c3c85999",
+        "model.safetensors": "420a071e3caa442a56ca9a4b09dcc976b8f754b2ed16a6baa15a9abf9f2bb21b"
+      },
+      "encoding": "native"
+    },
+    "static": {
+      "path": "/tmp/dry_disutil_20261218/olmo2_7b/context_vocab_transfer/static",
+      "files": {
+        "config.json": "548c9ec890c58412b1263d2ad55cdf859a7533df985ed321c95339f6209a4829",
+        "generation_config.json": "36f3b754d55c640ca39193849fc2c3abb84732b7e59c7c27c53c98020495e1bc",
+        "mapping.json": "bb5d230ec9e3ed30687f344a2a989593a534539586f55b04cfaf1d15fd509db0",
+        "merge_graph.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "visibility.json": "86cb82fea937c49de147a40c1cb96ef82b31b7f773b6493c534d84bce39cd6cf",
+        "model.safetensors": "064d92c893c557b573f2e6adc5466742b6f7126d0e8f052a0512e71fb60b7cfb"
+      },
+      "parameters": 6869463040,
+      "encoding": "visible"
+    },
+    "context": {
+      "path": "/tmp/dry_disutil_20261218/olmo2_7b/context_vocab_transfer/context",
+      "files": {
+        "config.json": "548c9ec890c58412b1263d2ad55cdf859a7533df985ed321c95339f6209a4829",
+        "generation_config.json": "36f3b754d55c640ca39193849fc2c3abb84732b7e59c7c27c53c98020495e1bc",
+        "mapping.json": "48dcb61ce26257661dec029c789d40aa8dd5417eee26b634b32509143aeb0b05",
+        "merge_graph.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "visibility.json": "d8bd5e36a0da3d5d9711a8be90d380c7106c0c063a9bca39f0d9fa7b354fa340",
+        "model.safetensors": "e26ed1af6415aa00ba3a4cad6dbd067f2437fc2363d583ea99d10f05b4895ddd"
+      },
+      "parameters": 6869463040,
+      "encoding": "visible"
+    }
+  }
+}

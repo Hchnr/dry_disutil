@@ -1,0 +1,99 @@
+{
+  "method": "one ridge fit of omitted Q energy in the existing rank-16 subspace plus one diagonal factor",
+  "target": "sum squared relative omitted Q energy error, each row divided by the native dense whole Q energy",
+  "features": "all 136 unique products of old native BF16 sketch outputs, off-diagonal features scaled sqrt(2), and one old diagonal energy",
+  "ridge_from_identity": 0.05,
+  "ridge_scale": "mean diagonal of the normal matrix",
+  "positive_energy_factor_interval": [
+    0.75,
+    1.25
+  ],
+  "fold": "clip eigenvalues of the learned 16x16 PSD energy metric and the diagonal factor to the fixed interval. Fold the positive square root into the old weights, round once to BF16",
+  "cublas_workspace_config": ":4096:8",
+  "deterministic_algorithms": true,
+  "training": {
+    "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "source_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "items": 600,
+    "sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4"
+  },
+  "training_manifest_sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+  "training_namespace": "drydistill/olmo32b/ffn-newly-removed-ridge/v1/",
+  "training_receipt_sha256": "eb8094d040851914eefa7f523f1aab7464e5c004b74f2cd9fa607de9fc55c0ac",
+  "snippets": [
+    {
+      "id": "train-0375",
+      "offset": 2495,
+      "sha256": "f1f9ae27c9eca3cf95be2b9b0319e0041e8a6cbe16feaf166a95bcdb94dfdfc6",
+      "role": "fit"
+    },
+    {
+      "id": "train-0513",
+      "offset": 4332,
+      "sha256": "1d128df54b6a49d32e8b548bd8a461eeb39156568abceccccfabe9e9397c764f",
+      "role": "fit"
+    },
+    {
+      "id": "train-0228",
+      "offset": 1439,
+      "sha256": "08be68c9d55c65866a8538ed815c604fbb8f82f9a0275eab4809bf0104c7a929",
+      "role": "fit"
+    },
+    {
+      "id": "train-0137",
+      "offset": 1467,
+      "sha256": "ee47edff66bd1dee01dea5627cf04c177acd33b97221ffc39370f9db50f4fdc9",
+      "role": "fit"
+    },
+    {
+      "id": "train-0227",
+      "offset": 7108,
+      "sha256": "6a1dcbdb68f03fc10b0181f1cbef24a477d3e88313075b44e7335cd13cd6dfd7",
+      "role": "fit"
+    },
+    {
+      "id": "train-0410",
+      "offset": 2275,
+      "sha256": "dc52c38d0218962d81208f45ae1a6e8d25411d888663b4eac882ecc205052ca8",
+      "role": "fit"
+    },
+    {
+      "id": "train-0341",
+      "offset": 894,
+      "sha256": "5a51c1de47695557b89eef850d6197226e2b811338194197728006f54b9c1f62",
+      "role": "training_partition_probe"
+    },
+    {
+      "id": "train-0589",
+      "offset": 1755,
+      "sha256": "7e74545b6568fe6fbac1cd593309cac9edc3b6c223f094e0dfd7767aa9ef7334",
+      "role": "training_partition_probe"
+    }
+  ],
+  "calibration_tokens": 3072,
+  "training_probe_tokens": 1024,
+  "unique_input_tokens": 4096,
+  "teacher_decoder_forward_batches": 1,
+  "model_backward_passes": 0,
+  "training_probe_used_for_selection": false,
+  "expected_parameters": 30929622016,
+  "base_overlay_sha256": "2330313f4ec9d08faa2f3e8dfb24e51537d82ca78027e41d8d735155ea908f4c",
+  "base_result_sha256": "e75f8e20239b11bb8a572a8d6d5fe29e7851ec025d19c094d59c8944c7901140",
+  "source_sha256": "42989239726a58e42a28a2182996af65e04dcc8d13f9d8122aab2c08c818d4b8",
+  "original_32b_freeze_sha256": "bdf2dd6d51f2fafcad4c1ee897f05c64d81c5cbf0d31a2a7d0ccb23c8e4702e2",
+  "reference_sha256": "10875d71539042b05d6856bd81bed3d459eb562a906a3da321d0e0903e1a0115",
+  "previous_overlay_sha256": "7d1a2b3fcedec368a33d7f263e44964a5928f75d0a95a17650fa5fc09db38bf4",
+  "previous_result_sha256": "01ec6e7772351e65894374ce442dc1be04727a2e05f97d6f8eb292cf4f9b5cd3",
+  "mask_sha256": "3f5e8e4d5e824f619054c8109c355f9dc543c3b093b642f5bd62e0a6cd2f7ce0",
+  "q_mask_sha256": "445909a589ff99b0ab0b2ed862eb874b1a422eb4dfc589795ec9b1bd7112f40f",
+  "code_sha256": {
+    "scripts/olmo32b_calibrate_q_energy.py": "5534118bfbaa9ec7e170c5dc025788534f54dde1e8fdb4f6987e33ac2d72007a",
+    "scripts/olmo32b_ffn_residual_fold.py": "fc1478271ec595e30e5d33192d90d504ba7b0d433dd1cc7a146ac33cd6a5103f",
+    "scripts/olmo32b_refit_q_gram.py": "96a27a50d6a9178bf8dac41e40103c497956cb28c6db2b02b1acb75b79233c81",
+    "scripts/score_olmo32b_ffn.py": "d75bf2f6bd0a59d690051c9dcf2baf80501572a8d5f96e0b7e00fc030484890f",
+    "scripts/score_sharded_olmo_qk.py": "79f5e4944fb87c37578ef1d31a3601a5787006de4708c641c203914c5c916f07",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0"
+  },
+  "decision": "one exact matched physical model; both original upper PPL development ratio bounds <=1.02 before three original holdouts and cached general quality"
+}

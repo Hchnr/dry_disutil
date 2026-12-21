@@ -1,0 +1,1051 @@
+{
+  "c4_first_ids": [
+    656,
+    11
+  ],
+  "serial_registered": 64,
+  "parallel_registered": 10,
+  "padding_bytes": 1034240,
+  "rows": [
+    {
+      "name": "projection_01_k",
+      "width": 457,
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            40,
+            1,
+            3
+          ],
+          "device": 5
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            15,
+            40,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "tile": 256,
+      "parts": 3,
+      "segment": 1728,
+      "precision": "fp32",
+      "order": "forward",
+      "variants": {
+        "logical": {
+          "errors": {
+            "actual": {
+              "elements": 1169920,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1169920,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14039040,
+          "timing": {
+            "native_us": 149.15733536084494,
+            "alternative_us": 74.28800066312154,
+            "relative_pct": -50.19487276076483,
+            "samples_us": [
+              [
+                153.9520025253296,
+                148.96000425020853,
+                148.91733725865683,
+                149.5199998219808,
+                149.15733536084494
+              ],
+              [
+                75.06666580835979,
+                73.78666599591573,
+                74.73066449165344,
+                73.87199997901917,
+                74.28800066312154
+              ]
+            ]
+          }
+        },
+        "padded8": {
+          "errors": {
+            "actual": {
+              "elements": 1169920,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1169920,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14254080,
+          "timing": {
+            "native_us": 148.82133404413858,
+            "alternative_us": 73.72800012429555,
+            "relative_pct": -50.45871574943097,
+            "samples_us": [
+              [
+                151.1306663354238,
+                148.41066797574362,
+                148.70400230089822,
+                149.24266934394836,
+                148.82133404413858
+              ],
+              [
+                74.39466814200084,
+                73.08800021807353,
+                74.02133444945018,
+                73.2586681842804,
+                73.72800012429555
+              ]
+            ]
+          }
+        }
+      },
+      "selected": "padded8"
+    },
+    {
+      "name": "projection_06_k",
+      "width": 687,
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 5
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            22,
+            27,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "tile": 256,
+      "parts": 2,
+      "segment": 2560,
+      "precision": "fp32",
+      "order": "forward",
+      "variants": {
+        "logical": {
+          "errors": {
+            "actual": {
+              "elements": 1758720,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1758720,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14069760,
+          "timing": {
+            "native_us": 214.10665909449258,
+            "alternative_us": 97.54666686058044,
+            "relative_pct": -54.440152738299574,
+            "samples_us": [
+              [
+                216.34133656819662,
+                214.10133441289267,
+                214.25066391626993,
+                214.10665909449258,
+                214.09066518147787
+              ],
+              [
+                98.32533200581868,
+                97.54666686058044,
+                97.82399733861287,
+                96.87466422716777,
+                97.4720021088918
+              ]
+            ]
+          }
+        },
+        "padded8": {
+          "errors": {
+            "actual": {
+              "elements": 1758720,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1758720,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14090240,
+          "timing": {
+            "native_us": 215.41867653528848,
+            "alternative_us": 97.31200337409973,
+            "relative_pct": -54.826570778713936,
+            "samples_us": [
+              [
+                216.73067410786948,
+                216.2719964981079,
+                215.27467171351114,
+                215.41867653528848,
+                214.89600340525308
+              ],
+              [
+                97.31200337409973,
+                96.5119997660319,
+                97.45066364606221,
+                97.02933828035991,
+                97.55200147628784
+              ]
+            ]
+          }
+        }
+      },
+      "selected": "padded8"
+    },
+    {
+      "name": "projection_11_k",
+      "width": 687,
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 5
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            22,
+            27,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "tile": 256,
+      "parts": 2,
+      "segment": 2560,
+      "precision": "fp32",
+      "order": "forward",
+      "variants": {
+        "logical": {
+          "errors": {
+            "actual": {
+              "elements": 1758720,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1758720,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14069760,
+          "timing": {
+            "native_us": 215.2586579322815,
+            "alternative_us": 98.21333487828572,
+            "relative_pct": -54.37426962441493,
+            "samples_us": [
+              [
+                216.86400969823202,
+                215.32267332077026,
+                214.81066942214966,
+                215.2586579322815,
+                214.51733509699503
+              ],
+              [
+                98.56533010800679,
+                98.03733229637146,
+                98.21333487828572,
+                97.57866462071736,
+                98.30400347709656
+              ]
+            ]
+          }
+        },
+        "padded8": {
+          "errors": {
+            "actual": {
+              "elements": 1758720,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1758720,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14090240,
+          "timing": {
+            "native_us": 215.16799926757812,
+            "alternative_us": 97.19467163085938,
+            "relative_pct": -54.82847265313359,
+            "samples_us": [
+              [
+                216.9813315073649,
+                215.55733680725098,
+                214.90667263666788,
+                215.16799926757812,
+                214.77866172790527
+              ],
+              [
+                97.51466910044353,
+                96.79466485977173,
+                97.45599826176961,
+                97.19467163085938,
+                96.72000010808308
+              ]
+            ]
+          }
+        }
+      },
+      "selected": "padded8"
+    },
+    {
+      "name": "projection_40_k",
+      "width": 623,
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            80,
+            2,
+            5
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            20,
+            27,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "tile": 128,
+      "parts": 5,
+      "segment": 1024,
+      "precision": "bf16",
+      "order": "forward",
+      "variants": {
+        "logical": {
+          "errors": {
+            "actual": {
+              "elements": 1594880,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1594880,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 15948800,
+          "timing": {
+            "native_us": 205.3813338279724,
+            "alternative_us": 83.36533109347026,
+            "relative_pct": -59.40948987930075,
+            "samples_us": [
+              [
+                208.49599440892538,
+                204.31466897328696,
+                205.3813338279724,
+                205.5520017941793,
+                205.36533991495767
+              ],
+              [
+                83.96266897519429,
+                83.2533339659373,
+                83.49866668383281,
+                83.32266906897227,
+                83.36533109347026
+              ]
+            ]
+          }
+        },
+        "padded8": {
+          "errors": {
+            "actual": {
+              "elements": 1594880,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1594880,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 15974400,
+          "timing": {
+            "native_us": 206.44799868265787,
+            "alternative_us": 82.08000163237254,
+            "relative_pct": -60.241803187183194,
+            "samples_us": [
+              [
+                206.44799868265787,
+                206.19199673334757,
+                205.19999663035074,
+                206.51199420293173,
+                206.60267273585
+              ],
+              [
+                82.5973351796468,
+                81.9413314263026,
+                82.08000163237254,
+                82.04266428947449,
+                82.23466575145721
+              ]
+            ]
+          }
+        }
+      },
+      "selected": "padded8"
+    },
+    {
+      "name": "projection_42_k",
+      "width": 681,
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            22,
+            27,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "tile": 256,
+      "parts": 2,
+      "segment": 2560,
+      "precision": "fp32",
+      "order": "forward",
+      "variants": {
+        "logical": {
+          "errors": {
+            "actual": {
+              "elements": 1743360,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1743360,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 13946880,
+          "timing": {
+            "native_us": 214.45866425832114,
+            "alternative_us": 96.89600268999736,
+            "relative_pct": -54.818331530180764,
+            "samples_us": [
+              [
+                216.50133530298868,
+                214.16000525156656,
+                214.1866683959961,
+                214.46933348973593,
+                214.45866425832114
+              ],
+              [
+                98.52266311645508,
+                96.86932961146037,
+                96.83199723561604,
+                96.89600268999736,
+                97.63733545939128
+              ]
+            ]
+          }
+        },
+        "padded8": {
+          "errors": {
+            "actual": {
+              "elements": 1743360,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1743360,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14090240,
+          "timing": {
+            "native_us": 214.65599536895752,
+            "alternative_us": 96.63466612497966,
+            "relative_pct": -54.98161327435511,
+            "samples_us": [
+              [
+                216.69334173202515,
+                214.66666460037231,
+                214.35733636220297,
+                214.24533923467,
+                214.65599536895752
+              ],
+              [
+                97.6106623808543,
+                96.49599591890971,
+                96.85867031415303,
+                96.35200103123982,
+                96.63466612497966
+              ]
+            ]
+          }
+        }
+      },
+      "selected": "padded8"
+    },
+    {
+      "name": "projection_45_k",
+      "width": 681,
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            22,
+            27,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "tile": 256,
+      "parts": 2,
+      "segment": 2560,
+      "precision": "fp32",
+      "order": "forward",
+      "variants": {
+        "logical": {
+          "errors": {
+            "actual": {
+              "elements": 1743360,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1743360,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 13946880,
+          "timing": {
+            "native_us": 214.07467126846313,
+            "alternative_us": 98.1333355108897,
+            "relative_pct": -54.159296413061256,
+            "samples_us": [
+              [
+                215.99467595418295,
+                213.12000354131064,
+                213.536004225413,
+                214.07467126846313,
+                214.73066012064615
+              ],
+              [
+                98.32533200581868,
+                97.45066364606221,
+                98.27199578285217,
+                97.7280040582021,
+                98.1333355108897
+              ]
+            ]
+          }
+        },
+        "padded8": {
+          "errors": {
+            "actual": {
+              "elements": 1743360,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1743360,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14090240,
+          "timing": {
+            "native_us": 213.5039965311686,
+            "alternative_us": 96.74132863680522,
+            "relative_pct": -54.688750464358485,
+            "samples_us": [
+              [
+                215.53067366282144,
+                213.3973240852356,
+                213.4666641553243,
+                213.73866001764932,
+                213.5039965311686
+              ],
+              [
+                96.96533282597859,
+                95.9999958674113,
+                96.74132863680522,
+                96.37866417566936,
+                96.7733363310496
+              ]
+            ]
+          }
+        }
+      },
+      "selected": "padded8"
+    },
+    {
+      "name": "projection_54_k",
+      "width": 685,
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            22,
+            27,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "tile": 256,
+      "parts": 2,
+      "segment": 2560,
+      "precision": "fp32",
+      "order": "forward",
+      "variants": {
+        "logical": {
+          "errors": {
+            "actual": {
+              "elements": 1753600,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1753600,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14028800,
+          "timing": {
+            "native_us": 214.464008808136,
+            "alternative_us": 97.54666686058044,
+            "relative_pct": -54.51606663389019,
+            "samples_us": [
+              [
+                216.75199270248413,
+                214.8853341738383,
+                214.464008808136,
+                214.44799502690634,
+                214.09600973129272
+              ],
+              [
+                98.35732976595561,
+                97.16266393661499,
+                97.42400050163269,
+                97.54666686058044,
+                97.80266880989075
+              ]
+            ]
+          }
+        },
+        "padded8": {
+          "errors": {
+            "actual": {
+              "elements": 1753600,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1753600,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14090240,
+          "timing": {
+            "native_us": 214.30933475494385,
+            "alternative_us": 96.61333759625752,
+            "relative_pct": -54.91874504359229,
+            "samples_us": [
+              [
+                215.8400019009908,
+                213.93599112828574,
+                213.70667219161987,
+                214.5973245302836,
+                214.30933475494385
+              ],
+              [
+                97.04533219337463,
+                96.12799684206645,
+                96.61333759625752,
+                96.54933214187622,
+                96.9599982102712
+              ]
+            ]
+          }
+        }
+      },
+      "selected": "padded8"
+    },
+    {
+      "name": "projection_56_k",
+      "width": 481,
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            40,
+            1,
+            3
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            16,
+            32,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "tile": 256,
+      "parts": 3,
+      "segment": 1728,
+      "precision": "fp32",
+      "order": "forward",
+      "variants": {
+        "logical": {
+          "errors": {
+            "actual": {
+              "elements": 1231360,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1231360,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14776320,
+          "timing": {
+            "native_us": 148.1760044892629,
+            "alternative_us": 75.54133236408234,
+            "relative_pct": -49.019186592012474,
+            "samples_us": [
+              [
+                149.69600240389505,
+                148.97599816322327,
+                148.13866217931113,
+                147.73333072662354,
+                148.1760044892629
+              ],
+              [
+                78.01066835721333,
+                75.41866600513458,
+                75.54133236408234,
+                75.17866790294647,
+                75.77066620190938
+              ]
+            ]
+          }
+        },
+        "padded8": {
+          "errors": {
+            "actual": {
+              "elements": 1231360,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1231360,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14991360,
+          "timing": {
+            "native_us": 148.23466539382935,
+            "alternative_us": 74.27200178305308,
+            "relative_pct": -49.89565930092837,
+            "samples_us": [
+              [
+                149.7706671555837,
+                148.58667055765787,
+                148.23466539382935,
+                147.92533715566,
+                148.19199840227762
+              ],
+              [
+                75.49333572387695,
+                74.20266668001811,
+                74.43733513355255,
+                73.97333284219106,
+                74.27200178305308
+              ]
+            ]
+          }
+        }
+      },
+      "selected": "padded8"
+    },
+    {
+      "name": "projection_57_k",
+      "width": 579,
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            80,
+            2,
+            5
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            19,
+            32,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "tile": 128,
+      "parts": 5,
+      "segment": 1024,
+      "precision": "bf16",
+      "order": "forward",
+      "variants": {
+        "logical": {
+          "errors": {
+            "actual": {
+              "elements": 1482240,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1482240,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14822400,
+          "timing": {
+            "native_us": 204.13333177566528,
+            "alternative_us": 82.21333225568135,
+            "relative_pct": -59.725669717657546,
+            "samples_us": [
+              [
+                206.84266090393066,
+                205.23732900619507,
+                203.76000801722208,
+                203.27999194463095,
+                204.13333177566528
+              ],
+              [
+                82.94933537642162,
+                82.096000512441,
+                82.21333225568135,
+                82.06933240095775,
+                82.33066896597545
+              ]
+            ]
+          }
+        },
+        "padded8": {
+          "errors": {
+            "actual": {
+              "elements": 1482240,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1482240,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14950400,
+          "timing": {
+            "native_us": 204.4480045636495,
+            "alternative_us": 80.72000245253246,
+            "relative_pct": -60.51807762819108,
+            "samples_us": [
+              [
+                206.64532979329428,
+                204.46399847666422,
+                204.15999492009482,
+                204.4480045636495,
+                204.23465967178345
+              ],
+              [
+                81.4933329820633,
+                80.54933448632558,
+                81.09866579373677,
+                80.64533273379008,
+                80.72000245253246
+              ]
+            ]
+          }
+        }
+      },
+      "selected": "padded8"
+    },
+    {
+      "name": "projection_63_k",
+      "width": 701,
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            22,
+            27,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "tile": 256,
+      "parts": 2,
+      "segment": 2560,
+      "precision": "fp32",
+      "order": "forward",
+      "variants": {
+        "logical": {
+          "errors": {
+            "actual": {
+              "elements": 1794560,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1794560,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14356480,
+          "timing": {
+            "native_us": 214.03199434280396,
+            "alternative_us": 98.75733653704326,
+            "relative_pct": -53.8586103258615,
+            "samples_us": [
+              [
+                215.92533588409424,
+                214.03199434280396,
+                213.57866128285727,
+                214.10665909449258,
+                213.4773333867391
+              ],
+              [
+                100.12800494829814,
+                98.68799646695454,
+                98.74133268992107,
+                98.76799583435059,
+                98.75733653704326
+              ]
+            ]
+          }
+        },
+        "padded8": {
+          "errors": {
+            "actual": {
+              "elements": 1794560,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1794560,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "workspace_bytes": 14417920,
+          "timing": {
+            "native_us": 213.56799205144247,
+            "alternative_us": 97.98933068911235,
+            "relative_pct": -54.11796976322674,
+            "samples_us": [
+              [
+                215.48799673716226,
+                213.56799205144247,
+                213.2906715075175,
+                213.81866931915283,
+                213.31199010213217
+              ],
+              [
+                98.02132844924927,
+                97.22666939099629,
+                97.871998945872,
+                98.1280008951823,
+                97.98933068911235
+              ]
+            ]
+          }
+        }
+      },
+      "selected": "padded8"
+    }
+  ]
+}

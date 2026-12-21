@@ -1,0 +1,47 @@
+{
+  "candidate_name": "ascii_rebalanced",
+  "holdout_decision": "reports/query_compact/olmo3_bpe_visibility/ascii_rebalanced/english_general_gate/holdout_decision.json",
+  "checkpoint": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/ascii_rebalanced",
+  "weights": {
+    "config.json": "14e9ac0ecc2c994ce1bbc54cdc6d74550ba9df8d06fa8118262e2ffe9fa6e09d",
+    "generation_config.json": "52e8c2bef1d50a9aa99ce1da2a586ec40f524c1eded9c9ece289f3146b909ded",
+    "merge_graph.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "visibility.json": "a57d9953f1c784f31f96b33fd99384cc6025556233aca19b9e1f6f087e16ee5d",
+    "mapping.json": "0f27586d8d2d5dd5608f776d0769a1232825ff4c0dbda5d920c65514801ea94a",
+    "model.safetensors": "962b7964764c23b8bb9958720a0d65dfa41730666cb9e9545d086de46236d846"
+  },
+  "cohorts": {
+    "c4_hosts": {
+      "corpus": "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl",
+      "dense_scores": "reports/query_compact/olmo3_bpe_joint_frontier/reserved_hosts/teacher.json",
+      "anchor_scores": "reports/query_compact/olmo3_bpe_joint_frontier/reserved_hosts/anchor.json",
+      "context": 2048,
+      "tokens_per_batch": 8192
+    },
+    "pg19_long": {
+      "corpus": "data/pg19_long/wiki_pg19_test.jsonl",
+      "dense_scores": "reports/query_compact/olmo3_bpe_joint_frontier/long_pg19/teacher.json",
+      "context": 8192,
+      "tokens_per_batch": 8192
+    }
+  },
+  "checksums": {
+    "reports/query_compact/olmo3_bpe_visibility/holdout_decision.json": "958fd447553502222387e05b09e2447476bc96a1098044e733e0cb1e77380a17",
+    "reports/query_compact/olmo3_bpe_visibility/evaluation_freeze.json": "defafe1a0d75a1fda6168265dcafcb024bec57c4b0235cdda813432ca0698854",
+    "scripts/score_olmo_visible_extended.py": "111df4ab0fe304680320a4dd58b260ab09f40dc6e5700bd2092d6f14a2508cd5",
+    "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "scripts/long_book_nll.py": "3aa6a4b8f2f391547e18a24d1e3e47c003165f70b467b03e9ec05d54647e0652",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl": "466382e112e233192b049a24d00ad04f956312a5e24fdc2386dbee375c1b127c",
+    "reports/query_compact/olmo3_bpe_joint_frontier/reserved_hosts/teacher.json": "1b6771ccf48ee1697df5f4f7deb9f7489566cb9ba715acac90eb6a195df8d66e",
+    "reports/query_compact/olmo3_bpe_joint_frontier/reserved_hosts/anchor.json": "35700f60dcbe1c297887e09e3dc4b8a16335a80060561254b2515ce73ea56f52",
+    "data/pg19_long/wiki_pg19_test.jsonl": "79835f81473637e08f266f1d1394dc2501985bd4a4c8884ed4a133ae05aebc79",
+    "reports/query_compact/olmo3_bpe_joint_frontier/long_pg19/teacher.json": "cd5cb01815146ed3641b6ac45c6a42ab4ae275586c4469aae8d45770979228a4",
+    "reports/query_compact/olmo3_bpe_visibility/extended/plan.json": "99ea4dc84d019e73831ffbbf1836dd539ac8e525e8739030fb662f60a32eb795",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_rebalanced/english_general_gate/holdout_decision.json": "c0bd42f818aeecb4417d84002a68bbbf1b69637e7f409e8acf762704b57e423b",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_rebalanced/ascii_holdout/decision.json": "100b85660d6ca3aca4f660de2d8d87782619adae81dd12012ea52b49b49edc65",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_rebalanced/ascii_holdout/plan.json": "cf6382132c97ec91ae725a87782267bcb76cca080e532a21f30272b96ca97a44"
+  },
+  "gate": "Upper of the paired 95% interval no higher than +2% BPB per supplemental previously registered raw cohort relative to the dense teacher."
+}

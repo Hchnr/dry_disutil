@@ -1,0 +1,149 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "device": "cuda:3",
+  "scope": "Resident teacher, embeddings, residual propagation and mask ranking, both without folding",
+  "plan_sha256": "843e09e0db5a746e7f9fe9c053d193ddcb5252c9d6bcedf2764eba523261a4ff",
+  "settings": {
+    "warmup_per_method": 1,
+    "matched_repeats": 6,
+    "embedding_chunk": 8192
+  },
+  "observations": {
+    "full": [
+      {
+        "round": 1,
+        "order": 1,
+        "cuda_ms": 891.1184692382812,
+        "wall_seconds": 0.8956950418651104,
+        "peak_allocated_bytes": 16327870976,
+        "resident_allocated_bytes": 14630791168,
+        "incremental_peak_bytes": 1697079808
+      },
+      {
+        "round": 2,
+        "order": 0,
+        "cuda_ms": 827.9357299804688,
+        "wall_seconds": 0.8283921582624316,
+        "peak_allocated_bytes": 16327870976,
+        "resident_allocated_bytes": 14630791168,
+        "incremental_peak_bytes": 1697079808
+      },
+      {
+        "round": 3,
+        "order": 1,
+        "cuda_ms": 785.0336303710938,
+        "wall_seconds": 0.785339068621397,
+        "peak_allocated_bytes": 16327870976,
+        "resident_allocated_bytes": 14630791168,
+        "incremental_peak_bytes": 1697079808
+      },
+      {
+        "round": 4,
+        "order": 0,
+        "cuda_ms": 818.304931640625,
+        "wall_seconds": 0.8228454133495688,
+        "peak_allocated_bytes": 16327870976,
+        "resident_allocated_bytes": 14630791168,
+        "incremental_peak_bytes": 1697079808
+      },
+      {
+        "round": 5,
+        "order": 1,
+        "cuda_ms": 848.6478271484375,
+        "wall_seconds": 0.8510811952874064,
+        "peak_allocated_bytes": 16327870976,
+        "resident_allocated_bytes": 14630791168,
+        "incremental_peak_bytes": 1697079808
+      },
+      {
+        "round": 6,
+        "order": 0,
+        "cuda_ms": 871.302001953125,
+        "wall_seconds": 0.8715402502566576,
+        "peak_allocated_bytes": 16327870976,
+        "resident_allocated_bytes": 14630791168,
+        "incremental_peak_bytes": 1697079808
+      }
+    ],
+    "diagonal": [
+      {
+        "round": 1,
+        "order": 0,
+        "cuda_ms": 325.0776672363281,
+        "wall_seconds": 0.32742549758404493,
+        "peak_allocated_bytes": 15717057024,
+        "resident_allocated_bytes": 14630791168,
+        "incremental_peak_bytes": 1086265856
+      },
+      {
+        "round": 2,
+        "order": 1,
+        "cuda_ms": 316.3741455078125,
+        "wall_seconds": 0.31861009541898966,
+        "peak_allocated_bytes": 15717057024,
+        "resident_allocated_bytes": 14630791168,
+        "incremental_peak_bytes": 1086265856
+      },
+      {
+        "round": 3,
+        "order": 0,
+        "cuda_ms": 333.3025207519531,
+        "wall_seconds": 0.3357349820435047,
+        "peak_allocated_bytes": 15717057024,
+        "resident_allocated_bytes": 14630791168,
+        "incremental_peak_bytes": 1086265856
+      },
+      {
+        "round": 4,
+        "order": 1,
+        "cuda_ms": 299.5848083496094,
+        "wall_seconds": 0.2998410752043128,
+        "peak_allocated_bytes": 15717057024,
+        "resident_allocated_bytes": 14630791168,
+        "incremental_peak_bytes": 1086265856
+      },
+      {
+        "round": 5,
+        "order": 0,
+        "cuda_ms": 315.923095703125,
+        "wall_seconds": 0.31835472024977207,
+        "peak_allocated_bytes": 15717057024,
+        "resident_allocated_bytes": 14630791168,
+        "incremental_peak_bytes": 1086265856
+      },
+      {
+        "round": 6,
+        "order": 1,
+        "cuda_ms": 371.14892578125,
+        "wall_seconds": 0.3734334809705615,
+        "peak_allocated_bytes": 15717057024,
+        "resident_allocated_bytes": 14630791168,
+        "incremental_peak_bytes": 1086265856
+      }
+    ]
+  },
+  "median": {
+    "full": {
+      "cuda_ms": 838.2917785644531,
+      "wall_seconds": 0.839736676774919,
+      "resident_allocated_bytes": 14630791168.0,
+      "incremental_peak_bytes": 1697079808.0,
+      "peak_allocated_bytes": 16327870976.0
+    },
+    "diagonal": {
+      "cuda_ms": 320.7259063720703,
+      "wall_seconds": 0.3230177965015173,
+      "resident_allocated_bytes": 14630791168.0,
+      "incremental_peak_bytes": 1086265856.0,
+      "peak_allocated_bytes": 15717057024.0
+    }
+  },
+  "paired_cuda_speedup": [
+    2.7412478895095775,
+    2.6169512955982803,
+    2.3553186114524562,
+    2.73146337475724,
+    2.6862481366222033,
+    2.347580557101378
+  ]
+}

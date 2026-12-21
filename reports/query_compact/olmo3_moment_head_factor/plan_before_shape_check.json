@@ -1,0 +1,100 @@
+{
+  "anchor": "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098",
+  "anchor_weights_sha256": "e68fbeaa3e5407ee27751c55c03c5b1cafe17c8b7a69d2f794b44d8e3b6a00eb",
+  "anchor_parameters": 6925971456,
+  "teacher_parameters": 7298011136,
+  "body_self_mass": 0.25,
+  "body_neighbors": 8,
+  "moments": {
+    "mixture": [
+      0.02,
+      0.98
+    ],
+    "isotropic_input_mix": 0.15,
+    "uniform_vocabulary_mix": 0.5,
+    "temperature": 2
+  },
+  "arms": {
+    "moment_3312": {
+      "method": "moment",
+      "rank": 3312,
+      "path": "/tmp/dry_disutil_20261218/olmo3_moment_head_factor/moment_3312",
+      "parameters": 6860861440
+    },
+    "uniform_3312": {
+      "method": "uniform",
+      "rank": 3312,
+      "path": "/tmp/dry_disutil_20261218/olmo3_moment_head_factor/uniform_3312",
+      "parameters": 6860861440
+    },
+    "moment_3520": {
+      "method": "moment",
+      "rank": 3520,
+      "path": "/tmp/dry_disutil_20261218/olmo3_moment_head_factor/moment_3520",
+      "parameters": 6882586624
+    }
+  },
+  "priority": [
+    "moment_3312",
+    "uniform_3312",
+    "moment_3520"
+  ],
+  "admission": "Both development paired PPL upper bounds <= +2% versus dense teacher. Run only the highest prespecified eligible arm on all three existing held-out cohorts.",
+  "design": "Use the same 5.098% BF16 anchor and its exact tokenizer. Reserve the two analytically estimated mean query directions in all arms. Compare unweighted versus diagonal input and expected vocabulary mass weighting at rank 3312. Weight-only rank 3520 is a lower-pressure alternative. No text or language-model forward during construction.",
+  "development": {
+    "pg19": {
+      "reference": "results/olmo3_position_budget_transfer_development/wiki_pg19_validation/teacher",
+      "data": "data/pg19"
+    },
+    "c4": {
+      "reference": "results/olmo3_position_budget_transfer_development/wiki_c4_validation/teacher",
+      "data": "data/compression_cross_domain"
+    }
+  },
+  "holdout": {
+    "pg19_2048": {
+      "reference": "results/query_layered_ffn_holdout/pg19_2048/teacher",
+      "data": "data/pg19"
+    },
+    "c4_2048": {
+      "reference": "results/query_layered_ffn_holdout/c4_2048/teacher",
+      "data": "data/query_frontier_confirmation"
+    },
+    "pg19_8192": {
+      "reference": "results/query_layered_ffn_holdout/pg19_8192/teacher",
+      "data": "data/pg19_long"
+    }
+  },
+  "checksums": {
+    "scripts/olmo_head_moment_factor.py": "26be40cb199014fa55319c646f540a5cb2f00fd90dfbbe8d26c572f0eac74b57",
+    "src/drydistill/factored_output.py": "626c6e7d3624a9242ca7074e9ecd7c91ada39b8576c62da1657b92a36e85faea",
+    "scripts/olmo2_ffn_diagonal_propagation.py": "67eb9bebf6e0f003d57920a269dc9c6832134058f5a8349bc3802a68abf67334",
+    "src/drydistill/weight_moments.py": "8bd53834cc14b6822627b2effe904b32fbad222b44a7f5f69c41afdc9cf7c2a3",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/long_book_nll.py": "3aa6a4b8f2f391547e18a24d1e3e47c003165f70b467b03e9ec05d54647e0652",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "scripts/query_layered_frontier.py": "6a053da0c7e7707d25318c5e4b536a15b10b277d034767d4fa0ff6caa0c12d17",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716",
+    "scripts/report_query_frontier.py": "169469fcaaad1532ebc7e27f280b44d6a6fbfcf5e73cfd805be74a0f1ce1ddbc",
+    "reports/query_compact/layered_ffn_holdout_per_document.csv": "6eea91571cbcb08c2aedaa87bc3f69a7a2a6af639c41d2268005fd1fd0113d22",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098/mapping.json": "43ac7ac025de4982339180b83ab491e3eedeb28a31c676e9d0a149d6a4ac5f10",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098/config.json": "69bbb2305d9c44d8c0b292630366e1b1eaf5a404b144225a3991d073444289f0",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "results/olmo3_position_budget_transfer_development/wiki_pg19_validation/teacher/collected.json": "2e0c8b2ed7de69da064f6e188a53579d95c7bc11ad3f168d1925cea09a0a2cc8",
+    "results/olmo3_position_budget_transfer_development/wiki_pg19_validation/teacher/wiki_pg19_validation.jsonl": "615a70294ff3e7534dc7acc85ec01d3f7c046773c7e4a2ac009ae6d5a98e3269",
+    "data/pg19/wiki_pg19_validation.jsonl": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+    "results/olmo3_position_budget_transfer_development/wiki_c4_validation/teacher/collected.json": "96c0b7e200fc454178299114c64b406367ace6977bdb0e0b66503b5e93e43d25",
+    "results/olmo3_position_budget_transfer_development/wiki_c4_validation/teacher/wiki_c4_validation.jsonl": "641f27d9ef755d58ea47667619d48fa9b3c6f2d035a55733c013beaca936520a",
+    "data/compression_cross_domain/wiki_c4_validation.jsonl": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0",
+    "results/query_layered_ffn_holdout/pg19_2048/teacher/collected.json": "2341c341e82886f43735a422c4e93122089276a432d3025084d1370a0893260e",
+    "results/query_layered_ffn_holdout/pg19_2048/teacher/wiki_pg19_test.jsonl": "fd2d852e7f8a1e042ad0bc7734a577bb6d4103ac08f7c4e92c4715adf1f7ec43",
+    "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+    "results/query_layered_ffn_holdout/c4_2048/teacher/collected.json": "2c165fc55ef9131c71bea8ceaf2935a304ec081336430ffa92f6185f0d42b7df",
+    "results/query_layered_ffn_holdout/c4_2048/teacher/wiki_c4_confirmation.jsonl": "3f01c8e967e26f723d9a473af447a6ce3e749eea8ae3b640c5e2c5b6ad6eef45",
+    "data/query_frontier_confirmation/wiki_c4_confirmation.jsonl": "c1fc0ae2ee6e026892b0a57a97c93da23381bda1925de9757c0face4a9e3e13f",
+    "results/query_layered_ffn_holdout/pg19_8192/teacher/collected.json": "f56c3f4f0103c182b17ea95b473079cca4fbefd8d57192829d6f328582dd8d86",
+    "results/query_layered_ffn_holdout/pg19_8192/teacher/wiki_pg19_test.jsonl": "de5b9631f3aab7ecc7ceb2eb37315ac44160c9e033bd7c66e2263ca853af3cbf",
+    "data/pg19_long/wiki_pg19_test.jsonl": "79835f81473637e08f266f1d1394dc2501985bd4a4c8884ed4a133ae05aebc79"
+  }
+}

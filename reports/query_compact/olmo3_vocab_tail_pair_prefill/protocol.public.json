@@ -1,0 +1,274 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "0ee1bd78a1aa07cdbfe053a52a87471f4b44c07742cb02e2fbe548b59c828d73",
+  "omitted_payload_fields": {
+    "ids": 2
+  },
+  "public_evidence": {
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_vocab_tail_pair_prefill.py": "5995b8fef7e2308e0f68ae8511478d47b59ec4a3645cca1f780dcb525dbe76f1",
+      "reports/query_compact/olmo3_vocab_tail_qk_transfer/protocol.json": "125a68a652167247a847cc94fc2b66f977fa6c5778e0241365565bc93e43333b",
+      "reports/query_compact/olmo3_vocab_tail_qk_transfer/result.json": "53a1e4f0df5aa98038a4e059223782b47b8ee5682629e4bd1dfcdfe144f2098b",
+      "scripts/bench_olmo_vocab_tail_qk_transfer.py": "afa0bb015f75a23252df5d885f9e99f577f58af9868ba37cb648be0d969753cd",
+      "scripts/bench_qwen15b_compiled_subspace.py": "d00d7d965220654a73397d6d94e6d9a66024c22147b788e364f2b9e29e98992c",
+      "src/drydistill/compact_projection_runtime.py": "85ea611d044928af9b0c18d8ff6153e62736f30818e8a5865154f4ed5353897b",
+      "src/drydistill/compact_projection_prefill.py": "a57d34dad2197e243c959b886a71e2b15b9121741780c5aa7c24f78d7b0d960b",
+      "src/drydistill/compact_olmo3_prefill_pair_restore.py": "e15296c1d0aba21292be38de67d6a88525344ac5070f7967012a54ce489156fc"
+    },
+    "teacher": {
+      "path": "data/models/olmo-base",
+      "params": 7298011136,
+      "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+      "sha256": {
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      }
+    },
+    "student": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_vocab_tail_sides/input",
+      "params": 6851915776,
+      "sha256": {
+        "model.safetensors": "622034979e98f938365b374b4eee98793947e77a9ea13d6a3b13a733e19941e9",
+        "mapping.json": "ff00c295c75a8a0ac5e18813bfe6f0bf5042c587e850114ea17f8aa13999497e",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "config.json": "69bbb2305d9c44d8c0b292630366e1b1eaf5a404b144225a3991d073444289f0"
+      }
+    },
+    "cases": [
+      {
+        "id": "olmo-tail-c4-validation07-002870",
+        "context": 128
+      },
+      {
+        "id": "pg19-test-10146",
+        "context": 384
+      }
+    ],
+    "batch": 1,
+    "steps_including_first": 32,
+    "bootstrap": {
+      "seed": 2026121939,
+      "replicates": 10000
+    },
+    "request_orders": [
+      [
+        "teacher",
+        "base",
+        "paired"
+      ],
+      [
+        "teacher",
+        "paired",
+        "base"
+      ],
+      [
+        "base",
+        "teacher",
+        "paired"
+      ],
+      [
+        "base",
+        "paired",
+        "teacher"
+      ],
+      [
+        "paired",
+        "teacher",
+        "base"
+      ],
+      [
+        "paired",
+        "base",
+        "teacher"
+      ],
+      [
+        "teacher",
+        "base",
+        "paired"
+      ],
+      [
+        "teacher",
+        "paired",
+        "base"
+      ],
+      [
+        "base",
+        "teacher",
+        "paired"
+      ],
+      [
+        "base",
+        "paired",
+        "teacher"
+      ],
+      [
+        "paired",
+        "teacher",
+        "base"
+      ],
+      [
+        "paired",
+        "base",
+        "teacher"
+      ]
+    ],
+    "first_orders": [
+      [
+        "teacher",
+        "base",
+        "paired"
+      ],
+      [
+        "teacher",
+        "paired",
+        "base"
+      ],
+      [
+        "base",
+        "teacher",
+        "paired"
+      ],
+      [
+        "base",
+        "paired",
+        "teacher"
+      ],
+      [
+        "paired",
+        "teacher",
+        "base"
+      ],
+      [
+        "paired",
+        "base",
+        "teacher"
+      ],
+      [
+        "teacher",
+        "base",
+        "paired"
+      ],
+      [
+        "teacher",
+        "paired",
+        "base"
+      ],
+      [
+        "base",
+        "teacher",
+        "paired"
+      ],
+      [
+        "base",
+        "paired",
+        "teacher"
+      ],
+      [
+        "paired",
+        "teacher",
+        "base"
+      ],
+      [
+        "paired",
+        "base",
+        "teacher"
+      ],
+      [
+        "teacher",
+        "base",
+        "paired"
+      ],
+      [
+        "teacher",
+        "paired",
+        "base"
+      ],
+      [
+        "base",
+        "teacher",
+        "paired"
+      ],
+      [
+        "base",
+        "paired",
+        "teacher"
+      ],
+      [
+        "paired",
+        "teacher",
+        "base"
+      ],
+      [
+        "paired",
+        "base",
+        "teacher"
+      ],
+      [
+        "teacher",
+        "base",
+        "paired"
+      ],
+      [
+        "teacher",
+        "paired",
+        "base"
+      ],
+      [
+        "base",
+        "teacher",
+        "paired"
+      ],
+      [
+        "base",
+        "paired",
+        "teacher"
+      ],
+      [
+        "paired",
+        "teacher",
+        "base"
+      ],
+      [
+        "paired",
+        "base",
+        "teacher"
+      ]
+    ],
+    "profile_orders": [
+      [
+        "teacher",
+        "base",
+        "paired"
+      ],
+      [
+        "teacher",
+        "paired",
+        "base"
+      ],
+      [
+        "base",
+        "teacher",
+        "paired"
+      ],
+      [
+        "base",
+        "paired",
+        "teacher"
+      ],
+      [
+        "paired",
+        "teacher",
+        "base"
+      ],
+      [
+        "paired",
+        "base",
+        "teacher"
+      ]
+    ],
+    "candidate": "Original BF16 Q/K linear, separate original FP32 low-rank sums and diagonal products; fuse only exact IEEE sqrt, BF16 RTNE and both inverse restorations. Native Q/K RMSNorm, SDPA, DynamicCache, vocabulary lookup and the same single-step graphs for both students.",
+    "precision": "Check every whole-sequence normalized Q/K tensor, all forced and free outputs and valid KV, and reference IDs against the previously audited path. No timings from failed cases.",
+    "profiles": "A separate equally marked eager first-token run measures GPU event spans. Per-layer scopes are inclusive and can contain dispatch delays or other process scheduling. Real end-to-end requests and first-token timings use no layer markers."
+  }
+}

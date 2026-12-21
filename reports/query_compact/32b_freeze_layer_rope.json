@@ -1,0 +1,390 @@
+{
+  "repository": "allenai/Olmo-3-1125-32B",
+  "revision": "c2b61dae89a1ad10e4ad5653d0e46b590902607b",
+  "weights": {
+    "model-00001-of-00014.safetensors": {
+      "sha256": "e19d9bede57adaf4e13cb0f84d9485869660395b6a289218d09a94a9684bbcd1",
+      "bytes": 4990600552
+    },
+    "model-00002-of-00014.safetensors": {
+      "sha256": "75e9c8f2ee24942e17d8f1267dbc2f6d12b0ac5b9588d11db74a36815bd1c147",
+      "bytes": 4938975944
+    },
+    "model-00003-of-00014.safetensors": {
+      "sha256": "7044f03fff906aef4cb0b1718a89a8a837def719d7eebb20856e0f4e620e592c",
+      "bytes": 4876048688
+    },
+    "model-00004-of-00014.safetensors": {
+      "sha256": "14fce5798a609f6fd4cd3589bf3281bd5bbd08903f159fbbfe1d3d5dac11c9de",
+      "bytes": 4876048704
+    },
+    "model-00005-of-00014.safetensors": {
+      "sha256": "541bb6d283cb44409ea53152545ea2e1298483c652e1d46c2c6613bfdf02dfea",
+      "bytes": 4876048704
+    },
+    "model-00006-of-00014.safetensors": {
+      "sha256": "426e5d323c17554ec6f8be25235365302101fea6bbd0aef2ca2096f68e6e08c3",
+      "bytes": 4876048704
+    },
+    "model-00007-of-00014.safetensors": {
+      "sha256": "15983b0b9063182ed9dedca6ef82d5587b9ce88a1cd58f7e5e99b705b62bf3e7",
+      "bytes": 4876048704
+    },
+    "model-00008-of-00014.safetensors": {
+      "sha256": "ca2688248331225ba6cb0b71534419c803af25659e73d34ad78a57f3a7708078",
+      "bytes": 4876048704
+    },
+    "model-00009-of-00014.safetensors": {
+      "sha256": "4e1657f9f4a91222fb87e0fdf0fcab39bf05a1c73971678cea00e7d8abe9c150",
+      "bytes": 4876048704
+    },
+    "model-00010-of-00014.safetensors": {
+      "sha256": "c8b20285b33923da3d9777f38314813b9e593a66a9f042093b5d459e630f83af",
+      "bytes": 4876048704
+    },
+    "model-00011-of-00014.safetensors": {
+      "sha256": "c2965d943f70acf339f37b84e596bdd031f6f052bc2d44615718b303acdb90fd",
+      "bytes": 4876048704
+    },
+    "model-00012-of-00014.safetensors": {
+      "sha256": "9843b60fa1cfa0b6344e7eabc4ba334270a501bcddde2228818228fc0b5e5cef",
+      "bytes": 4876048704
+    },
+    "model-00013-of-00014.safetensors": {
+      "sha256": "b6667e37d81a5d5d0a849734658a6f2148176fa8c0a3bcad314d4d97d5c5586b",
+      "bytes": 4750216928
+    },
+    "model-00014-of-00014.safetensors": {
+      "sha256": "c7a7fdfe6c66166ae417c1c4d35620fe13582bb49accc1a48d51200c5d7d83a2",
+      "bytes": 1026846848
+    }
+  },
+  "source_files": {
+    "config.json": "72efc1f0ed1161e4205a54d94110f61d21c4c4315fde9ef17163bbc33c9a6149",
+    "source.json": "42989239726a58e42a28a2182996af65e04dcc8d13f9d8122aab2c08c818d4b8",
+    "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "model.safetensors.index.json": "3205da1ac0415defc36d21c9d3bbaea984a6697f34a229659ed069b3eea8958b",
+    "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b"
+  },
+  "candidate": {
+    "projections": [
+      "q",
+      "k"
+    ],
+    "gain_cutoff": 1e-06,
+    "rms_rank": 16,
+    "seed": 20261218,
+    "calibration_tokens": 0,
+    "training_steps": 0
+  },
+  "protocol": {
+    "context_length": 2048,
+    "tokens_per_batch": 8192,
+    "logits_chunk": 2048,
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "fused_cross_entropy": true
+  },
+  "generation": {
+    "task": "wiki_pg19_validation",
+    "prompts": 2,
+    "prefix_tokens": 64,
+    "max_new_tokens": 24,
+    "use_cache": true,
+    "do_sample": false
+  },
+  "corpora": {
+    "wiki_pg19_validation": {
+      "source": "https://huggingface.co/datasets/deepmind/pg19/raw/4d28bd77e66947ad3835cf78ed7aaeb4dd87ad8b/data/validation_files.txt",
+      "source_sha256": "e66d9f76a39a7a73a62270e98395c9532d306ecd2b7a10ae4098dcdd133d179b",
+      "character_budget": 8192,
+      "items": 50,
+      "sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+      "books": {
+        "pg19-validation-1022": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/1022.txt",
+          "sha256": "008528d5f55bce57538fa475e8cbe504d48424f1b4a702c6d7de5e5935e6cc5b",
+          "character_offset": 15918
+        },
+        "pg19-validation-11155": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/11155.txt",
+          "sha256": "2df49972f98e3eae8c4ee551be35921a1553366b2ef90a66665c18686a9b598e",
+          "character_offset": 41536
+        },
+        "pg19-validation-13089": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/13089.txt",
+          "sha256": "a3eb3813dd81bf2ec2694c9de68f27624b586f73f15156ab06d6efb10a4d44ca",
+          "character_offset": 440386
+        },
+        "pg19-validation-16959": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/16959.txt",
+          "sha256": "a4954251686388083485ff0f7f92321f113c75783c043dfdc2a58dc4c56a9ab7",
+          "character_offset": 157620
+        },
+        "pg19-validation-1925": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/1925.txt",
+          "sha256": "afc8bf875adc83b0aba63f11aeafd7e207487f41b11a249aeb1da5d4052509a6",
+          "character_offset": 130610
+        },
+        "pg19-validation-2383": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/2383.txt",
+          "sha256": "fbc6fae5fe29d74c53e0764cb0b623d671d2efcbb06cfb3f72f01bf3bb41ba31",
+          "character_offset": 894637
+        },
+        "pg19-validation-23956": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/23956.txt",
+          "sha256": "58ef898123bccb98fc4c8a228f1d456b294a89c510c94264e551736ce1fd1922",
+          "character_offset": 150605
+        },
+        "pg19-validation-24360": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/24360.txt",
+          "sha256": "2e90247c3e31242ded585962e8b7e6cd8d7f85a98e277e9e90bc0a8af17f7998",
+          "character_offset": 89212
+        },
+        "pg19-validation-25066": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/25066.txt",
+          "sha256": "9a7b3ac8d3bef8fe2d729ca6ee7ff13b13571e8cc910d081841d0b0890352f0f",
+          "character_offset": 348780
+        },
+        "pg19-validation-27688": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/27688.txt",
+          "sha256": "b591faa7f95822897c840a5e0211576ee2f67b746269f8d9cdc48c1d163304c6",
+          "character_offset": 3715
+        },
+        "pg19-validation-28213": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/28213.txt",
+          "sha256": "e2e03e26852a123ad619a2002c9d2552705d79d4d594a565abdcb8ea310026ae",
+          "character_offset": 38306
+        },
+        "pg19-validation-28776": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/28776.txt",
+          "sha256": "d1f650d773ab90c7fdd20df001dc4657d10d3e628173ecb82c02b176b41f00e1",
+          "character_offset": 168235
+        },
+        "pg19-validation-29981": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/29981.txt",
+          "sha256": "8e84fd40da79d37bf3137a2c74294b87722fcc95b399e653d6290c8463f6c387",
+          "character_offset": 160434
+        },
+        "pg19-validation-32629": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/32629.txt",
+          "sha256": "e915674df53acff150f3848e249de557c40aa4fcce53395afd1347bff5cd58a1",
+          "character_offset": 41594
+        },
+        "pg19-validation-34016": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/34016.txt",
+          "sha256": "424f341e3964cd30d2d8a61da70f2c3127a410dfffab43df5b0af56ff1f9995f",
+          "character_offset": 43067
+        },
+        "pg19-validation-34056": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/34056.txt",
+          "sha256": "d2ffe6d98b879348950da8b5d14103d25648c1a241d85c178f24d97e74590768",
+          "character_offset": 10175
+        },
+        "pg19-validation-34100": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/34100.txt",
+          "sha256": "7cba01945a9b671e0daa33138f5d05e7669068544668536b65ca16f4274615ce",
+          "character_offset": 149651
+        },
+        "pg19-validation-356": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/356.txt",
+          "sha256": "1a99efb2edd8327fff5820d3c1a10a3f000252fa382bc830a045e6eba2a7b9a3",
+          "character_offset": 10972
+        },
+        "pg19-validation-35816": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/35816.txt",
+          "sha256": "6e7c639346428b7ee3f8fc23ab954dbcf0ca5f4a0914dd9d394b3ff06667dbe5",
+          "character_offset": 68759
+        },
+        "pg19-validation-36402": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/36402.txt",
+          "sha256": "f949b2673e1630e20560acdf32a24db5e3e35c3a55adc0a422511f3dc721b090",
+          "character_offset": 32927
+        },
+        "pg19-validation-37833": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/37833.txt",
+          "sha256": "4c124ed88d9cfdbaaffe2f61f57a619a1f8c4c141d071d47b47fc02ac1d3a1b8",
+          "character_offset": 246588
+        },
+        "pg19-validation-38214": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/38214.txt",
+          "sha256": "90882eec16aeaf052a578b3111c1c55e73240202a6ff5a4045860a913671522f",
+          "character_offset": 180347
+        },
+        "pg19-validation-38403": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/38403.txt",
+          "sha256": "f24f11db0d22fed1d14f2154bad29daabad93233692d4d4ec306038de5287ca2",
+          "character_offset": 46162
+        },
+        "pg19-validation-4024": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/4024.txt",
+          "sha256": "70d4de73ab7d9d8d05f7d2bca2826203cc0e45a264a9e37fd5309315df3c0dcc",
+          "character_offset": 34889
+        },
+        "pg19-validation-41074": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/41074.txt",
+          "sha256": "6a182155ba40d92c9c5a68b0db494066f1c97d661f3798d1d50a7b8d041c88f0",
+          "character_offset": 249528
+        },
+        "pg19-validation-42067": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/42067.txt",
+          "sha256": "700e5c9f13a5813c217a59c3f8fc0acbaf5a31ee123f0a9633f50fc449fc35a8",
+          "character_offset": 294017
+        },
+        "pg19-validation-42142": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/42142.txt",
+          "sha256": "db5b82ac0b052dbe2fe6aa2a9a1db925a74ec19ac8c883e5f7b33b920894af32",
+          "character_offset": 68126
+        },
+        "pg19-validation-42306": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/42306.txt",
+          "sha256": "075bcd3f1c50d9b35f51b26d7c292f82518285ba9f666b91eca92bc9c5800f4e",
+          "character_offset": 11428
+        },
+        "pg19-validation-43423": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/43423.txt",
+          "sha256": "a6498799e6745800a85e4c9ce02b03ee41204c5470df20c43b366371cdecb428",
+          "character_offset": 456735
+        },
+        "pg19-validation-44896": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/44896.txt",
+          "sha256": "e57f484306113c477e01ec5db51331d2ae7fb9ae7c0f83c3157fdecae91ab019",
+          "character_offset": 659969
+        },
+        "pg19-validation-44912": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/44912.txt",
+          "sha256": "b1d9ff5bb400620699faab5782e5c6ea02ee3bc06ac0b3a0f8f254aec0d996b4",
+          "character_offset": 251360
+        },
+        "pg19-validation-4533": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/4533.txt",
+          "sha256": "cc7b7c1a6173e0e5abb680bd8a4e1dfded794a2086f8ab931bba3690b87da6ee",
+          "character_offset": 10639
+        },
+        "pg19-validation-48089": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/48089.txt",
+          "sha256": "4f89427e5fc1a6265fd76cd0877476c25f185980176a0529c8854ab5a867d742",
+          "character_offset": 78179
+        },
+        "pg19-validation-48461": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/48461.txt",
+          "sha256": "15e1d99fed94ea342f267d34ba3c2906a6898b35bf3a8b37606546e39770201e",
+          "character_offset": 373182
+        },
+        "pg19-validation-48677": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/48677.txt",
+          "sha256": "13edb9f8a487f59b90b8e3640d9a63e85c2a5d0887a2f0699a1708de6272e080",
+          "character_offset": 228464
+        },
+        "pg19-validation-49091": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/49091.txt",
+          "sha256": "80110648e98998d7807305ddbfb8eab3c811b4bdc7cc82ca87a279d2a42cd924",
+          "character_offset": 6461
+        },
+        "pg19-validation-50355": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/50355.txt",
+          "sha256": "ceedd5a8f0e91399ebee63340c8759efedf0c9e7b3ace230722ee9d36610168f",
+          "character_offset": 42889
+        },
+        "pg19-validation-51859": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/51859.txt",
+          "sha256": "2bf4858ee08e20423a57387b68cee32520848936225fa03214592bdba4375f4f",
+          "character_offset": 7505
+        },
+        "pg19-validation-5195": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/5195.txt",
+          "sha256": "5021ba894b95d4bc92606cf5738f569e3f2c227468b6f0aa08ce56512fb37ec0",
+          "character_offset": 33247
+        },
+        "pg19-validation-5321": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/5321.txt",
+          "sha256": "a55e0817099bce3aa567d06b6cf24c1aac81dc4b26f259cbd09f952df4125ba4",
+          "character_offset": 94021
+        },
+        "pg19-validation-53682": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/53682.txt",
+          "sha256": "4e78bf89eff3b5061d926fc06d1fdcd522864bd993595f97372e72215b69c2f0",
+          "character_offset": 43350
+        },
+        "pg19-validation-54098": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/54098.txt",
+          "sha256": "f9704c7d8b774a835367ae94493ab4f8dba8c87e7ba9aa71d29ba44e20a1b8f5",
+          "character_offset": 83416
+        },
+        "pg19-validation-555": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/555.txt",
+          "sha256": "a08e6cdef563d273e6326e8ab14946db7d7a78213599dd43af2f300457b0ce26",
+          "character_offset": 157301
+        },
+        "pg19-validation-55658": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/55658.txt",
+          "sha256": "cb6f11d0aa12886613f08d0f85f6b24aa3edd85be6f2c0118d3108d08778c09d",
+          "character_offset": 247043
+        },
+        "pg19-validation-56719": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/56719.txt",
+          "sha256": "93d959db5c8cd4ca1a3a0271653589e519597d371efd5f3bfb55708359845b98",
+          "character_offset": 112210
+        },
+        "pg19-validation-57843": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/57843.txt",
+          "sha256": "e64095db4123f118e1b59766902b209d9e9b7e576e9bf1a20a50aae0a930ec7f",
+          "character_offset": 112983
+        },
+        "pg19-validation-58093": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/58093.txt",
+          "sha256": "e6cf11e7fba84c5d9604fb89a671994ab874f2aed82f6afd68c7913ae2fcb61e",
+          "character_offset": 161085
+        },
+        "pg19-validation-6404": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/6404.txt",
+          "sha256": "b262eda40fba85a7c11dd27462dfd4e7bf5625552931e9edc5e7e26e36458925",
+          "character_offset": 15676
+        },
+        "pg19-validation-7510": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/7510.txt",
+          "sha256": "6fd10db2605118d8659f9a7e7b337b1730341830a6ac43c7ab087ba709e205de",
+          "character_offset": 243054
+        },
+        "pg19-validation-8545": {
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/validation/8545.txt",
+          "sha256": "5405bed8a7324feeb09c3b029567301b6efa00a281d2e528fc8efc501cfa3952",
+          "character_offset": 778139
+        }
+      }
+    },
+    "wiki_c4_validation": {
+      "items": 128,
+      "sha256": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0",
+      "source": {
+        "filename": "c4-validation.00000-of-00008.json.gz",
+        "url": "https://huggingface.co/datasets/allenai/c4/resolve/1588ec454efa1a09f29cd18ddd04fe05fc8653a2/en/c4-validation.00000-of-00008.json.gz",
+        "sha256": "1f25b6af12da84115301d4ee93ea5246c8fea5bb4a2008472794d95b917cc97f",
+        "size": 40471190
+      },
+      "selection": {
+        "hash_salt": "drydistill-c4-validation-v1",
+        "max_per_hostname": 1,
+        "characters_per_excerpt": 8192,
+        "scope": "first English validation shard"
+      }
+    }
+  },
+  "runtime": {
+    "rope_policy": "per-layer",
+    "transformers": "5.6.2"
+  },
+  "code_sha256": {
+    "scripts/score_sharded_olmo_qk.py": "79f5e4944fb87c37578ef1d31a3601a5787006de4708c641c203914c5c916f07",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "src/drydistill/olmo_rope.py": "78c3368b0384d7907a812fb159e4b73ffa7686b998df1bb87eb1c24b527687a0",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c"
+  },
+  "devices": [
+    "cuda:0",
+    "cuda:1"
+  ],
+  "split_at": 31
+}

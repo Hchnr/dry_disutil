@@ -1,0 +1,91 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "5cd9d6e720366ec8f975e112b36b25d74a9ad6eeac39692103bc888f66ec6700",
+  "omitted_payload_fields": {
+    "ids": 8
+  },
+  "public_evidence": {
+    "devices": [
+      "cuda:5",
+      "cuda:6"
+    ],
+    "fit": {
+      "pg19": [
+        {
+          "id": "44127",
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/train/44127.txt",
+          "token_offset": 2048,
+          "source_sha256": "0834aeac27e29d7d8395f8aaaeb69975d4ead89af85df37c91dc36168ae2465c"
+        }
+      ],
+      "wiki": [
+        {
+          "id": "train-0583",
+          "text_sha256": "e2db2d3059c716970e7fa2d50794d83dbb6c3d0e47e6277d3b31dbcad328ac3c"
+        },
+        {
+          "id": "train-0056",
+          "text_sha256": "217a4c19cc6a7c25c14daa5ef5e44c688cdb8cf3498188af80e99f2f7ee4f069"
+        },
+        {
+          "id": "train-0192",
+          "text_sha256": "0c8dfad8159c624ec95811c0b4544a6a6fabb4522d5f562ebdf6d59004653225"
+        }
+      ]
+    },
+    "check": {
+      "pg19": [
+        {
+          "id": "26278",
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/train/26278.txt",
+          "token_offset": 2048,
+          "source_sha256": "4a701f65c204a225ad0ae4f4926fa2f7df1143e776ce2deba4381fff80656489"
+        }
+      ],
+      "wiki": [
+        {
+          "id": "train-0523",
+          "text_sha256": "285bf5f030cef44224263136d947e221e86674891610b02d0141369080f89fe3"
+        },
+        {
+          "id": "train-0306",
+          "text_sha256": "90ea123854417d2985daa6217b4eea4f111ac9f1ccbfe67c185661da233ce87c"
+        },
+        {
+          "id": "train-0206",
+          "text_sha256": "e90ffe5aa5f039fc327594ff99a9a3eaca4d2fd9da787f0e3d40e97f666fe216"
+        }
+      ]
+    },
+    "parameters": 30802993408,
+    "roles": [
+      "unsigned_192",
+      "signed_exchange_192"
+    ],
+    "native_parent_parameters": 30805942528,
+    "stride": 16,
+    "packet": 16,
+    "net_packets": 12,
+    "max_gross_restoration_packets": 8,
+    "control": "Use native per-document RMS Jacobian energy to select nested 16/32 cuts. Allocate by the worst FIT document's exact normalized distance from the original compact parent.",
+    "candidate": "Identify exact BF16 teacher coordinates in the accepted FFN. From the same compact hidden state compute the full teacher FFN branch and the signed post-RMS residual. Use Jacobian cross terms against that existing residual to select nested low-increment live cuts and a packet of 16 beneficial omitted channels to restore. Re-rank cuts conditioned on actual reconstructed teacher contributions. Use exact post-RMS squared error on the same sampled FIT windows for the integer allocation, balancing worst document drift. At most eight total restoration packets and two net removed packets per layer. Both models net remove 192 BF16 SwiGLU columns; hold all other tensors fixed.",
+    "gates": "Historical TRAIN CHECK diagnostic only. Both artifacts run original development, native generation and fresh C4. First prefer eligible signed arm then eligible unsigned arm. Only the selected artifact enters the existing three independent text experiments and complete original utility following the original +2% gates.",
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_ffn_signed_teacher_residual.py": "c5d6ba6482ced03c1ad1ca75c65ec8abd5742707926d8c8f58a8aa305237af5f",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_ffn_to_readout_budget.py": "ce10547c2fbc8de9b43f71650786788de8d47eaaba47f372a2b05b0b29fb7082",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_rank1280_tail_guard.py": "fd14dfa980ee8c67e5d6c1fbda16846756a406efa1e2349d0e228c2ee1f9cf6c",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_rare_output_anchors.py": "b8be86556f54bb2f81497244691dde6368ab10993c0af58fbaebb637381fc74b",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/outcome.json": "16b98576cb2c3692ad4b20d2bca94e30907816fcbec2c97b1f0c2d63f8a6e3b5",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/protocol.json": "703f864f993fee81eb21875e1eac74e118045d5ffb06318e80b9845985118022",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/overlay.json": "23b81933fa4dbcaf1d9d3366c3ba6a4f4886cc7aab91120835521e3891257e13",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/vocab_branch.json": "7be8ce124b28561ae51778f94d226816fd0617c9934b741e19cdd33e7e481d99",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/model.safetensors.index.json": "d7da24843178808f16c89022acaf55397c507a9f0aa82a1a31004ff0e8054293",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "/tmp/dry_disutil_20261218/olmo32b/source/source.json": "42989239726a58e42a28a2182996af65e04dcc8d13f9d8122aab2c08c818d4b8",
+      "/tmp/dry_disutil_20261218/olmo32b/source/model.safetensors.index.json": "3205da1ac0415defc36d21c9d3bbaea984a6697f34a229659ed069b3eea8958b",
+      "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/protocol.json": "abdf145061080136d24fd4a789b083960fa1ed6dc466bb7024c98611997cdc62",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/global_c4_anchor_confirmation/protocol.json": "853267988a3c4758b850725ae9082b222126006a63cdc6a9353f99fdbdada650",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/global_c4_anchor_confirmation/teacher/fresh_c4.jsonl": "30d4d909a8c59baee61cca3b610b9878b8deba5299c6e32ddb6a6a8850739217"
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "protocol_sha256": "669229d6ca9b705ee0dcfe1c3ca4d5473b5575871f90252cdfc8310a9159a3c0",
+  "roles": {
+    "sequential_gains": {
+      "manifest": {
+        "manifest_sha256": "bb98b58483c4bbf67f4707d49707dcbd3a879f6f4e1f865632f0214cfd17ef64",
+        "net_head_and_layout_bytes": 42936200
+      },
+      "parameters": 30809070848,
+      "tensor_bytes": 61619498744,
+      "probability_alignment": [
+        {
+          "positions": 2047,
+          "parent_mass": 4.9751761252991855e-06,
+          "bias": {
+            "predicted_mass": 5.010965651308652e-06,
+            "mean_absolute_position_tail_mass_error": 4.589060509374576e-08,
+            "mean_absolute_row_mass_error": 2.788592041724769e-07
+          }
+        },
+        {
+          "positions": 6141,
+          "parent_mass": 6.234376542124664e-06,
+          "bias": {
+            "predicted_mass": 6.2007552514842246e-06,
+            "mean_absolute_position_tail_mass_error": 8.88818973976413e-08,
+            "mean_absolute_row_mass_error": 2.7975227112619905e-07
+          }
+        }
+      ]
+    },
+    "joint_complement_gains": {
+      "manifest": {
+        "manifest_sha256": "5b1af52e9da6caf8b3c92f1a20b8c3270739a2bbcfe337f8a75e924fa6ee3e3c",
+        "net_head_and_layout_bytes": 42936200
+      },
+      "parameters": 30809070848,
+      "tensor_bytes": 61619498744,
+      "probability_alignment": [
+        {
+          "positions": 2047,
+          "parent_mass": 4.9751761252991855e-06,
+          "bias": {
+            "predicted_mass": 5.074613454780774e-06,
+            "mean_absolute_position_tail_mass_error": 1.159166416186963e-07,
+            "mean_absolute_row_mass_error": 2.7432193405729777e-07
+          }
+        },
+        {
+          "positions": 6141,
+          "parent_mass": 6.234376542124664e-06,
+          "bias": {
+            "predicted_mass": 6.135094281489728e-06,
+            "mean_absolute_position_tail_mass_error": 1.87441244747788e-07,
+            "mean_absolute_row_mass_error": 2.747130167790601e-07
+          }
+        }
+      ]
+    }
+  },
+  "baseline_weight_metric": {
+    "backend": "torch CUDA symmetric eigh, FP32",
+    "whitened_total_energy": 16045.50390625,
+    "residual_whitened_squared_error": 1944.692138671875,
+    "unexplained_fraction": 0.12119857064223355,
+    "exact_unrounded_eigenvalue_unexplained_fraction": 0.12119574099779129,
+    "solver_seconds": 0.3312327340245247
+  },
+  "joint_gain_comparison": {
+    "old_gain_values_changed": 32663,
+    "old_gain_rows_changed": 8192,
+    "accepted_lower_or_equal_bf16_rows": 8192,
+    "reference_residual_sum": 1944.692138671875,
+    "joint_residual_sum": 1737.798828125,
+    "reference_error_quantiles": [
+      0.24808384478092194,
+      0.2839120030403137,
+      0.2905355393886566,
+      0.30177491903305054
+    ],
+    "joint_error_quantiles": [
+      0.22305814921855927,
+      0.2631192207336426,
+      0.27106305956840515,
+      0.2850147783756256
+    ],
+    "mean_abs_gain_change": 0.11449576914310455
+  },
+  "natural_check": {
+    "pg19": {
+      "states": 2047,
+      "events_p_ge_0.001": 2,
+      "arms": {
+        "sequential_gains": {
+          "mean_abs_error": 0.38963180780410767,
+          "posterior_weighted_abs_error": 0.8033528327941895,
+          "posterior_weighted_row_peak_abs_error": 1.3113253116607666,
+          "high_p_abs_error": 1.1171875
+        },
+        "joint_complement_gains": {
+          "mean_abs_error": 0.3670133352279663,
+          "posterior_weighted_abs_error": 0.7618857622146606,
+          "posterior_weighted_row_peak_abs_error": 1.235069990158081,
+          "high_p_abs_error": 1.171875
+        }
+      }
+    },
+    "wiki": {
+      "states": 6141,
+      "events_p_ge_0.001": 2,
+      "arms": {
+        "sequential_gains": {
+          "mean_abs_error": 0.45542123913764954,
+          "posterior_weighted_abs_error": 0.8471787571907043,
+          "posterior_weighted_row_peak_abs_error": 1.6172828674316406,
+          "high_p_abs_error": 2.6640625
+        },
+        "joint_complement_gains": {
+          "mean_abs_error": 0.42984360456466675,
+          "posterior_weighted_abs_error": 0.9337999224662781,
+          "posterior_weighted_row_peak_abs_error": 2.0229244232177734,
+          "high_p_abs_error": 3.109375
+        }
+      }
+    }
+  },
+  "seconds_after_model_load": 20.357858795672655
+}

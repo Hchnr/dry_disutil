@@ -1,0 +1,164 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "374d57f9b84667bf3fbd5161fca1dc3a12b1c005aef13f545a668152d20f5da3",
+  "omitted_payload_fields": {
+    "ids": 4
+  },
+  "public_evidence": {
+    "sources": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/probe_olmo_b2_k_output_pitch.py": "38bb9948268eb714ddebf8892e6538fb458d355968e5c37366eb3aa2cced4b6f",
+      "src/drydistill/olmo3_b2_pitched_k.py": "c3387a1148573a366687e4c3c1ea3e700911e132459f62dad2e50aa6487dfc2e",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_approximate_padded_k/shared_fresh_paired/protocol.json": "fd6228ac394967d62489405e09f579d8856c3134e0362585f1f0a443ae0cca8d",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_long_first_batch_profile/qk_dispatch/output_padding/protocol.json": "1c6746262b5df4f276418020637e8b978d1abb879a46123b5d3d89c066e9d7a5",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_long_first_batch_profile/qk_dispatch/output_padding/result.json": "246b11d5fbe98ca56b48d5ebbe96726755eee61a09a70fe561f4965d46834e82",
+      "/opt/pytorch/pytorch/aten/src/ATen/native/cuda/Blas.cpp": "a3e2c08f426017a88ffaaff6f1fa79e11adf4c256109285b75f521de8846064f"
+    },
+    "cases": {
+      "c4": {
+        "length": 1280,
+        "requests": [
+          {
+            "id": "c4-activation-heldout-07-035302",
+            "source": {
+              "host": "wwa.kiplinger.com",
+              "text_sha256": "9cdf2ee5b23b0b41c8973117c01451165618f22da60e4e07af4a582a24f470b5"
+            },
+            "prefix_tail_positions": [
+              225,
+              239,
+              241,
+              266,
+              514,
+              523,
+              590,
+              721,
+              815,
+              828,
+              882,
+              935,
+              944,
+              946,
+              1069,
+              1216
+            ],
+            "suffix_tail_positions": [
+              1299
+            ]
+          },
+          {
+            "id": "olmo-crossplane-c4-02-033187",
+            "source": {
+              "host": "firstdealnow.com",
+              "text_sha256": "84d273de1bb04fdaea07e998032cbba8a9aef1872e2c419aa4ff85c74908d425"
+            },
+            "prefix_tail_positions": [
+              135,
+              137,
+              151,
+              162,
+              167,
+              205,
+              220,
+              307,
+              309,
+              414,
+              450,
+              572,
+              935,
+              996
+            ],
+            "suffix_tail_positions": [
+              1306
+            ]
+          }
+        ]
+      },
+      "pg19": {
+        "length": 1280,
+        "requests": [
+          {
+            "id": "pg19-test-49529",
+            "source": {
+              "source": "https://storage.googleapis.com/deepmind-gutenberg/test/49529.txt",
+              "sha256": "d7887877fe2e794196b741c6c122c605df89818d9a7c37e7406ae234acc8d329",
+              "character_offset": 338385
+            },
+            "prefix_tail_positions": [
+              0,
+              219,
+              611,
+              860,
+              954,
+              1118
+            ],
+            "suffix_tail_positions": [
+              1288,
+              1303
+            ]
+          },
+          {
+            "id": "pg19-test-3754",
+            "source": {
+              "source": "https://storage.googleapis.com/deepmind-gutenberg/test/3754.txt",
+              "sha256": "05c3b16201f534fd6ab8643feb9b1c59e482a913c9a47fd513255791d9e67f60",
+              "character_offset": 286055
+            },
+            "prefix_tail_positions": [
+              301,
+              419,
+              597,
+              762,
+              784,
+              1164,
+              1255
+            ],
+            "suffix_tail_positions": [
+              1286
+            ]
+          }
+        ]
+      }
+    },
+    "models": {
+      "teacher": {
+        "path": "data/models/olmo-base",
+        "params": 7298011136,
+        "sha256": {
+          "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+          "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+          "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+          "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70",
+          "source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+          "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+        }
+      },
+      "rank384_real_attention": {
+        "path": "/tmp/dry_disutil_20261218/olmo3_vocab_paired_parent/real_attention_swap/rank384_real_attention",
+        "params": 6849500672,
+        "sha256": {
+          "model.safetensors": "f1291ad272c501e0512942d7d0e0b6a49c87a43328d1a04c2c28af7ab10b8b91",
+          "embedding_parent.safetensors": "4dc5f0a4026913ba02d8193c53ccbf4a10e5abd2d4a7ef4c2521d9515cf2932b",
+          "embedding_second_parent.safetensors": "ef476d13b83d24123a08a7b19c28f6d3e4189c9799ff70f16cc7fe150c2d350a",
+          "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+          "config.json": "f2095ec0af74be5dbcc73d0ee448debccd1b784f4a73fcdf981cdb50cf5abd99",
+          "mapping.json": "298391f0d74c54da0cb8cc7022a8305db50bc2c21add695140ea2b45344654b2"
+        }
+      }
+    },
+    "layers": [
+      0,
+      15,
+      31
+    ],
+    "roles": [
+      "linear",
+      "tight_out",
+      "pitch64_out"
+    ],
+    "pitch": 64,
+    "paired_repeats": 16,
+    "inner_replays": 8,
+    "required_input_layer_median_speedup": 0.05,
+    "scope": "Keep B2x1280, original weights and their logical odd output size including eight repair rows. Only change mm.out destination stride to 64 alignment in one reusable arena. Compare stock F.linear and a native-width contiguous torch.mm.out API control. Measure every logical coordinate, original Q/K restore and RMS, CUDA dispatch, padding-write sentinel and captured timing. Require exact parity in all six layer states and at least 5% faster per-state relative to stock before whole-model integration. Shared-load timings are isolated diagnostics only."
+  }
+}

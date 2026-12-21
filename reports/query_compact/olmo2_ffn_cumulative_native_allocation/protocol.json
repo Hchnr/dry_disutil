@@ -1,0 +1,71 @@
+{
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo2_ffn_cumulative_native_allocation.py": "5f708a8f3b2198773b49e15159941a90421cd368a5962193840124606301caa6",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo2_ffn_native_window_allocation.py": "7497cbaea6f68c97a050e2175fb78c17044b3a10d948bc916e9c07b02fb92ef7",
+    "reports/query_compact/olmo2_ffn_window_donor_response/fit_response.json": "4fa9a0251b024b30049a4508aff3b25eb3ea92e83ef128c7543bed93cdd296f0",
+    "reports/query_compact/olmo2_ffn_native_window_allocation/protocol.json": "82dd9d3bf51b19803966e2e8d333a625607461bf16d5e2dbf3c065167d39289a",
+    "reports/query_compact/olmo2_ffn_native_window_allocation/fit_selection.json": "0cb3185d0d891aaa2d7eac48f0e63a566675d0bcd2bc77be75f4de7913e46e7e",
+    "reports/query_compact/olmo2_ffn_native_window_allocation/scopes_0.json": "1d42767c261ead2676eb34d08e98031c50bfa739449fbd6f0755c809e86c19b5",
+    "reports/query_compact/olmo2_ffn_native_window_allocation/scopes_1.json": "9cf411ea546f8491497350e5c62b536928ebdbb09999666398d313050f71f575"
+  },
+  "fit_bounds": [
+    0.002,
+    0.012,
+    0.003
+  ],
+  "budget_channels": 512,
+  "parameters": 6997995520,
+  "teacher_parameters": 7298617344,
+  "per_layer_packet": 32,
+  "groups": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6,
+      7
+    ],
+    [
+      8,
+      9,
+      10,
+      11
+    ],
+    [
+      12,
+      13,
+      14,
+      15
+    ],
+    [
+      16,
+      17,
+      18,
+      19
+    ],
+    [
+      20,
+      21,
+      22,
+      23
+    ],
+    [
+      24,
+      25,
+      26,
+      27
+    ],
+    [
+      28,
+      29,
+      30,
+      31
+    ]
+  ],
+  "method": "Cut a complete fixed 32-coordinate packet in each of four selected four-layer groups. Reuse the corresponding independent native group effects for the first round only. At each remaining round compare each nonselected group on top of the actual cumulative native BF16 body, with full-vocabulary logits on the original TRAIN FIT all the way through the model. Minimize the worst fraction of the unchanged mean NLL, document peak NLL or KL limits, then the worst top-three, then the worst document and mean KL. No scope additions use independent TRAIN. Export one agreed 512-channel research artifact, and proceed to the same independent TRAIN and original quality series only if its final native FIT meets all fixed bounds."
+}

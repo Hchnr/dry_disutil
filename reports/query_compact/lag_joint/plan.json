@@ -1,0 +1,20 @@
+{
+  "teacher": "data/models/olmo-base",
+  "seed_checkpoint": "/tmp/dry_disutil_20261218/query_calibration_context/tailrankfisher512",
+  "training_path": "data/eval/wiki_train.jsonl",
+  "training_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+  "calibration_article": "train-0000",
+  "prefix_tokens": 512,
+  "token_ids_sha256": "86ad800d071020e8086da4471ebc0db30bd0066a9730958389784d1b016dc6db",
+  "query_start": 384,
+  "fit_queries": "even zero-based query positions",
+  "guard_queries": "odd zero-based query positions",
+  "near_max_distance": 64,
+  "objective_weights": {"body": 0.5, "near_body": 0.25, "far_body": 0.25},
+  "shortlist_per_side": 3,
+  "max_swaps_per_head": 1,
+  "maximum_change_in_raw_row_energy_fraction": 0.002,
+  "qk_rows_removed_net": 106905,
+  "rank": 9,
+  "selection": "For equal physical row cost and equal Q/K-active status, shortlist paired restoration and deletion by the exact local KL gradient at the seeded full mask. Accept only pairs that reduce the exact local KL in both calibration query subsets. For every head, choose the pair that gives the largest worst relative reduction. Original dense Q/K RMSNorm denominators are frozen for this local diagnosis."
+}

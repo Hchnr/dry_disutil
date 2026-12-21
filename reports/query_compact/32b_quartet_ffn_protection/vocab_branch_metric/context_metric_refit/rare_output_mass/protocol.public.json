@@ -1,0 +1,77 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "bad031563c881bd1282b13e6bd08228015ac2efa79a30e1797262adb4ad940f9",
+  "omitted_payload_fields": {
+    "ids": 8
+  },
+  "public_evidence": {
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_rare_output_mass.py": "25196c05a5a4002bd4c9f3636157edc492f4d0b1758a2c4df7506151c409ec62",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_vocab_context_metric.py": "90278b4bd51730e9e1b5d678a6c3c341c81e9b24c32c50250e7e97d36e2b1225",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_vocab_multi_anchors.py": "1523a7b587d4a2250cb07ab7ffd8423d26d3cb57f8ef0323a4275bbc0011b472",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/observed_exposure_reallocation/protocol.json": "ec8fff05be74246c7085bd293a1e12e77930a4f536029977bba827e77413934b",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/static_refit/vocab_branch.json": "1103dc16554a1e2962b5a980d173d6b4ea72c1da2319948d5850efa8dba0f807",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/static_refit/model.safetensors.index.json": "1e28d79e8704528e436f8316b6f477ff234cf3e6fa5b101792ed969f7a5fe459",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/static_refit/config.json": "72efc1f0ed1161e4205a54d94110f61d21c4c4315fde9ef17163bbc33c9a6149",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/static_refit/holdout.json": "a25c48b903bdaf02d524b7b6d8a7c462783c586dd6d2010857f4d496ca92c654",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/global_c4_anchor_confirmation/protocol.json": "853267988a3c4758b850725ae9082b222126006a63cdc6a9353f99fdbdada650",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/global_c4_anchor_confirmation/teacher/fresh_c4.jsonl": "30d4d909a8c59baee61cca3b610b9878b8deba5299c6e32ddb6a6a8850739217",
+      "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/protocol.json": "abdf145061080136d24fd4a789b083960fa1ed6dc466bb7024c98611997cdc62"
+    },
+    "parameters": 30792278272,
+    "rank": 256,
+    "rows": 8192,
+    "fit": {
+      "pg19": [
+        {
+          "id": "44127",
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/train/44127.txt",
+          "token_offset": 2048,
+          "source_sha256": "0834aeac27e29d7d8395f8aaaeb69975d4ead89af85df37c91dc36168ae2465c"
+        }
+      ],
+      "wiki": [
+        {
+          "id": "train-0583",
+          "text_sha256": "e2db2d3059c716970e7fa2d50794d83dbb6c3d0e47e6277d3b31dbcad328ac3c"
+        },
+        {
+          "id": "train-0056",
+          "text_sha256": "217a4c19cc6a7c25c14daa5ef5e44c688cdb8cf3498188af80e99f2f7ee4f069"
+        },
+        {
+          "id": "train-0192",
+          "text_sha256": "0c8dfad8159c624ec95811c0b4544a6a6fabb4522d5f562ebdf6d59004653225"
+        }
+      ]
+    },
+    "check": {
+      "pg19": [
+        {
+          "id": "26278",
+          "source": "https://storage.googleapis.com/deepmind-gutenberg/train/26278.txt",
+          "token_offset": 2048,
+          "source_sha256": "4a701f65c204a225ad0ae4f4926fa2f7df1143e776ce2deba4381fff80656489"
+        }
+      ],
+      "wiki": [
+        {
+          "id": "train-0523",
+          "text_sha256": "285bf5f030cef44224263136d947e221e86674891610b02d0141369080f89fe3"
+        },
+        {
+          "id": "train-0306",
+          "text_sha256": "90ea123854417d2985daa6217b4eea4f111ac9f1ccbfe67c185661da233ce87c"
+        },
+        {
+          "id": "train-0206",
+          "text_sha256": "e90ffe5aa5f039fc327594ff99a9a3eaca4d2fd9da787f0e3d40e97f666fe216"
+        }
+      ]
+    },
+    "selection": "Select by equal-domain parent posterior for old input-tail IDs, exclude all fit target IDs and tokenizer added symbols. Input factors and all body weights remain shared.",
+    "factorization": "Centered two-domain covariance with an isotropic ridge at one quarter of its mean diagonal. BF16 factors, frequency weights clipped to [1/4,4] before the shared basis.",
+    "contrast": "Same physical rows, rank and factors. One arm matches mean logits; one matches mean unnormalized probability after dividing by each position's original partition. Fit biases independently before opening the diagnostic check.",
+    "gate": "Paired 95% teacher-relative upper PPL <=+2% on the two original dev cohorts and the previously sealed globally deduplicated C4 before any original holdout."
+  }
+}

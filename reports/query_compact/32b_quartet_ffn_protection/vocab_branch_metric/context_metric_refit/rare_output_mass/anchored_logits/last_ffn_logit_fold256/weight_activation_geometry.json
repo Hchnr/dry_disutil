@@ -1,0 +1,177 @@
+{
+  "parent": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_shared_output_rows/rank128_4096_exact_shared_output_rows",
+  "parent_manifest_sha256": "92137446178cb124e798477c6cdf9c44eeb30093a7380780763183a43e32bc3b",
+  "archive_cache_sha256": "df85d1e64c9726f5845b76e1c81835dfd517d14e76d7582124876c258c08557e",
+  "weight_abs_quantile_probs": [
+    0.5,
+    0.9,
+    0.99,
+    0.999,
+    0.9999
+  ],
+  "channel_quantile_probs": [
+    0.01,
+    0.1,
+    0.5,
+    0.9,
+    0.99
+  ],
+  "weight_abs_quantile_sampling": "deterministic every eighth row and column; channel RMS and zero counts exact",
+  "weights": {
+    "gate_proj": {
+      "shape": [
+        26704,
+        5120
+      ],
+      "abs_value_subsample_quantiles": [
+        0.0137939453125,
+        0.033935546875,
+        0.053955078125,
+        0.06982421875,
+        0.083984375
+      ],
+      "rms_by_channel_quantiles": [
+        0.016050830483436584,
+        0.019361993297934532,
+        0.02050739899277687,
+        0.02271834947168827,
+        0.02497132495045662
+      ],
+      "zero_fraction": 0.0
+    },
+    "up_proj": {
+      "shape": [
+        26704,
+        5120
+      ],
+      "abs_value_subsample_quantiles": [
+        0.01422119140625,
+        0.034912109375,
+        0.055419921875,
+        0.07177734375,
+        0.0869140625
+      ],
+      "rms_by_channel_quantiles": [
+        0.0177752822637558,
+        0.0199916809797287,
+        0.021049633622169495,
+        0.02316957339644432,
+        0.025011591613292694
+      ],
+      "zero_fraction": 0.0
+    },
+    "down_proj": {
+      "shape": [
+        5120,
+        26704
+      ],
+      "abs_value_subsample_quantiles": [
+        0.0135498046875,
+        0.03369140625,
+        0.0537109375,
+        0.07080078125,
+        0.10498046875
+      ],
+      "rms_by_channel_quantiles": [
+        0.015828236937522888,
+        0.01893792115151882,
+        0.020389951765537262,
+        0.02246067114174366,
+        0.024893343448638916
+      ],
+      "zero_fraction": 0.0
+    }
+  },
+  "bf16_native_activations": {
+    "fit/c4_train": {
+      "scored_tokens": 384,
+      "activation_rms_by_channel_quantiles": [
+        0.14628227055072784,
+        0.28088945150375366,
+        0.9976131916046143,
+        4.656571865081787,
+        14.578001022338867
+      ],
+      "weighted_contribution_score_quantiles": [
+        1.862597400759114e-07,
+        5.795117203888367e-07,
+        3.4489555673644645e-06,
+        6.294649210758507e-05,
+        0.0007988973520696163
+      ]
+    },
+    "fit/pg19_train": {
+      "scored_tokens": 512,
+      "activation_rms_by_channel_quantiles": [
+        0.03596723824739456,
+        0.0860099270939827,
+        0.4216851592063904,
+        4.338042736053467,
+        15.666202545166016
+      ],
+      "weighted_contribution_score_quantiles": [
+        1.036928232167611e-08,
+        4.298851763451239e-08,
+        5.910402478548349e-07,
+        4.1489223804092035e-05,
+        0.0007620132528245449
+      ]
+    },
+    "check/c4_train": {
+      "scored_tokens": 384,
+      "activation_rms_by_channel_quantiles": [
+        0.11945021152496338,
+        0.2232961356639862,
+        0.8985821008682251,
+        4.493037700653076,
+        14.26700496673584
+      ],
+      "weighted_contribution_score_quantiles": [
+        1.310862671743962e-07,
+        4.389296464069048e-07,
+        2.996042439917801e-06,
+        5.868227162864059e-05,
+        0.0007633186760358512
+      ]
+    },
+    "check/pg19_train": {
+      "scored_tokens": 512,
+      "activation_rms_by_channel_quantiles": [
+        0.0426090806722641,
+        0.09779512137174606,
+        0.488961786031723,
+        4.352024555206299,
+        15.575068473815918
+      ],
+      "weighted_contribution_score_quantiles": [
+        9.479124152278473e-09,
+        4.855315083318601e-08,
+        7.409282147818885e-07,
+        4.198524766252376e-05,
+        0.0007450029952451587
+      ]
+    }
+  },
+  "rank_comparisons": {
+    "fit/c4_train vs fit/pg19_train": {
+      "spearman": 0.62446528673172,
+      "bottom_256_overlap": 34
+    },
+    "check/c4_train vs check/pg19_train": {
+      "spearman": 0.6301681995391846,
+      "bottom_256_overlap": 29
+    },
+    "fit/c4_train vs check/c4_train": {
+      "spearman": 0.7506396174430847,
+      "bottom_256_overlap": 94
+    },
+    "fit/pg19_train vs check/pg19_train": {
+      "spearman": 0.8909111618995667,
+      "bottom_256_overlap": 93
+    },
+    "fit minimax vs down_weight_energy_alone": {
+      "spearman": 0.14923642575740814,
+      "bottom_256_overlap": 2
+    }
+  }
+}

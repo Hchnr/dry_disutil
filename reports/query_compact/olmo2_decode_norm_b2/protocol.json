@@ -1,0 +1,96 @@
+{
+  "b1_precision_source_result_sha256": "744e7d04f806e061779a27582d19b58ccda815d3c9a32e9cade5c38f1e106d7a",
+  "source_files": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo2_decode_norm_batch.py": "75d4d4890738e567bf29f308ab8f00ecccf24c423d725240d2e2b4309710d8fe",
+    "src/drydistill/compact_decode_norm_batch.py": "602de6908c424847d1c76bbc0129ca82f2b193bf55ea02e549cebcc56a906fa4",
+    "src/drydistill/compact_decode_norm.py": "86251ee8a2f1dc42c998c4db8d041b85e3cdcda14fc0d5890a5551572c6dd6d4",
+    "src/drydistill/compact_decode_fusion.py": "55e57b1f398d2627c57226d447938e8bd8ac3f08e4c165560a4e6efb68194847",
+    "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+    "scripts/bench_olmo2_whole_graph.py": "cfb65c20c225f876b2e19084c77630c7c7610d1ed5809ef662a9370d14a349c2"
+  },
+  "checkpoint_receipts": {
+    "teacher": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+    "physical": "3e4d43c11f9f4ca8e1ee39d856d8ae8747525e978c3918a3f75abb6b7fd5e472"
+  },
+  "previous_input_sources": {
+    "reports/query_compact/olmo2_qk_pair_graph/plan.json": "e32b93e54f4bff0af259b28bfd6dad9f746e80cf97dd1a883cb96802b0416de4",
+    "reports/query_compact/olmo2_qk_pair_graph/teacher_plan.json": "5c75b52350662c5b11ea7a88cb1717d3871ebb1afb7d8ef9df78c87af0267c2f",
+    "reports/query_compact/olmo2_prefill_restore/plan.json": "7ff4c8e30cb5963b0affa777fe26d13c25918d3455d7f411c4a293fed77fe23d",
+    "reports/query_compact/olmo2_prefill_restore/alignment_plan.json": "370191808a84a5a5bb95778eb469657bed5a39513a35df600ca3f4c8a39f2443",
+    "reports/query_compact/olmo2_aligned_prefill/plan.json": "bb13234a64631697027e72ba83b9de27c1b5e10bad5965be36b4664a54795c5f",
+    "reports/query_compact/olmo2_physical_qk_alignment/timing_protocol.json": "d221ad7a0cf9d3c3954f972c2c7d2eabc4647f61d382607cd4cc19b04d09b8ee",
+    "reports/query_compact/olmo2_decode_norm_independent/protocol.json": "307353d6b86062798e24504f30d13ff52decea0fe8cf3c036105246fe44faa3e"
+  },
+  "excluded_ids": [
+    "c4-host-holdout-2-007495",
+    "c4-host-holdout-2-026026",
+    "c4-host-holdout-2-028449",
+    "c4-host-holdout-2-033814",
+    "c4-host-holdout-3-004546",
+    "c4-host-holdout-3-011584",
+    "c4-host-holdout-3-025973",
+    "c4-host-holdout-3-026611",
+    "pg19-test-2544",
+    "pg19-test-3247",
+    "pg19-test-37006",
+    "pg19-test-58598",
+    "pg19-validation-34100",
+    "pg19-validation-43423",
+    "pg19-validation-51859",
+    "pg19-validation-6404"
+  ],
+  "new_cases": {
+    "c4": {
+      "corpus": "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl",
+      "corpus_sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "prefix_tokens": 768,
+      "rows": [
+        {
+          "id": "c4-host-holdout-2-010956",
+          "actual_tokens": 1806,
+          "first_256_sha256": "0cb13570505969813a1689d4f4d5bce5f19bc448a5c5a6aae9519db39c114e24",
+          "prefix_sha256": "3cecce8007707ecb394ee43be20034ef716c491d828b8b48bade266003362690",
+          "forced_suffix_sha256": "e0f5d5aa228fcffd89ce3832284ee3ebbfc5dfffee04649c4de9e56196423ea0"
+        },
+        {
+          "id": "c4-host-holdout-3-044358",
+          "actual_tokens": 1898,
+          "first_256_sha256": "395311d99d9d7e359f85e1c2d33cec4f6c3b44a85272117c614db2fd800b5a73",
+          "prefix_sha256": "05a7e7e70f0d9ee29ebcf4740901853d42365a542b7805555a9f954ccb9cc601",
+          "forced_suffix_sha256": "489d89296418f6f9309fc7d1cf4c2eb63a8a8e26b8c45643e530817ce3e1f4dc"
+        }
+      ]
+    },
+    "pg19": {
+      "corpus": "data/pg19_long/wiki_pg19_validation.jsonl",
+      "corpus_sha256": "3658731d0f69813317d161a4eac249f157ab50d790d16d78f1a861aed57aed79",
+      "prefix_tokens": 1536,
+      "rows": [
+        {
+          "id": "pg19-validation-28776",
+          "actual_tokens": 11373,
+          "first_256_sha256": "f69e7802775234391833f3d11ccfc6a2961d934d84d3252d5fecbc46b5b8b939",
+          "prefix_sha256": "c61fa7e610f144dba1c49c428a0486ed7b1dfcdcdc2b3af706264229cc4d22e0",
+          "forced_suffix_sha256": "97d67825ca4e71c62afac5e441802fcca6a6b8fcbdf10b15920b40661df4f16f"
+        },
+        {
+          "id": "pg19-validation-34016",
+          "actual_tokens": 14341,
+          "first_256_sha256": "f913df2052b1d776cf93dcb5bd63a095bc82ff84a13dd0f28776c145aca1db2a",
+          "prefix_sha256": "52907749007209176afaa0f66c8a09104bd75d3948f0f9dd3cdaafb34560de5b",
+          "forced_suffix_sha256": "a157808fa540b8fa53bbcf59cbec2912939f9b444c5ea227f91b521a69f4c1cb"
+        }
+      ]
+    }
+  },
+  "batch": 2,
+  "decode": 64,
+  "capacity": 2112,
+  "rounds": 12,
+  "warmups": 2,
+  "exactness": "Compare both candidates to the same native compact B2 whole graph. Require bitwise equality of 64 initial Q/K+RMS tensors containing both actual rows, all 65 full-vocabulary vectors in both rows, and both 64-ID independent greedy trajectories, in each cohort.",
+  "selection": "Prefer one native mean and rsqrt over both sides and both rows. Benchmark it against the precision-passing B2 separate native reductions and the full teacher. If the one-reduction candidate fails, only the exact separate-reduction fused candidate is eligible, with the native compact B2 graph as comparison.",
+  "targets": "12 rotated rounds each. Same physical rows, model parameters, cache and teacher whole graph. Report 95% paired interval upper endpoint of request wall time against +5% in both cohorts.",
+  "near_teacher_upper_percent": 5.0,
+  "timed_workload": "Each graph processes two truly different document rows, with independent slots and fixed natural suffixes."
+}

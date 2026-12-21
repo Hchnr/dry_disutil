@@ -1,0 +1,215 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "479a308f29b64554a6f2330388623c98c9f56c8778df24fe06313c6a644af97c",
+  "omitted_payload_fields": {
+    "ids": 1
+  },
+  "public_evidence": {
+    "role": "guarded_refit_1280",
+    "model": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280",
+    "parameters": 30805942528,
+    "devices": [
+      "cuda:5",
+      "cuda:6"
+    ],
+    "split_after_layer": 32,
+    "dtype": "BF16",
+    "greedy_steps": 24,
+    "b1": {
+      "document": "pg19-test-10762",
+      "begin": 8245,
+      "end_exclusive": 24343,
+      "prior_intervals": [
+        [
+          205345,
+          213537
+        ],
+        [
+          205345,
+          250401
+        ]
+      ],
+      "source": "https://storage.googleapis.com/deepmind-gutenberg/test/10762.txt",
+      "raw_sha256": "fcc71b161311d4854a078f8cdda6e4381542536167145f6dfdda84bcad256d5f",
+      "span_sha256": "0f148317db199524f127408ab472e30cde1c847897afbbdea2227335692a829b",
+      "ids_sha256": "72f0266e88078b0510af659b45d3075cab70ffd62eac15a5fa7b9a0d9ee7e413"
+    },
+    "mixed": null,
+    "scope": "One fixed real, cached B1 PG-19 request with complete simultaneous-resident teacher",
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_rank1280_exact_prefill.py": "fdb7232e689bd9e26a364e13770d3ca547d16dc421c4f4731a002444d6a634b9",
+      "/tmp/dry_disutil_20261218/olmo32b/spectral_vector_split/vector_split.so": "13462e643e0034ec854552ad4fad7129126a8acec1b320701f9f2f6e2b26216b",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_spectral_vector_split.py": "2fbcc6bc33d8377e0c3d9e145a59cd0406fa41a490c4a416ff4e6814ed95a7d4",
+      "scripts/olmo32b_vector_split_projection.py": "65708225d3e050c9afecf787e1a06944201a36fe927e6579e5bd1f87edeb9389",
+      "scripts/olmo32b_vector_split_projection.cu": "1a91477b8e90f7092b07b6e6dc4c17e113c2b836021ac5b844704ee8517f954b",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/src/drydistill/compact_gqa_prefill_epilogue.py": "da7deba8d6be70b97575cc86f0758dcbb39c6ab058fec62c8d6aedd5d23a1e8f",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/runtime_paired_b1/protocol.json": "bbaa2de68022d560c52a1116d35df8980d6dd6d1cca8cec2a91e17d21305bcd0",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/runtime_paired_b1/parity.json": "b74b01bd187bc5700a36cfb4eef03dddfb08a9b0316e46f8072ec8aa2afde388",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/runtime_paired_b1/result.json": "aa18d99fd7871805d81688339b1123936ff9b9ffb4556cb12f2d72df6c6aad38",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_rank1280_b1_split_graph.py": "f8addf6f08cec7f7616475fadcd4facd0878e1c7c7b3300b894a3f7b7a3146ff",
+      "scripts/olmo32b_single_split_decoder.py": "2538fb99a34caa9e08fbbb744678b83b60883877ab1a3e916f342c8e46f88ba4",
+      "scripts/olmo32b_split_decoder_graph.py": "3bf5c8aa84fa0fcd75a4d7667e30435ea9cb2e70f904405241657cd2977923fc",
+      "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/vocab_branch.json": "7be8ce124b28561ae51778f94d226816fd0617c9934b741e19cdd33e7e481d99",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/model.safetensors.index.json": "d7da24843178808f16c89022acaf55397c507a9f0aa82a1a31004ff0e8054293",
+      "/tmp/dry_disutil_20261218/olmo32b/source/source.json": "42989239726a58e42a28a2182996af65e04dcc8d13f9d8122aab2c08c818d4b8"
+    },
+    "teacher_parameters": 32233522176,
+    "attention": "SDPA, layer-specific RoPE, dynamic KV",
+    "request_orders": [
+      [
+        "teacher_a",
+        "teacher_b",
+        "student_a",
+        "student_b",
+        "student_prefill"
+      ],
+      [
+        "teacher_b",
+        "student_a",
+        "student_b",
+        "student_prefill",
+        "teacher_a"
+      ],
+      [
+        "student_a",
+        "student_b",
+        "student_prefill",
+        "teacher_a",
+        "teacher_b"
+      ],
+      [
+        "student_b",
+        "student_prefill",
+        "teacher_a",
+        "teacher_b",
+        "student_a"
+      ],
+      [
+        "student_prefill",
+        "teacher_a",
+        "teacher_b",
+        "student_a",
+        "student_b"
+      ],
+      [
+        "student_prefill",
+        "student_b",
+        "student_a",
+        "teacher_b",
+        "teacher_a"
+      ],
+      [
+        "teacher_a",
+        "student_prefill",
+        "student_b",
+        "student_a",
+        "teacher_b"
+      ],
+      [
+        "teacher_b",
+        "teacher_a",
+        "student_prefill",
+        "student_b",
+        "student_a"
+      ],
+      [
+        "student_a",
+        "teacher_b",
+        "teacher_a",
+        "student_prefill",
+        "student_b"
+      ],
+      [
+        "student_b",
+        "student_a",
+        "teacher_b",
+        "teacher_a",
+        "student_prefill"
+      ],
+      [
+        "teacher_a",
+        "teacher_b",
+        "student_a",
+        "student_b",
+        "student_prefill"
+      ],
+      [
+        "teacher_b",
+        "student_a",
+        "student_b",
+        "student_prefill",
+        "teacher_a"
+      ],
+      [
+        "student_a",
+        "student_b",
+        "student_prefill",
+        "teacher_a",
+        "teacher_b"
+      ],
+      [
+        "student_b",
+        "student_prefill",
+        "teacher_a",
+        "teacher_b",
+        "student_a"
+      ],
+      [
+        "student_prefill",
+        "teacher_a",
+        "teacher_b",
+        "student_a",
+        "student_b"
+      ],
+      [
+        "student_prefill",
+        "student_b",
+        "student_a",
+        "teacher_b",
+        "teacher_a"
+      ],
+      [
+        "teacher_a",
+        "student_prefill",
+        "student_b",
+        "student_a",
+        "teacher_b"
+      ],
+      [
+        "teacher_b",
+        "teacher_a",
+        "student_prefill",
+        "student_b",
+        "student_a"
+      ],
+      [
+        "student_a",
+        "teacher_b",
+        "teacher_a",
+        "student_prefill",
+        "student_b"
+      ],
+      [
+        "student_b",
+        "student_a",
+        "teacher_b",
+        "teacher_a",
+        "student_prefill"
+      ]
+    ],
+    "warmups_per_arm_after_parity": 1,
+    "bootstrap_seed": 100278,
+    "draws": 10000,
+    "aa_bound_pct": 5,
+    "admission": {
+      "random_seed": 7031,
+      "timing_rounds": 5,
+      "graph_replays": 6,
+      "minimum_local_speedup": 0.05
+    },
+    "primary": "First host-delivered token on the previously fixed real B1 3,584 + 24 request",
+    "controlled_paths": "Teacher native A/A, exact student static-gather/split graph A/A, same student with pointwise prefill fusion and registered shape-matched split-K Q/K GEMM.",
+    "registration": "Only the native single-launch align1 odd-width family. Compare all BF16 logical columns on real layer input and independent seeded input. Choose fastest passing variant at 5% minimum local improvement. Vector variant leaves aligned trailing columns unread."
+  }
+}

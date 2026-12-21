@@ -1,0 +1,110 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "d517d40fa094f8783dbfedfced543b46ade4660a831d55ff7d401f96e96b6777",
+  "omitted_payload_fields": {
+    "ids": 8
+  },
+  "public_evidence": {
+    "devices": [
+      "cuda:5",
+      "cuda:6"
+    ],
+    "parent": "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional",
+    "roles_in_admission_order": [
+      "adjoint_donor_fold",
+      "matched_adjoint_cut"
+    ],
+    "physical_parameters": 30772781312,
+    "body_ffn_channels_removed": 1344,
+    "packet_channels": 16,
+    "net_packets_by_eight_layer_depth_group": [
+      8,
+      10,
+      11,
+      11,
+      12,
+      12,
+      12,
+      8
+    ],
+    "max_delete_per_layer": 48,
+    "fit": [
+      {
+        "domain": "pg19",
+        "document": 0
+      },
+      {
+        "domain": "wiki",
+        "document": 0
+      },
+      {
+        "domain": "wiki",
+        "document": 1
+      },
+      {
+        "domain": "wiki",
+        "document": 2
+      }
+    ],
+    "check": [
+      {
+        "domain": "pg19",
+        "document": 0
+      },
+      {
+        "domain": "wiki",
+        "document": 0
+      },
+      {
+        "domain": "wiki",
+        "document": 1
+      },
+      {
+        "domain": "wiki",
+        "document": 2
+      }
+    ],
+    "fit_context": 640,
+    "fit_loss_targets_per_document": 384,
+    "observed_positions_stride": 4,
+    "new_train_text_scans": 0,
+    "new_model_calibration_examples": 0,
+    "frozen_donor_pool": 768,
+    "candidate_pool": 192,
+    "donor_seed": 371603,
+    "donor_relative_ridge": 0.02,
+    "donor_scalar_cap": 2.0,
+    "donor_column_update_relative_cap": 0.125,
+    "fit_method": "Replay the first 641 archived tokens per frozen FIT document. Use the final 384 next-token loss terms in a single exact native-matched backward per document. Measure actual FFN down-input activations and down-output adjoints at every fourth position, including prefix positions, without using any development targets or moving model weights. Use the squared per-position NLL-adjoint response to rank candidate live channels by equal-domain mean plus worst-domain risk. Donor support is disjoint from deletion.",
+    "allocation": "On the 192 lowest original absolute-risk candidates per layer, compare 768 fixed retained donor activations. Fit scalar substitution with per-token weight (down_j^T NLL-adjoint)^2. For each FIT window, fit donor scalars from the other windows and measure held-out weighted squared error. Use equal-domain mean/worst of half cut risk and half weighted donor fit risk. Optimize nested 16-channel packets by frozen depth-group budget, max 48 channels per layer. Both native arms use the identical allocated masks and physical FFN widths.",
+    "compensation": "The direct arm only drops complete BF16 SwiGLU coordinates. The folded arm uses the same support and adjusts only selected surviving down-projection columns by the removed columns times full-FIT scalars. Clip each scalar and each cumulative donor update relative to the original native column norm; round the resulting cap-bounded update once to BF16. No new tensors, optimizer steps or output rank change.",
+    "gate": "Training CHECK is diagnostic only, using an independent already locked training window list. Run both native original development gates. Prefer an eligible folded candidate, then an eligible direct candidate. Only the preselected candidate reaches original independent language and original full 5,934-item utility, in that order, under the exact prior gates.",
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_ffn_adjoint_donor_body.py": "0ce9767379bff61c5f69d4ac1b9efeb8a7751cc42deda6d086146b43084132b9",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_rank192_archived_fit.py": "beba4b80a917a133883084d5b459dc7dc9f9bf8978ee8ce64d450baf3cab24dd",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_ffn_global_token_adjoint.py": "fa9fe8371ccf2879d6e1c748cb8c232b287f7d0e3c7ff0185f9dd790093c072b",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_ffn_signed_teacher_residual.py": "c5d6ba6482ced03c1ad1ca75c65ec8abd5742707926d8c8f58a8aa305237af5f",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_end_to_end_budget.py": "a4d33c7d555c9c617178a0bed9bcf9dc97e012ebd14e3b3f4eae794e2f0c7e39",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_ffn_to_readout_budget.py": "ce10547c2fbc8de9b43f71650786788de8d47eaaba47f372a2b05b0b29fb7082",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_rare_output_mass.py": "25196c05a5a4002bd4c9f3636157edc492f4d0b1758a2c4df7506151c409ec62",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/protocol.json": "53d7fa47ff40606a203a498e5b56b5f7a220e9c43126d3944420d0f4986fc5d7",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/outcome.json": "422d4564576385ea3102417d39ec366a2ab3bc680f1b5f8a96295bc740345bd7",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank256_context_risk/protocol.json": "d20d723d4bfda201256b6089631069b6b2fc45ad2f8be9b2bdc9be5ab2aa488b",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1024_projected_risk/protocol.json": "6699ac599636b00129f804d65fddf3bb6410fdfb8f54849936ad65b5a146f37b",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/vocab_branch.json": "0d4f9f1f099fec1f4d66eb088090d8d5725159eb7189c16f837f4c786358e7c1",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/model.safetensors.index.json": "d97a7cc54cdec594e9d9736598b21c33bad788ad8d7b8df7bdfe73b434fceaf1",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/output_layout.safetensors": "9101ffe37a8616b5b497b099a05e87e6109b3ab65389a2920d01cec4077244fa",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/overlay.json": "ba2674735608a12e1cac2e23b5c1c57753042e3f2c49e5cbc936fbec604a952c",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/admission.json": "2bee4059824aa07d89305f1e4d7238bfdae9e2bc91aaa4fe57e63ebd329ac19e",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/holdout.json": "83503ce9ad10e8199ff74baae1f5a0c13143ae26020ac1faf36dabe2949445bd",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/original_utility/quality_gate_decisions.json": "00bdf450d3dcfb082e50c1c121cf6a3909c2d9d02f171b77e46ef36f4b330eb3",
+      "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/protocol.json": "abdf145061080136d24fd4a789b083960fa1ed6dc466bb7024c98611997cdc62",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/global_c4_anchor_confirmation/protocol.json": "853267988a3c4758b850725ae9082b222126006a63cdc6a9353f99fdbdada650",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/global_c4_anchor_confirmation/teacher/fresh_c4.jsonl": "30d4d909a8c59baee61cca3b610b9878b8deba5299c6e32ddb6a6a8850739217",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/fresh_c4.jsonl": "41f5eca226767151a5e2e035f35ea274d10a959251b2c9652deb024c95a000e6",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/development/wiki_pg19_validation.jsonl": "f56cd2590aea9cda4b3ce20f929a684fa2d4ce70cc7452efc035424d6d28c4fa",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/rank192_archived_fit/rank192_fit_conditional/development/wiki_c4_validation.jsonl": "9c303c6c2d43400a26448bc3b800978afc2dd831d0646a6748b4237ad5e587c3"
+    }
+  }
+}

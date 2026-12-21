@@ -1,0 +1,66 @@
+{
+  "teacher": "data/models/olmo-base",
+  "anchor": "artifacts/query_compact_frontier/plane_moment_qk_only_5_r9",
+  "anchor_weights_sha256": "0170e30161b90a16b561c96fc4ced13a3407911185a5e15d72e07abb753f1647",
+  "candidates": {
+    "first_body": "/tmp/dry_disutil_20261218/olmo3_position_marginals/first_body",
+    "body": "/tmp/dry_disutil_20261218/olmo3_position_marginals/body"
+  },
+  "layers": 32,
+  "width": 11008,
+  "mean_cut": 96,
+  "parameters": 6894514176,
+  "teacher_parameters": 7298011136,
+  "quadrature": 24,
+  "body_self_mass": 0.25,
+  "body_neighbors": 8,
+  "validation_protocol": "reports/query_compact/layered_ffn_holdout_protocol.json",
+  "development": {
+    "wiki_pg19_validation": {
+      "task": "wiki_pg19_validation",
+      "data": "data/pg19",
+      "documents": 50,
+      "context": 2048,
+      "tokens_per_batch": 16384,
+      "logits_chunk": 4096,
+      "script": "scripts/compression_nll.py",
+      "fused_cross_entropy": true
+    },
+    "wiki_c4_validation": {
+      "task": "wiki_c4_validation",
+      "data": "data/compression_cross_domain",
+      "documents": 128,
+      "context": 2048,
+      "tokens_per_batch": 16384,
+      "logits_chunk": 4096,
+      "script": "scripts/compression_nll.py",
+      "fused_cross_entropy": true
+    }
+  },
+  "admission": "Only the prespecified equal-budget first/body candidate may enter independent holdout after both development paired CI95 upper percent <= 2 against teacher.",
+  "contrast": "Both use identical physical layer widths selected by the sum of maximum relative first/body channel risks. Local choice alone changes: first_body uses the maximum regime risk, body uses the body risk.",
+  "checksums": {
+    "reports/query_compact/layered_ffn_holdout_protocol.json": "9b5af5f5f01e36bca495b100ec9ec263f7e05e568d887c64a543297741999943",
+    "scripts/olmo3_ffn_position_marginals.py": "a5c0e6e02e59e7065368705d4dfda0722870516e9cd559a5d10feabe23a0fb86",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/long_book_nll.py": "3aa6a4b8f2f391547e18a24d1e3e47c003165f70b467b03e9ec05d54647e0652",
+    "scripts/query_layered_ffn_frontier.py": "5178957d9ec597a1b1682ad3e89eaf3de7238dc99e3ead3ee5a28358249cbe6f",
+    "scripts/olmo2_ffn_diagonal_propagation.py": "67eb9bebf6e0f003d57920a269dc9c6832134058f5a8349bc3802a68abf67334",
+    "scripts/olmo2_ffn_gaussian_fold.py": "a96ef2f8c04286bd37ce1ddd0c2b4e94bb75ee80d4e1e0d882c3ff638e2fa870",
+    "scripts/report_query_layered_ffn_holdout.py": "919161e5a39a7df26e9e8663e44c8eb41c51bf3eb5eacf09001117f37c933599",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "src/drydistill/weight_moments.py": "8bd53834cc14b6822627b2effe904b32fbad222b44a7f5f69c41afdc9cf7c2a3",
+    "artifacts/query_compact_frontier/plane_moment_qk_only_5_r9/config.json": "ca883a07e88c445b046568967acea657ca61e6b470f09f5ef845f75998d12ba4",
+    "artifacts/query_compact_frontier/plane_moment_qk_only_5_r9/mapping.json": "bd4fd6f86a5e4d26e53cbde5b0ec4cc4eab31d2b968e3f36515a898518120d8b",
+    "artifacts/query_compact_frontier/plane_moment_qk_only_5_r9/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "data/models/olmo-base/source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+    "data/models/olmo-base/config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+    "data/models/olmo-base/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "data/pg19/wiki_pg19_validation.jsonl": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+    "data/compression_cross_domain/wiki_c4_validation.jsonl": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0",
+    "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+    "data/query_frontier_confirmation/wiki_c4_confirmation.jsonl": "c1fc0ae2ee6e026892b0a57a97c93da23381bda1925de9757c0face4a9e3e13f",
+    "data/pg19_long/wiki_pg19_test.jsonl": "79835f81473637e08f266f1d1394dc2501985bd4a4c8884ed4a133ae05aebc79"
+  }
+}

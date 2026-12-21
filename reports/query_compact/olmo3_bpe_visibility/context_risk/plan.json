@@ -1,0 +1,131 @@
+{
+  "teacher": "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098",
+  "anchor_weights_sha256": "e68fbeaa3e5407ee27751c55c03c5b1cafe17c8b7a69d2f794b44d8e3b6a00eb",
+  "removed": 16384,
+  "first_rank": 45000,
+  "self_mass": 0.25,
+  "other_positions": 8,
+  "graph_vocab_size": 100278,
+  "dense_teacher_parameters": 7298011136,
+  "expected_student_parameters": 6791753728,
+  "ascii45_control": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/ascii",
+  "stages": {
+    "development": {
+      "template": "reports/query_compact/olmo3_bpe_visibility/ascii_development/plan.json",
+      "same_budget": {
+        "ascii45": "reports/query_compact/olmo3_bpe_visibility/ascii_development/per_document.csv",
+        "ascii25": "reports/query_compact/olmo3_bpe_visibility/ascii_wide/ascii_development/per_document.csv"
+      },
+      "requires": [],
+      "template_sha256": "793117ba494724fd7df854297c53a9dcd919011cf66a249ac77e25c6eb6691c2",
+      "same_budget_sha256": {
+        "reports/query_compact/olmo3_bpe_visibility/ascii_development/per_document.csv": "ea7557c54fc3816c9074f77355a5069faa117d1a09719558a0c5446bd92b836d",
+        "reports/query_compact/olmo3_bpe_visibility/ascii_wide/ascii_development/per_document.csv": "4dcfded923ceb4cdb1777ace3f8d1f52602a5efaaa69ca020caacb93c119ee96"
+      }
+    },
+    "english_holdout": {
+      "template": "reports/query_compact/olmo3_bpe_visibility/ascii_holdout/plan.json",
+      "same_budget": {
+        "ascii45": "reports/query_compact/olmo3_bpe_visibility/ascii_holdout/per_document.csv"
+      },
+      "requires": [
+        "development"
+      ],
+      "template_sha256": "bef3dbfb0b113dba3fb0037b9b2630121c575eae56fa178e5d95631e279e0fc8",
+      "same_budget_sha256": {
+        "reports/query_compact/olmo3_bpe_visibility/ascii_holdout/per_document.csv": "5e8a9389b16f9d0d0efa62e4abc902a5c59047d8c99025137f9fcd95ba8404a9"
+      }
+    },
+    "opus100": {
+      "template": "reports/query_compact/olmo3_bpe_visibility/opus100/plan.json",
+      "same_budget": {
+        "ascii45": "reports/query_compact/olmo3_bpe_visibility/opus100/per_document.csv",
+        "ascii25": "reports/query_compact/olmo3_bpe_visibility/ascii_wide/opus100/per_document.csv"
+      },
+      "requires": [
+        "development"
+      ],
+      "template_sha256": "f0b54fe70c65cb02b11069cf867d5192f879b8f22edcf9a3bb3054541c3ed387",
+      "same_budget_sha256": {
+        "reports/query_compact/olmo3_bpe_visibility/opus100/per_document.csv": "a94a35a788a1ac55fcf5f908cdedb497593a0620bb95ed19a017f2752607baf6",
+        "reports/query_compact/olmo3_bpe_visibility/ascii_wide/opus100/per_document.csv": "9c1b65810b81bb270238727c476701a926d238477d037456d37a0015c482c296"
+      }
+    }
+  },
+  "admission": {
+    "max_paired_percent_upper": 2.0,
+    "references": [
+      "teacher",
+      "anchor"
+    ],
+    "long_and_general_gate": {
+      "requires": [
+        "development",
+        "english_holdout",
+        "opus100"
+      ],
+      "long_input_protocol": "reports/query_compact/olmo3_bpe_visibility/ascii_rebalanced/extended/plan.json",
+      "long_input_protocol_sha256": "17e3a94e2b9c9ae68142b4ebbd5f0ea2b52dd3447e36ef8d7436cc8e81297be4",
+      "general_reference_protocol": "reports/query_compact/olmo3_global_mmlu/protocol.json",
+      "general_reference_protocol_sha256": "f832681707b833d83ca4beb2b9ec80c28cb1cad26c8ff322c819520b5af015b1"
+    }
+  },
+  "output": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_risk",
+  "scoring_scope": "One train-only 2048-position conditional first-piece deletion-risk candidate at the same physical vocabulary budget. Compare on frozen archived cohorts.",
+  "rule": "Retain every non-ASCII/unmapped byte surface and control, and consider only original first merge rank >=45000. Keep candidates whose analytic weight-moment probability is at most 2 times the maximum such probability among removed ASCII45 rows. Under the frozen ASCII45 mask, force each considered row i to hidden and use the first visible child f and length r of the shortest original-graph split, ties by original merge rank. With native BF16 anchor logits and FP32 log-softmax for each of 2048 fixed training positions, calculate exact one-row first-piece KL after mapping p_i to p_f and renormalizing remaining rows, (p_i+p_f) log1p(p_i/p_f)+log1p(-p_i), then add p_i*(r-1)*H(p) as a surrogate for the additional steps. Average over positions. Separately apply the same risk formula to the normalized analytic weight-moment prior and its entropy. Rank ascending by the geometric mean of the conditional and analytic risks, then ascending ID. Export exactly 16384 physical row removals. No data-dependent decision on trust radius, sample or budget.",
+  "maximum_analytic_mass_ratio": 2.0,
+  "calibration": {
+    "path": "data/eval/wiki_train.jsonl",
+    "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "documents": [
+      {
+        "id": "train-0000",
+        "text_sha256": "f3a9ae3686a2c64c70212770b06836d08e81dbb5bf81d7158459008c041935fb",
+        "input_ids_sha256": "86ad800d071020e8086da4471ebc0db30bd0066a9730958389784d1b016dc6db"
+      },
+      {
+        "id": "train-0001",
+        "text_sha256": "65f085f7dfb80e45298333c99c54cb232bfe5d8fae3d7b064ac1f81207eecac3",
+        "input_ids_sha256": "da2f12c1bd582e26f4eedd5be74bc0d270800bcad691f51dec9709073ddaec17"
+      },
+      {
+        "id": "train-0002",
+        "text_sha256": "630d2265952215dc960026317255ce6cd6edeb00cb387f103c1b4ccdd6e81754",
+        "input_ids_sha256": "ede1a594c9eb371c2a145adcebcdec4868848c4b60f104e7cd62a4ffa5062327"
+      },
+      {
+        "id": "train-0003",
+        "text_sha256": "230f909aedcfc18015ff6874e35f89d672927ff1c8d96a1536afb1397661cbd2",
+        "input_ids_sha256": "4c0fbd91867610a564984689654fcaf23200d3534684918363ef3dfbb025ad33"
+      }
+    ],
+    "tokens_per_document": 512,
+    "total_tokens": 2048,
+    "head_chunk": 256,
+    "prepend_special_tokens": false,
+    "source_split": "train"
+  },
+  "checksums": {
+    "scripts/prepare_olmo_bpe_visibility.py": "00630192a4f99f5b9e360924d17a4ff6f8d6553075fc0333971197884adfaec9",
+    "scripts/olmo_bpe_weight_trim.py": "49ed3d52b661ba66b1d0abcdccc336db2cc6da47384fc799c0886fc6043a0f94",
+    "scripts/olmo2_ffn_diagonal_propagation.py": "67eb9bebf6e0f003d57920a269dc9c6832134058f5a8349bc3802a68abf67334",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/weight_moments.py": "8bd53834cc14b6822627b2effe904b32fbad222b44a7f5f69c41afdc9cf7c2a3",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098/config.json": "69bbb2305d9c44d8c0b292630366e1b1eaf5a404b144225a3991d073444289f0",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098/generation_config.json": "52e8c2bef1d50a9aa99ce1da2a586ec40f524c1eded9c9ece289f3146b909ded",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098/tokenizer_config.json": "ffa5b2cfee6e73d5dc0a7d3b7e02eb6ed60a491dd782f2bd8ad2b4659b2aafc6",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098/mapping.json": "43ac7ac025de4982339180b83ab491e3eedeb28a31c676e9d0a149d6a4ac5f10",
+    "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/ascii/mapping.json": "30687c05e2f939c7c0a7fc1efbd328309f27cc1ad2ef5cb6ac88cdbf1dc22ede",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_plan.json": "a2200ea3dfaa9ef43209f9d90dd2c1500a01d8ba64091c72d89cb09bad04d4a4",
+    "scripts/prepare_olmo_bpe_semantic_guard.py": "a776a67a456e74a2151d145105c2823b3a1d09c1d0fcc522ddd15be91b3e0ba4",
+    "scripts/prepare_olmo_bpe_context_risk.py": "0f5f0fe78e1ccd45af51156af606d255f8cda2c8ad0892a89b9c05adc4b7055a",
+    "scripts/seal_olmo_bpe_semantic_guard.py": "b437fbf153c8214a1fcbaec2d9c9e3622d5757b36f2e1a333c0511aebdd53a11",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "data/eval/wiki_train.jsonl": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "data/eval/manifest.json": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+  }
+}

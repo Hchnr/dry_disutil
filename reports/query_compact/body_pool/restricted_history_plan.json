@@ -1,0 +1,16 @@
+{
+  "dataset": "data/eval/wiki_train.jsonl",
+  "dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+  "tokenizer": "data/models/olmo-base/tokenizer.json",
+  "tokenizer_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+  "token_count_per_pool": 512,
+  "pool_full": [
+    {"id": "train-0000", "tokens": 512, "sha256": "86ad800d071020e8086da4471ebc0db30bd0066a9730958389784d1b016dc6db"}
+  ],
+  "teacher_forward": "One continuous 512-token sequence. Keep the full causal history for all model hidden states.",
+  "score_only_block_boundaries": [0, 128, 256, 384, 512],
+  "scoring": "Split the captured pre-RoPE normalized Q/K into 4 consecutive blocks and compute local teacher softmax and perturbation exactly as the 4x128 pool. Reset scoring-only RoPE position IDs within each block.",
+  "retained_original_objective": "Arithmetic mean of per-block body Fisher",
+  "net_qk_rows": 106905,
+  "rms_rank": 9
+}

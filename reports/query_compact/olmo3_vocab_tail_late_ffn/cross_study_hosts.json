@@ -1,0 +1,74 @@
+{
+  "note": "Posthoc cross-study overlap audit using source host and original text SHA; score each individual frozen protocol on the disjoint-host subset without replacing the original reports.",
+  "overlap_with_olmo_late_ffn": {
+    "qwen15b_late_ffn_exchange": {
+      "shared_hosts": [],
+      "shared_text_hashes": []
+    },
+    "qwen15b_rank128_late_ffn_refit": {
+      "shared_hosts": [],
+      "shared_text_hashes": []
+    },
+    "qwen15b_rank128_script_repair": {
+      "shared_hosts": [
+        "arthurdsotovasquez.com",
+        "decidedlyequestrian.com",
+        "erpminsights.com",
+        "gobarrelroll.com",
+        "jeseniky-rychly.com",
+        "kannaboomers.com",
+        "orlandosentinel.com"
+      ],
+      "shared_text_hashes": [
+        "324741b807b02533175fd4d1dd5032c6c54b41564b161433119f88b40a941a55",
+        "6c96fcb20214315adb85903bfcd08fd21885f63f5f0dd41336bb47e39d312cca",
+        "79224c343b35336486df760553cc7e6b4929b6ed7606366cd5fa49a3ed544256",
+        "8aa39b8a9faf2121f2b8b110cf5b0b051ee740d7e78c3ef13ea13f8b6711d237",
+        "e32d6a31233f042c13773fefca3dd400d0e02acbdee09c580ab9049d5bc1cbf0",
+        "e7019d8abd5f3cacf2f934acd490cd5318827baff9abcf6d5181628ff4d4655d"
+      ]
+    }
+  },
+  "disjoint_olmo": {
+    "restored_vs_weighted": {
+      "documents": 89,
+      "ppl_relative_percent": -0.02392446625055369,
+      "paired_95_percent": [
+        -0.04560781054148644,
+        -0.0020313132035831923
+      ]
+    },
+    "restored_vs_teacher": {
+      "documents": 89,
+      "ppl_relative_percent": 1.3842558262062337,
+      "paired_95_percent": [
+        1.0565659799040306,
+        1.8095225226659404
+      ]
+    }
+  },
+  "disjoint_qwen_repair": {
+    "candidate_vs_teacher": {
+      "documents": 121,
+      "ppl_relative_percent": 1.0650979120670314,
+      "paired_95_percent": [
+        0.6971527527725929,
+        1.5312520294128067
+      ]
+    },
+    "candidate_vs_rank128": {
+      "documents": 121,
+      "ppl_relative_percent": -0.014994806392556813,
+      "paired_95_percent": [
+        -0.052074239572142134,
+        0.00479485238984556
+      ]
+    }
+  },
+  "source_sha256": {
+    "reports/query_compact/olmo3_vocab_tail_late_ffn/plan.json": "674050e0a805a9b9b5990fdd5508eec94f37ec6ff600ff7b3a42d3c48f47645d",
+    "reports/query_compact/olmo3_vocab_tail_late_ffn/per_document.csv": "3f10e8b15b7b3bb2d776b011ada7065a36e42051cd1c01401d0dc9e2d9371302",
+    "reports/query_compact/qwen15b_rank128_script_repair/plan.json": "b6a216e234ea2e38d506da3724448b97006f56fc0fbd22ddbfc3a7d64e2514e6",
+    "reports/query_compact/qwen15b_rank128_script_repair/confirmation/per_document.csv": "2d42e85874078089242b9d5e1a55ce44913901f618ff23982a8d5efcc4c4f2cb"
+  }
+}

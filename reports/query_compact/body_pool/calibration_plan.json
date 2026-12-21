@@ -1,0 +1,23 @@
+{
+  "dataset": "data/eval/wiki_train.jsonl",
+  "dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+  "tokenizer": "data/models/olmo-base/tokenizer.json",
+  "tokenizer_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+  "selection": "Take training rows in file order without scoring. Use fixed document prefixes and one batched teacher forward per pool. No document is dropped or replaced if content differs.",
+  "token_count_per_pool": 512,
+  "net_qk_rows": 106905,
+  "rms_rank": 9,
+  "pool_4x128": [
+    {"id": "train-0000", "tokens": 128, "sha256": "8456b19816ea9dae4e260528c554696a8ac11ed4edf3266a25d721b5d0d47299"},
+    {"id": "train-0001", "tokens": 128, "sha256": "204a5a9cec25c1894bd41b116820e1a55ee6ec06366153f82c89b4e96b42e800"},
+    {"id": "train-0002", "tokens": 128, "sha256": "965bc70566a21253ddac21a2f7c9f7d00e0ebfec7d2e6e5c6e637b8bdd9af408"},
+    {"id": "train-0003", "tokens": 128, "sha256": "801c0191432d1752d3acf2c80ca29a59fbde0bcfdbdb21249e7a304a378b68fa"}
+  ],
+  "pool_2x256": [
+    {"id": "train-0000", "tokens": 256, "sha256": "b2a225472e80d0fbb8c3a1b3af3a8e0bfeb8e831dd338e32b0f62d6efd4d9a15"},
+    {"id": "train-0001", "tokens": 256, "sha256": "547e7037d855d43512703501e8ae9b9012ecbc98f1e6e6062d1b6641786a53ad"}
+  ],
+  "query_indices": "Each document's zero-indexed queries 2 through length-1. The scored perturbation excludes first-visible and self, matching single-document Fisher512 and exact512.",
+  "packing": "Each batch entry is a distinct causal sequence with position IDs reset to zero.",
+  "aggregation": "Arithmetic mean across documents of per-document average plane costs."
+}

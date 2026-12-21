@@ -1,0 +1,66 @@
+{
+  "development_freeze_sha256": "bdf2dd6d51f2fafcad4c1ee897f05c64d81c5cbf0d31a2a7d0ccb23c8e4702e2",
+  "original_holdout_sha256": "9b5af5f5f01e36bca495b100ec9ec263f7e05e568d887c64a543297741999943",
+  "code_sha256": {
+    "scripts/score_sharded_olmo_qk_holdout.py": "c77b90b45e8b2b96a73c2cddbacec5967824519403bbaa6d7c926399e7111560",
+    "scripts/long_book_nll.py": "3aa6a4b8f2f391547e18a24d1e3e47c003165f70b467b03e9ec05d54647e0652"
+  },
+  "cohorts": {
+    "pg19_2048": {
+      "data": "data/pg19",
+      "corpus_sha256": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+      "manifest_sha256": "6a9388ae049066a878dfec74d43f453cfe8dca5967ef0721a4439fa55f3c7607",
+      "task": "wiki_pg19_test",
+      "documents": 100,
+      "context_length": 2048,
+      "tokens_per_batch": 8192,
+      "logits_chunk": 2048,
+      "long": false
+    },
+    "c4_2048": {
+      "data": "data/query_frontier_confirmation",
+      "corpus_sha256": "c1fc0ae2ee6e026892b0a57a97c93da23381bda1925de9757c0face4a9e3e13f",
+      "manifest_sha256": "ecb877b38c98c9873e296adc85b3be69ef5671e876c4539d273d2d94425c4c11",
+      "task": "wiki_c4_confirmation",
+      "documents": 128,
+      "context_length": 2048,
+      "tokens_per_batch": 8192,
+      "logits_chunk": 2048,
+      "long": false
+    },
+    "pg19_8192": {
+      "data": "data/pg19_long",
+      "corpus_sha256": "79835f81473637e08f266f1d1394dc2501985bd4a4c8884ed4a133ae05aebc79",
+      "manifest_sha256": "54574280ec8400816938ddc21ceeaf29312be5041570711145d50fb0a0cedd72",
+      "task": "wiki_pg19_test",
+      "documents": 48,
+      "context_length": 8192,
+      "tokens_per_batch": 8192,
+      "logits_chunk": 2048,
+      "long": true
+    }
+  },
+  "only_candidate": {
+    "projections": [
+      "q",
+      "k"
+    ],
+    "gain_cutoff": 1e-06,
+    "rms_rank": 16,
+    "seed": 20261218,
+    "calibration_tokens": 0,
+    "training_steps": 0
+  },
+  "devices": [
+    "cuda:0",
+    "cuda:1"
+  ],
+  "split_at": 31,
+  "runtime": {
+    "rope_policy": "per-layer",
+    "transformers": "5.6.2"
+  },
+  "decision": "All three document-paired 95% PPL ratio upper bounds must be at most 1.02.",
+  "upper_ratio_bound": 1.02,
+  "long_book_order": "drydistill-long-ppl-v1/"
+}

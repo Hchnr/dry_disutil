@@ -1,0 +1,52 @@
+{
+  "body": "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9",
+  "verified_parent": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_rebalanced",
+  "direct": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/head_transport_direct",
+  "folded": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/head_transport_folded",
+  "ranking_spec": "reports/query_compact/olmo3_bpe_visibility/context_risk/plan.json",
+  "data": "data/eval/wiki_train.jsonl",
+  "removed": 21248,
+  "extra": 4096,
+  "parameters": 6758199296,
+  "dense_parameters": 7298011136,
+  "seed": 20261219,
+  "fit": {
+    "documents": [
+      "train-0004",
+      "train-0005",
+      "train-0006",
+      "train-0007"
+    ],
+    "length": 512,
+    "rank": 32,
+    "ridge": 0.1,
+    "relative_row_cap": 0.03,
+    "document_mass_floor": 0.0001,
+    "min_supporting_documents": 2
+  },
+  "probe_documents": [
+    "train-0008",
+    "train-0009"
+  ],
+  "scope": "Freeze one 4096-row extension, an exact equal-budget no-edit control, and one native head fold with no change to the body, embeddings, visible IDs or tokenizer. Develop on existing PG-19 and C4. Open fresh independent language holdouts and the original broad gate only if the folded model attains both dense-relative +2% upper bounds and improves directly against its same-budget control on both development domains with paired upper <= 0%. No development output or local probe selects weights.",
+  "checksums": {
+    "scripts/olmo_bpe_head_transport.py": "48d95820e27b96dd9dc2e3ac967aa5bc01514da349b0dd7b1387298d71729602",
+    "scripts/prepare_olmo_bpe_visibility.py": "00630192a4f99f5b9e360924d17a4ff6f8d6553075fc0333971197884adfaec9",
+    "scripts/prepare_olmo_bpe_context_risk.py": "0f5f0fe78e1ccd45af51156af606d255f8cda2c8ad0892a89b9c05adc4b7055a",
+    "scripts/prepare_olmo_bpe_semantic_guard.py": "a776a67a456e74a2151d145105c2823b3a1d09c1d0fcc522ddd15be91b3e0ba4",
+    "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "data/eval/wiki_train.jsonl": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "reports/query_compact/olmo3_bpe_visibility/context_risk/plan.json": "1b452ff53b333d1d392730a7c81d878fea888a84e33550601dc02259712c6338",
+    "reports/query_compact/olmo3_bpe_visibility/context_rebalanced/plan.json": "05021e37c4a966ddcbf96adfee077642dc77140d44f221598323da230e19d817",
+    "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_rebalanced/mapping.json": "dd57153bd282d76bf4300e0cd41d95b70456002d1f504f4ec236a3fbd58c0d1b",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/config.json": "ca883a07e88c445b046568967acea657ca61e6b470f09f5ef845f75998d12ba4",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/generation_config.json": "52e8c2bef1d50a9aa99ce1da2a586ec40f524c1eded9c9ece289f3146b909ded",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/tokenizer_config.json": "ffa5b2cfee6e73d5dc0a7d3b7e02eb6ed60a491dd782f2bd8ad2b4659b2aafc6",
+    "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/ascii/mapping.json": "30687c05e2f939c7c0a7fc1efbd328309f27cc1ad2ef5cb6ac88cdbf1dc22ede",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_development/plan.json": "793117ba494724fd7df854297c53a9dcd919011cf66a249ac77e25c6eb6691c2",
+    "reports/query_compact/olmo3_bpe_visibility/context_rebalanced/development/per_document.csv": "9cc7885b05888c211f9f5d00252aaa21d2bf7565541bbf95683be60b8e277c30",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/model.safetensors": "0170e30161b90a16b561c96fc4ced13a3407911185a5e15d72e07abb753f1647"
+  }
+}

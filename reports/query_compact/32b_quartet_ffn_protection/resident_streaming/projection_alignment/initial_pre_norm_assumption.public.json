@@ -1,0 +1,22 @@
+{
+  "original_file": "initial_pre_norm_assumption.json",
+  "original_sha256": "588f9933df3e1163764804a34d61872745b9a9aeeb4470149b2e257cc5ff68f6",
+  "omitted_payload_fields": {
+    "input": 1
+  },
+  "public_evidence": {
+    "source_benchmark_sha256": "380862f47b474b55fb98b043826dc9f35c23ebc2319e3a28724cef7f054c11fb",
+    "code_sha256": "1ad024b49c19e180c18e0677aae80600f038e03b72b96ff2fef219113f091aae",
+    "layers": [
+      1,
+      17,
+      33,
+      64
+    ],
+    "alignment": 128,
+    "gpu": "cuda:3",
+    "pairs": 20,
+    "hypothesis": "Changing GEMM output-row alignment alone may make the operation faster, but can also change rounded BF16 active values. Compare all original columns before Q/K restoration on the same hidden tensor with unchanged learned rows.",
+    "measurement": "Standalone native CUDA-event time per F.linear. Reuse preallocated padded weight; slice padded output. Alternating native/native control and padded. No output restoration, model-wide latency or resource accounting inferred."
+  }
+}

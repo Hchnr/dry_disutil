@@ -1,0 +1,50 @@
+{
+  "spearman_with_per_position_nll_improvement": {
+    "pg19": {
+      "euclidean": 0.06285028502850284,
+      "q": 0.1175157515751575,
+      "k": 0.2033243324332433,
+      "ov": 0.18945094509450944,
+      "weighted": 0.1937233723372337,
+      "exposure": 0.3899189918991899
+    },
+    "c4": {
+      "euclidean": 0.061130697557290364,
+      "q": 0.011183352029486504,
+      "k": 0.0091229596392024,
+      "ov": -0.002192028570774479,
+      "weighted": 0.009792587166044734,
+      "exposure": -0.033816238490795035
+    },
+    "fresh_c4": {
+      "euclidean": 0.2501017501017501,
+      "q": -0.21277981277981275,
+      "k": -0.2239451906118573,
+      "ov": -0.2053452720119387,
+      "weighted": -0.2035544702211369,
+      "exposure": -0.20086409423337356
+    },
+    "unseen_c4": {
+      "euclidean": -0.07368506757857027,
+      "q": 0.10002442598925254,
+      "k": 0.07985941486185746,
+      "ov": 0.11904955761819465,
+      "weighted": 0.10991695163654128,
+      "exposure": 0.06153462109722838
+    }
+  },
+  "cohort_sizes": {
+    "pg19": 100,
+    "c4": 128,
+    "fresh_c4": 96,
+    "unseen_c4": 96
+  },
+  "definition": "Predicted improvement is the sum of per-token decreases in actual BF16 reconstruction energy over scored input positions, divided by the number of positions in a document. Exposure is the number of replaced input positions divided by the same length.",
+  "pins": {
+    "reports/query_compact/olmo3_vocab_tail_parent_metric/plan.json": "49198d3ebea8f52b4973d1c86bcd14677693d3ef1e9710a778c09676e3da83bd",
+    "reports/query_compact/olmo3_vocab_tail_parent_metric/construction.json": "5ae80bc817d427ed1573f8a6655b78301f6b63862b401a84f96803bdf2644d0d",
+    "reports/query_compact/olmo3_vocab_tail_parent_metric/per_document.csv": "e736d5da556c80ada1624d6cf1f6869d27d4be8144a266130988b5692e9e4ac3",
+    "reports/query_compact/olmo3_vocab_tail_attention_metric/plan.json": "9316a336fced9f535ebcb47d41ba19d9bae9973ead1cc20767679c42f04fb32e",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo_vocab_tail_parent_metric_exposure.py": "ed8ca5b65f62b7fd14aa135d12b6733657471554c3ff675b577542143c8f0b45"
+  }
+}

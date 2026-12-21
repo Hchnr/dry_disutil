@@ -1,0 +1,10 @@
+{
+  "student_model_sha256": "bd575fb4276bac6646ff8b228beb32f87d549749179d549bc400378144205f66",
+  "model": "Frozen 5.4% Q/K and 0.6% FFN student, using the existing shift54 development scorer and inputs.",
+  "interventions": {
+    "original_denominator": "Use the teacher's full Q and K projection rows, preserving the student's zeroed post-RMS gain entries and its exact compact FFN weights.",
+    "ffn_only": "Restore original Q and K projection rows and gains, keeping the frozen compact FFN weights.",
+    "qk_only": "Restore the exact student Q/K modules and gains. Restore full original teacher FFN tensors."
+  },
+  "scope": "Descriptive in-memory interventions on the original PG-19 and C4 development tasks. Every component restoration may add parameters. No new compressed candidate or independent holdout selection."
+}

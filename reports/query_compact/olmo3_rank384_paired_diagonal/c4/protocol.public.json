@@ -1,0 +1,1686 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "b45dcaa88944151a6cde05c4335605e3210bfaeac35a4708de392a3b1d5801bc",
+  "omitted_payload_fields": {
+    "continuation": 9,
+    "prompt": 9
+  },
+  "public_evidence": {
+    "domain": "c4",
+    "gpu": 7,
+    "models": {
+      "teacher": {
+        "path": "data/models/olmo-base",
+        "params": 7298011136,
+        "sha256": {
+          "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+          "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+          "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+          "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70",
+          "source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+          "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+        }
+      },
+      "student": {
+        "path": "/tmp/dry_disutil_20261218/olmo3_vocab_paired_parent/real_attention_swap/rank384_real_attention",
+        "params": 6849500672,
+        "sha256": {
+          "model.safetensors": "f1291ad272c501e0512942d7d0e0b6a49c87a43328d1a04c2c28af7ab10b8b91",
+          "embedding_parent.safetensors": "4dc5f0a4026913ba02d8193c53ccbf4a10e5abd2d4a7ef4c2521d9515cf2932b",
+          "embedding_second_parent.safetensors": "ef476d13b83d24123a08a7b19c28f6d3e4189c9799ff70f16cc7fe150c2d350a",
+          "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+          "config.json": "f2095ec0af74be5dbcc73d0ee448debccd1b784f4a73fcdf981cdb50cf5abd99",
+          "mapping.json": "298391f0d74c54da0cb8cc7022a8305db50bc2c21add695140ea2b45344654b2"
+        }
+      }
+    },
+    "quality": {
+      "parameters": 6849500672,
+      "teacher_parameters": 7298011136,
+      "qualification": "pass"
+    },
+    "shapes": {
+      "1183": {
+        "qualification": {
+          "id": "c4-host-holdout-2-013359",
+          "host": "mwekawildlife.org",
+          "offset": 0
+        },
+        "held": [
+          {
+            "id": "c4-host-holdout-2-008705",
+            "host": "clockworksky.net",
+            "offset": 0
+          },
+          {
+            "id": "c4-host-holdout-2-001930",
+            "host": "bestofchris.de",
+            "offset": 0
+          }
+        ]
+      },
+      "659": {
+        "qualification": {
+          "id": "c4-host-holdout-3-027751",
+          "host": "solituderetreats.com",
+          "offset": 0
+        },
+        "held": [
+          {
+            "id": "c4-host-holdout-2-029429",
+            "host": "elliandnels.com",
+            "offset": 0
+          },
+          {
+            "id": "c4-host-holdout-2-026427",
+            "host": "blog.3g4g.co.uk",
+            "offset": 192
+          }
+        ]
+      },
+      "173": {
+        "qualification": {
+          "id": "c4-host-holdout-2-035198",
+          "host": "cupe.ca",
+          "offset": 64
+        },
+        "held": [
+          {
+            "id": "c4-host-holdout-3-036476",
+            "host": "wacriswell.com",
+            "offset": 0
+          },
+          {
+            "id": "c4-host-holdout-2-001880",
+            "host": "cochrane.org",
+            "offset": 0
+          }
+        ]
+      }
+    },
+    "qualified_projection": {
+      "707": {
+        "slot_qk_01_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_03_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 256,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_04_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_04_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_05_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 256,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_06_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 256,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_06_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_07_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_07_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 256,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_08_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_09_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_11_Q": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_11_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_12_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_13_Q": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_13_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_14_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_15_Q": {
+          "kind": "serial",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_15_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_16_Q": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_16_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_17_Q": {
+          "kind": "serial",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_17_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_18_Q": {
+          "kind": "serial",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_18_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_19_Q": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_19_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_21_Q": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_21_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_22_Q": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_22_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_23_Q": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_23_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_25_Q": {
+          "kind": "serial",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_25_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_27_Q": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_27_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_28_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_29_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_31_K": {
+          "kind": "serial",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_32_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        }
+      },
+      "401": {
+        "slot_qk_03_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_04_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_04_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_05_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_06_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_06_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_07_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_07_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_08_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_09_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_12_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_14_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_18_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 2,
+            "segment": 2048,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_20_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_28_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_29_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        }
+      },
+      "173": {
+        "slot_qk_03_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_04_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_04_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_05_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_06_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_06_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_07_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_07_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_08_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_09_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_11_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_12_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_13_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_13_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_14_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_16_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_18_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_20_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_21_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_25_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_27_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_28_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_29_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 6,
+            "segment": 704,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_31_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 5,
+            "segment": 832,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_32_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 7,
+            "segment": 640,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        }
+      },
+      "1183": {
+        "slot_qk_01_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 256,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "fp32_forward"
+          }
+        },
+        "slot_qk_02_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_03_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_03_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_04_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_04_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_05_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_06_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_06_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_07_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_07_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_08_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_08_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_09_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_10_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_10_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_11_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_11_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_12_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_12_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_13_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_13_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_14_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_14_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_15_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_15_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_16_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_16_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_17_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_17_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_18_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 3,
+            "segment": 1408,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_18_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_19_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_19_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_20_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_21_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_21_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_22_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_22_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_23_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_23_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_24_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_25_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_25_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_26_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_27_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_27_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_28_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_29_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_29_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_30_Q": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_30_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 16,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_31_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 1,
+            "segment": 4096,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        },
+        "slot_qk_32_K": {
+          "kind": "parallel",
+          "plan": {
+            "parts": 4,
+            "segment": 1024,
+            "tile_m": 128,
+            "tile_n": 128,
+            "instruction_k": 8,
+            "order": "serial_bf16"
+          }
+        }
+      }
+    },
+    "orders": [
+      [
+        "teacher_cta",
+        "student_registered",
+        "student_paired"
+      ],
+      [
+        "student_registered",
+        "student_paired",
+        "teacher_cta"
+      ],
+      [
+        "student_paired",
+        "teacher_cta",
+        "student_registered"
+      ],
+      [
+        "student_paired",
+        "student_registered",
+        "teacher_cta"
+      ],
+      [
+        "teacher_cta",
+        "student_paired",
+        "student_registered"
+      ],
+      [
+        "student_registered",
+        "teacher_cta",
+        "student_paired"
+      ]
+    ],
+    "raw_diagonal_equality_required": true,
+    "enable_even_if_no_local_speedup": true,
+    "pins": {
+      "reports/delta_geometry/math_delta_path_qk_ffn_compact_norm/protocol.json": "0d13ef8ea40d7cf137bdbd143f470042a7d29e337f25e21693ed4f7ca85a9aeb",
+      "reports/delta_geometry/math_delta_path_qk_ffn_energy/protocol.json": "9dea26acdc7aa121061c46c8b4015bdde8083da89f905ce2dec5525f982caba1",
+      "reports/delta_geometry/math_delta_path_qk_ffn_prefill_norm/protocol.json": "5c584a93b7c8e177d21e0eee4adc03bb532ce9a7f664c4d3cb9235b3de729555",
+      "reports/delta_geometry/math_delta_path_qk_ffn_short_rank/protocol.json": "61dc192bc79a93486447ea6f82a8251ef7ccfa1d695cc3e2de9d361c77bce2dc",
+      "reports/delta_geometry/math_delta_path_qk_ffn_short_rank_independent/protocol.json": "de6421bbff7221776b270cdb6b29aed09b9f59191e18d8d7874f62961adb2ab4",
+      "reports/query_compact/olmo3_parent_sparse_prefill/protocol.json": "9c0f33ec15f7947622c70635d2191295f92552f27800b99adf753821c1927dc8",
+      "reports/query_compact/olmo3_rank384_unique_prefill/c4/protocol.json": "94be03e38e63aeceff83684db7b817e33aa55270279cd15a36373b06cb2674dd",
+      "reports/query_compact/olmo3_rank384_unique_prefill/pg19/protocol.json": "e66ac40aabed641951343aa2573a2625014a413671176ef930aa139ac7588c59",
+      "reports/query_compact/olmo3_vocab_paired_parent/exact_runtime/protocol.json": "97528de855ddd4467056568775d823e44ab06a10da885878c8f436606af208dc",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_graph/protocol.json": "78bb5f216c5808de86997eef578e139b4c7504642da27e91b532ccb19387ee25",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_long_prefill_native_order_mean/protocol.json": "18a049c9466bde7b631eb436fcfe3719c2e3fbae67865bf4bc6a307b404d718c",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_prefill_rotary_restore/protocol.json": "b386055ced9466dc4fac78949e488237b35e250f7630a3c7dae1940712afa1a8",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_prefill_rotary_restore/signed_zero/decode_native_order_mean/protocol.json": "a3b867fdd1431cfe9080949773efebcd8cc34390e3effc0e92fe773da4f551bd",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_prefill_rotary_restore/signed_zero/protocol.json": "671722b8afe882db4092bd2f1a2bcc911ba7d0d367b6e5be6560b4e67ba7b163",
+      "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/matched_b2_prefill_short_terms/protocol.json": "62cfb4bb50a5e4d50305b68794aca0c60e8c0835096b18ddfafd928769529cab",
+      "reports/query_compact/olmo3_vocab_tail_embedded_prefill/protocol.json": "4bd2c701d0d718dfb3281a1bc0327871b99ba76c5cb7edf4ad035531762f6e5f",
+      "reports/query_compact/olmo3_vocab_tail_fused_decode/protocol.json": "067bf6acebd44cf31dfdc03618ef297ffbd0751a444448913774d17316f02aca",
+      "reports/query_compact/olmo3_vocab_tail_graph_decode_profile/protocol.json": "6ee9ef75f3561c83318c9aa5966c99faf5d98c69338b064a4721af3c0d8d4f90",
+      "reports/query_compact/olmo3_vocab_tail_mask_exact_rollout/protocol.json": "0d077fecdbd49bd0967ad896a05c4196f9722923178532a48b181bd09d8887ff",
+      "reports/query_compact/olmo3_vocab_tail_pair_prefill/protocol.json": "0ee1bd78a1aa07cdbfe053a52a87471f4b44c07742cb02e2fbe548b59c828d73",
+      "reports/query_compact/olmo3_vocab_tail_parent/matched_graph/protocol.json": "60ee0b10698ffcde05f64b1df1507a2284ede40743861d40d8f6f8169f652c9f",
+      "reports/query_compact/olmo3_vocab_tail_parent/matched_prefill/protocol.json": "88c876aafba8c4a8958bae5ee7a3c233c9d51b76b54c7066161832c5f13ff6d4",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo3_rank384_paired_diagonal.py": "65319f53bcdf965f1f5024874e66f3077ef7970ccfde4c973a184dbb2c960547",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo3_rank384_rolling_b2.py": "d0f48a6392beb3ef7f30006926eebe07f83e2fea734fb3ca9d2d42d48082fd54",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo3_rank384_short_projection_queue.py": "eac3df8ce40bb2cfce9a5d285a101190079c8ced91c1ea78c82ccb675e7a5c75",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo3_rank384_projection_transfer.py": "c89242ff772409173f29cf2602460ed27a62eee53da5fd27e4fc8d277e33b572",
+      "src/drydistill/olmo3_slot_paired_diagonal.py": "d19cf42fcab84be03f175dc8f0ff40a04f00016c22df5d6f6ae3c3c34ee9527b",
+      "scripts/olmo3_slot_paired_diagonal.cu": "0255a49ef77cf93e3bbdbc23810a36d69afce7b8001f480c15cdaa6f9954ff4a",
+      "/tmp/dry_disutil_20261218/rank384_diag_pair/paired_diagonal.so": "9997bd2aaeab1867e135129babf47b0e9f16ecc1dcce9bec264140b78cf14cb8",
+      "/tmp/dry_disutil_20261218/slot_shared_rms_rope/shared_rms_rope_cta.so": "4d1d10c2dc0f33c5d52cc91a8c3b1aeb98f7900c5c36200c35101140f088d2cd",
+      "/tmp/dry_disutil_20261218/olmo3_slot_projection_build/slot_projection_pitched.so": "1e4d0a2f46fcbfc0a668045d9c2d00a36c14e003dc8331a9a8e57b2f44a15f35",
+      "/tmp/dry_disutil_20261218/rank384_short_projection_build/slot_serial.so": "7a11bf1dd94e1bfcb3b577089ceef0612fd4044f3e0dfb87649b7b73bda1a3e1",
+      "reports/query_compact/olmo3_vocab_paired_parent/plan.json": "b0d893e838fa903e65c605802e6aca4d70438cce7f040a87d7a2fd13eeeb0113",
+      "data/models/olmo-base/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "data/query_c4_host_holdout/provenance.json": "926ed965ebcff0bd0c1d173f7589db8d1f4b749f10679c7e128eb8d2231d4e6a",
+      "data/olmo3_reserved_c4_hosts/provenance.json": "d118b8e3491a35012a0ef26be38407ea44e1c0523766f0c1c19e9bda70396f6f",
+      "reports/query_compact/olmo3_rank384_direct_fold_queue/c4/protocol.json": "e4e8e8daf56d8c5c8d57c40b6ef8ea932b001e8e3b2a3c711beab12c2e1750a4",
+      "reports/query_compact/olmo3_rank384_direct_fold_queue/c4/outcome.json": "0d8da8dd8f675ce1f99e4455154eff5afce6c8d15db644beb477fa25b410d701",
+      "reports/query_compact/olmo3_rank384_rolling_b2/c4/protocol.json": "dd92280729b124b94f038a87f73fa62c55b20b11aec2568b271e21dd1f017d32",
+      "reports/query_compact/olmo3_rank384_rolling_b2/c4/outcome.json": "f434ba2ccdb5c24be1a7c6e15c3879d3fa3caebc11724a5e52cafd0edfb7c3aa"
+    },
+    "scope": "Independent calibration on true activations and seeded wide BF16, then two held docs per shape. Same CTA RMS/RoPE, original projection dispatch and decode graph per role. Serial B1 no-load arrival, read first ID before continuation, no prompt cache. Current exact graph compared to each same-weight native BF16 before timing."
+  }
+}

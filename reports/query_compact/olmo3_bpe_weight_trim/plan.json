@@ -1,0 +1,43 @@
+{
+  "teacher": "data/models/olmo-base",
+  "candidates": {
+    "tail": "/tmp/dry_disutil_20261218/olmo3_bpe_weight_trim/tail",
+    "weight": "/tmp/dry_disutil_20261218/olmo3_bpe_weight_trim/weight"
+  },
+  "removed": 4096,
+  "first_rank": 75000,
+  "self_mass": 0.25,
+  "other_positions": 8,
+  "byte_limit": 4096,
+  "context": 2048,
+  "tokens_per_batch": 8192,
+  "development": {
+    "pg19": "data/pg19/wiki_pg19_validation.jsonl",
+    "c4": "data/compression_cross_domain/wiki_c4_validation.jsonl"
+  },
+  "holdout": {
+    "pg19": "data/pg19/wiki_pg19_test.jsonl",
+    "c4": "data/query_frontier_confirmation/wiki_c4_confirmation.jsonl"
+  },
+  "admission": "Prespecified weight arm only: both document-paired CI95 upper bounds for relative BPB increase against full teacher <=2%, with evidence of changed segmentation on each split.",
+  "input_rule": "The same first 4096 original UTF-8 bytes per document, truncating any partial UTF-8 character; prepend the shared original EOS as a start marker and score all subsequent UTF-8 text tokens, no final EOS.",
+  "contrast": "Two physical students with identical parameter counts and removal-eligibility rules. Compare original BPE priority with weight-only estimated log E[exp(logit)] on eligible leaves. Neither changes surviving token vectors.",
+  "source_use": "0 text inputs and 0 model forwards or backward steps for construction; probability proxy is analytic Gaussian marginal propagation from vocabulary embeddings.",
+  "checksums": {
+    "data/models/olmo-base/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "data/models/olmo-base/tokenizer_config.json": "ffa5b2cfee6e73d5dc0a7d3b7e02eb6ed60a491dd782f2bd8ad2b4659b2aafc6",
+    "data/models/olmo-base/config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+    "data/models/olmo-base/source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+    "data/models/olmo-base/generation_config.json": "52e8c2bef1d50a9aa99ce1da2a586ec40f524c1eded9c9ece289f3146b909ded",
+    "data/pg19/wiki_pg19_validation.jsonl": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+    "data/compression_cross_domain/wiki_c4_validation.jsonl": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0",
+    "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+    "data/query_frontier_confirmation/wiki_c4_confirmation.jsonl": "c1fc0ae2ee6e026892b0a57a97c93da23381bda1925de9757c0face4a9e3e13f",
+    "scripts/olmo_bpe_weight_trim.py": "b2cab897e11810be75edaafb20b3acb555648de05edf17d77219c06b1876b3eb",
+    "scripts/olmo2_ffn_diagonal_propagation.py": "67eb9bebf6e0f003d57920a269dc9c6832134058f5a8349bc3802a68abf67334",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/weight_moments.py": "8bd53834cc14b6822627b2effe904b32fbad222b44a7f5f69c41afdc9cf7c2a3"
+  }
+}

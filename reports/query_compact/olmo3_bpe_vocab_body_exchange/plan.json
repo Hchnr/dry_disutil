@@ -1,0 +1,96 @@
+{
+  "reference": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_envelope",
+  "body": "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9",
+  "narrow": "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5356",
+  "direct": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/vocab_body_exchange",
+  "folded": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/vocab_body_exchange_folded",
+  "dense_parameters": 7298011136,
+  "vocab_rows_to_restore": 3072,
+  "ffn_to_remove": 2048,
+  "moved_parameters": 25165824,
+  "block_tokens": 256,
+  "new_positions": 5632,
+  "donors": 12,
+  "ridge": 0.12,
+  "strength": 0.75,
+  "relative_column_cap": 0.05,
+  "max_probe_ratio": 1.02,
+  "opus_training_manifest": "data/opus100_body_exchange_train/manifest.json",
+  "exclusion_dirs": [
+    "data/opus100_vocab_eval",
+    "data/opus100_context_rebalanced_fresh",
+    "data/opus100_envelope_validation",
+    "data/wmt24pp_vocab_eval"
+  ],
+  "english_training": {
+    "fit": {
+      "wiki": [
+        "data/eval/wiki_train.jsonl",
+        "train-0008"
+      ],
+      "web": [
+        "data/query_folded_kl_training/training.jsonl",
+        "c4-train-00000-000063"
+      ]
+    },
+    "probe": {
+      "wiki": [
+        "data/eval/wiki_train.jsonl",
+        "train-0009"
+      ],
+      "web": [
+        "data/query_folded_kl_training/training.jsonl",
+        "c4-train-00000-000187"
+      ]
+    }
+  },
+  "design": "Restore the highest-risk 3072 of the 4096 old additional rows in the preexisting frozen risk order. Replace their exact physical storage using the 2048-channel tail_transport5356 body whose Q/K export is the same. First arm copies weights exactly. Second arm uses the same actual visible text inputs to fit a 12-donor ridge reconstruction at each down projection; accept a BF16 layer only if average held training-group local RMS-normalized error decreases and every group increase is at most 2%. No task labels, optimizer, inference adapter, or added parameter. Both arms predeclared and the observed heldout suites used in designing this allocation are development controls.",
+  "checksums": {
+    "scripts/olmo_bpe_vocab_body_exchange.py": "ba276c5f0f771566f1afda5a53d20c9d021ea426035b9402008405059f938265",
+    "scripts/olmo_bpe_head_transport.py": "48d95820e27b96dd9dc2e3ac967aa5bc01514da349b0dd7b1387298d71729602",
+    "scripts/prepare_olmo_bpe_context_rebalanced.py": "e12477c2cf35b587fd89574e876b4db96694cd1f6b377f05412e74b15378cd5b",
+    "scripts/prepare_olmo_bpe_visibility.py": "00630192a4f99f5b9e360924d17a4ff6f8d6553075fc0333971197884adfaec9",
+    "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "reports/query_compact/olmo3_bpe_context_envelope/outcome.json": "7571b1b84db4ffefa0b8726f70645216b760590f0178acb8747fe6c346f5553d",
+    "reports/query_compact/olmo3_bpe_context_envelope/plan.json": "a7a64c66d15273a3edeaf7de0484fa6db0620f84a3cac7c17dab4f2773bf1e22",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/mapping.json": "bd4fd6f86a5e4d26e53cbde5b0ec4cc4eab31d2b968e3f36515a898518120d8b",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/config.json": "ca883a07e88c445b046568967acea657ca61e6b470f09f5ef845f75998d12ba4",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5356/mapping.json": "08f14bc0a365e00cf645b9542129beb0a3c5881e9e77da9108a603df935f4b37",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5356/config.json": "0a7866fef24efd23118178bfa699c4d1f9e45a19242e2b30e2baf689257441cb",
+    "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_envelope/mapping.json": "b1b97cd05046348fd079ee6df2db65c11316b440b126f9a2fcd29c50d71731d5",
+    "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_envelope/config.json": "47d642dc40c8543db15944491c7ac090d71047f8a4a6f78531716d9c86f977d9",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5356/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/generation_config.json": "52e8c2bef1d50a9aa99ce1da2a586ec40f524c1eded9c9ece289f3146b909ded",
+    "data/opus100_body_exchange_train/manifest.json": "f2f61f5ba88d35791afcbea9099516e5f1d8cf8ff2599c4a16ac060640ca5159",
+    "data/eval/wiki_train.jsonl": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "data/query_folded_kl_training/training.jsonl": "a8e19ce553265099e846ecc20c4f759df1ef9e39a99087ea9ca345c17ce2c9b5",
+    "data/opus100_vocab_eval/hi.jsonl": "382797af2527327eed5e3f378ed5e288fc3f978b82ef80537eef6850c0dcd0bb",
+    "data/opus100_vocab_eval/en.jsonl": "d9cfe550ceb7614afff337d0f68d68f7b484c0026c24a391e4fcacf86d7d4af1",
+    "data/opus100_vocab_eval/ar.jsonl": "5ce8c2856b926a609ccc193737f739d4e886597afcfb567c45a95a3eaeb6a008",
+    "data/opus100_vocab_eval/ja.jsonl": "4d895e7dd646a5f06060a39b485913c0c5a6252c032b736a1362a34f33376309",
+    "data/opus100_vocab_eval/ru.jsonl": "99b12df05af78c512a62222eeb8ab314a861aa9dc58ad81994aec7a3b493e0c7",
+    "data/opus100_vocab_eval/zh.jsonl": "3a567e705a045f3b127647269630838cc5a8287e4cf5de0c2aa179d16870aadb",
+    "data/opus100_context_rebalanced_fresh/ar.jsonl": "400db2673b0f781a8bd3edee326a86aeaeb1e1311aefa08423aef963edc921ab",
+    "data/opus100_context_rebalanced_fresh/hi.jsonl": "df2b374771f75ad8a9f8a2dba0f28f9448d1e97d323c84b9813681ba5892ba4f",
+    "data/opus100_context_rebalanced_fresh/ja.jsonl": "a2f76142f3d13878038af966e5ec5ed299b5598c8350b781184a129d752a939d",
+    "data/opus100_context_rebalanced_fresh/en.jsonl": "e4e88bd240b4dfd3b7d5f5dabeebd894dbac141bb4696e42a96720d2acc98542",
+    "data/opus100_context_rebalanced_fresh/ru.jsonl": "f8d464468a98b1f9436d7dc1348e8801a7dc58cdbde58f4de45a7151171931e8",
+    "data/opus100_context_rebalanced_fresh/zh.jsonl": "cb30b8a82a8dc9e0e5dad98e9144b5141024bef34d471f7346c84d5d9631f04b",
+    "data/opus100_envelope_validation/ar.jsonl": "9f065bbed06f5beecb7a8c5062519fcb9be145eefcfc879b6c9c632402c3b506",
+    "data/opus100_envelope_validation/hi.jsonl": "ff3d93ff6053f13a88be0e64cac1e1033b24bd5fa5fbdd47b644259cb2821f60",
+    "data/opus100_envelope_validation/en.jsonl": "a42b7a6673736e9562809160a4a2c33910167611cea39b4801b51bcfdd849a6d",
+    "data/opus100_envelope_validation/ja.jsonl": "3934ba0d1043cff8b2e924200ed6497721e456a4bf50c2f7f31d26ea3b1b7eb6",
+    "data/opus100_envelope_validation/ru.jsonl": "0d377f5afc8cd609163618b2119f87924069e64f6632d027f221f8f3c7663b74",
+    "data/opus100_envelope_validation/zh.jsonl": "76ff9b7512af12702571bf5d25e05c371d534b0a3045e2b447035d0d6535670a",
+    "data/wmt24pp_vocab_eval/zh_CN.jsonl": "1b4c5cb7a7f7c0656aed37619bebcf730c66ac461f9353800817402cf8c93970",
+    "data/wmt24pp_vocab_eval/ja_JP.jsonl": "8f8f8073be67a1acea53f7efb7ccd96b10da68c8dde0620b36658663fd686128",
+    "data/wmt24pp_vocab_eval/en.jsonl": "b604bcbd434c319e46a43d22ea6a9e158bdf7b0e2e9562c1b39577a62c5bc9ab",
+    "data/wmt24pp_vocab_eval/hi_IN.jsonl": "b3ba247a92b3e8871ff40e7c0b28f75a95329f684b5b7da046ca199289d8caa3",
+    "data/wmt24pp_vocab_eval/ar_SA.jsonl": "a322ad323a14b13b7007123d8be67c547923322d8a9686419646431390127f93",
+    "data/wmt24pp_vocab_eval/ru_RU.jsonl": "8af0fe2a988226a4b75a77bf5f3501bb69df57076a3c99f1b4b197649bf44585",
+    "/tmp/dry_disutil_20261218/query_frontier/plane_moment_qk_only_5_r9/model.safetensors": "0170e30161b90a16b561c96fc4ced13a3407911185a5e15d72e07abb753f1647",
+    "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5356/model.safetensors": "1f96752876d1f4a74bbb79ee59c616e3c58cb059e778eb1f0e5ed9f34cdf32d5"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "input_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_last_ffn_author_robust.py": "ff8a5c8d346e624a5d83338301607753f0146410111a5ff1ce653444edaa4736",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_last_ffn_author_windows.py": "1f5427bb5b8dd92014d4718abd3d52dd0678c172ace5a374a41a22685fd1447f",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_last_ffn_peak_protected.py": "a2b4ecc6281ce9730f77c773564eba45c2f0d6e967f143e1916c0924ab9c2d2f",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_last_ffn_logit_fold.py": "3e162838315a775f69f2d38d666d3bc64cb0411d9bb4a9a472cb10b8477627d9",
+    "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/last_ffn_author_robust/training_windows.json": "2eb78ae3935c885c8831c6cd29e0f061baaf21443de1cbffdf04b66327c50388",
+    "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/last_ffn_peak_protected256/rank128_last_ffn_peak_protected256/admission.json": "c23e4908f66eb4f9e4169dead06525532fb68e0c897200eac038facb5e597103",
+    "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/last_ffn_peak_protected256/archive_check.json": "1e0c6025568600d9d4f353b0255735ae87d984c934cc478b428a282d81c88770",
+    "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_shared_output_rows/outcome.json": "7fb85bbf5b062d8805273ad8fe1264884a0b1e95925849d5043f417332369b26",
+    "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_shared_output_rows/rank128_4096_exact_shared_output_rows/vocab_branch.json": "92137446178cb124e798477c6cdf9c44eeb30093a7380780763183a43e32bc3b",
+    "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_shared_output_rows/rank128_4096_exact_shared_output_rows/model.safetensors.index.json": "917ec5fe43a714a156fd35818cd129555a6acc98e4bc70a83439eeb6e4755c6a",
+    "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/protocol.json": "abdf145061080136d24fd4a789b083960fa1ed6dc466bb7024c98611997cdc62"
+  },
+  "devices": [
+    "cuda:4",
+    "cuda:5"
+  ],
+  "parent_physical_parameters": 30792293480,
+  "candidate_doses": [
+    128,
+    64
+  ],
+  "candidate_masks": [
+    "activation_peak",
+    "pg19_directional",
+    "joint_directional"
+  ],
+  "protected_activation_pool": 2048,
+  "learned_parameters": 0,
+  "new_teacher_forwards": 0,
+  "new_pg19_training_books": 36,
+  "old_c4_training_replays": 32,
+  "total_input_positions": 11264,
+  "masks": "Use the lower 2048 activation peak-plus-mean channels after median-balancing each domain. Activation arm deletes by that ranking. For the other arms differentiate native BF16 full-logical gold loss through the readout and both RMS norms, calculate each channel's first-order removal effect per book or host, and penalize dispersion and upper-quartile drift. Compare PG-only and joint PG/C4 channel rankings. Physically copy only the retained rows and columns for each dose.",
+  "selection": "Compare all six masks on native BF16 FIT only. Require both domains to stay within the fixed mean NLL, worst-document NLL, and mean full-vocabulary KL limits. At the largest passing dose, choose the smallest PG book mean + one standard error, then smallest C4 counterpart, then KL. Freeze exactly one candidate before forwarding any of the separately frozen TRAIN CHECK texts.",
+  "fit_limits": {
+    "worst_document_nll": 0.0025,
+    "mean_domain_nll": 0.0002,
+    "mean_full_vocab_kl": 0.00012
+  },
+  "check_limits": {
+    "worst_document_nll": 0.0025,
+    "mean_domain_nll": 0.0002,
+    "mean_full_vocab_kl": 0.00015
+  },
+  "further_gates": "Use the complete original cold-development protocol once for the frozen candidate if CHECK passes. Enter original held language then general utility only through the original gates."
+}

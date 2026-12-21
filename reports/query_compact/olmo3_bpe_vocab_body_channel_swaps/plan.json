@@ -1,0 +1,24 @@
+{
+  "previous_construction": "reports/query_compact/olmo3_bpe_vocab_body_exchange/plan.json",
+  "sliced_output": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/vocab_body_swap_sliced",
+  "output": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/vocab_body_swap_folded",
+  "source_weights": {
+    "full": "0170e30161b90a16b561c96fc4ced13a3407911185a5e15d72e07abb753f1647",
+    "narrow": "1f96752876d1f4a74bbb79ee59c616e3c58cb059e778eb1f0e5ed9f34cdf32d5",
+    "direct": "b749930ad7834e0839424fd0ce07d56cb2c4e5ae5dc35e22998a6de890a686ac"
+  },
+  "max_swap_divisor": 8,
+  "shortlist_factor": 4,
+  "swap_probe_ratio": 1.02,
+  "method": "One prelocked candidate, same keep vocabulary, same physical widths and Q/K. Starting from prior FFN support, reassign at most one eighth of the deletions per layer with worst-language normalized joint Gram of weighted gate-up integrated after post-RMS scale. Require improvement of mean probe error and no probe group >2% worse to accept a set. Apply the previously locked residual fold to that support. No model samples from evaluation cohorts, no optimizer or new tokens beyond previous plan.",
+  "same_evaluation_gate": "Require +2% upper95 on all eight unchanged development cohorts jointly before Wiki-40B (unexposed).",
+  "checksums": {
+    "reports/query_compact/olmo3_bpe_vocab_body_exchange/plan.json": "7b15e7de97e334c18db95e4644bc1688b92f987a15c7a69543b4cb074a70c3a7",
+    "reports/query_compact/olmo3_bpe_vocab_body_exchange/construction.json": "5e70e59fe3bf01703fa458c8e97c9cb93a3d28848a5588353edaab52d07373ed",
+    "reports/query_compact/olmo3_bpe_vocab_body_exchange/development/plan.json": "ad53713e35a001197ac53e76713c91be5ddd2dad77e2972fb06576e446f2e4af",
+    "reports/query_compact/olmo3_bpe_vocab_body_exchange/development/decision.json": "3a30d2fe0173384fec7fe8a050472da87989457aade95fc3049fec7eaa4aa977",
+    "scripts/olmo_bpe_vocab_body_channel_swaps.py": "05d20923e25d7254feac0544e00479060f80778b6c073c8dd84351c532ea15f0",
+    "scripts/olmo_bpe_vocab_body_exchange.py": "ba276c5f0f771566f1afda5a53d20c9d021ea426035b9402008405059f938265",
+    "data/wiki40b_body_exchange_test/manifest.json": "19c99c87dc8c42510efebcb0cf72f4253c55731cb9e6b1e7b6cbe31ab474ff2c"
+  }
+}

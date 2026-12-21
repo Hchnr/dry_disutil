@@ -1,0 +1,12 @@
+{
+  "reference_ablation": "reports/query_compact/olmo2_ffn_ablation/plan.json",
+  "reference_ablation_sha256": "157eb59c5691a3dff093a5ad8f6ea012d02b2130064451b27185e98d47b04ac9",
+  "reference_results": "results/olmo2_ffn_ablation",
+  "results": "results/olmo2_ffn_stronger_controls",
+  "controls": {
+    "ffn_balanced_nofold": "Cut the lowest per-layer scores ||g||^2 + 2||u||||d|| from raw FP32 weights. Score is invariant to scaling the up row by c and the down column by 1/c.",
+    "ffn_isotropic_nofold": "Use the identical full Gaussian propagation and resulting post-RMS output sensitivity, but multiply it by the SwiGLU second moment integrated from zero mean and covariance I times (trace covariance + squared mean norm) divided by hidden size."
+  },
+  "selection": "Fix 128 channels per layer by the chosen score, stable channel index for ties, keep raw FFN slices with no fold. Compare the two controls directly to the already frozen A model with full propagated weight moments and no fold.",
+  "evaluation": "Reuse the exact native OLMo 2 BF16 PG-19 and C4 development documents only. The device can differ; the weight-loading, scorer, task, tokens and precision must match."
+}

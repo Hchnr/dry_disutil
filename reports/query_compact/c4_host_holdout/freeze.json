@@ -1,0 +1,67 @@
+{
+  "purpose": "Fresh host-disjoint C4 only. Leave the standard PG-19 and C4 gates intact.",
+  "models": {
+    "teacher": "data/models/olmo-base",
+    "shift56": "/tmp/dry_disutil_20261218/query_history_cross_ffn/historycorrffn2048",
+    "shift54": "/tmp/dry_disutil_20261218/query_history_cross_ffn_shift54/historycorrffn2048"
+  },
+  "data": "data/query_c4_host_holdout",
+  "development_admission": {
+    "wiki_pg19_validation": {
+      "name": "historycorrffn2048",
+      "parameters": "6860128256",
+      "reduction": "0.06000030307435256",
+      "documents": "50",
+      "tokens": "97678",
+      "nll_per_token": "2.5169045459309016",
+      "ppl": "12.390183996457445",
+      "ppl_ratio": "1.017070383404039",
+      "ppl_ratio_ci_lo": "1.0151927439151973",
+      "ppl_ratio_ci_hi": "1.0190003619254926"
+    },
+    "wiki_c4_validation": {
+      "name": "historycorrffn2048",
+      "parameters": "6860128256",
+      "reduction": "0.06000030307435256",
+      "documents": "128",
+      "tokens": "222399",
+      "nll_per_token": "2.4991517629299596",
+      "ppl": "12.172164699171061",
+      "ppl_ratio": "1.012911425842043",
+      "ppl_ratio_ci_lo": "1.0103136601188802",
+      "ppl_ratio_ci_hi": "1.0172296537573187"
+    }
+  },
+  "candidate_ppl_upper_pct": 2.0,
+  "settings": {
+    "context_length": 2048,
+    "tokens_per_batch": 16384,
+    "logits_chunk": 4096,
+    "precision": "bfloat16",
+    "fused_cross_entropy": true
+  },
+  "sha256": {
+    "data/query_c4_host_holdout/manifest.json": "1999d3ae13d779ad378316195361e30da068ecf114174425d5906114457f84ce",
+    "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+    "data/query_c4_host_holdout/provenance.json": "926ed965ebcff0bd0c1d173f7589db8d1f4b749f10679c7e128eb8d2231d4e6a",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/report_c4_host_holdout.py": "a86fe382a61e62b6e20fc8e645244b331d5e4b0cc5487bf50f694c1543b689ad",
+    "scripts/prepare_c4_host_holdout.py": "232b70ef5463ac3c0a90c4ac6e67144c7af7d469cd7140f3ddca66710fd88699",
+    "data/models/olmo-base/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "data/models/olmo-base/config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+    "data/models/olmo-base/source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+    "data/models/olmo-base/model.safetensors.index.json": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95",
+    "/tmp/dry_disutil_20261218/query_history_cross_ffn/historycorrffn2048/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "/tmp/dry_disutil_20261218/query_history_cross_ffn/historycorrffn2048/config.json": "5bda75df0594126005905a5b3b838cac1e9cd4858d0318f943aa7d99bf475ace",
+    "/tmp/dry_disutil_20261218/query_history_cross_ffn/historycorrffn2048/mapping.json": "a22891b9b4950fb92aa969011e6d02529d111fe23b22f517d9ba2255a0089f62",
+    "/tmp/dry_disutil_20261218/query_history_cross_ffn/historycorrffn2048/model.safetensors": "d79bd3dac345e207b9814c1d8dc43b15b52b6d9908256e0f043a4f54b2f6db11",
+    "/tmp/dry_disutil_20261218/query_history_cross_ffn_shift54/historycorrffn2048/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "/tmp/dry_disutil_20261218/query_history_cross_ffn_shift54/historycorrffn2048/config.json": "fbe5f184f965690ff1123725c432318e00f904a3b4d0b82ce7c8f7fc0c8212a8",
+    "/tmp/dry_disutil_20261218/query_history_cross_ffn_shift54/historycorrffn2048/mapping.json": "6297206c561b4d47c20312a893b7186d14a16164e0e5f77fb67d2392c501ead8",
+    "/tmp/dry_disutil_20261218/query_history_cross_ffn_shift54/historycorrffn2048/model.safetensors": "bd575fb4276bac6646ff8b228beb32f87d549749179d549bc400378144205f66",
+    "results/query_history_cross_ffn_shift54/wiki_pg19_validation/summary.csv": "1ad4df564fcb1032beda10c5a8c9f1d6bad139ecf684ab17f597b39773cd4e9f",
+    "results/query_history_cross_ffn_shift54/wiki_c4_validation/summary.csv": "0c9165b4e642fdd33be59d391e16109aae8a3b79b1b0533d5ff4e2dfe87da739"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "frozen_at_utc": "2026-12-18T12:35:57+00:00",
+  "development_summary_files_present": 0,
+  "development_document_outputs_present": 1,
+  "teacher": "data/models/olmo2-7b",
+  "teacher_hashes": {
+    "source.json": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+    "config.json": "f1e210de0ba704c579768c154bf57e36e170868ffecb060a6e0d3f2e6b0b9710",
+    "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+  },
+  "modes": {
+    "product_rank16": {
+      "mapping.json": "44d865c470c62063a606364560056f24c145151f8609f038fc3531608eb48c55",
+      "config.json": "5963f622564e9809f8b97ee8dfa145e71a586ffe09b0d5f45fcb32ea5cc186b2",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+    },
+    "bounded_axes": {
+      "mapping.json": "5204ea880e4abafedb5b6d24d3f348d989eaff58ec0025b627c13cc7fa98e47e",
+      "config.json": "d70f6e776f35616e447d740f9ce066155f1197d44f736e21bfcf5ab2194506d6",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+    }
+  },
+  "development_tasks": {
+    "wiki_pg19_validation": "data/pg19",
+    "wiki_c4_validation": "data/compression_cross_domain"
+  },
+  "cohorts": {
+    "pg19_2048": {
+      "task": "wiki_pg19_test",
+      "data": "data/pg19",
+      "documents": 100,
+      "corpus_sha256": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+      "manifest_sha256": "6a9388ae049066a878dfec74d43f453cfe8dca5967ef0721a4439fa55f3c7607"
+    },
+    "c4_2048": {
+      "task": "wiki_c4_confirmation",
+      "data": "data/query_frontier_confirmation",
+      "documents": 128,
+      "corpus_sha256": "c1fc0ae2ee6e026892b0a57a97c93da23381bda1925de9757c0face4a9e3e13f",
+      "manifest_sha256": "ecb877b38c98c9873e296adc85b3be69ef5671e876c4539d273d2d94425c4c11"
+    }
+  },
+  "runtime": {
+    "device": "cuda:6",
+    "precision": "bfloat16",
+    "rope": "native Olmo2 RoPE",
+    "context_length": 2048,
+    "tokens_per_batch": 16384,
+    "logits_chunk": 4096,
+    "attention_implementation": "sdpa",
+    "fused_cross_entropy": true
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261218
+  },
+  "paired_ratio_upper": 1.02,
+  "development_admission": "A mode enters only if both original development paired PPL 95% ratio bounds have upper endpoints at most 1.02.",
+  "holdout_decision": "Each admitted mode must pass the same upper-endpoint threshold on both independent 2048-token cohorts.",
+  "selection": "One immutable bounded-axis candidate and the fixed product-rank16 comparison",
+  "code_sha256": {
+    "scripts/olmo2_plane_validation.py": "115c54a9744ba6f9f8a6034b728013a96b24ea8343581ffe3063cf0d56657e08",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "scripts/score_olmo2_gain_product_confirmation.py": "f07ee2caf2292e409c6e2621992d87ebcd7018c6ba900e3e4c86d93999ec76eb",
+    "reports/query_compact/olmo2_7b_holdout_freeze.json": "91d698dd814b21cbcb0430d8a96b52cd2fa75d57fdcbc5d89bb4b29b90d2ddde",
+    "scripts/score_olmo2_plane_holdout.py": "0175c36bf42f8ee7be6283ac2e77a4d07ee89516660507bc1d621c210f779ffa",
+    "scripts/score_olmo2_bounded_axes_confirmation.py": "c4845ed20110c24292072aa9bc461a163a4768415f2bddfe87ddd7b4ccc597af",
+    "reports/query_compact/olmo2_gain_product/holdout/freeze.json": "748476f9b7eb3df6c4d30ae5b767471a42174df58d1b14fc3271bee2b6b90ea0"
+  },
+  "candidate_weights_sha256": {
+    "product_rank16": "807b6d7ae3d9ff7b1a98403d68c92113281948742e896853af10a17933421492",
+    "bounded_axes": "6b034665d338bbf4a16a89c568958cd8d2ee5ee6a5ee9b1c4b52cbabf1aa4cf6"
+  },
+  "checkpoints": "/tmp/dry_disutil_20261218/olmo2_7b",
+  "teacher_shards_sha256": {
+    "model-00001-of-00006.safetensors": "880c0d9bd7311ca020584a7304504918dfcf17bfa35b464b1ab8dc01a06138d3",
+    "model-00002-of-00006.safetensors": "de0b6a357d03676c4986588aaf4dc96afc3f44a0498514961d2b2cfa1940655e",
+    "model-00003-of-00006.safetensors": "c1038a7d346a681a8fb6949e054c2246f3f3c80e826855c1cec6af1155cc607d",
+    "model-00004-of-00006.safetensors": "33c0a21146ace02d36928787ae7f34be868f7c81b894dea98ec7b0e5a3ea01b2",
+    "model-00005-of-00006.safetensors": "e7f82a3014ccfc0f67208f63785ae4bc71f09aba86db48bf6139d18178abbfed",
+    "model-00006-of-00006.safetensors": "2dda0bdc36c113e54909a798f8847f76f052b17a082ceaf1fa8b0fd30b0b3041"
+  },
+  "baseline": "results/olmo2_gain_product_holdout",
+  "baseline_records": {
+    "pg19_2048/teacher": {
+      "collected.json": "2d3cf0ada26e4d96fb9421e55e48b6cf4f6c440f320ab30a9c2dc41b616c944a",
+      "wiki_pg19_test.jsonl": "2a024b8954fbd8647e2dc925cfd23e802c07f3c117b7a0864aa4246352c4d7a8"
+    },
+    "pg19_2048/product_rank16": {
+      "collected.json": "337426b71bd17dda3d6c2576b60feec2692f928a8a71fa92b7d666d9794ed824",
+      "wiki_pg19_test.jsonl": "242bc63a5d6f619d5b9d1ed101eb8c6f5fb4c9ff62cf8994d7fd7bf27c6461e8"
+    },
+    "c4_2048/teacher": {
+      "collected.json": "4b8754a7bfa69ae3f8abc3a5f6b7a861e23e9cc62556317a92e11609ceca8940",
+      "wiki_c4_confirmation.jsonl": "e6ce15e10c7af7ae0bf14d1375898d6b11529e55e059b5531938885b2dc33b0e"
+    },
+    "c4_2048/product_rank16": {
+      "collected.json": "1467988a7aeb3509f5588c80ddbaa8c0561a21b88898f84d912049effffeb0c4",
+      "wiki_c4_confirmation.jsonl": "4b01eaa1d654aa68aa62a8d49203ed620bdf07228b54464abcae0ee90bf0091e"
+    }
+  },
+  "development": "results/olmo2_bounded_axes",
+  "development_decision_sha256": "8e7a0a0be8535e888787d124a9f64578b2864a0bbf413ba2267e2c3f7e511cc3",
+  "development_receipts": {
+    "wiki_pg19_validation/teacher/collected.json": "27f228831b79328dff7e047b46e5ad1365e3050d6c986384fac1b1a41c2a06d7",
+    "wiki_pg19_validation/product_rank16/collected.json": "d647e0c284b07521fb81aaa437c522a490bc9793aaa28793c0c9066c09624fbb",
+    "wiki_pg19_validation/bounded_axes/collected.json": "f99ea5afde39c08ead10d0532a0995d26995441e0b1bbae70f96aa393900468b",
+    "wiki_pg19_validation/summary.csv": "44e35409dc16f5a61926b54f173a559080b690c36fb3a1e31f6e307a89ba8515",
+    "wiki_c4_validation/teacher/collected.json": "2c0371ae39d6dfe6884a471accfb858babca7d77bbcce3db1f8f8d400fbae8cf",
+    "wiki_c4_validation/product_rank16/collected.json": "52217b1c002cdd86ad43d50189de1c612724d9705990fa70d5d318031466bb3a",
+    "wiki_c4_validation/bounded_axes/collected.json": "00515ffbe39539a6f47a10ff239bb88bc6e6106be497e0995239b1903f4b64b8",
+    "wiki_c4_validation/summary.csv": "6a7f449bb2280b08485a82db1d56241cb62eb5faf472e7a9f5baab6d61671fe2"
+  },
+  "reference_protocol_sha256": "748476f9b7eb3df6c4d30ae5b767471a42174df58d1b14fc3271bee2b6b90ea0"
+}

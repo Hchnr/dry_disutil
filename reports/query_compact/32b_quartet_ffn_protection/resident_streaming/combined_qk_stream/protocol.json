@@ -1,0 +1,92 @@
+{
+  "parent_inputs_sha256": "380862f47b474b55fb98b043826dc9f35c23ebc2319e3a28724cef7f054c11fb",
+  "prefill_evidence_sha256": "b1ed66f3cf0f84392456d1fed96cbddee1b019629a3c65a891886016f0d14c50",
+  "checkpoint_sha256": "f324a4fb2222ee12db8c7c1ef2c386fdde215bc6634c57f1b2fffc769ac7048e",
+  "hashes": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_combined_qk_stream.py": "c94961c6c06f943eea251e9d54fcea65310ce5450ec9c7c6e780e42e50da7a2b",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_quartet_resident.py": "ea0412b6561da0ac65d96c65af121e6a4e6fd43be23b67ed401afc98d5a902e5",
+    "src/drydistill/compact_pair_prefill.py": "a817eb5f1eab9331e45b49459eacd14848c11ee7c346c74a0cac0538cf0ee6cf",
+    "src/drydistill/compact_projection_prefill.py": "d46a1735704d3aac5838f678d3c77ae04710714ff8e06da78e61fb12d2409b90",
+    "src/drydistill/compact_projection_pair_graph.py": "9d9a7f178a49e7d2ad8abbdcdff3dee6775d8296d37bc83cfd94abaf84dcafd9"
+  },
+  "devices": [
+    "cuda:3",
+    "cuda:7"
+  ],
+  "seam_after_layer": 32,
+  "cases": [
+    {
+      "name": "pg19_b1_4608",
+      "documents": [
+        "pg19-test-10146"
+      ],
+      "length": 4608
+    },
+    {
+      "name": "c4_b2_1280",
+      "documents": [
+        "c4-host-holdout-2-018399",
+        "c4-host-holdout-2-030001"
+      ],
+      "length": 1280
+    }
+  ],
+  "host_deliveries": 24,
+  "roles": [
+    "native_a",
+    "native_b",
+    "decode_only",
+    "prefill_and_decode"
+  ],
+  "orders": [
+    [
+      "native_a",
+      "native_b",
+      "prefill_and_decode",
+      "decode_only"
+    ],
+    [
+      "native_b",
+      "decode_only",
+      "native_a",
+      "prefill_and_decode"
+    ],
+    [
+      "decode_only",
+      "prefill_and_decode",
+      "native_b",
+      "native_a"
+    ],
+    [
+      "prefill_and_decode",
+      "native_a",
+      "decode_only",
+      "native_b"
+    ],
+    [
+      "native_a",
+      "native_b",
+      "prefill_and_decode",
+      "decode_only"
+    ],
+    [
+      "native_b",
+      "decode_only",
+      "native_a",
+      "prefill_and_decode"
+    ],
+    [
+      "decode_only",
+      "prefill_and_decode",
+      "native_b",
+      "native_a"
+    ],
+    [
+      "prefill_and_decode",
+      "native_a",
+      "decode_only",
+      "native_b"
+    ]
+  ],
+  "scope": "Same released BF16 student, native SDPA and dynamic KV. In each request shape, verify all 24 real generated logits, IDs and effective KV in the two optional routes before timing. Native A/A interval must fit ±5% and candidate CI upper must be below zero for a speed claim."
+}

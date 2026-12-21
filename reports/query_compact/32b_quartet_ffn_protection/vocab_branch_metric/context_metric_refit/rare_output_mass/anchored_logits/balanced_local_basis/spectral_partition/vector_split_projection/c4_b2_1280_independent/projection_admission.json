@@ -1,0 +1,7012 @@
+{
+  "rows": [
+    {
+      "name": "projection_01_q",
+      "width": 1476,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            1,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_01_k",
+      "width": 457,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            40,
+            1,
+            3
+          ],
+          "device": 5
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            15,
+            40,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_02_q",
+      "width": 3620,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_02_k",
+      "width": 866,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_03_q",
+      "width": 3845,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 9843200,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9843200,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1147.5839614868164,
+            "alternative_us": 402.29332447052,
+            "relative_pct": -64.94432320670407,
+            "samples_us": [
+              [
+                1147.5839614868164,
+                1148.074706395467,
+                1145.626703898112,
+                1147.759993871053,
+                1145.136038462321
+              ],
+              [
+                402.29332447052,
+                402.54398187001544,
+                401.92000071207684,
+                401.9306500752767,
+                403.45601240793866
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 9843200,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9843200,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1144.368012746175,
+            "alternative_us": 405.2693446477254,
+            "relative_pct": -64.58575037629825,
+            "samples_us": [
+              [
+                1145.4346974690754,
+                1144.3733374277751,
+                1143.1787014007568,
+                1144.368012746175,
+                1144.3466345469158
+              ],
+              [
+                406.13333384195965,
+                404.7520160675049,
+                405.2693446477254,
+                406.6400130589803,
+                404.91199493408203
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_03_k",
+      "width": 893,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2286080,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2286080,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 296.9333330790202,
+            "alternative_us": 115.02933502197266,
+            "relative_pct": -61.260888486588016,
+            "samples_us": [
+              [
+                297.92000850041705,
+                297.82400528589886,
+                296.9333330790202,
+                296.7946728070577,
+                296.2453365325928
+              ],
+              [
+                115.59466520945232,
+                115.12533823649089,
+                115.00266194343567,
+                114.81066544850667,
+                115.02933502197266
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2286080,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2286080,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 299.621323744456,
+            "alternative_us": 113.65866661071777,
+            "relative_pct": -62.065895314027756,
+            "samples_us": [
+              [
+                299.621323744456,
+                299.834668636322,
+                298.0159918467204,
+                300.7520039876302,
+                297.3066568374634
+              ],
+              [
+                114.34666315714519,
+                113.65866661071777,
+                114.05332883199056,
+                113.62133423487346,
+                113.44533165295918
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_04_q",
+      "width": 4014,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_04_k",
+      "width": 913,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2337280,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2337280,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 283.7173342704773,
+            "alternative_us": 132.5813333193461,
+            "relative_pct": -53.269921395443596,
+            "samples_us": [
+              [
+                284.1386596361796,
+                285.14667352040607,
+                283.7173342704773,
+                283.02933772404987,
+                283.2213242848714
+              ],
+              [
+                133.37600231170654,
+                132.94933239618936,
+                132.5546701749166,
+                132.5493355592092,
+                132.5813333193461
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2337280,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2337280,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 283.5893432299296,
+            "alternative_us": 139.36000068982443,
+            "relative_pct": -50.85851989267678,
+            "samples_us": [
+              [
+                284.6826712290446,
+                284.5013340314229,
+                283.5893432299296,
+                283.4773262341817,
+                283.26932589213055
+              ],
+              [
+                139.7760013739268,
+                139.48800166447958,
+                139.27466670672098,
+                139.12533720334372,
+                139.36000068982443
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 256,
+      "split_k": 3,
+      "selected": 1
+    },
+    {
+      "name": "projection_05_q",
+      "width": 3247,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 8312320,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8312320,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 892.9759661356608,
+            "alternative_us": 274.61334069569904,
+            "relative_pct": -69.24739846201193,
+            "samples_us": [
+              [
+                895.0666586558024,
+                892.9759661356608,
+                889.578660329183,
+                894.1973050435384,
+                887.7333005269369
+              ],
+              [
+                276.11732482910156,
+                274.47466055552167,
+                274.61334069569904,
+                274.4160095850627,
+                275.04533529281616
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 8312320,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8312320,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 893.7013149261475,
+            "alternative_us": 298.3413338661194,
+            "relative_pct": -66.61733300786591,
+            "samples_us": [
+              [
+                891.1146322886149,
+                895.1146602630615,
+                894.431988398234,
+                892.8586641947428,
+                893.7013149261475
+              ],
+              [
+                298.4586755434672,
+                297.9573408762614,
+                298.2880075772603,
+                298.3413338661194,
+                298.5866665840149
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 1,
+      "selected": 1
+    },
+    {
+      "name": "projection_05_k",
+      "width": 765,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 1958400,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1958400,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 243.59999100367227,
+            "alternative_us": 87.33866612116496,
+            "relative_pct": -64.14668746032575,
+            "samples_us": [
+              [
+                246.4266618092855,
+                243.4826691945394,
+                243.59999100367227,
+                245.69066365559897,
+                242.81599124272665
+              ],
+              [
+                87.61066198348999,
+                86.94932858149211,
+                87.42400010426839,
+                86.86400453249614,
+                87.33866612116496
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 1958400,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1958400,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 244.5546587308248,
+            "alternative_us": 91.6266640027364,
+            "relative_pct": -62.53325760455556,
+            "samples_us": [
+              [
+                247.49332666397095,
+                244.13333336512247,
+                244.12800868352255,
+                245.59466044108072,
+                244.5546587308248
+              ],
+              [
+                91.6266640027364,
+                91.61600470542908,
+                91.6426678498586,
+                91.87733133633931,
+                90.98666906356812
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_06_q",
+      "width": 3009,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            3,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 7703040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7703040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 890.0000254313151,
+            "alternative_us": 274.7573256492615,
+            "relative_pct": -69.12839125862861,
+            "samples_us": [
+              [
+                893.1787014007568,
+                890.0000254313151,
+                888.1386915842692,
+                891.0559813181559,
+                889.0933195749918
+              ],
+              [
+                275.53067604700726,
+                274.6346592903137,
+                274.7573256492615,
+                274.85867341359454,
+                274.6346592903137
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 7703040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7703040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 888.1279627482096,
+            "alternative_us": 295.27999957402545,
+            "relative_pct": -66.75253882781536,
+            "samples_us": [
+              [
+                890.7360235850016,
+                888.1279627482096,
+                888.1119887034098,
+                890.5066649119059,
+                887.343962987264
+              ],
+              [
+                296.4160044987996,
+                296.10133171081543,
+                295.1040069262187,
+                295.27999957402545,
+                295.0986623764038
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 1,
+      "selected": 1
+    },
+    {
+      "name": "projection_06_k",
+      "width": 687,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 5
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            22,
+            27,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_07_q",
+      "width": 3076,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            4,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_07_k",
+      "width": 678,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_08_q",
+      "width": 2772,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_08_k",
+      "width": 650,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_09_q",
+      "width": 4104,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "nvjet_sm90_tst_160x256_64x4_2x1_v_bz_coopA_TNN",
+          "grid": [
+            2,
+            66,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_09_k",
+      "width": 918,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_10_q",
+      "width": 3443,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 8814080,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8814080,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1050.0373045603435,
+            "alternative_us": 355.0399939219157,
+            "relative_pct": -66.18786852810216,
+            "samples_us": [
+              [
+                1050.7573286692302,
+                1049.5999654134114,
+                1050.0373045603435,
+                1050.645351409912,
+                1046.5706984202068
+              ],
+              [
+                354.88001505533856,
+                355.0399939219157,
+                355.7120164235433,
+                354.8746506373088,
+                355.73331514994305
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 8814080,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8814080,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1051.9253412882488,
+            "alternative_us": 358.5013151168823,
+            "relative_pct": -65.91950958441205,
+            "samples_us": [
+              [
+                1051.9626935323079,
+                1051.9253412882488,
+                1048.858642578125,
+                1054.362694422404,
+                1048.2079982757568
+              ],
+              [
+                359.3279918034871,
+                358.5013151168823,
+                358.66133371988934,
+                358.3039840062459,
+                356.2399943669637
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_10_k",
+      "width": 767,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 1963520,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1963520,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 244.72000201543173,
+            "alternative_us": 87.80800302823384,
+            "relative_pct": -64.11899219308735,
+            "samples_us": [
+              [
+                246.59200509389242,
+                242.81599124272665,
+                242.94400215148926,
+                244.88532543182373,
+                244.72000201543173
+              ],
+              [
+                88.01066875457764,
+                87.68533666928609,
+                87.77599533398946,
+                87.97867099444072,
+                87.80800302823384
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 1963520,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1963520,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 244.38933531443277,
+            "alternative_us": 91.78133805592854,
+            "relative_pct": -62.44462225086781,
+            "samples_us": [
+              [
+                246.51199579238892,
+                243.79199743270874,
+                244.68799432118735,
+                244.22399202982584,
+                244.38933531443277
+              ],
+              [
+                92.2986666361491,
+                91.79733196894328,
+                91.78133805592854,
+                91.28533800443013,
+                91.62132938702901
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_11_q",
+      "width": 3075,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 7872000,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7872000,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 889.952023824056,
+            "alternative_us": 276.037335395813,
+            "relative_pct": -68.9828970544163,
+            "samples_us": [
+              [
+                891.3919925689697,
+                888.5173002878824,
+                887.9199822743734,
+                890.9119764963785,
+                889.952023824056
+              ],
+              [
+                275.68533023198444,
+                274.7039993604024,
+                276.037335395813,
+                276.07999245325726,
+                276.36265754699707
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 7872000,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7872000,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 891.8293317159017,
+            "alternative_us": 297.2000042597453,
+            "relative_pct": -66.67523777358555,
+            "samples_us": [
+              [
+                891.8293317159017,
+                890.9546534220377,
+                891.861359278361,
+                891.9520378112793,
+                891.157309214274
+              ],
+              [
+                297.66400655110675,
+                297.2000042597453,
+                296.12799485524494,
+                297.0079978307088,
+                297.39199082056683
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 1,
+      "selected": 1
+    },
+    {
+      "name": "projection_11_k",
+      "width": 687,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 5
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            22,
+            27,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_12_q",
+      "width": 3822,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_12_k",
+      "width": 797,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2040320,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2040320,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 289.7973259290059,
+            "alternative_us": 113.43466242154439,
+            "relative_pct": -60.85724322751914,
+            "samples_us": [
+              [
+                291.0826603571574,
+                290.41600227355957,
+                289.7973259290059,
+                288.4533405303955,
+                288.4640097618103
+              ],
+              [
+                113.96800478299458,
+                113.47732941309611,
+                113.43466242154439,
+                113.237331310908,
+                113.22666207949321
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2040320,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2040320,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 288.79467646280926,
+            "alternative_us": 111.43466830253601,
+            "relative_pct": -61.41387726830676,
+            "samples_us": [
+              [
+                291.3866639137268,
+                288.5546684265137,
+                288.7679934501648,
+                288.79467646280926,
+                289.87733523050946
+              ],
+              [
+                112.41066455841064,
+                111.1946702003479,
+                111.65866255760193,
+                111.00266377131145,
+                111.43466830253601
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_13_q",
+      "width": 4197,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            5,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 10744320,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10744320,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1136.735995610555,
+            "alternative_us": 367.2959804534912,
+            "relative_pct": -67.68854141403237,
+            "samples_us": [
+              [
+                1137.2746626536052,
+                1136.3253593444824,
+                1136.735995610555,
+                1137.056032816569,
+                1135.8986695607502
+              ],
+              [
+                368.4533437093099,
+                367.22668011983234,
+                367.49335130055744,
+                367.0933246612549,
+                367.2959804534912
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 10744320,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10744320,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1138.485352198283,
+            "alternative_us": 392.7573362986247,
+            "relative_pct": -65.50176640039716,
+            "samples_us": [
+              [
+                1140.7413482666016,
+                1139.994700749715,
+                1138.485352198283,
+                1137.722651163737,
+                1137.9786332448323
+              ],
+              [
+                393.8613335291545,
+                392.61865615844727,
+                392.7573362986247,
+                392.28800932566327,
+                392.8746779759725
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_13_k",
+      "width": 930,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_14_q",
+      "width": 4169,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            5,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 10672640,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10672640,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1136.895974477132,
+            "alternative_us": 367.0719861984253,
+            "relative_pct": -67.71279040131664,
+            "samples_us": [
+              [
+                1141.103982925415,
+                1140.4906908671062,
+                1136.4266872406006,
+                1136.895974477132,
+                1136.303981145223
+              ],
+              [
+                369.74934736887616,
+                368.9013322194417,
+                366.86933040618896,
+                367.0719861984253,
+                366.97598298390704
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 10672640,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10672640,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1136.6026401519775,
+            "alternative_us": 389.95198408762616,
+            "relative_pct": -65.69144129073246,
+            "samples_us": [
+              [
+                1138.2453441619873,
+                1136.895974477132,
+                1136.3733609517415,
+                1136.6026401519775,
+                1135.8506679534912
+              ],
+              [
+                390.394647916158,
+                389.7013266881307,
+                389.9306853612264,
+                389.95198408762616,
+                390.1066780090332
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_14_k",
+      "width": 943,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2414080,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2414080,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 284.87465778986615,
+            "alternative_us": 133.82933537165323,
+            "relative_pct": -53.02167753006286,
+            "samples_us": [
+              [
+                287.55732377370197,
+                284.87465778986615,
+                283.61066182454425,
+                285.7759992281596,
+                283.82933139801025
+              ],
+              [
+                134.4266633192698,
+                133.2533359527588,
+                133.82933537165323,
+                133.51999719937643,
+                133.9040001233419
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2414080,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2414080,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 284.3466599782308,
+            "alternative_us": 140.19733667373657,
+            "relative_pct": -50.69492404641929,
+            "samples_us": [
+              [
+                287.37600644429523,
+                284.5333417256673,
+                283.786674340566,
+                284.3466599782308,
+                283.2533319791158
+              ],
+              [
+                140.69333672523499,
+                140.0266687075297,
+                140.2506629625956,
+                140.0373379389445,
+                140.19733667373657
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 256,
+      "split_k": 3,
+      "selected": 1
+    },
+    {
+      "name": "projection_15_q",
+      "width": 3809,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 9751040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9751040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1085.418701171875,
+            "alternative_us": 358.512004216512,
+            "relative_pct": -66.97016516949232,
+            "samples_us": [
+              [
+                1088.6080265045166,
+                1089.850664138794,
+                1084.997336069743,
+                1085.418701171875,
+                1084.4053427378337
+              ],
+              [
+                359.6106767654419,
+                358.67734750111896,
+                358.39998722076416,
+                358.512004216512,
+                357.2106758753459
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 9751040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9751040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1084.3466917673748,
+            "alternative_us": 373.1413284937541,
+            "relative_pct": -65.5883739650119,
+            "samples_us": [
+              [
+                1088.3253415425618,
+                1084.0960343678792,
+                1082.2880268096924,
+                1084.3466917673748,
+                1084.9119822184246
+              ],
+              [
+                374.4746843973796,
+                373.1573422749837,
+                372.99732367197674,
+                373.1093406677246,
+                373.1413284937541
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 3,
+      "selected": 1
+    },
+    {
+      "name": "projection_15_k",
+      "width": 836,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_16_q",
+      "width": 3564,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_16_k",
+      "width": 798,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_17_q",
+      "width": 3661,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 9372160,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9372160,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1063.9306704203289,
+            "alternative_us": 372.5493351618449,
+            "relative_pct": -64.98368309895031,
+            "samples_us": [
+              [
+                1065.5786991119385,
+                1065.1146570841472,
+                1062.0053609212239,
+                1063.9306704203289,
+                1062.7679824829102
+              ],
+              [
+                372.71467844645184,
+                372.47467041015625,
+                373.1093406677246,
+                371.16801738739014,
+                372.5493351618449
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 9372160,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9372160,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1063.146670659383,
+            "alternative_us": 375.19999345143634,
+            "relative_pct": -64.70853892448064,
+            "samples_us": [
+              [
+                1066.2133693695068,
+                1065.3066635131836,
+                1062.4480247497559,
+                1063.146670659383,
+                1060.6666405995686
+              ],
+              [
+                377.0986795425415,
+                375.60534477233887,
+                375.19999345143634,
+                374.9386469523112,
+                375.0079870223999
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_17_k",
+      "width": 795,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2035200,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2035200,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 289.08799091974896,
+            "alternative_us": 113.17333579063416,
+            "relative_pct": -60.85159558839953,
+            "samples_us": [
+              [
+                290.8373276392619,
+                289.08799091974896,
+                288.1493369738261,
+                289.9199922879537,
+                288.67199023564655
+              ],
+              [
+                113.44533165295918,
+                113.08800180753072,
+                113.17867040634155,
+                112.90666460990906,
+                113.17333579063416
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2035200,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2035200,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 290.41600227355957,
+            "alternative_us": 111.62133018175761,
+            "relative_pct": -61.56502076059327,
+            "samples_us": [
+              [
+                291.6853427886963,
+                291.29600524902344,
+                289.85599676767987,
+                290.41600227355957,
+                289.8506720860799
+              ],
+              [
+                111.72266801198323,
+                111.17333173751831,
+                111.67466640472412,
+                111.62133018175761,
+                111.50933305422465
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_18_q",
+      "width": 4367,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            5,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 11179520,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 11179520,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1234.70934232076,
+            "alternative_us": 406.51734670003253,
+            "relative_pct": -67.07586694566169,
+            "samples_us": [
+              [
+                1237.9733721415203,
+                1234.70934232076,
+                1233.7066332499187,
+                1235.701322555542,
+                1232.8266302744548
+              ],
+              [
+                407.73868560791016,
+                406.45333131154376,
+                406.51734670003253,
+                406.99199835459393,
+                405.6053161621094
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 11179520,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 11179520,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1231.386661529541,
+            "alternative_us": 425.23733774820965,
+            "relative_pct": -65.46679032400675,
+            "samples_us": [
+              [
+                1234.229326248169,
+                1233.0453395843506,
+                1229.8719882965088,
+                1231.386661529541,
+                1230.0693194071453
+              ],
+              [
+                426.17066701253253,
+                425.23733774820965,
+                424.82133706410724,
+                425.1679976781209,
+                425.76531569163006
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 3,
+      "selected": 1
+    },
+    {
+      "name": "projection_18_k",
+      "width": 935,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2393600,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2393600,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 284.0213378270467,
+            "alternative_us": 132.9866647720337,
+            "relative_pct": -53.17722753175143,
+            "samples_us": [
+              [
+                286.8640025456746,
+                285.3279908498128,
+                283.02399317423504,
+                284.0213378270467,
+                282.9866607983907
+              ],
+              [
+                133.15199812253317,
+                132.9866647720337,
+                132.9866647720337,
+                132.95466701189676,
+                132.22933808962503
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2393600,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2393600,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 284.38933690388996,
+            "alternative_us": 140.0213340918223,
+            "relative_pct": -50.7642109172529,
+            "samples_us": [
+              [
+                284.38933690388996,
+                284.62400039037067,
+                282.72533416748047,
+                284.61867570877075,
+                283.55199098587036
+              ],
+              [
+                140.78933000564575,
+                140.0213340918223,
+                140.0053302447001,
+                140.09066422780356,
+                139.984001715978
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 256,
+      "split_k": 3,
+      "selected": 1
+    },
+    {
+      "name": "projection_19_q",
+      "width": 3590,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_19_k",
+      "width": 785,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2009600,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2009600,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 290.2560035387675,
+            "alternative_us": 113.80267143249512,
+            "relative_pct": -60.792310910015246,
+            "samples_us": [
+              [
+                291.31199916203815,
+                290.2560035387675,
+                289.90399837493896,
+                290.2560035387675,
+                289.10932938257855
+              ],
+              [
+                113.98399869600932,
+                113.72799674669902,
+                113.80267143249512,
+                114.00533715883891,
+                113.55200409889221
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2009600,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2009600,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 289.0666723251343,
+            "alternative_us": 111.10400160153706,
+            "relative_pct": -61.56457584409096,
+            "samples_us": [
+              [
+                291.50933027267456,
+                289.0719970067342,
+                288.698673248291,
+                289.0666723251343,
+                288.04800907770795
+              ],
+              [
+                111.77600423494975,
+                111.90399527549744,
+                110.9226644039154,
+                111.06666922569275,
+                111.10400160153706
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_20_q",
+      "width": 3949,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            160,
+            2,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 10109440,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10109440,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1039.4079685211182,
+            "alternative_us": 439.13598855336505,
+            "relative_pct": -57.7513351972688,
+            "samples_us": [
+              [
+                1040.661334991455,
+                1039.8986339569092,
+                1039.4079685211182,
+                1037.5200112660725,
+                1037.3226801554363
+              ],
+              [
+                438.83732954661053,
+                438.5066827138265,
+                439.13598855336505,
+                439.37599658966064,
+                439.38668568929035
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 10109440,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10109440,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1039.3919944763184,
+            "alternative_us": 465.557336807251,
+            "relative_pct": -55.2086855314087,
+            "samples_us": [
+              [
+                1039.3919944763184,
+                1038.9920075734456,
+                1039.3919944763184,
+                1039.8240089416504,
+                1038.8426780700684
+              ],
+              [
+                465.93066056569415,
+                465.557336807251,
+                465.2160008748372,
+                465.557336807251,
+                465.5040105183919
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 256,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_20_k",
+      "width": 851,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2178560,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2178560,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 292.93866952260333,
+            "alternative_us": 115.47733346621196,
+            "relative_pct": -60.57968937511623,
+            "samples_us": [
+              [
+                292.1866575876872,
+                294.50132449467975,
+                292.94933875401813,
+                292.93866952260333,
+                291.55200719833374
+              ],
+              [
+                115.80800016721089,
+                115.47733346621196,
+                115.49866199493408,
+                115.20533760388692,
+                115.14666676521301
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2178560,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2178560,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 291.8506662050883,
+            "alternative_us": 113.17333579063416,
+            "relative_pct": -61.222176648688766,
+            "samples_us": [
+              [
+                292.8853432337443,
+                291.8506662050883,
+                291.7333245277405,
+                293.6319907506307,
+                291.81333382924396
+              ],
+              [
+                113.97866408030193,
+                113.26932907104492,
+                112.86933223406474,
+                113.17333579063416,
+                113.14133803049724
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_21_q",
+      "width": 3198,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            4,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_21_k",
+      "width": 690,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_22_q",
+      "width": 3775,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 9664000,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9664000,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1083.8826497395833,
+            "alternative_us": 356.6346565882365,
+            "relative_pct": -67.09656191342093,
+            "samples_us": [
+              [
+                1084.549347559611,
+                1083.3813349405925,
+                1083.0293496449788,
+                1085.6373310089111,
+                1083.8826497395833
+              ],
+              [
+                358.0000003178914,
+                356.4800024032593,
+                356.6559950510661,
+                356.4853270848592,
+                356.6346565882365
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 9664000,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9664000,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1084.6933523813884,
+            "alternative_us": 372.655987739563,
+            "relative_pct": -65.64411619916211,
+            "samples_us": [
+              [
+                1084.986686706543,
+                1083.791971206665,
+                1083.9359760284424,
+                1084.6933523813884,
+                1084.981362024943
+              ],
+              [
+                372.0053434371948,
+                371.5253273646037,
+                372.7733294169108,
+                372.655987739563,
+                372.8373448053996
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 3,
+      "selected": 1
+    },
+    {
+      "name": "projection_22_k",
+      "width": 828,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_23_q",
+      "width": 3846,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_23_k",
+      "width": 819,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2096640,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2096640,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 290.3466622034709,
+            "alternative_us": 113.66400122642517,
+            "relative_pct": -60.85231345047424,
+            "samples_us": [
+              [
+                291.9093370437622,
+                290.3466622034709,
+                290.16000032424927,
+                291.01334015528363,
+                289.68532880147296
+              ],
+              [
+                114.27733302116394,
+                113.48799864451091,
+                113.58933647473653,
+                113.66400122642517,
+                113.81866534550984
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2096640,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2096640,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 289.85599676767987,
+            "alternative_us": 111.77600423494975,
+            "relative_pct": -61.43740150922652,
+            "samples_us": [
+              [
+                290.98133246103924,
+                290.8906737963359,
+                289.85599676767987,
+                289.3226742744446,
+                289.8026704788208
+              ],
+              [
+                112.18133568763733,
+                111.71733339627583,
+                111.63199941317241,
+                111.77600423494975,
+                112.0853324731191
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_24_q",
+      "width": 4134,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            5,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_24_k",
+      "width": 894,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_25_q",
+      "width": 4235,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            5,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 10841600,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10841600,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1243.4399922688801,
+            "alternative_us": 433.296004931132,
+            "relative_pct": -65.1534446676027,
+            "samples_us": [
+              [
+                1248.7893104553223,
+                1243.7439759572346,
+                1243.4399922688801,
+                1242.736021677653,
+                1242.9440021514893
+              ],
+              [
+                434.1493447621663,
+                433.27999114990234,
+                434.50133005777997,
+                432.25598335266113,
+                433.296004931132
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 10841600,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10841600,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1244.0533638000488,
+            "alternative_us": 440.16532103220624,
+            "relative_pct": -64.61845336861674,
+            "samples_us": [
+              [
+                1244.5120016733806,
+                1242.4373626708984,
+                1242.5546646118164,
+                1244.693358739217,
+                1244.0533638000488
+              ],
+              [
+                440.64001242319745,
+                439.13066387176514,
+                439.83999888102215,
+                440.16532103220624,
+                440.8693313598633
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_25_k",
+      "width": 924,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_26_q",
+      "width": 4093,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            160,
+            2,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 10478080,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10478080,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1061.0559781392415,
+            "alternative_us": 439.31734561920166,
+            "relative_pct": -58.596214085742574,
+            "samples_us": [
+              [
+                1064.794699350993,
+                1061.6906483968098,
+                1061.0559781392415,
+                1060.762643814087,
+                1057.8453540802002
+              ],
+              [
+                439.31734561920166,
+                438.2559855779012,
+                439.5573139190674,
+                438.4640057881673,
+                439.33331966400146
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 10478080,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10478080,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1059.2426458994548,
+            "alternative_us": 464.56531683603924,
+            "relative_pct": -56.14174725361873,
+            "samples_us": [
+              [
+                1062.7626578013103,
+                1059.2426458994548,
+                1057.1253299713135,
+                1056.2667051951091,
+                1059.4507058461506
+              ],
+              [
+                465.2320146560669,
+                464.56531683603924,
+                464.9813175201416,
+                464.1813437143962,
+                463.648001352946
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 256,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_26_k",
+      "width": 876,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_27_q",
+      "width": 3834,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_27_k",
+      "width": 823,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2106880,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2106880,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 289.6639903386434,
+            "alternative_us": 113.5093371073405,
+            "relative_pct": -60.81344561516333,
+            "samples_us": [
+              [
+                290.99732637405396,
+                288.95999987920123,
+                289.69067335128784,
+                289.49334224065143,
+                289.6639903386434
+              ],
+              [
+                114.03200030326843,
+                113.5093371073405,
+                113.56266339619954,
+                113.3066713809967,
+                113.47732941309611
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2106880,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2106880,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 290.3520067532857,
+            "alternative_us": 112.51200238863628,
+            "relative_pct": -61.24979343289383,
+            "samples_us": [
+              [
+                291.7226751645406,
+                290.3520067532857,
+                289.6639903386434,
+                290.77333211898804,
+                289.5946701367696
+              ],
+              [
+                112.9866639773051,
+                112.51200238863628,
+                112.41599917411804,
+                112.0853324731191,
+                113.66933584213257
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_28_q",
+      "width": 4161,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            5,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 10652160,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10652160,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1139.6000385284424,
+            "alternative_us": 367.8026596705119,
+            "relative_pct": -67.72528543036442,
+            "samples_us": [
+              [
+                1140.4000123341877,
+                1139.6000385284424,
+                1137.7493540445964,
+                1140.064001083374,
+                1137.2000376383464
+              ],
+              [
+                368.02132924397785,
+                367.8026596705119,
+                367.8293228149414,
+                367.6266670227051,
+                367.8026596705119
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 10652160,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10652160,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1137.3973687489827,
+            "alternative_us": 390.8906777699788,
+            "relative_pct": -65.63288358931959,
+            "samples_us": [
+              [
+                1140.986680984497,
+                1138.8693650563557,
+                1135.1199944814045,
+                1137.3973687489827,
+                1135.4666550954182
+              ],
+              [
+                393.0453459421794,
+                392.35734939575195,
+                390.16000429789227,
+                390.8906777699788,
+                389.9253209431966
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_28_k",
+      "width": 905,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2316800,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2316800,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 283.34399064381915,
+            "alternative_us": 132.37333297729492,
+            "relative_pct": -53.281757387367236,
+            "samples_us": [
+              [
+                285.5093280474345,
+                283.34399064381915,
+                282.81599283218384,
+                283.1946611404419,
+                283.81866216659546
+              ],
+              [
+                132.9973340034485,
+                132.05333550771078,
+                132.49066472053528,
+                131.97333614031473,
+                132.37333297729492
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2316800,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2316800,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 284.11199649175006,
+            "alternative_us": 138.3999983469645,
+            "relative_pct": -51.28681644705442,
+            "samples_us": [
+              [
+                285.5520049730937,
+                284.11199649175006,
+                283.4026614824931,
+                284.1599980990092,
+                282.8480005264282
+              ],
+              [
+                139.13599650065103,
+                138.28266660372415,
+                138.69333267211914,
+                138.3999983469645,
+                138.3840044339498
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 256,
+      "split_k": 3,
+      "selected": 1
+    },
+    {
+      "name": "projection_29_q",
+      "width": 3740,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            3
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_29_k",
+      "width": 823,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2106880,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2106880,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 289.93066151936847,
+            "alternative_us": 114.98133341471355,
+            "relative_pct": -60.341782130886365,
+            "samples_us": [
+              [
+                290.6720042228699,
+                291.0826603571574,
+                289.93066151936847,
+                289.7653381029765,
+                288.7733379999797
+              ],
+              [
+                115.45067032178243,
+                114.51733112335205,
+                114.98133341471355,
+                114.31466539700826,
+                115.07733662923177
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2106880,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2106880,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 290.0586724281311,
+            "alternative_us": 112.19732960065205,
+            "relative_pct": -61.31909152674909,
+            "samples_us": [
+              [
+                291.1520004272461,
+                290.0320092837016,
+                289.11999861399335,
+                290.5120054880778,
+                290.0586724281311
+              ],
+              [
+                112.94933160146077,
+                112.43200302124023,
+                112.11199561754863,
+                111.82933052380879,
+                112.19732960065205
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_30_q",
+      "width": 3329,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 8522240,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8522240,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1039.9200121561687,
+            "alternative_us": 353.41334342956543,
+            "relative_pct": -66.01533393930956,
+            "samples_us": [
+              [
+                1044.0159638722737,
+                1041.3653055826824,
+                1039.9200121561687,
+                1039.5786762237549,
+                1036.2186431884766
+              ],
+              [
+                354.43735122680664,
+                353.41334342956543,
+                353.493332862854,
+                352.11201508839923,
+                352.86935170491535
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 8522240,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8522240,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1039.5999749501545,
+            "alternative_us": 354.2666832605998,
+            "relative_pct": -65.92278839968367,
+            "samples_us": [
+              [
+                1038.319985071818,
+                1041.0827000935872,
+                1040.6400362650554,
+                1035.48796971639,
+                1039.5999749501545
+              ],
+              [
+                354.70934708913165,
+                353.7013530731201,
+                354.2666832605998,
+                353.93067200978595,
+                354.44800059000653
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_30_k",
+      "width": 717,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 1835520,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1835520,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 246.4159925778707,
+            "alternative_us": 86.99733018875122,
+            "relative_pct": -64.6949334421714,
+            "samples_us": [
+              [
+                247.08799521128336,
+                246.4159925778707,
+                244.4053292274475,
+                246.49600187937418,
+                243.6479926109314
+              ],
+              [
+                87.21599976221721,
+                86.65066957473755,
+                86.99733018875122,
+                86.59733335177104,
+                87.14666962623596
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 1835520,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1835520,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 243.7386711438497,
+            "alternative_us": 91.65866176287334,
+            "relative_pct": -62.394698661182815,
+            "samples_us": [
+              [
+                244.5546587308248,
+                245.46666940053305,
+                243.7386711438497,
+                243.35465828577676,
+                242.93333292007446
+              ],
+              [
+                92.05866853396098,
+                91.66399637858073,
+                91.65866176287334,
+                91.48266911506653,
+                91.11467003822327
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_31_q",
+      "width": 3205,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            1
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 8204800,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8204800,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 895.0613339742025,
+            "alternative_us": 276.19733413060504,
+            "relative_pct": -69.14207734745409,
+            "samples_us": [
+              [
+                897.8453477223715,
+                896.0906664530436,
+                895.0613339742025,
+                892.1226660410563,
+                892.6986853281657
+              ],
+              [
+                276.19733413060504,
+                276.3306697209676,
+                276.5813271204631,
+                274.80532725652057,
+                274.9920090039571
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 8204800,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8204800,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 894.6453730265299,
+            "alternative_us": 296.7306574185689,
+            "relative_pct": -66.83259463861671,
+            "samples_us": [
+              [
+                894.6453730265299,
+                900.2506732940674,
+                893.1252956390381,
+                895.1306343078613,
+                892.4533526102701
+              ],
+              [
+                297.7173328399658,
+                296.6453234354655,
+                296.6986695925395,
+                296.7306574185689,
+                297.7546652158101
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 1,
+      "selected": 1
+    },
+    {
+      "name": "projection_31_k",
+      "width": 694,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_32_q",
+      "width": 3561,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 9116160,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9116160,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1057.7759742736816,
+            "alternative_us": 369.2213296890259,
+            "relative_pct": -65.09456267972521,
+            "samples_us": [
+              [
+                1057.7759742736816,
+                1055.12531598409,
+                1055.7280381520588,
+                1059.0666929880779,
+                1057.7973524729412
+              ],
+              [
+                369.2213296890259,
+                368.22934945424396,
+                369.1733280817668,
+                370.1333204905192,
+                369.61599191029865
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 9116160,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9116160,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1059.4879786173503,
+            "alternative_us": 371.6426690419515,
+            "relative_pct": -64.92242700790702,
+            "samples_us": [
+              [
+                1060.751994450887,
+                1060.256004333496,
+                1057.3866367340088,
+                1059.4879786173503,
+                1057.7013492584229
+              ],
+              [
+                372.6773262023926,
+                372.19734986623126,
+                371.2426821390788,
+                370.4266548156738,
+                371.6426690419515
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_32_k",
+      "width": 787,
+      "device": "cuda:5",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 5
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2014720,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2014720,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 289.1040047009786,
+            "alternative_us": 113.5093371073405,
+            "relative_pct": -60.73754245474958,
+            "samples_us": [
+              [
+                290.17066955566406,
+                289.3493374188741,
+                288.0213260650635,
+                289.1040047009786,
+                287.82399495442706
+              ],
+              [
+                114.09067114194234,
+                113.55200409889221,
+                113.5093371073405,
+                113.17333579063416,
+                113.38667074839275
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2014720,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2014720,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 288.09599081675213,
+            "alternative_us": 111.00799838701884,
+            "relative_pct": -61.46839875407111,
+            "samples_us": [
+              [
+                289.4879976908366,
+                288.1173292795817,
+                288.09599081675213,
+                287.57866223653156,
+                287.9466613133748
+              ],
+              [
+                111.25866572062175,
+                111.00799838701884,
+                111.16266250610352,
+                110.82133650779724,
+                110.97600062688191
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_33_q",
+      "width": 3661,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 9372160,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9372160,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1061.4079634348552,
+            "alternative_us": 371.13598982493085,
+            "relative_pct": -65.03361547958562,
+            "samples_us": [
+              [
+                1062.2506936391194,
+                1061.4079634348552,
+                1060.5920155843098,
+                1062.2666676839192,
+                1059.9040190378826
+              ],
+              [
+                371.13598982493085,
+                371.32267157236737,
+                370.3039884567261,
+                370.37332852681476,
+                371.68534596761066
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 9372160,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9372160,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1060.7946713765461,
+            "alternative_us": 373.9733298619588,
+            "relative_pct": -64.7459268081852,
+            "samples_us": [
+              [
+                1062.9706382751465,
+                1061.2106323242188,
+                1060.378630956014,
+                1060.7946713765461,
+                1060.4426860809326
+              ],
+              [
+                374.07998243967694,
+                373.29598267873126,
+                373.89334042867023,
+                373.9733298619588,
+                374.07465775807697
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_33_k",
+      "width": 786,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_34_q",
+      "width": 3971,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            160,
+            2,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 10165760,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10165760,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1038.7787024180095,
+            "alternative_us": 438.1973346074422,
+            "relative_pct": -57.816103315611734,
+            "samples_us": [
+              [
+                1043.0986881256104,
+                1038.7787024180095,
+                1038.650671641032,
+                1040.6826337178547,
+                1037.4399820963542
+              ],
+              [
+                438.91199429829913,
+                437.80267238616943,
+                439.03998533884686,
+                437.552014986674,
+                438.1973346074422
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 10165760,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 10165760,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1038.2719834645588,
+            "alternative_us": 464.91201718648273,
+            "relative_pct": -55.2225212092172,
+            "samples_us": [
+              [
+                1042.1653588612874,
+                1038.6666456858318,
+                1038.2719834645588,
+                1037.8026962280273,
+                1036.4267031351726
+              ],
+              [
+                465.8079942067464,
+                464.37867482503253,
+                465.32265345255536,
+                463.50932121276855,
+                464.91201718648273
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 256,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_34_k",
+      "width": 860,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_35_q",
+      "width": 3425,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 8768000,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8768000,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1046.6667016347249,
+            "alternative_us": 353.58933607737225,
+            "relative_pct": -66.21758048430101,
+            "samples_us": [
+              [
+                1048.9386717478435,
+                1047.887961069743,
+                1045.0719992319744,
+                1046.6667016347249,
+                1043.984015782674
+              ],
+              [
+                353.4506559371948,
+                354.50132687886554,
+                353.58933607737225,
+                353.3546527226766,
+                353.82401943206787
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 8768000,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8768000,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1048.4906832377117,
+            "alternative_us": 358.0426772435506,
+            "relative_pct": -65.85161099019743,
+            "samples_us": [
+              [
+                1049.242655436198,
+                1049.8346487681072,
+                1047.1999645233154,
+                1048.4906832377117,
+                1048.2453505198162
+              ],
+              [
+                358.70933532714844,
+                358.0426772435506,
+                358.0106496810913,
+                357.4346701304118,
+                358.2079807917277
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_35_k",
+      "width": 759,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 1943040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1943040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 244.58134174346924,
+            "alternative_us": 86.7199997107188,
+            "relative_pct": -64.54349334558985,
+            "samples_us": [
+              [
+                246.38400475184122,
+                245.02933025360107,
+                244.58134174346924,
+                242.81599124272665,
+                243.5413400332133
+              ],
+              [
+                87.15732892354329,
+                86.7039958635966,
+                86.68800195058186,
+                86.7199997107188,
+                86.83733145395915
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 1943040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1943040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 244.01599168777466,
+            "alternative_us": 91.6426678498586,
+            "relative_pct": -62.44399097944451,
+            "samples_us": [
+              [
+                245.33865849177042,
+                242.60799090067545,
+                243.08266242345175,
+                244.22399202982584,
+                244.01599168777466
+              ],
+              [
+                92.45866537094116,
+                91.6426678498586,
+                92.04266468683879,
+                91.53067072232564,
+                91.46133065223694
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_36_q",
+      "width": 4303,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            5,
+            3
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 11015680,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 11015680,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1227.994680404663,
+            "alternative_us": 406.3573280970256,
+            "relative_pct": -66.90886902188224,
+            "samples_us": [
+              [
+                1232.0319811503093,
+                1228.6187012990315,
+                1227.4826367696126,
+                1227.994680404663,
+                1227.461338043213
+              ],
+              [
+                406.95468584696454,
+                406.335989634196,
+                406.5706729888916,
+                406.3253402709961,
+                406.3573280970256
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 11015680,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 11015680,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1230.2026748657227,
+            "alternative_us": 425.61066150665283,
+            "relative_pct": -65.40320792644118,
+            "samples_us": [
+              [
+                1231.0773531595867,
+                1231.8452994028728,
+                1229.0293375651042,
+                1229.7813097635906,
+                1230.2026748657227
+              ],
+              [
+                425.74934164683026,
+                424.75732167561847,
+                425.8933464686076,
+                425.61066150665283,
+                425.57334899902344
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 3,
+      "selected": 1
+    },
+    {
+      "name": "projection_36_k",
+      "width": 928,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "nvjet_sm90_tst_160x128_64x5_2x4_h_bz_TNN",
+          "grid": [
+            8,
+            15,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_37_q",
+      "width": 2627,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            3,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 6725120,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 6725120,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 770.8426316579183,
+            "alternative_us": 271.31199836730957,
+            "relative_pct": -64.80319234760339,
+            "samples_us": [
+              [
+                771.7866897583008,
+                770.8426316579183,
+                769.8667049407959,
+                771.9306945800781,
+                770.032008488973
+              ],
+              [
+                272.87999788920087,
+                271.1840073267619,
+                271.0079948107402,
+                272.325336933136,
+                271.31199836730957
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 6725120,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 6725120,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 769.4666385650635,
+            "alternative_us": 273.5733389854431,
+            "relative_pct": -64.44636774693505,
+            "samples_us": [
+              [
+                770.7306543986002,
+                769.7013219197592,
+                769.4666385650635,
+                768.7520186106364,
+                768.3626810709635
+              ],
+              [
+                273.6053268114726,
+                272.75200684865314,
+                273.5733389854431,
+                272.40000168482464,
+                273.6000021298726
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_37_k",
+      "width": 588,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            40,
+            2,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_38_q",
+      "width": 2555,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            3,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 6540800,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 6540800,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 766.1173343658447,
+            "alternative_us": 271.7706759770711,
+            "relative_pct": -64.5262332822648,
+            "samples_us": [
+              [
+                766.9706344604492,
+                766.1173343658447,
+                764.847993850708,
+                766.1493619283041,
+                764.9439970652262
+              ],
+              [
+                272.13333050409955,
+                271.2053259213765,
+                271.61600192387897,
+                272.2986737887065,
+                271.7706759770711
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 6540800,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 6540800,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 766.2986914316813,
+            "alternative_us": 270.7413236300151,
+            "relative_pct": -64.66895654954243,
+            "samples_us": [
+              [
+                768.5279846191406,
+                768.8906987508138,
+                765.4133637746176,
+                766.2986914316813,
+                765.4986381530762
+              ],
+              [
+                271.13600571950275,
+                270.7413236300151,
+                270.197331905365,
+                270.61333258946735,
+                270.7680066426595
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_38_k",
+      "width": 582,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            40,
+            2,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_39_q",
+      "width": 3265,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 8358400,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8358400,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 893.5680389404297,
+            "alternative_us": 276.2986620267232,
+            "relative_pct": -69.07916913027114,
+            "samples_us": [
+              [
+                896.1760203043619,
+                896.1760203043619,
+                893.5680389404297,
+                889.253298441569,
+                892.5600051879883
+              ],
+              [
+                277.1466573079427,
+                276.66133642196655,
+                276.202658812205,
+                276.16532643636066,
+                276.2986620267232
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 8358400,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8358400,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 892.7146593729655,
+            "alternative_us": 297.1839904785156,
+            "relative_pct": -66.71008061105942,
+            "samples_us": [
+              [
+                892.7146593729655,
+                893.5413360595703,
+                888.65065574646,
+                891.6479746500651,
+                895.2373663584391
+              ],
+              [
+                298.73599608739215,
+                297.1466581026713,
+                297.1839904785156,
+                296.5173323949178,
+                297.60533571243286
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 1,
+      "selected": 1
+    },
+    {
+      "name": "projection_39_k",
+      "width": 714,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_40_q",
+      "width": 2751,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            3,
+            3
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 7042560,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7042560,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 774.9653657277426,
+            "alternative_us": 262.9813353220622,
+            "relative_pct": -66.06540795857299,
+            "samples_us": [
+              [
+                778.4746487935384,
+                775.5839824676514,
+                774.8533089955648,
+                774.9653657277426,
+                774.7306823730469
+              ],
+              [
+                263.40800523757935,
+                262.9813353220622,
+                262.7253333727519,
+                262.32000192006427,
+                263.2319927215576
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 7042560,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7042560,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 777.1413326263428,
+            "alternative_us": 272.67734209696454,
+            "relative_pct": -64.91277317917789,
+            "samples_us": [
+              [
+                778.9333661397299,
+                776.1867046356201,
+                777.1413326263428,
+                777.4986426035563,
+                776.4586607615153
+              ],
+              [
+                273.3760078748067,
+                272.66667286554974,
+                272.67199754714966,
+                272.69333600997925,
+                272.67734209696454
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 3,
+      "selected": 1
+    },
+    {
+      "name": "projection_40_k",
+      "width": 623,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            80,
+            2,
+            5
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            20,
+            27,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_41_q",
+      "width": 2957,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            3,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 7569920,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7569920,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 889.8026943206787,
+            "alternative_us": 275.31200647354126,
+            "relative_pct": -69.05920736914281,
+            "samples_us": [
+              [
+                892.9119904836019,
+                889.8026943206787,
+                892.5813039143881,
+                889.19997215271,
+                888.0266348520914
+              ],
+              [
+                275.84532896677655,
+                275.31200647354126,
+                275.3653327624003,
+                275.02934137980145,
+                274.28267399470013
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 7569920,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7569920,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 888.7840112050375,
+            "alternative_us": 294.5920030275981,
+            "relative_pct": -66.8544889069075,
+            "samples_us": [
+              [
+                890.9493287404379,
+                888.7573083241781,
+                888.6400063832601,
+                889.029343922933,
+                888.7840112050375
+              ],
+              [
+                295.48267523447674,
+                294.96000210444134,
+                294.48533058166504,
+                294.2346731821696,
+                294.5920030275981
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 1,
+      "selected": 1
+    },
+    {
+      "name": "projection_41_k",
+      "width": 678,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_42_q",
+      "width": 2953,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            3,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 7559680,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7559680,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 889.9839719136556,
+            "alternative_us": 275.60534079869586,
+            "relative_pct": -69.03255007996543,
+            "samples_us": [
+              [
+                889.9839719136556,
+                889.3120288848877,
+                888.8906637827555,
+                892.0319875081381,
+                891.0293579101562
+              ],
+              [
+                275.5413254102071,
+                274.5973269144694,
+                275.84532896677655,
+                275.60534079869586,
+                275.92533826828003
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 7559680,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7559680,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 890.613317489624,
+            "alternative_us": 294.9120004971822,
+            "relative_pct": -66.88663927365783,
+            "samples_us": [
+              [
+                893.1413491566976,
+                889.3120288848877,
+                890.8426761627197,
+                890.613317489624,
+                888.2559935251871
+              ],
+              [
+                295.904000600179,
+                294.5920030275981,
+                295.20533482233685,
+                294.8480049769084,
+                294.9120004971822
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 1,
+      "selected": 1
+    },
+    {
+      "name": "projection_42_k",
+      "width": 681,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            22,
+            27,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_43_q",
+      "width": 3129,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 8010240,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8010240,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 887.1893088022867,
+            "alternative_us": 276.8159906069438,
+            "relative_pct": -68.79854300987375,
+            "samples_us": [
+              [
+                889.8560206095377,
+                887.1893088022867,
+                886.7733478546143,
+                886.7626984914144,
+                887.2266610463461
+              ],
+              [
+                277.5839964548747,
+                277.02399094899494,
+                276.74667040507,
+                276.36265754699707,
+                276.8159906069438
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 8010240,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8010240,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 889.082670211792,
+            "alternative_us": 298.94934097925824,
+            "relative_pct": -66.37552940852572,
+            "samples_us": [
+              [
+                891.3866678873698,
+                889.082670211792,
+                889.7759914398193,
+                888.8106346130371,
+                888.8479868570963
+              ],
+              [
+                298.94934097925824,
+                299.2853323618571,
+                298.634668191274,
+                298.7626592318217,
+                299.94134108225506
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 1,
+      "selected": 1
+    },
+    {
+      "name": "projection_43_k",
+      "width": 696,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "nvjet_sm90_tst_120x128_64x6_2x4_h_bz_TNN",
+          "grid": [
+            8,
+            15,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_44_q",
+      "width": 3768,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "nvjet_sm90_tst_152x256_64x4_2x1_v_bz_coopA_TNN",
+          "grid": [
+            2,
+            66,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_44_k",
+      "width": 825,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2112000,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2112000,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 291.02933406829834,
+            "alternative_us": 113.78666758537292,
+            "relative_pct": -60.90199362560833,
+            "samples_us": [
+              [
+                291.19465748469037,
+                291.02933406829834,
+                288.975993792216,
+                291.60000880559284,
+                289.61066404978436
+              ],
+              [
+                114.37333623568217,
+                114.02666568756104,
+                113.77599835395813,
+                113.54666948318481,
+                113.78666758537292
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2112000,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2112000,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 289.5466685295105,
+            "alternative_us": 111.83466513951619,
+            "relative_pct": -61.37594478034272,
+            "samples_us": [
+              [
+                291.9999957084656,
+                289.3226742744446,
+                289.5466685295105,
+                289.1040047009786,
+                290.010670820872
+              ],
+              [
+                112.49066392580669,
+                111.83466513951619,
+                111.49332920710246,
+                111.3813320795695,
+                111.98932925860088
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_45_q",
+      "width": 3143,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 8046080,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8046080,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 888.3732954661051,
+            "alternative_us": 277.42934226989746,
+            "relative_pct": -68.77108489350326,
+            "samples_us": [
+              [
+                889.2213503519694,
+                888.3732954661051,
+                888.6559804280599,
+                887.7013524373373,
+                886.362632115682
+              ],
+              [
+                278.29867601394653,
+                277.7973413467407,
+                276.95467074712116,
+                277.3066759109497,
+                277.42934226989746
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 8046080,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8046080,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 888.3360226949056,
+            "alternative_us": 299.52534039815265,
+            "relative_pct": -66.28242773612895,
+            "samples_us": [
+              [
+                889.4666830698649,
+                888.1386915842692,
+                886.5599632263184,
+                888.6400063832601,
+                888.3360226949056
+              ],
+              [
+                299.5893359184265,
+                299.5413343111674,
+                299.52534039815265,
+                298.98132880528766,
+                298.8586624463399
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 1,
+      "selected": 1
+    },
+    {
+      "name": "projection_45_k",
+      "width": 681,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            22,
+            27,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_46_q",
+      "width": 3866,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_46_k",
+      "width": 831,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2127360,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2127360,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 290.20800193150836,
+            "alternative_us": 114.01599645614624,
+            "relative_pct": -60.712318165832315,
+            "samples_us": [
+              [
+                290.97600777943927,
+                290.6879981358846,
+                290.14400641123456,
+                290.20800193150836,
+                289.6160085995992
+              ],
+              [
+                114.07466729482015,
+                114.3893301486969,
+                114.00533715883891,
+                113.78133296966553,
+                114.01599645614624
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2127360,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2127360,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 290.45865933100384,
+            "alternative_us": 111.1946702003479,
+            "relative_pct": -61.71755717097367,
+            "samples_us": [
+              [
+                290.9546693166097,
+                290.9119923909505,
+                289.7599935531616,
+                290.45865933100384,
+                289.3173297246297
+              ],
+              [
+                111.58399780591328,
+                110.78400413195293,
+                111.05066537857056,
+                111.1946702003479,
+                111.26400033632915
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_47_q",
+      "width": 3196,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            4,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_47_k",
+      "width": 709,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 1815040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1815040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 242.5546646118164,
+            "alternative_us": 86.40000224113464,
+            "relative_pct": -64.37916278402278,
+            "samples_us": [
+              [
+                245.02400557200113,
+                242.11200078328451,
+                241.2266731262207,
+                243.78132820129395,
+                242.5546646118164
+              ],
+              [
+                86.84800068537395,
+                86.40000224113464,
+                86.43200000127156,
+                86.3146682580312,
+                86.37332916259766
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 1815040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1815040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 242.36265818277994,
+            "alternative_us": 90.99200367927551,
+            "relative_pct": -62.45626105872585,
+            "samples_us": [
+              [
+                242.63467391331992,
+                244.66667572657266,
+                240.3200070063273,
+                241.91999435424805,
+                242.36265818277994
+              ],
+              [
+                91.66933099428813,
+                91.02933605511983,
+                90.99200367927551,
+                90.35199880599976,
+                90.82667032877605
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_48_q",
+      "width": 2359,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            3,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 6039040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 6039040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 687.8613630930582,
+            "alternative_us": 227.49332586924234,
+            "relative_pct": -66.92744525636837,
+            "samples_us": [
+              [
+                688.261349995931,
+                687.8613630930582,
+                686.6559982299805,
+                687.935988108317,
+                687.6800060272217
+              ],
+              [
+                227.98933585484824,
+                227.25866238276163,
+                227.65866915384927,
+                227.28000084559122,
+                227.49332586924234
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 6039040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 6039040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 687.1466636657715,
+            "alternative_us": 239.7493322690328,
+            "relative_pct": -65.10943806522693,
+            "samples_us": [
+              [
+                692.8906440734863,
+                686.5440209706625,
+                686.8267059326172,
+                687.1466636657715,
+                688.5333061218262
+              ],
+              [
+                240.26666084925333,
+                239.7493322690328,
+                239.85066016515097,
+                239.45067326227823,
+                239.19467131296793
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_48_k",
+      "width": 548,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            40,
+            2,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_49_q",
+      "width": 2933,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            3,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 7508480,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7508480,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 863.642692565918,
+            "alternative_us": 303.78133058547974,
+            "relative_pct": -64.82557738282566,
+            "samples_us": [
+              [
+                865.285317103068,
+                865.0453090667725,
+                862.3200257619222,
+                863.642692565918,
+                862.943967183431
+              ],
+              [
+                304.1546742121379,
+                303.49334081013996,
+                303.78133058547974,
+                303.546667098999,
+                304.3786684672038
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 7508480,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7508480,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 864.192008972168,
+            "alternative_us": 305.59466282526654,
+            "relative_pct": -64.63810592408423,
+            "samples_us": [
+              [
+                865.2160167694092,
+                864.192008972168,
+                862.7839883168539,
+                864.6612962086996,
+                864.0480041503906
+              ],
+              [
+                305.9680064519246,
+                304.49066559473675,
+                305.08800347646076,
+                305.59466282526654,
+                305.7813247044881
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_49_k",
+      "width": 638,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            40,
+            2,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_50_q",
+      "width": 4338,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            3,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_50_k",
+      "width": 929,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            3
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2378240,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2378240,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 283.79732370376587,
+            "alternative_us": 132.19733039538065,
+            "relative_pct": -53.41840131890348,
+            "samples_us": [
+              [
+                286.58666213353473,
+                283.79732370376587,
+                282.98133611679077,
+                284.05867020289105,
+                283.4560076395671
+              ],
+              [
+                132.92800386746725,
+                131.99466466903687,
+                132.19199577967325,
+                132.44799772898355,
+                132.19733039538065
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2378240,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2378240,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 284.2293381690979,
+            "alternative_us": 138.84799679120383,
+            "relative_pct": -51.14930862323638,
+            "samples_us": [
+              [
+                284.2880090077718,
+                284.5813234647115,
+                282.85332520802814,
+                283.29066435496014,
+                284.2293381690979
+              ],
+              [
+                139.14666573206583,
+                138.79467050234476,
+                138.59200477600098,
+                139.29599523544312,
+                138.84799679120383
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 256,
+      "split_k": 3,
+      "selected": 1
+    },
+    {
+      "name": "projection_51_q",
+      "width": 3788,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            3
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_51_k",
+      "width": 808,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "nvjet_sm90_tst_136x128_64x6_2x4_h_bz_TNN",
+          "grid": [
+            8,
+            15,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_52_q",
+      "width": 3820,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            3
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_52_k",
+      "width": 836,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_53_q",
+      "width": 2759,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            3,
+            3
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 7063040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7063040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 774.7039794921875,
+            "alternative_us": 262.0053291320801,
+            "relative_pct": -66.17994278229698,
+            "samples_us": [
+              [
+                778.6880334218343,
+                777.3439884185791,
+                774.7039794921875,
+                774.5386759440104,
+                774.7039794921875
+              ],
+              [
+                262.8320058186849,
+                262.0053291320801,
+                261.738657951355,
+                261.4933252334595,
+                262.1013323465983
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 7063040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7063040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 775.1680215199789,
+            "alternative_us": 271.65865898132324,
+            "relative_pct": -64.95486766228507,
+            "samples_us": [
+              [
+                776.7573197682699,
+                776.1066754659017,
+                774.341344833374,
+                775.1680215199789,
+                774.3840217590332
+              ],
+              [
+                272.41599559783936,
+                271.65865898132324,
+                271.61600192387897,
+                271.4666724205017,
+                271.97333176930744
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 3,
+      "selected": 1
+    },
+    {
+      "name": "projection_53_k",
+      "width": 610,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            40,
+            2,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_54_q",
+      "width": 3222,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            4,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_54_k",
+      "width": 685,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            22,
+            27,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_55_q",
+      "width": 2831,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            3,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 7247360,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7247360,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 861.5732987721761,
+            "alternative_us": 302.93865998586017,
+            "relative_pct": -64.8388987428491,
+            "samples_us": [
+              [
+                861.786683400472,
+                862.8053665161133,
+                859.9253495534261,
+                861.5732987721761,
+                859.882672627767
+              ],
+              [
+                302.93865998586017,
+                303.11999718348187,
+                304.4853409131368,
+                302.5226593017578,
+                302.39466826121014
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 7247360,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7247360,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 861.7226282755533,
+            "alternative_us": 303.7760059038798,
+            "relative_pct": -64.74782070980487,
+            "samples_us": [
+              [
+                862.7306620279948,
+                861.7226282755533,
+                859.3173027038574,
+                862.6986344655355,
+                859.6853415171305
+              ],
+              [
+                304.35200532277423,
+                303.546667098999,
+                303.7760059038798,
+                303.8613398869832,
+                303.42400074005127
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_55_k",
+      "width": 630,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            40,
+            2,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_56_q",
+      "width": 2048,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "nvjet_sm90_tst_128x160_64x5_2x1_v_bz_TNT",
+          "grid": [
+            2,
+            66,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_56_k",
+      "width": 481,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            40,
+            1,
+            3
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            16,
+            32,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_57_q",
+      "width": 2591,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            3,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 6632960,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 6632960,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 766.6773001352946,
+            "alternative_us": 270.54933706919354,
+            "relative_pct": -64.7114454775888,
+            "samples_us": [
+              [
+                769.594669342041,
+                769.0080006917318,
+                766.1013603210449,
+                766.6773001352946,
+                766.5812969207764
+              ],
+              [
+                270.4426646232605,
+                270.6399957338969,
+                270.54933706919354,
+                270.00532547632855,
+                270.6560095151265
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 6632960,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 6632960,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 768.3359781901041,
+            "alternative_us": 271.4933355649312,
+            "relative_pct": -64.66476342752266,
+            "samples_us": [
+              [
+                768.5386339823405,
+                768.3359781901041,
+                767.0079867045084,
+                768.783966700236,
+                766.1706606547037
+              ],
+              [
+                271.89866701761883,
+                271.4666724205017,
+                271.69599135716754,
+                271.4933355649312,
+                271.31734291712445
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_57_k",
+      "width": 579,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            80,
+            2,
+            5
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            19,
+            32,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_58_q",
+      "width": 3709,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 9495040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9495040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1063.1306966145833,
+            "alternative_us": 373.6533323923747,
+            "relative_pct": -64.85349039565591,
+            "samples_us": [
+              [
+                1064.517339070638,
+                1064.512014389038,
+                1063.1039937337239,
+                1063.1306966145833,
+                1061.738650004069
+              ],
+              [
+                373.6533323923747,
+                373.637318611145,
+                374.2826779683431,
+                372.6613521575928,
+                374.04799461364746
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 9495040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 9495040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 1063.8773441314697,
+            "alternative_us": 374.28800264994305,
+            "relative_pct": -64.81850048649123,
+            "samples_us": [
+              [
+                1065.344015757243,
+                1063.8773441314697,
+                1061.9573593139648,
+                1064.1919771830242,
+                1059.9093437194824
+              ],
+              [
+                374.77866808573407,
+                374.85333283742267,
+                373.6799955368042,
+                374.28800264994305,
+                372.75731563568115
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 1
+    },
+    {
+      "name": "projection_58_k",
+      "width": 809,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 2071040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2071040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 288.1760001182556,
+            "alternative_us": 113.17867040634155,
+            "relative_pct": -60.72585143804561,
+            "samples_us": [
+              [
+                290.49066702524823,
+                288.08534145355225,
+                287.9839936892192,
+                289.2373402913411,
+                288.1760001182556
+              ],
+              [
+                113.44533165295918,
+                113.0400002002716,
+                113.27999830245972,
+                113.02399635314941,
+                113.17867040634155
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 2071040,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 2071040,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 288.37867577870685,
+            "alternative_us": 111.96800072987874,
+            "relative_pct": -61.17327315290135,
+            "samples_us": [
+              [
+                290.6986673672994,
+                288.93333673477173,
+                288.37867577870685,
+                287.6159946123759,
+                288.07467222213745
+              ],
+              [
+                112.93333768844604,
+                111.96800072987874,
+                112.25066582361858,
+                111.70666416486104,
+                111.6373340288798
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_59_q",
+      "width": 3184,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "nvjet_sm90_tst_128x256_64x4_2x1_v_bz_coopA_TNN",
+          "grid": [
+            2,
+            66,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_59_k",
+      "width": 756,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_60_q",
+      "width": 2918,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_128x256_64x3_tn_align2::Params)",
+          "grid": [
+            80,
+            3,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_60_k",
+      "width": 755,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 1932800,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1932800,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 245.50400177637735,
+            "alternative_us": 87.71733442942302,
+            "relative_pct": -64.27050728512269,
+            "samples_us": [
+              [
+                245.55200338363647,
+                242.27199951807657,
+                243.83467435836792,
+                245.67999442418417,
+                245.50400177637735
+              ],
+              [
+                88.1226658821106,
+                87.18400200208028,
+                87.71733442942302,
+                87.75466680526733,
+                87.6693328221639
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 1932800,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1932800,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 244.57067251205444,
+            "alternative_us": 91.23200178146362,
+            "relative_pct": -62.69708021636693,
+            "samples_us": [
+              [
+                245.43466170628867,
+                245.96800406773886,
+                244.30400133132935,
+                244.57067251205444,
+                242.01599756876627
+              ],
+              [
+                92.17066566149394,
+                91.23200178146362,
+                91.77600344022115,
+                91.07200304667155,
+                91.16799632708232
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_61_q",
+      "width": 2974,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+          "grid": [
+            160,
+            2,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_61_k",
+      "width": 723,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            2
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 1850880,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1850880,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 242.77333418528238,
+            "alternative_us": 86.86932921409607,
+            "relative_pct": -64.21792800860156,
+            "samples_us": [
+              [
+                244.9493408203125,
+                241.77600940068564,
+                239.25334215164185,
+                242.77333418528238,
+                243.66400639216104
+              ],
+              [
+                87.37599849700928,
+                86.86932921409607,
+                86.91199620564778,
+                86.79466446240743,
+                86.7146650950114
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 1850880,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1850880,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 243.69599421819052,
+            "alternative_us": 91.42933289210002,
+            "relative_pct": -62.48221757381873,
+            "samples_us": [
+              [
+                246.93334102630615,
+                242.9493268330892,
+                243.0186669031779,
+                243.69599421819052,
+                244.35732762018839
+              ],
+              [
+                91.58399701118469,
+                91.67466560999553,
+                91.25333031018575,
+                91.42933289210002,
+                91.10400080680847
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 2,
+      "selected": 1
+    },
+    {
+      "name": "projection_62_q",
+      "width": 2941,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            3,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 7528960,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7528960,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 865.5040264129639,
+            "alternative_us": 304.1546742121379,
+            "relative_pct": -64.85808674135336,
+            "samples_us": [
+              [
+                867.2959804534912,
+                866.4373556772867,
+                863.4239832560221,
+                865.5040264129639,
+                864.0693028767904
+              ],
+              [
+                305.0346573193868,
+                304.1013280550639,
+                304.4106761614482,
+                303.8026690483093,
+                304.1546742121379
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 7528960,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 7528960,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 864.5280202229818,
+            "alternative_us": 304.06399567921954,
+            "relative_pct": -64.82890217938866,
+            "samples_us": [
+              [
+                866.5546576182047,
+                864.3733660380045,
+                864.2986615498861,
+                865.3600215911865,
+                864.5280202229818
+              ],
+              [
+                304.4266700744629,
+                304.06399567921954,
+                303.6213318506877,
+                303.3653299013774,
+                304.82665697733563
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    },
+    {
+      "name": "projection_62_k",
+      "width": 720,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "nvjet_sm90_tst_80x192_64x6_1x2_h_bz_TNN",
+          "grid": [
+            2,
+            63,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_63_q",
+      "width": 3173,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 8122880,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8122880,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 889.0133698781332,
+            "alternative_us": 279.5413335164388,
+            "relative_pct": -68.55600343167409,
+            "samples_us": [
+              [
+                891.7386531829834,
+                890.496015548706,
+                889.0133698781332,
+                888.2186412811279,
+                887.6480261484782
+              ],
+              [
+                279.5413335164388,
+                280.2240053812663,
+                279.5520027478536,
+                279.4506748517354,
+                279.23200527826947
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 8122880,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8122880,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 887.5253200531006,
+            "alternative_us": 300.57066679000854,
+            "relative_pct": -66.13384880422055,
+            "samples_us": [
+              [
+                890.4266357421875,
+                889.4240061442057,
+                886.9067033131918,
+                887.5253200531006,
+                887.2746626536051
+              ],
+              [
+                302.8159936269124,
+                301.86667044957477,
+                299.7866670290629,
+                300.01600583394367,
+                300.57066679000854
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 1,
+      "selected": 1
+    },
+    {
+      "name": "projection_63_k",
+      "width": 701,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+          "grid": [
+            80,
+            1,
+            2
+          ],
+          "device": 6
+        },
+        {
+          "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+          "grid": [
+            22,
+            27,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "projection_64_q",
+      "width": 3297,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            4,
+            1
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 8440320,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8440320,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 891.3333415985107,
+            "alternative_us": 276.0533293088277,
+            "relative_pct": -69.02917052179876,
+            "samples_us": [
+              [
+                890.501340230306,
+                895.1733112335205,
+                889.0506426493326,
+                893.3013280232748,
+                891.3333415985107
+              ],
+              [
+                276.73067649205524,
+                276.0533293088277,
+                276.2666742006938,
+                275.30133724212646,
+                275.02934137980145
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 8440320,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 8440320,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 891.4720217386881,
+            "alternative_us": 300.4213372866313,
+            "relative_pct": -66.30053103621776,
+            "samples_us": [
+              [
+                897.2693284352621,
+                891.4720217386881,
+                888.9013131459554,
+                896.28799756368,
+                888.7146313985189
+              ],
+              [
+                300.89600880940753,
+                300.8693257967631,
+                300.4213372866313,
+                300.1919984817505,
+                300.06933212280273
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 1,
+      "selected": 1
+    },
+    {
+      "name": "projection_64_k",
+      "width": 773,
+      "device": "cuda:6",
+      "dispatch": [
+        {
+          "name": "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x128_tn_align1::Params)",
+          "grid": [
+            160,
+            1,
+            5
+          ],
+          "device": 6
+        }
+      ],
+      "variants": {
+        "1": {
+          "errors": {
+            "actual": {
+              "elements": 1978880,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1978880,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 288.07999690373737,
+            "alternative_us": 112.6026709874471,
+            "relative_pct": -60.91270751260333,
+            "samples_us": [
+              [
+                290.6506657600403,
+                288.5013421376546,
+                287.93599208196,
+                288.07999690373737,
+                288.02667061487836
+              ],
+              [
+                113.0400002002716,
+                112.6026709874471,
+                112.92800307273865,
+                112.56000399589539,
+                112.45866616566975
+              ]
+            ]
+          }
+        },
+        "8": {
+          "errors": {
+            "actual": {
+              "elements": 1978880,
+              "different": 0,
+              "max_abs": 0.0
+            },
+            "independent": {
+              "elements": 1978880,
+              "different": 0,
+              "max_abs": 0.0
+            }
+          },
+          "timing": {
+            "native_us": 288.6400024096171,
+            "alternative_us": 111.31733655929565,
+            "relative_pct": -61.433849906458185,
+            "samples_us": [
+              [
+                290.48534234364826,
+                288.4746591250102,
+                288.4106636047363,
+                288.6400024096171,
+                288.90132904052734
+              ],
+              [
+                111.86666289965312,
+                111.1199955145518,
+                111.71733339627583,
+                111.135999361674,
+                111.31733655929565
+              ]
+            ]
+          }
+        }
+      },
+      "tile": 128,
+      "split_k": 5,
+      "selected": 8
+    }
+  ],
+  "first_ids": [
+    656,
+    11
+  ],
+  "registered": 64,
+  "padding_bytes": 768000
+}

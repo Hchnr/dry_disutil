@@ -1,0 +1,73 @@
+{
+  "source_result_sha256": "b6a5e8754305f879fe9ab346d9c439f04052ca2ad7b45fa2ccc8b46c37422d00",
+  "whole_graph_source_sha256": "ea4c854575f6ef98f4fecea03edc5c8e1d78fed1496cfc102ea92ad1d8cacaba",
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/confirm_olmo2_decode_norm.py": "d5c101c318fc3d1c072b096b9220c9040a16a2899873572d708c7c54b19b7be8",
+    "src/drydistill/compact_decode_norm.py": "86251ee8a2f1dc42c998c4db8d041b85e3cdcda14fc0d5890a5551572c6dd6d4",
+    "src/drydistill/compact_decode_fusion.py": "55e57b1f398d2627c57226d447938e8bd8ac3f08e4c165560a4e6efb68194847",
+    "scripts/bench_olmo2_decode_norm.py": "b20718dfd2f71ad9498783a042ba5c0b29a10e5e12996b08c8b6d097a8c68a57",
+    "scripts/bench_olmo2_decode_fusion.py": "3f775df3c2696431063f7861169e41427f32fd256f9d067aa54bdbc314246280",
+    "scripts/bench_olmo2_whole_graph.py": "cfb65c20c225f876b2e19084c77630c7c7610d1ed5809ef662a9370d14a349c2"
+  },
+  "excluded_runtime_plans": {
+    "reports/query_compact/olmo2_qk_pair_graph/plan.json": "e32b93e54f4bff0af259b28bfd6dad9f746e80cf97dd1a883cb96802b0416de4",
+    "reports/query_compact/olmo2_qk_pair_graph/teacher_plan.json": "5c75b52350662c5b11ea7a88cb1717d3871ebb1afb7d8ef9df78c87af0267c2f",
+    "reports/query_compact/olmo2_prefill_restore/plan.json": "7ff4c8e30cb5963b0affa777fe26d13c25918d3455d7f411c4a293fed77fe23d",
+    "reports/query_compact/olmo2_prefill_restore/alignment_plan.json": "370191808a84a5a5bb95778eb469657bed5a39513a35df600ca3f4c8a39f2443",
+    "reports/query_compact/olmo2_aligned_prefill/plan.json": "bb13234a64631697027e72ba83b9de27c1b5e10bad5965be36b4664a54795c5f",
+    "reports/query_compact/olmo2_physical_qk_alignment/timing_protocol.json": "d221ad7a0cf9d3c3954f972c2c7d2eabc4647f61d382607cd4cc19b04d09b8ee"
+  },
+  "excluded_old_document_ids": [
+    "c4-host-holdout-2-007495",
+    "c4-host-holdout-2-026026",
+    "c4-host-holdout-2-028449",
+    "c4-host-holdout-2-033814",
+    "c4-host-holdout-3-011584",
+    "c4-host-holdout-3-025973",
+    "c4-host-holdout-3-026611",
+    "pg19-test-2544",
+    "pg19-test-3247",
+    "pg19-test-37006",
+    "pg19-test-58598",
+    "pg19-validation-34100",
+    "pg19-validation-51859",
+    "pg19-validation-6404"
+  ],
+  "normalized_kernel": "native_reductions",
+  "models": {
+    "teacher": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+    "physical": "3e4d43c11f9f4ca8e1ee39d856d8ae8747525e978c3918a3f75abb6b7fd5e472"
+  },
+  "new_inputs": {
+    "c4": {
+      "id": "c4-host-holdout-3-004546",
+      "corpus": "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl",
+      "corpus_sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "prompt_tokens": 512,
+      "actual_document_tokens": 1800,
+      "prefix_sha256": "8b266826f3c825ce2c88a8af4b0858378a0c21e18add669d9009b566c1a940c9",
+      "forced_suffix_sha256": "751996fd67cd9ab97d2eacfae53197aadbc865f053088bf136085aacba73b7d3",
+      "prefix_first_256_sha256": "6a7a4cd7dcdb319ba88e103f50f7122358883c3b4fd9c05117f98c48788c7d63"
+    },
+    "pg19": {
+      "id": "pg19-validation-43423",
+      "corpus": "data/pg19_long/wiki_pg19_validation.jsonl",
+      "corpus_sha256": "3658731d0f69813317d161a4eac249f157ab50d790d16d78f1a861aed57aed79",
+      "prompt_tokens": 1792,
+      "actual_document_tokens": 10792,
+      "prefix_sha256": "1c823a53ad36efbaffe271f04ca0a861b45d81768193fcabd909f79ebd0207c5",
+      "forced_suffix_sha256": "963ea6890a63b7f2d0e32e962768c88346d253953fdd615c1394311bd29ce7cf",
+      "prefix_first_256_sha256": "5d23feebf555fe7a48f1ae9f8e9b3b460dcdd3a9b860bed6ddcafce938991b17"
+    }
+  },
+  "batch": 1,
+  "decode_tokens": 64,
+  "context_capacity": 2112,
+  "rounds": 12,
+  "warmup_rounds": 2,
+  "precision_gate": "Both prefixes: every first-real-increment Q/K normalized tensor, all 65 forced full-vocabulary vectors, and 64 free IDs must be bitwise or exactly equal to the unchanged previous-restore graph.",
+  "latency_design": "Three whole-model graphs, one for each of teacher, previous compact restoration, and the same student with the validated exact normalization path. Rotate the first arm by round on the same GPU, no online alignment or tuning.",
+  "reporting": "Report exact paired 95% intervals and the full-request upper endpoints vs teacher. Use +5% full-request upper endpoint as a stated interpretation threshold; report also whether the interval vs the previous student remains below zero.",
+  "near_teacher_upper_percent": 5.0,
+  "namespace": "drydistill/olmo2-decode-norm-independent/v1/"
+}

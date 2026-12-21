@@ -1,0 +1,61 @@
+--- first build
++++ score and reload fix
+@@ -232,7 +232,7 @@
+     for role, coef in zip(ROLES, coefficients, strict=True):
+         folder = OUT / role
+         folder.mkdir(parents=True, exist_ok=True)
+-        for name in base.STATIC_FILES + ("source.json", "overlay.json"):
++        for name in base.STATIC_FILES + ("source.json",):
+             if (PARENT / name).is_file():
+                 link(PARENT / name, folder / name)
+         for name in set(index.values()):
+@@ -245,7 +245,10 @@
+             PREFIX + "weight": common.name, PREFIX + "basis": common.name, PREFIX + "gain": common.name,
+             PREFIX + "coefficients": factor.name}}
+         shared.save(folder / index_path.name, description)
+-        changed = (index_path.name, other_first.name, common.name, metadata.name, factor.name)
++        overlay = base.read(PARENT / "overlay.json")
++        overlay["sha256"][dense_shard] = shared.sha256(other_first)
++        shared.save(folder / "overlay.json", overlay)
++        changed = (index_path.name, "overlay.json", other_first.name, common.name, metadata.name, factor.name)
+         rest = {name: mark for name, mark in original_manifest["shard_sha256"].items() if name != dense_shard}
+         receipt[role] = {"folder": str(folder), "files": rest | {name: shared.sha256(folder / name) for name in changed},
+                          "parameters": plan["parameters"], "physical_int_indices_bytes": layout.numel() * 4 + parent_rows.numel() * 4}
+@@ -300,8 +303,10 @@
+ def load_artifact(role, devices, proof, plan):
+     folder = Path(proof["folder"])
+     index = loader.source_index(folder)
++    verified_by_native_loader = base.read(folder / "overlay.json")["sha256"]
+     for name, checksum in proof["files"].items():
+-        if shared.sha256(folder / name) != checksum:
++        actual = verified_by_native_loader.get(name)
++        if (actual if actual is not None else shared.sha256(folder / name)) != checksum:
+             raise ValueError(f"Changed independent checkpoint shard: {name}")
+     primary = str(devices[0])
+     ints = load_file(folder / "embedding_indices.safetensors", device=primary)
+@@ -332,10 +337,14 @@
+ 
+ 
+ def fresh_results(model, plan, role):
+-    seq = [s for row in plan["fresh"]["records"] for s in wiki_windows(row["id"], row["ids"], 2048)]
++    records = plan["fresh"]["records"]
++    seq = [s for row in records for s in wiki_windows(row["id"], row["ids"], 2048)]
+     report = REPORT / role / "fresh_c4.jsonl"
+     report.parent.mkdir(parents=True, exist_ok=True)
+-    scores = score_task(model, batches(seq, shared.PROTOCOL["tokens_per_batch"]), shared.PROTOCOL["logits_chunk"], True)
++    prepared = list(batches(seq, shared.PROTOCOL["tokens_per_batch"]))
++    scores = score_task(model, prepared, shared.PROTOCOL["logits_chunk"], True)
++    if {row["id"]: row["tokens"] for row in scores} != {row["id"]: len(row["ids"]) - 1 for row in records}:
++        raise ValueError("Independent C4 scores do not match the predeclared document and token inventory")
+     shared.save(report, scores, lines=True)
+     print(role, "fresh C4 documents", len(scores), flush=True)
+ 
+@@ -383,7 +392,7 @@
+                 shared.save(REPORT / role / "development.json", dev)
+             fresh_results(model, plan, role)
+             teacher = REPORT / "teacher" / "fresh_c4.jsonl"
+-            if role in ROLES and teacher.exists():
++            if role in ROLES and teacher.exists() and teacher.stat().st_size:
+                 fresh = shared.compare(teacher, REPORT / role / "fresh_c4.jsonl")
+                 if all(row["passes_2pct"] for row in dev.values()) and fresh["paired_ratio_95ci"][1] <= 1.02:
+                     hold = shared.evaluate(model, tokenizer, original, role, "holdout")

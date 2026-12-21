@@ -1,0 +1,203 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "c1c8a57b1c1d8a0b81efe5a4eb84982083b5c7052bb86e74952b7fc5347e02df",
+  "omitted_payload_fields": {
+    "ids": 18
+  },
+  "public_evidence": {
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_k_denominator_block45.py": "b6286cc30692266b13cfaa6afbc1a315d26db67dcbfb8ca93028f49d1fcde8dd",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_k_denominator_rank_bound.py": "9a7c3c1ec05a19333bd6f128a6570a5a82ceffc2fe2026ed8d49b1093e0d8b7e",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_k_denominator_rank_pairs.py": "bc90e34809e34cc5e41ebb95b2705f81f730a0573d0c2edbdbe2ea83df4074f6",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_gain_codebooks/rank128_exact_gain_codebooks/vocab_branch.json": "16ae436727701c79b7a12a26ff97c6f585138111f79d16abc6b56ed5b4ec3b99",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_gain_codebooks/rank128_exact_gain_codebooks/overlay.json": "f57748185f89dbcd7d04c3342e73857f9c2346b16303a025f1394ef56fa115f4",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_gain_codebooks/rank128_exact_gain_codebooks/model.safetensors.index.json": "5564bb950d9b15bc9fd21f9ed8bdb887769fa8ca3ac6d1fb94ee275248773b6e",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/exact_gain_codebooks/outcome.json": "d2b870d2af7f459c8b35f5839c78f66b854a714305c91e89e1f91c133fe71e15",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/peak_width_rms_rebalance/training_windows.json": "4d82ea1ef075e90614bd0fa19da17644520470a67a140d1df98f8e27bbd3a067",
+      "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/protocol.json": "abdf145061080136d24fd4a789b083960fa1ed6dc466bb7024c98611997cdc62",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/k_denominator_rank_bound/protocol.json": "cd388a15e2e3f7cdb4fb0721e6c3f4f79fe4c0a9d147542c75c2bac094bfba49",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/k_denominator_rank_bound/native_exact_witness.json": "cebd654a8275502d615a1d8c0de53bccae8314e9ecded8d14c9a256609857c00",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/k_denominator_rank_bound/outcome.json": "1f1f719d01263ac4a73bb2950bc8645f809af4c7d392440db9ab07ccc9aa6c14",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/k_denominator_rank_pairs/protocol.json": "f1ccb6775f7ca53fcff6e425f8a09f2faff59b307302d9704fd44aaa9993e6b7",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/k_denominator_rank_pairs/native_exact_witness.json": "b7c1fc83c1e1f7c36025a9ecccd1dd29ea67f0b67fa7889ddf0fdccb749de8a6",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/k_denominator_rank_pairs/outcome.json": "1f1f719d01263ac4a73bb2950bc8645f809af4c7d392440db9ab07ccc9aa6c14"
+    },
+    "devices": [
+      "cuda:4",
+      "cuda:5"
+    ],
+    "parent_parameters": 30791392889,
+    "physical_parameters": 30791331449,
+    "rows_removed": 12,
+    "k_layers": {
+      "45": {
+        "drop_sketch_rows": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "old_rank": 16,
+        "new_rank": 4,
+        "retained_active_rows": 815,
+        "discarded_squared_frobenius": 2.732481768362822e-10,
+        "prior_sketch_squared_frobenius": 8.172908893764647e-06,
+        "removed_fraction": 3.343340546041707e-05
+      }
+    },
+    "archive_gate": {
+      "require_active_k_bits_exact": true,
+      "mean_nll_delta_nats": 2e-05,
+      "maximum_document_nll_delta_nats": 0.00025,
+      "mean_full_vocab_kl": 5e-07
+    },
+    "new_training_or_calibration_steps": 0,
+    "rule": "Use only the pre-existing block45 rank-4 shape that preserved active BF16 K and FP32 RMS scale inputs on both earlier probes. Restrict actual stored and computed K width, with no padding. No other layer changes. Independently replay unvisited TRAIN books and C4 hosts including irregular short and long contexts before opening any original development.",
+    "archive_windows": [
+      {
+        "id": "train/3068.txt",
+        "domain": "pg19_train",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/train/3068.txt",
+        "source_sha256": "2b978197babd6f05fda3daa8e4d3b77326a5ce6c23d2190e224067ef0d3729a5",
+        "character_offset": 63907,
+        "author": null
+      },
+      {
+        "id": "train/36494.txt",
+        "domain": "pg19_train",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/train/36494.txt",
+        "source_sha256": "c88003ccbdf089f57a8d4cccc8f2b4da15eb033edd192a2d27e16062d2a7c146",
+        "character_offset": 211864,
+        "author": null
+      },
+      {
+        "id": "train/34135.txt",
+        "domain": "pg19_train",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/train/34135.txt",
+        "source_sha256": "621f5479c1e3cef1ba9e6326bce8f46439f155aa5b93fd5d01a1bae605f9932e",
+        "character_offset": 147331,
+        "author": null
+      },
+      {
+        "id": "train/44444.txt",
+        "domain": "pg19_train",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/train/44444.txt",
+        "source_sha256": "06bd5aba9d8b6455a873b140728650c8347abc17606db47f8c9cae292412c081",
+        "character_offset": 152425,
+        "author": null
+      },
+      {
+        "id": "train/29969.txt",
+        "domain": "pg19_train",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/train/29969.txt",
+        "source_sha256": "17ebe2aef1b7763e76a87575286a0f5423dcef183774715329e741b7b237d208",
+        "character_offset": 43590,
+        "author": null
+      },
+      {
+        "id": "train/26910.txt",
+        "domain": "pg19_train",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/train/26910.txt",
+        "source_sha256": "cf2a2e74e0a0a432378d771595c12568f13df3bda81909b1951d7f0049143183",
+        "character_offset": 280742,
+        "author": null
+      },
+      {
+        "id": "train/43894.txt",
+        "domain": "pg19_train",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/train/43894.txt",
+        "source_sha256": "5ad6b90dda737a1cda4e8a8b9eb364cc5e65bd9d8d5c467743f46c29bef9d702",
+        "character_offset": 352006,
+        "author": null
+      },
+      {
+        "id": "train/33472.txt",
+        "domain": "pg19_train",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/train/33472.txt",
+        "source_sha256": "516324dbab485cfa069967fb74d21584bfb864a1fe9e88d03de882860ff68b9d",
+        "character_offset": 341543,
+        "author": null
+      },
+      {
+        "id": "official-c4-en-train-00000/5558",
+        "domain": "c4_train",
+        "host": "smoothspan.com",
+        "source_sha256": "0632ba2185c0c486833326bf2249b8534f75fde3ab0762edbca1aaf755b8cd99",
+        "character_offset": 1805
+      },
+      {
+        "id": "official-c4-en-train-00000/7397",
+        "domain": "c4_train",
+        "host": "tribeoftwopress.com",
+        "source_sha256": "47dea508ae538f0bcf7c1c16a6ec795b3d1f469717d97050cef55fe43e966c4f",
+        "character_offset": 7211
+      },
+      {
+        "id": "official-c4-en-train-00000/938",
+        "domain": "c4_train",
+        "host": "forums.bajanomad.com",
+        "source_sha256": "ff1b2ffee65cea7892c8eac659542edc81f7bef0638a7b5e430125838426c632",
+        "character_offset": 919
+      },
+      {
+        "id": "official-c4-en-train-00000/1140",
+        "domain": "c4_train",
+        "host": "g2.com",
+        "source_sha256": "bea40969a2e49aeaa720d2cd9c6ca4fb6b4292955174efa51fe6c65c357fc306",
+        "character_offset": 1622
+      },
+      {
+        "id": "official-c4-en-train-00000/7537",
+        "domain": "c4_train",
+        "host": "tasnimnews.com",
+        "source_sha256": "6c240feb8f6af33018aea705f957c8e93575542efb220e835f3a09684bf201f8",
+        "character_offset": 884
+      },
+      {
+        "id": "official-c4-en-train-00000/8113",
+        "domain": "c4_train",
+        "host": "instructiondownloadmakerd3.tk",
+        "source_sha256": "5f25133322b2f2fe0f6b687311630345b0ebb18905cb8ad3cc0f5446aab792e5",
+        "character_offset": 590
+      },
+      {
+        "id": "official-c4-en-train-00000/8026",
+        "domain": "c4_train",
+        "host": "mundanejane.com",
+        "source_sha256": "90e9f4d1d234f0a7d9916e9990f57f1b4286336a71d6cf32c766215bf0098ee1",
+        "character_offset": 1286
+      },
+      {
+        "id": "official-c4-en-train-00000/5265",
+        "domain": "c4_train",
+        "host": "mumager.ie",
+        "source_sha256": "7606c4b7834a2176dc88bec786e64a1039cbaca9dffcbd01fc9a32eff4271523",
+        "character_offset": 784
+      },
+      {
+        "id": "train/53125.txt",
+        "domain": "pg19_train",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/train/53125.txt",
+        "source_sha256": "4ab250bb080f3ed0af942502389858285fd14062fd41f1509e87fa68bcf5d01d",
+        "character_offset": 240610,
+        "author": null
+      },
+      {
+        "id": "train/35695.txt",
+        "domain": "pg19_train",
+        "source": "https://storage.googleapis.com/deepmind-gutenberg/train/35695.txt",
+        "source_sha256": "21529cc818f7b2a927f73ee1382f53b9de41b36e53a482e64888b242beb7c265",
+        "character_offset": 44802,
+        "author": null
+      }
+    ]
+  }
+}

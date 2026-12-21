@@ -1,0 +1,101 @@
+{
+  "input_protocol_sha256": "380862f47b474b55fb98b043826dc9f35c23ebc2319e3a28724cef7f054c11fb",
+  "standalone_sha256": "f324a4fb2222ee12db8c7c1ef2c386fdde215bc6634c57f1b2fffc769ac7048e",
+  "source_hashes": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_prefill_restore.py": "251ce6acaf62c657510e854e1735e5332a9231937cbd288e3ae3f4807cff77a2",
+    "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py": "f22c21a037c4b26a431112138fa66a5108c5e9cfe4c9169e732c1d15ea7a8406",
+    "src/drydistill/compact_projection_prefill.py": "d46a1735704d3aac5838f678d3c77ae04710714ff8e06da78e61fb12d2409b90"
+  },
+  "placement": [
+    "cuda:3",
+    "cuda:7"
+  ],
+  "split_after_layer": 32,
+  "cases": [
+    {
+      "name": "pg19_b1_4608",
+      "documents": [
+        "pg19-test-10146"
+      ],
+      "length": 4608
+    },
+    {
+      "name": "c4_b2_1280",
+      "documents": [
+        "c4-host-holdout-2-018399",
+        "c4-host-holdout-2-030001"
+      ],
+      "length": 1280
+    }
+  ],
+  "roles": [
+    "native_a",
+    "native_b",
+    "fused_rows"
+  ],
+  "exact_generated_steps": 6,
+  "measured_orders": [
+    [
+      "native_a",
+      "native_b",
+      "fused_rows"
+    ],
+    [
+      "native_a",
+      "fused_rows",
+      "native_b"
+    ],
+    [
+      "native_b",
+      "native_a",
+      "fused_rows"
+    ],
+    [
+      "native_b",
+      "fused_rows",
+      "native_a"
+    ],
+    [
+      "fused_rows",
+      "native_a",
+      "native_b"
+    ],
+    [
+      "fused_rows",
+      "native_b",
+      "native_a"
+    ],
+    [
+      "native_a",
+      "native_b",
+      "fused_rows"
+    ],
+    [
+      "native_a",
+      "fused_rows",
+      "native_b"
+    ],
+    [
+      "native_b",
+      "native_a",
+      "fused_rows"
+    ],
+    [
+      "native_b",
+      "fused_rows",
+      "native_a"
+    ],
+    [
+      "fused_rows",
+      "native_a",
+      "native_b"
+    ],
+    [
+      "fused_rows",
+      "native_b",
+      "native_a"
+    ]
+  ],
+  "scope": "Native compact checkpoint for all arms; same GEMM, BF16 and SDPA. Only multi-token Q/K restoration and static diagonal weight square caching change. Require all logits, actual greedy IDs, and effective cache parity through six real native steps; TTFT ends at host delivery.",
+  "gates": "Native A/A bootstrap CI must lie within ±5%; fused vs mean of native arms must have upper bootstrap CI below zero to claim a first-token saving."
+}

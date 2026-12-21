@@ -1,0 +1,663 @@
+{
+  "mode": "bounded_axes_with_adaptive_rms",
+  "teacher": "data/models/olmo2-7b",
+  "base": "/tmp/dry_disutil_20261218/olmo2_7b/product_rank16",
+  "parameters": 7104950272,
+  "original_parameters": 7298617344,
+  "model_sha256": "6b034665d338bbf4a16a89c568958cd8d2ee5ee6a5ee9b1c4b52cbabf1aa4cf6",
+  "calibration_tokens": 0,
+  "forward_passes": 0,
+  "backward_steps": 0,
+  "added_query_rows": 1350,
+  "added_key_rows": 1639,
+  "additional_planes": 2193,
+  "full_plane_row_ceiling": 811,
+  "analytic_direct_logit_cap": 0.009901313648089865,
+  "actual_certified_bound": 0.009872226981766815,
+  "repair_total_rows": 1024,
+  "layers": [
+    {
+      "layer": 1,
+      "projection": "q",
+      "rank": 64,
+      "additional_rows": 229,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 8.063008839045685e-08,
+      "chosen_tail_over_trace": 1.7476031233443128e-09,
+      "chosen_tail_over_base_or_floor": 0.017476031233443132
+    },
+    {
+      "layer": 1,
+      "projection": "k",
+      "rank": 64,
+      "additional_rows": 148,
+      "base_tail_over_trace": 4.804908153191795e-06,
+      "fixed_rank16_tail_over_trace": 6.527580831950597e-06,
+      "chosen_tail_over_trace": 3.4605007491364463e-07,
+      "chosen_tail_over_base_or_floor": 0.07202012273299567
+    },
+    {
+      "layer": 2,
+      "projection": "q",
+      "rank": 20,
+      "additional_rows": 79,
+      "base_tail_over_trace": 1.8501234979670056e-15,
+      "fixed_rank16_tail_over_trace": 4.830297641106098e-10,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 2,
+      "projection": "k",
+      "rank": 64,
+      "additional_rows": 96,
+      "base_tail_over_trace": 8.339842565521552e-09,
+      "fixed_rank16_tail_over_trace": 1.076027687852293e-08,
+      "chosen_tail_over_trace": 1.2078672336905885e-09,
+      "chosen_tail_over_base_or_floor": 0.012078672336905884
+    },
+    {
+      "layer": 3,
+      "projection": "q",
+      "rank": 8,
+      "additional_rows": 67,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 1.0410288849839658e-11,
+      "chosen_tail_over_trace": 1.0411677418720246e-11,
+      "chosen_tail_over_base_or_floor": 0.00010411677418720247
+    },
+    {
+      "layer": 3,
+      "projection": "k",
+      "rank": 64,
+      "additional_rows": 176,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 2.7589948597397073e-09,
+      "chosen_tail_over_trace": 6.137030171463598e-10,
+      "chosen_tail_over_base_or_floor": 0.006137030171463598
+    },
+    {
+      "layer": 4,
+      "projection": "q",
+      "rank": 7,
+      "additional_rows": 27,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 4,
+      "projection": "k",
+      "rank": 32,
+      "additional_rows": 81,
+      "base_tail_over_trace": 5.234375731522906e-13,
+      "fixed_rank16_tail_over_trace": 7.964919222388322e-10,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 5,
+      "projection": "q",
+      "rank": 11,
+      "additional_rows": 56,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 5,
+      "projection": "k",
+      "rank": 15,
+      "additional_rows": 63,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 6,
+      "projection": "q",
+      "rank": 6,
+      "additional_rows": 30,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 6,
+      "projection": "k",
+      "rank": 34,
+      "additional_rows": 89,
+      "base_tail_over_trace": 2.123828500715574e-13,
+      "fixed_rank16_tail_over_trace": 8.729359717194337e-10,
+      "chosen_tail_over_trace": 4.959999494053047e-10,
+      "chosen_tail_over_base_or_floor": 0.004959999494053047
+    },
+    {
+      "layer": 7,
+      "projection": "q",
+      "rank": 6,
+      "additional_rows": 23,
+      "base_tail_over_trace": 2.83495242021095e-16,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 7,
+      "projection": "k",
+      "rank": 35,
+      "additional_rows": 46,
+      "base_tail_over_trace": 1.8862409939317387e-09,
+      "fixed_rank16_tail_over_trace": 2.5011843541748757e-09,
+      "chosen_tail_over_trace": 2.4940501408763725e-09,
+      "chosen_tail_over_base_or_floor": 0.024940501408763725
+    },
+    {
+      "layer": 8,
+      "projection": "q",
+      "rank": 9,
+      "additional_rows": 33,
+      "base_tail_over_trace": 6.646663983988081e-16,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 8,
+      "projection": "k",
+      "rank": 29,
+      "additional_rows": 67,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 1.0399166623005299e-10,
+      "chosen_tail_over_trace": 1.576157023891557e-11,
+      "chosen_tail_over_base_or_floor": 0.0001576157023891557
+    },
+    {
+      "layer": 9,
+      "projection": "q",
+      "rank": 17,
+      "additional_rows": 38,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 2.0224379072936424e-09,
+      "chosen_tail_over_trace": 2.022431923738534e-09,
+      "chosen_tail_over_base_or_floor": 0.020224319237385345
+    },
+    {
+      "layer": 9,
+      "projection": "k",
+      "rank": 18,
+      "additional_rows": 36,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 4.196278269797647e-10,
+      "chosen_tail_over_trace": 4.1907920027791637e-10,
+      "chosen_tail_over_base_or_floor": 0.004190792002779164
+    },
+    {
+      "layer": 10,
+      "projection": "q",
+      "rank": 7,
+      "additional_rows": 21,
+      "base_tail_over_trace": 9.390178193099226e-09,
+      "fixed_rank16_tail_over_trace": 2.438236070338942e-08,
+      "chosen_tail_over_trace": 2.438237167761838e-08,
+      "chosen_tail_over_base_or_floor": 0.24382371677618378
+    },
+    {
+      "layer": 10,
+      "projection": "k",
+      "rank": 16,
+      "additional_rows": 33,
+      "base_tail_over_trace": 4.287584586779569e-19,
+      "fixed_rank16_tail_over_trace": 5.172823137257686e-11,
+      "chosen_tail_over_trace": 5.172823137257686e-11,
+      "chosen_tail_over_base_or_floor": 0.0005172823137257687
+    },
+    {
+      "layer": 11,
+      "projection": "q",
+      "rank": 27,
+      "additional_rows": 66,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 6.019704027838437e-10,
+      "chosen_tail_over_trace": 5.977849392401152e-10,
+      "chosen_tail_over_base_or_floor": 0.005977849392401153
+    },
+    {
+      "layer": 11,
+      "projection": "k",
+      "rank": 20,
+      "additional_rows": 74,
+      "base_tail_over_trace": 8.015056134740911e-13,
+      "fixed_rank16_tail_over_trace": 4.881401057932733e-12,
+      "chosen_tail_over_trace": 4.631764159269667e-12,
+      "chosen_tail_over_base_or_floor": 4.6317641592696665e-05
+    },
+    {
+      "layer": 12,
+      "projection": "q",
+      "rank": 11,
+      "additional_rows": 25,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 12,
+      "projection": "k",
+      "rank": 13,
+      "additional_rows": 52,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 1.1253459628409486e-11,
+      "chosen_tail_over_trace": 1.1254683517620151e-11,
+      "chosen_tail_over_base_or_floor": 0.00011254683517620152
+    },
+    {
+      "layer": 13,
+      "projection": "q",
+      "rank": 13,
+      "additional_rows": 18,
+      "base_tail_over_trace": 5.192154286220084e-17,
+      "fixed_rank16_tail_over_trace": 1.602957802422126e-11,
+      "chosen_tail_over_trace": 1.6030597563945263e-11,
+      "chosen_tail_over_base_or_floor": 0.00016030597563945263
+    },
+    {
+      "layer": 13,
+      "projection": "k",
+      "rank": 10,
+      "additional_rows": 32,
+      "base_tail_over_trace": 8.790451001899333e-14,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 14,
+      "projection": "q",
+      "rank": 12,
+      "additional_rows": 21,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 3.3140611297570023e-11,
+      "chosen_tail_over_trace": 3.314115248706869e-11,
+      "chosen_tail_over_base_or_floor": 0.00033141152487068694
+    },
+    {
+      "layer": 14,
+      "projection": "k",
+      "rank": 2,
+      "additional_rows": 20,
+      "base_tail_over_trace": 2.057992685192515e-06,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 15,
+      "projection": "q",
+      "rank": 13,
+      "additional_rows": 19,
+      "base_tail_over_trace": 4.832452339675889e-12,
+      "fixed_rank16_tail_over_trace": 8.979926610546557e-12,
+      "chosen_tail_over_trace": 8.979975116868842e-12,
+      "chosen_tail_over_base_or_floor": 8.979975116868843e-05
+    },
+    {
+      "layer": 15,
+      "projection": "k",
+      "rank": 51,
+      "additional_rows": 20,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 1.8521541000552661e-06,
+      "chosen_tail_over_trace": 1.8521540904057514e-06,
+      "chosen_tail_over_base_or_floor": 18.521540904057513
+    },
+    {
+      "layer": 16,
+      "projection": "q",
+      "rank": 15,
+      "additional_rows": 39,
+      "base_tail_over_trace": 1.1198383534156199e-09,
+      "fixed_rank16_tail_over_trace": 2.8978858093083293e-09,
+      "chosen_tail_over_trace": 2.8978888193287846e-09,
+      "chosen_tail_over_base_or_floor": 0.028978888193287845
+    },
+    {
+      "layer": 16,
+      "projection": "k",
+      "rank": 14,
+      "additional_rows": 63,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 3.001952540171904e-07,
+      "chosen_tail_over_trace": 3.0019525568860305e-07,
+      "chosen_tail_over_base_or_floor": 3.0019525568860304
+    },
+    {
+      "layer": 17,
+      "projection": "q",
+      "rank": 3,
+      "additional_rows": 30,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 17,
+      "projection": "k",
+      "rank": 6,
+      "additional_rows": 29,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 18,
+      "projection": "q",
+      "rank": 12,
+      "additional_rows": 45,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 2.3639877651312256e-08,
+      "chosen_tail_over_trace": 2.363987813367083e-08,
+      "chosen_tail_over_base_or_floor": 0.23639878133670833
+    },
+    {
+      "layer": 18,
+      "projection": "k",
+      "rank": 14,
+      "additional_rows": 46,
+      "base_tail_over_trace": 2.461888286987925e-07,
+      "fixed_rank16_tail_over_trace": 6.468710625822625e-07,
+      "chosen_tail_over_trace": 6.468710630496229e-07,
+      "chosen_tail_over_base_or_floor": 2.6275402765779337
+    },
+    {
+      "layer": 19,
+      "projection": "q",
+      "rank": 13,
+      "additional_rows": 43,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 2.1138815974525027e-07,
+      "chosen_tail_over_trace": 2.113881630718731e-07,
+      "chosen_tail_over_base_or_floor": 2.113881630718731
+    },
+    {
+      "layer": 19,
+      "projection": "k",
+      "rank": 12,
+      "additional_rows": 40,
+      "base_tail_over_trace": 1.174402800270873e-14,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 20,
+      "projection": "q",
+      "rank": 14,
+      "additional_rows": 51,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 3.643975201925857e-08,
+      "chosen_tail_over_trace": 3.643975471112215e-08,
+      "chosen_tail_over_base_or_floor": 0.3643975471112215
+    },
+    {
+      "layer": 20,
+      "projection": "k",
+      "rank": 23,
+      "additional_rows": 63,
+      "base_tail_over_trace": 1.520277629096008e-09,
+      "fixed_rank16_tail_over_trace": 3.630711873707129e-08,
+      "chosen_tail_over_trace": 3.630108848191762e-08,
+      "chosen_tail_over_base_or_floor": 0.3630108848191762
+    },
+    {
+      "layer": 21,
+      "projection": "q",
+      "rank": 10,
+      "additional_rows": 17,
+      "base_tail_over_trace": 2.8463728517563685e-16,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 21,
+      "projection": "k",
+      "rank": 4,
+      "additional_rows": 26,
+      "base_tail_over_trace": 5.5939892897826226e-08,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 22,
+      "projection": "q",
+      "rank": 9,
+      "additional_rows": 27,
+      "base_tail_over_trace": 3.526782380036855e-07,
+      "fixed_rank16_tail_over_trace": 1.6666627435985118e-07,
+      "chosen_tail_over_trace": 1.6666628965704765e-07,
+      "chosen_tail_over_base_or_floor": 0.47257321744730385
+    },
+    {
+      "layer": 22,
+      "projection": "k",
+      "rank": 3,
+      "additional_rows": 32,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 23,
+      "projection": "q",
+      "rank": 20,
+      "additional_rows": 31,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 1.0169331419824083e-07,
+      "chosen_tail_over_trace": 1.0169325268053332e-07,
+      "chosen_tail_over_base_or_floor": 1.0169325268053333
+    },
+    {
+      "layer": 23,
+      "projection": "k",
+      "rank": 14,
+      "additional_rows": 33,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 1.1890098588624646e-07,
+      "chosen_tail_over_trace": 1.1890098675488082e-07,
+      "chosen_tail_over_base_or_floor": 1.1890098675488083
+    },
+    {
+      "layer": 24,
+      "projection": "q",
+      "rank": 3,
+      "additional_rows": 59,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 24,
+      "projection": "k",
+      "rank": 18,
+      "additional_rows": 42,
+      "base_tail_over_trace": 3.0592127175860636e-09,
+      "fixed_rank16_tail_over_trace": 3.962000379251963e-09,
+      "chosen_tail_over_trace": 3.96189597691337e-09,
+      "chosen_tail_over_base_or_floor": 0.0396189597691337
+    },
+    {
+      "layer": 25,
+      "projection": "q",
+      "rank": 3,
+      "additional_rows": 30,
+      "base_tail_over_trace": 3.139503203341196e-08,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 25,
+      "projection": "k",
+      "rank": 2,
+      "additional_rows": 19,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 26,
+      "projection": "q",
+      "rank": 3,
+      "additional_rows": 43,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 26,
+      "projection": "k",
+      "rank": 2,
+      "additional_rows": 26,
+      "base_tail_over_trace": 1.819920751714791e-07,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 27,
+      "projection": "q",
+      "rank": 4,
+      "additional_rows": 45,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 27,
+      "projection": "k",
+      "rank": 3,
+      "additional_rows": 34,
+      "base_tail_over_trace": 1.0265941494089385e-08,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 28,
+      "projection": "q",
+      "rank": 9,
+      "additional_rows": 42,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 3.8151002843472656e-07,
+      "chosen_tail_over_trace": 3.8151003139402955e-07,
+      "chosen_tail_over_base_or_floor": 3.8151003139402957
+    },
+    {
+      "layer": 28,
+      "projection": "k",
+      "rank": 4,
+      "additional_rows": 45,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 29,
+      "projection": "q",
+      "rank": 3,
+      "additional_rows": 32,
+      "base_tail_over_trace": 1.6693680275784507e-07,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 29,
+      "projection": "k",
+      "rank": 11,
+      "additional_rows": 39,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 0.0,
+      "chosen_tail_over_trace": 0.0,
+      "chosen_tail_over_base_or_floor": 0.0
+    },
+    {
+      "layer": 30,
+      "projection": "q",
+      "rank": 15,
+      "additional_rows": 26,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 1.835985998504752e-11,
+      "chosen_tail_over_trace": 1.8360648256107526e-11,
+      "chosen_tail_over_base_or_floor": 0.00018360648256107525
+    },
+    {
+      "layer": 30,
+      "projection": "k",
+      "rank": 21,
+      "additional_rows": 34,
+      "base_tail_over_trace": 4.373709729528331e-09,
+      "fixed_rank16_tail_over_trace": 1.0748844324498887e-08,
+      "chosen_tail_over_trace": 1.074762969259992e-08,
+      "chosen_tail_over_base_or_floor": 0.10747629692599922
+    },
+    {
+      "layer": 31,
+      "projection": "q",
+      "rank": 15,
+      "additional_rows": 30,
+      "base_tail_over_trace": 2.935411448482703e-17,
+      "fixed_rank16_tail_over_trace": 3.020332361640641e-11,
+      "chosen_tail_over_trace": 3.020639787817994e-11,
+      "chosen_tail_over_base_or_floor": 0.00030206397878179946
+    },
+    {
+      "layer": 31,
+      "projection": "k",
+      "rank": 15,
+      "additional_rows": 24,
+      "base_tail_over_trace": 3.077310387479914e-08,
+      "fixed_rank16_tail_over_trace": 2.6088362650029735e-08,
+      "chosen_tail_over_trace": 2.6088363517274886e-08,
+      "chosen_tail_over_base_or_floor": 0.2608836351727489
+    },
+    {
+      "layer": 32,
+      "projection": "q",
+      "rank": 3,
+      "additional_rows": 8,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 8.093952287377337e-12,
+      "chosen_tail_over_trace": 8.09472167749803e-12,
+      "chosen_tail_over_base_or_floor": 8.09472167749803e-05
+    },
+    {
+      "layer": 32,
+      "projection": "k",
+      "rank": 6,
+      "additional_rows": 11,
+      "base_tail_over_trace": 0.0,
+      "fixed_rank16_tail_over_trace": 8.498919928490627e-14,
+      "chosen_tail_over_trace": 8.855353707279104e-14,
+      "chosen_tail_over_base_or_floor": 8.855353707279104e-07
+    }
+  ],
+  "plan_sha256": "e032c6d1d0c0a253a94d1b326a7bde0fd1823e3b1c28ed09c10c3cc5760538e6",
+  "exporter_sha256": "48ad4d2b7a13acbaebaf9c9a7e6887f80ce0b4db8e904150524d9c6f0b9a50ed",
+  "seconds": 48.741049754433334
+}

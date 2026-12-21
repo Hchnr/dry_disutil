@@ -1,0 +1,63 @@
+--- a/scripts/olmo32b_retiring_signed_key_cache.py
++++ b/scripts/olmo32b_retiring_signed_key_cache.py
+@@ -7,22 +7,16 @@
+ from olmo32b_geometric_full_reserve import DEFAULT_FULL_SPAN, GeometricallyBoundedSignedKeyCache
+ 
+ 
+-def allocate_row(source, row, capacity):
+-    live = source.shape[2]
+-    target = source.new_empty((1, source.shape[1], capacity, source.shape[3]))
+-    target[:, :, :live].copy_(source.narrow(0, row, 1))
+-    return target
+-
+-
+ def select_rows(layers, indices):
+-    populated = [layer for layer in layers if layer.is_initialized and layer.keys.numel()]
+     single = indices.ndim == 1 and indices.numel() == 1 and indices.dtype in (torch.int32, torch.int64)
+     if single:
+         row = int(indices.item())
+-        for layer in populated:
+-            if not -layer.keys.shape[0] <= row < layer.keys.shape[0]:
++        for layer in layers:
++            if layer.is_initialized and not -layer.keys.shape[0] <= row < layer.keys.shape[0]:
+                 raise IndexError(f"Batch index {row} is outside {layer.keys.shape[0]} cache rows")
+-    for layer in populated:
++    for layer in layers:
++        if not layer.is_initialized:
++            continue
+         updater = layer.update
+         if (single and isinstance(updater, RebasedSlidingLayer) and updater.enabled
+                 and hasattr(updater, "packed") and layer.keys is updater.published_keys
+@@ -31,8 +25,14 @@
+             if batch > 1:
+                 live = layer.keys.shape[2]
+                 capacity = live + updater.capacity - updater.slot
+-                packed = allocate_row(layer.keys, row % batch, capacity)
+-                values = allocate_row(layer.values, row % batch, capacity)
++
++                def allocate_row(source):
++                    target = source.new_empty((1, source.shape[1], capacity, source.shape[3]))
++                    target[:, :, :live].copy_(source.narrow(0, row % batch, 1))
++                    return target
++
++                packed = allocate_row(layer.keys)
++                values = allocate_row(layer.values)
+                 updater.packed, updater.values = packed, values
+                 updater.capacity, updater.slot = capacity, live
+                 updater.publish(0, live)
+--- a/scripts/bench_olmo32b_retiring_signed_key_cache.py
++++ b/scripts/bench_olmo32b_retiring_signed_key_cache.py
+@@ -10,11 +10,11 @@
+ import bench_olmo32b_bounded_sliding_reserve as prior
+ import numpy as np
+ import torch
+-from olmo32b_bounded_sliding_reserve import RebasedSlidingLayer
+ from olmo32b_exact_signed_key_cache import KeyLayout
+ from olmo32b_fused_signed_key_cache import FusedSignedKeyCache
+-from olmo32b_geometric_full_reserve import GeometricallyBoundedSignedKeyCache, GeometricFullLayer
++from olmo32b_geometric_full_reserve import GeometricFullLayer, GeometricallyBoundedSignedKeyCache
+ from olmo32b_hooked_sliding_split import HookedSlidingSplit
++from olmo32b_bounded_sliding_reserve import RebasedSlidingLayer
+ from olmo32b_retiring_signed_key_cache import RetiringSignedKeyCache, select_rows
+ from tokenizers import Tokenizer
+ from transformers.cache_utils import DynamicCache, DynamicLayer, DynamicSlidingWindowLayer

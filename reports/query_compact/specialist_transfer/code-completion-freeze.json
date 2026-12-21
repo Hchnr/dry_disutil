@@ -1,0 +1,70 @@
+{
+  "source": {
+    "source": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+    "revision": "b9453e8f1865df0a0057a1383767caa400acfbcf",
+    "sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+    "items": 164,
+    "file": "HumanEval.jsonl.gz"
+  },
+  "selection": "positions 49 to 56 of the existing hash order",
+  "ordered_tasks": [
+    "HumanEval/113",
+    "HumanEval/82",
+    "HumanEval/39",
+    "HumanEval/3",
+    "HumanEval/144",
+    "HumanEval/21",
+    "HumanEval/75",
+    "HumanEval/42"
+  ],
+  "prompts_sha256": [
+    "2e684f86c7166a064ce81c06ad2a26b4d974f41c507e6e65e4dccd32f2345bcd",
+    "ed81b55d1d505600cf191ac150a087e2e81199bfd968e4fd6d9b3cad12bb28fa",
+    "6dde5c311a83caad26ca80e7e914c596b9cb6e8467630530600e21c98d547c5a",
+    "430706f794ffabb60ec5818ca7c9fdbd281b97ef9d3ac6d6ba140a7a2498f5a5",
+    "2a0addf544cd38216f359d1e48649ae659b89cd25c4f7fa72060ee8cbb404735",
+    "f5d1f07614da8dffb7e6ede02cdedd73f58405f47aeb516b82318416a4acf0c7",
+    "f471343f29b4ca3b2e1da0d10fd5459e0f13b7a9cef2897ed4ce88e88bde5db9",
+    "8b6d8ac13f22a485fb80312ee1b077ba1cc2653fbff4c36fb7e3d36ca1b8d609"
+  ],
+  "native_chat_user": "Complete this Python function. Continue from the specified signature and docstring.",
+  "assistant_prefill": "</think>\n<answer>\n```python\n",
+  "evaluation": "complete the official function prefix; retain the longest complete Python line prefix before a closing fence; official assertions",
+  "max_new_tokens": 256,
+  "batch": 8,
+  "stop_tags": [
+    "</answer>",
+    "<|im_end|>",
+    "<|endoftext|>"
+  ],
+  "generation": "BF16 greedy, cache, per-layer RoPE",
+  "parameters": {
+    "teacher": 7298011136,
+    "transfer": 6932262912
+  },
+  "teacher": {
+    "config.json": "ef558ed6af54ec61e9547b60523a6a066f891d1e8d52331fdaeb685864378e30",
+    "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "chat_template.jinja": "6d549883b5ed12879e191845c256a30c7dfd4eced0a4f160060a3ea0199d9e3a",
+    "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+    "tokenizer_config.json": "5b602e67ef60c878dc2c1bc626532171b4e17034a95b97fdb7c95931943921cc",
+    "generation_config.json": "911158d905ffff1c299e005751472631f9b1f04c8d04e8d2ed8233265cc8ab02",
+    "source.json": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c"
+  },
+  "transfer": {
+    "config.json": "ca883a07e88c445b046568967acea657ca61e6b470f09f5ef845f75998d12ba4",
+    "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "chat_template.jinja": "6d549883b5ed12879e191845c256a30c7dfd4eced0a4f160060a3ea0199d9e3a",
+    "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+    "tokenizer_config.json": "5b602e67ef60c878dc2c1bc626532171b4e17034a95b97fdb7c95931943921cc",
+    "generation_config.json": "911158d905ffff1c299e005751472631f9b1f04c8d04e8d2ed8233265cc8ab02",
+    "mapping.json": "0a0f7b2c0374bcfc92a4d766442fb633a48c5fbbb9d046f19e06a28d1023e10a"
+  },
+  "code_hash": {
+    "scripts/specialist_code_completion.py": "dd8a4b366de0d5bbda5f9ca26dd3cc92692b864dde7461df809ed5e53e1f797d",
+    "scripts/specialist_transfer_generation.py": "19e13c2c1a5fbfb21e4257b092fe9fc9405fdaad4ce04bbbaedb1e368a3426d9",
+    "scripts/humaneval_sandbox.py": "ac04b73071f7f4f2a13cba6072c0611252242e431db839e801ede35356c2115a",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64"
+  }
+}

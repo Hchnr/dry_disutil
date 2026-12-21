@@ -1,0 +1,28 @@
+{
+  "whole_graph_protocol_sha256": "ea4c854575f6ef98f4fecea03edc5c8e1d78fed1496cfc102ea92ad1d8cacaba",
+  "previous_exact_fusion_sha256": "b28cf7c2ea940449040f2a75eb5450783b28f6182ed39842fdb08beade127e9b",
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo2_decode_norm.py": "b20718dfd2f71ad9498783a042ba5c0b29a10e5e12996b08c8b6d097a8c68a57",
+    "src/drydistill/compact_decode_norm.py": "86251ee8a2f1dc42c998c4db8d041b85e3cdcda14fc0d5890a5551572c6dd6d4",
+    "src/drydistill/compact_decode_fusion.py": "55e57b1f398d2627c57226d447938e8bd8ac3f08e4c165560a4e6efb68194847",
+    "scripts/bench_olmo2_decode_fusion.py": "3f775df3c2696431063f7861169e41427f32fd256f9d067aa54bdbc314246280"
+  },
+  "fixed_checkpoints": {
+    "teacher": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+    "physical": "3e4d43c11f9f4ca8e1ee39d856d8ae8747525e978c3918a3f75abb6b7fd5e472"
+  },
+  "fixed_real_prefixes_and_continuations": {
+    "c4": [
+      "3018fcd8d5735a1a0b8ab8e0ad1bb7678f608d0919e6abdb91d0c1ab9b8539a2",
+      "d1c1f5a72bcaadeaafb929ab26079767622bab9f2f239bf966c4726e9a9145ca"
+    ],
+    "pg19": [
+      "8340d382ce68e98270820be029810ae9fa2e960c2c892467260d8c77ea6143c1",
+      "f27c60859cdbb2c6865609d0bc45a471351dcc2dcd357f8c96313d39ef8d3a9b"
+    ]
+  },
+  "single_kernel": "Keep separate original Q/K GEMVs. Fuse FP32 rank sum, FP32 diagonal energy, BF16 energy slot, restoration, full-width RMS reduction, gain and final BF16 rounding in a pair of CTAs.",
+  "native_reductions": "Keep exact original FP32 repair reductions and BF16 energy slot. Produce restored FP32 squares directly instead of allocating the dense BF16 projection. Keep native PyTorch mean and rsqrt; fuse final restoration, scaling and gain writeback for Q/K in one kernel.",
+  "selection": "Preorder one_kernel then native_reductions. Each must pass both real B1 per-layer after-norm bitwise screens before capture and both prefixes' 65 fixed-position complete logits and 64 free IDs. Time at most one passing candidate. No threshold changes.",
+  "timing": "Same Flash KV, prefill and cached projections as the previous exact restore benchmark; native full teacher also uses its whole graph. Six rotated paired 64-step force-replay rounds, batch 1."
+}

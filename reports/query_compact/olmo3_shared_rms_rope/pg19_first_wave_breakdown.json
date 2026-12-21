@@ -1,0 +1,239 @@
+{
+  "instrument": "Nsight Systems 2026.2.1, standalone one-wave stage trace",
+  "scope": "Same frozen mixed prefix order, first four eager misses with the registered neighboring plans and fifth registered graph. Exclusive GPU kernel/copy elapsed by CUDA launch API timestamps and nested NVTX phase. Graph does not re-enter Python NVTX phases; named graph kernels are diagnostic only.",
+  "source_hashes": {
+    "slot_native_mean_trace_pg19.sqlite": "6b93938353e8f84574e2ecba2795c6c3fc896c50111ff28f172b16b21a6dbaec",
+    "slot_native_mean_trace_pg19.nsys-rep": "2f3bc545bccf93250f28a3a8b0f4d1ff1ee2d34f19fab4b8581bc3449fe166c8",
+    "slot_native_mean_trace.py": "f660b22672a9e3c56893c95c9e1905d4697f4bec9712c73cd9dd06ce0c64a4e2"
+  },
+  "items": [
+    {
+      "role": "teacher",
+      "length": 712,
+      "route": "eager",
+      "nvtx_wall_ms": 52.148564,
+      "kernel_and_copy_gpu_ms": 22.922886,
+      "launch_attributed_gpu_ms": {
+        "other": 4.433587,
+        "qk_gemm": 2.080092,
+        "qk": 2.406009,
+        "other_linear": 2.384764,
+        "kv_contiguous": 0.747197,
+        "kv": 0.226398,
+        "sdpa": 1.968029,
+        "ffn": 8.67681
+      },
+      "named_kernel_gpu_ms": {
+        "all_gemm": 12.08199,
+        "_slot_rotary": 0.345183
+      },
+      "gpu_kernel_count": 1675,
+      "gpu_copy_count": 65
+    },
+    {
+      "role": "student",
+      "length": 712,
+      "route": "eager",
+      "nvtx_wall_ms": 67.289322,
+      "kernel_and_copy_gpu_ms": 26.463737,
+      "launch_attributed_gpu_ms": {
+        "other": 4.448405,
+        "qk_gemm": 4.719698,
+        "qk": 2.98694,
+        "other_linear": 2.386391,
+        "kv_contiguous": 0.752124,
+        "kv": 0.489983,
+        "sdpa": 1.98195,
+        "ffn": 8.698246
+      },
+      "named_kernel_gpu_ms": {
+        "all_gemm": 14.057077,
+        "_slot_rotary": 0.341952,
+        "_square_prefill_inputs": 0.187936,
+        "_energy_and_squares": 0.340256
+      },
+      "gpu_kernel_count": 2089,
+      "gpu_copy_count": 1
+    },
+    {
+      "role": "teacher",
+      "length": 1162,
+      "route": "eager",
+      "nvtx_wall_ms": 51.632116,
+      "kernel_and_copy_gpu_ms": 36.563363,
+      "launch_attributed_gpu_ms": {
+        "other": 6.685745,
+        "qk_gemm": 3.30799,
+        "qk": 3.542518,
+        "other_linear": 3.581207,
+        "kv_contiguous": 1.149246,
+        "kv": 0.398272,
+        "sdpa": 3.185046,
+        "ffn": 14.713339
+      },
+      "named_kernel_gpu_ms": {
+        "all_gemm": 20.037547,
+        "_slot_rotary": 0.543069
+      },
+      "gpu_kernel_count": 1675,
+      "gpu_copy_count": 65
+    },
+    {
+      "role": "student",
+      "length": 1162,
+      "route": "eager",
+      "nvtx_wall_ms": 66.338792,
+      "kernel_and_copy_gpu_ms": 40.438132,
+      "launch_attributed_gpu_ms": {
+        "other": 6.687566,
+        "qk_gemm": 6.13362,
+        "qk": 4.218548,
+        "other_linear": 3.568821,
+        "kv_contiguous": 1.148319,
+        "kv": 0.756126,
+        "sdpa": 3.181459,
+        "ffn": 14.743673
+      },
+      "named_kernel_gpu_ms": {
+        "all_gemm": 22.076485,
+        "_slot_rotary": 0.510015,
+        "_square_prefill_inputs": 0.289375,
+        "_energy_and_squares": 0.649502
+      },
+      "gpu_kernel_count": 2104,
+      "gpu_copy_count": 1
+    },
+    {
+      "role": "teacher",
+      "length": 1596,
+      "route": "eager",
+      "nvtx_wall_ms": 54.394848,
+      "kernel_and_copy_gpu_ms": 49.120239,
+      "launch_attributed_gpu_ms": {
+        "other": 9.777938,
+        "qk_gemm": 4.298266,
+        "qk": 5.058233,
+        "other_linear": 4.636272,
+        "kv_contiguous": 1.585307,
+        "kv": 0.579648,
+        "sdpa": 4.508799,
+        "ffn": 18.675776
+      },
+      "named_kernel_gpu_ms": {
+        "all_gemm": 25.552494,
+        "_slot_rotary": 0.743641
+      },
+      "gpu_kernel_count": 1675,
+      "gpu_copy_count": 65
+    },
+    {
+      "role": "student",
+      "length": 1596,
+      "route": "eager",
+      "nvtx_wall_ms": 68.191814,
+      "kernel_and_copy_gpu_ms": 54.411992,
+      "launch_attributed_gpu_ms": {
+        "other": 9.847775,
+        "qk_gemm": 8.35733,
+        "qk": 5.449131,
+        "other_linear": 4.688887,
+        "kv_contiguous": 1.582397,
+        "kv": 1.032733,
+        "sdpa": 4.578709,
+        "ffn": 18.87503
+      },
+      "named_kernel_gpu_ms": {
+        "all_gemm": 28.56049,
+        "_slot_rotary": 0.702109,
+        "_square_prefill_inputs": 0.39171,
+        "_energy_and_squares": 0.928125
+      },
+      "gpu_kernel_count": 2130,
+      "gpu_copy_count": 1
+    },
+    {
+      "role": "teacher",
+      "length": 1836,
+      "route": "eager",
+      "nvtx_wall_ms": 62.544813,
+      "kernel_and_copy_gpu_ms": 57.072246,
+      "launch_attributed_gpu_ms": {
+        "other": 11.363974,
+        "qk_gemm": 4.943989,
+        "qk": 5.829393,
+        "other_linear": 5.361905,
+        "kv_contiguous": 1.785116,
+        "kv": 0.668191,
+        "sdpa": 5.52101,
+        "ffn": 21.598668
+      },
+      "named_kernel_gpu_ms": {
+        "all_gemm": 29.574998,
+        "_slot_rotary": 0.85331
+      },
+      "gpu_kernel_count": 1675,
+      "gpu_copy_count": 65
+    },
+    {
+      "role": "student",
+      "length": 1836,
+      "route": "eager",
+      "nvtx_wall_ms": 68.849072,
+      "kernel_and_copy_gpu_ms": 62.645283,
+      "launch_attributed_gpu_ms": {
+        "other": 11.366023,
+        "qk_gemm": 9.655364,
+        "qk": 6.059731,
+        "other_linear": 5.383855,
+        "kv_contiguous": 1.785502,
+        "kv": 1.172253,
+        "sdpa": 5.543794,
+        "ffn": 21.678761
+      },
+      "named_kernel_gpu_ms": {
+        "all_gemm": 32.751077,
+        "_slot_rotary": 0.799292,
+        "_square_prefill_inputs": 0.4584,
+        "_energy_and_squares": 1.063293
+      },
+      "gpu_kernel_count": 2159,
+      "gpu_copy_count": 1
+    },
+    {
+      "role": "teacher",
+      "length": 2969,
+      "route": "graph",
+      "nvtx_wall_ms": 96.088762,
+      "kernel_and_copy_gpu_ms": 94.024536,
+      "launch_attributed_gpu_ms": {
+        "other": 94.024536
+      },
+      "named_kernel_gpu_ms": {
+        "all_gemm": 48.335442,
+        "_slot_rotary": 1.378206,
+        "_seed_slot": 1.358843
+      },
+      "gpu_kernel_count": 1705,
+      "gpu_copy_count": 2
+    },
+    {
+      "role": "student",
+      "length": 2969,
+      "route": "graph",
+      "nvtx_wall_ms": 103.882243,
+      "kernel_and_copy_gpu_ms": 101.816933,
+      "launch_attributed_gpu_ms": {
+        "other": 101.816933
+      },
+      "named_kernel_gpu_ms": {
+        "all_gemm": 53.203273,
+        "_slot_rotary": 1.299835,
+        "_square_prefill_inputs": 0.82099,
+        "_energy_and_squares": 1.67161,
+        "_seed_slot": 1.923514
+      },
+      "gpu_kernel_count": 2179,
+      "gpu_copy_count": 2
+    }
+  ]
+}

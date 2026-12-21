@@ -1,0 +1,298 @@
+{
+  "kind": "synthetic 40-query / 8-KV two-device export/load and generation control",
+  "source_config": {
+    "layers": 4,
+    "head_dim": 8,
+    "query_heads": 40,
+    "kv_heads": 8
+  },
+  "devices": [
+    "cuda:0",
+    "cuda:1"
+  ],
+  "frozen_scorer_sha256": "79f5e4944fb87c37578ef1d31a3601a5787006de4708c641c203914c5c916f07",
+  "cases": [
+    {
+      "deleted_rows_exact_zero": true,
+      "replaced_tensor_count": 16,
+      "projection_checks": [
+        {
+          "layer": 1,
+          "projection": "q",
+          "removed": 40,
+          "rank": 16,
+          "saved_parameters": 7680
+        },
+        {
+          "layer": 1,
+          "projection": "k",
+          "removed": 20,
+          "rank": 16,
+          "saved_parameters": 1280
+        },
+        {
+          "layer": 2,
+          "projection": "q",
+          "removed": 42,
+          "rank": 16,
+          "saved_parameters": 8320
+        },
+        {
+          "layer": 2,
+          "projection": "k",
+          "removed": 22,
+          "rank": 16,
+          "saved_parameters": 1920
+        },
+        {
+          "layer": 3,
+          "projection": "q",
+          "removed": 44,
+          "rank": 16,
+          "saved_parameters": 8960
+        },
+        {
+          "layer": 3,
+          "projection": "k",
+          "removed": 24,
+          "rank": 16,
+          "saved_parameters": 2560
+        },
+        {
+          "layer": 4,
+          "projection": "q",
+          "removed": 46,
+          "rank": 16,
+          "saved_parameters": 9600
+        },
+        {
+          "layer": 4,
+          "projection": "k",
+          "removed": 26,
+          "rank": 16,
+          "saved_parameters": 3200
+        }
+      ],
+      "total_parameters_saved": 43520,
+      "prefill_logits_max_abs": 0.0,
+      "cached_logits_max_abs": 0.0,
+      "greedy_generated_per_prompt": 6,
+      "greedy_exact": true,
+      "native_cache_shapes": [
+        [
+          [
+            2,
+            8,
+            15,
+            8
+          ],
+          [
+            2,
+            8,
+            15,
+            8
+          ],
+          "cuda:0"
+        ],
+        [
+          [
+            2,
+            8,
+            22,
+            8
+          ],
+          [
+            2,
+            8,
+            22,
+            8
+          ],
+          "cuda:0"
+        ],
+        [
+          [
+            2,
+            8,
+            15,
+            8
+          ],
+          [
+            2,
+            8,
+            15,
+            8
+          ],
+          "cuda:1"
+        ],
+        [
+          [
+            2,
+            8,
+            22,
+            8
+          ],
+          [
+            2,
+            8,
+            22,
+            8
+          ],
+          "cuda:1"
+        ]
+      ],
+      "fused_teacher_forced_scores": [
+        {
+          "id": "0",
+          "tokens": 11,
+          "nll": 52.04875135421753
+        },
+        {
+          "id": "1",
+          "tokens": 11,
+          "nll": 53.906943798065186
+        }
+      ]
+    },
+    {
+      "deleted_rows_exact_zero": false,
+      "replaced_tensor_count": 16,
+      "projection_checks": [
+        {
+          "layer": 1,
+          "projection": "q",
+          "removed": 40,
+          "rank": 16,
+          "saved_parameters": 7680
+        },
+        {
+          "layer": 1,
+          "projection": "k",
+          "removed": 20,
+          "rank": 16,
+          "saved_parameters": 1280
+        },
+        {
+          "layer": 2,
+          "projection": "q",
+          "removed": 42,
+          "rank": 16,
+          "saved_parameters": 8320
+        },
+        {
+          "layer": 2,
+          "projection": "k",
+          "removed": 22,
+          "rank": 16,
+          "saved_parameters": 1920
+        },
+        {
+          "layer": 3,
+          "projection": "q",
+          "removed": 44,
+          "rank": 16,
+          "saved_parameters": 8960
+        },
+        {
+          "layer": 3,
+          "projection": "k",
+          "removed": 24,
+          "rank": 16,
+          "saved_parameters": 2560
+        },
+        {
+          "layer": 4,
+          "projection": "q",
+          "removed": 46,
+          "rank": 16,
+          "saved_parameters": 9600
+        },
+        {
+          "layer": 4,
+          "projection": "k",
+          "removed": 26,
+          "rank": 16,
+          "saved_parameters": 3200
+        }
+      ],
+      "total_parameters_saved": 43520,
+      "prefill_logits_max_abs": 0.0,
+      "cached_logits_max_abs": 0.0,
+      "greedy_generated_per_prompt": 6,
+      "greedy_exact": true,
+      "native_cache_shapes": [
+        [
+          [
+            2,
+            8,
+            15,
+            8
+          ],
+          [
+            2,
+            8,
+            15,
+            8
+          ],
+          "cuda:0"
+        ],
+        [
+          [
+            2,
+            8,
+            22,
+            8
+          ],
+          [
+            2,
+            8,
+            22,
+            8
+          ],
+          "cuda:0"
+        ],
+        [
+          [
+            2,
+            8,
+            15,
+            8
+          ],
+          [
+            2,
+            8,
+            15,
+            8
+          ],
+          "cuda:1"
+        ],
+        [
+          [
+            2,
+            8,
+            22,
+            8
+          ],
+          [
+            2,
+            8,
+            22,
+            8
+          ],
+          "cuda:1"
+        ]
+      ],
+      "fused_teacher_forced_scores": [
+        {
+          "id": "0",
+          "tokens": 11,
+          "nll": 52.298030853271484
+        },
+        {
+          "id": "1",
+          "tokens": 11,
+          "nll": 54.06051063537598
+        }
+      ]
+    }
+  ]
+}

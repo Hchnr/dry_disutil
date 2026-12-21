@@ -1,0 +1,78 @@
+{
+  "protocol_sha256": "645c36ed15c19160e373a00c1cc1df47599dc02ff4138c33b72d88e9fdc554b2",
+  "fit_noncopy": {
+    "pg19": {
+      "states": 2047,
+      "noncopy_highest_p_at_least_0.001": 0,
+      "effective_row_count": 6900.46923828125,
+      "total_selected_probability": 0.00200373656116426
+    },
+    "wiki": {
+      "states": 6141,
+      "noncopy_highest_p_at_least_0.001": 0,
+      "effective_row_count": 7108.49658203125,
+      "total_selected_probability": 0.010584009811282158
+    }
+  },
+  "roles": {
+    "common_pca": {
+      "manifest": {
+        "manifest_sha256": "56989c0ac7098f524f57a68dca40fb6a41c2a9b6c97e0f923b3f5d7338893d6a",
+        "net_head_and_layout_bytes": 56008584
+      },
+      "parameters": 30802534656,
+      "weight_geometry": {
+        "weighted_fraction_unexplained": 0.18376104533672333,
+        "per_row_error_p99": 0.502335250377655,
+        "per_row_error_max": 0.5545565485954285
+      },
+      "safetensors_bytes": 61606426360
+    },
+    "conditional_first_use": {
+      "manifest": {
+        "manifest_sha256": "4f17cc67c3d75397b4b99c9a560c4f2b802cc7c1a8c164aa994321b9cb0cef11",
+        "net_head_and_layout_bytes": 56008584
+      },
+      "parameters": 30802534656,
+      "weight_geometry": {
+        "weighted_fraction_unexplained": 0.1864764243364334,
+        "per_row_error_p99": 0.5120300054550171,
+        "per_row_error_max": 0.5619058609008789
+      },
+      "safetensors_bytes": 61606426360
+    }
+  },
+  "check_noncopy": {
+    "pg19": {
+      "noncopy_p_at_least_0.001": 2,
+      "arms": {
+        "common_pca": {
+          "conditional_sqrt_p_weighted_mse": 0.6951684355735779,
+          "conditional_sqrt_p_weighted_mae": 0.6279167532920837,
+          "absolute_error_all_state_rows": 0.4656990170478821
+        },
+        "conditional_first_use": {
+          "conditional_sqrt_p_weighted_mse": 0.9605618715286255,
+          "conditional_sqrt_p_weighted_mae": 0.6968421339988708,
+          "absolute_error_all_state_rows": 0.5002985000610352
+        }
+      }
+    },
+    "wiki": {
+      "noncopy_p_at_least_0.001": 2,
+      "arms": {
+        "common_pca": {
+          "conditional_sqrt_p_weighted_mse": 1.398897409439087,
+          "conditional_sqrt_p_weighted_mae": 0.8934598565101624,
+          "absolute_error_all_state_rows": 0.5430670380592346
+        },
+        "conditional_first_use": {
+          "conditional_sqrt_p_weighted_mse": 2.115025043487549,
+          "conditional_sqrt_p_weighted_mae": 1.015416145324707,
+          "absolute_error_all_state_rows": 0.577462375164032
+        }
+      }
+    }
+  },
+  "runtime_build_seconds": 19.45011125318706
+}

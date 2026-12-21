@@ -1,0 +1,112 @@
+{
+  "device": "cuda:6",
+  "models": {
+    "teacher": "data/models/olmo2-7b",
+    "student": "/tmp/dry_disutil_20261218/olmo2_7b/ffn_diagonal_propagation_4pct"
+  },
+  "parameters": {
+    "teacher": 7298617344,
+    "student": 7004286976
+  },
+  "student_weight_sha256": "420a071e3caa442a56ca9a4b09dcc976b8f754b2ed16a6baa15a9abf9f2bb21b",
+  "teacher_weight_shards": {
+    "model-00001-of-00006.safetensors": {
+      "oid": "880c0d9bd7311ca020584a7304504918dfcf17bfa35b464b1ab8dc01a06138d3",
+      "size": 4949546184,
+      "pointerSize": 135
+    },
+    "model-00002-of-00006.safetensors": {
+      "oid": "de0b6a357d03676c4986588aaf4dc96afc3f44a0498514961d2b2cfa1940655e",
+      "size": 4991622816,
+      "pointerSize": 135
+    },
+    "model-00003-of-00006.safetensors": {
+      "oid": "c1038a7d346a681a8fb6949e054c2246f3f3c80e826855c1cec6af1155cc607d",
+      "size": 4924546896,
+      "pointerSize": 135
+    },
+    "model-00004-of-00006.safetensors": {
+      "oid": "33c0a21146ace02d36928787ae7f34be868f7c81b894dea98ec7b0e5a3ea01b2",
+      "size": 4857404928,
+      "pointerSize": 135
+    },
+    "model-00005-of-00006.safetensors": {
+      "oid": "e7f82a3014ccfc0f67208f63785ae4bc71f09aba86db48bf6139d18178abbfed",
+      "size": 4857404928,
+      "pointerSize": 135
+    },
+    "model-00006-of-00006.safetensors": {
+      "oid": "2dda0bdc36c113e54909a798f8847f76f052b17a082ceaf1fa8b0fd30b0b3041",
+      "size": 4613984792,
+      "pointerSize": 135
+    }
+  },
+  "prompts": {
+    "c4": {
+      "path": "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl",
+      "sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "content": [
+        {
+          "id": "c4-host-holdout-2-033814",
+          "token_sha256": "6a136fb7ec5fa9eca6fb84865be8266573c80448cd6d44dc14ef8692abe2e72b"
+        },
+        {
+          "id": "c4-host-holdout-3-026611",
+          "token_sha256": "312041a4b0d2ba2510aa45a792a7a27fc25410922705a22a992fd29b96ff84b3"
+        }
+      ],
+      "prompt_tokens": 1024
+    },
+    "pg19": {
+      "path": "data/pg19_long/wiki_pg19_validation.jsonl",
+      "sha256": "3658731d0f69813317d161a4eac249f157ab50d790d16d78f1a861aed57aed79",
+      "content": [
+        {
+          "id": "pg19-validation-34100",
+          "token_sha256": "d9acafcc5f9c5eaf53bbfd9f1e6c48ad10d52cee00c99c9998e06d2e349d616c"
+        },
+        {
+          "id": "pg19-validation-51859",
+          "token_sha256": "7e48f91b0808c285274efa253f0744ec70bef7efe4e6c89dae8672c3f3b5f25e"
+        }
+      ],
+      "prompt_tokens": 3968
+    }
+  },
+  "batch_sizes": [
+    1,
+    2
+  ],
+  "forced_decode_steps": 64,
+  "teacher_trial_sha256": "5c75b52350662c5b11ea7a88cb1717d3871ebb1afb7d8ef9df78c87af0267c2f",
+  "teacher_trial_results_sha256": "5eb011e2bbe76e131b676864c77f1d472195b95b8805b6568171a1f16feecc80",
+  "student_trial_sha256": "e32b93e54f4bff0af259b28bfd6dad9f746e80cf97dd1a883cb96802b0416de4",
+  "student_trial_results_sha256": "adb16d3c1c4b7b3e282cb63783c27cf8a602181f18ef9b6736303866b13bb77f",
+  "arms": [
+    "teacher_native",
+    "student_native",
+    "student_graph",
+    "student_restore"
+  ],
+  "timed_rounds": 8,
+  "warmup_rounds": 1,
+  "separate_profile_rounds": 2,
+  "comparison": "paired bootstrap ratio of arm medians over fully rotated real requests, on the same device",
+  "exactness": "all 65 complete vocab vectors and 8 greedy generated IDs match across student arms before timing",
+  "dtype": "bfloat16",
+  "attention": "native OLMo 2 RoPE and SDPA",
+  "cache": "native dynamic KV cache",
+  "cublas_workspace_config": ":4096:8",
+  "deterministic_algorithms": true,
+  "code_sha256": {
+    "scripts/bench_olmo2_prefill_restore.py": "a047967e1c4d3d8cd2f21be04a30aec5b08b06744561c7cd041df7d3fd112e7d",
+    "scripts/bench_fixed_olmo_prefill.py": "4ef49f52f1018cb4cbfecd1629f58f09ee11770cd6b2f2b9167a7562c4f1d65f",
+    "scripts/bench_olmo2_qk_pair_graph.py": "727057eedb35693b9ae924666eb0b8dcf8b607a1c44e86341c5fd20f35ab03f3",
+    "scripts/bench_olmo2_qk_pair_teacher.py": "355fe9eafc12e7f5fad2034222242c5925e1c7341c4f57130215774aa910be8e",
+    "src/drydistill/compact_projection_prefill.py": "a57d34dad2197e243c959b886a71e2b15b9121741780c5aa7c24f78d7b0d960b",
+    "src/drydistill/compact_projection_pair_graph.py": "ca9b10887e522b063af768c4f443d936730887d4d51f490e7eb572ba02b49ca2",
+    "src/drydistill/compact_pair_prefill.py": "a817eb5f1eab9331e45b49459eacd14848c11ee7c346c74a0cac0538cf0ee6cf",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "scripts/olmo2_plane_validation.py": "115c54a9744ba6f9f8a6034b728013a96b24ea8343581ffe3063cf0d56657e08"
+  }
+}

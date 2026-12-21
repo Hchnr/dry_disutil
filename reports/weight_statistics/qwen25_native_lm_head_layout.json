@@ -1,0 +1,1189 @@
+{
+  "audit_script": "scripts/audit_qwen25_native_lm_head_layout.py",
+  "audit_script_sha256": "13d34f8482d5c3cedc2c7781706647738986da876cfc8fbb928f7a2e72c24b7d",
+  "batch_size": 4,
+  "padding_side": "left",
+  "attention": "sdpa",
+  "summary": {
+    "Qwen2.5-0.5B": {
+      "prefill": {
+        "same_view": {
+          "logits": 1823232,
+          "changed_logits": 0,
+          "greedy_flips": 0,
+          "max_abs": 0.0
+        },
+        "contiguous_clone": {
+          "logits": 1823232,
+          "changed_logits": 0,
+          "greedy_flips": 0,
+          "max_abs": 0.0
+        },
+        "original_stride_copy": {
+          "logits": 1823232,
+          "changed_logits": 0,
+          "greedy_flips": 0,
+          "max_abs": 0.0
+        }
+      },
+      "cached_decode": {
+        "same_view": {
+          "logits": 1823232,
+          "changed_logits": 0,
+          "greedy_flips": 0,
+          "max_abs": 0.0
+        },
+        "contiguous_clone": {
+          "logits": 1823232,
+          "changed_logits": 0,
+          "greedy_flips": 0,
+          "max_abs": 0.0
+        },
+        "original_stride_copy": {
+          "logits": 1823232,
+          "changed_logits": 0,
+          "greedy_flips": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    "Qwen2.5-1.5B": {
+      "prefill": {
+        "same_view": {
+          "logits": 1823232,
+          "changed_logits": 0,
+          "greedy_flips": 0,
+          "max_abs": 0.0
+        },
+        "contiguous_clone": {
+          "logits": 1823232,
+          "changed_logits": 0,
+          "greedy_flips": 0,
+          "max_abs": 0.0
+        },
+        "original_stride_copy": {
+          "logits": 1823232,
+          "changed_logits": 0,
+          "greedy_flips": 0,
+          "max_abs": 0.0
+        }
+      },
+      "cached_decode": {
+        "same_view": {
+          "logits": 1823232,
+          "changed_logits": 0,
+          "greedy_flips": 0,
+          "max_abs": 0.0
+        },
+        "contiguous_clone": {
+          "logits": 1823232,
+          "changed_logits": 0,
+          "greedy_flips": 0,
+          "max_abs": 0.0
+        },
+        "original_stride_copy": {
+          "logits": 1823232,
+          "changed_logits": 0,
+          "greedy_flips": 0,
+          "max_abs": 0.0
+        }
+      }
+    }
+  },
+  "models": {
+    "Qwen2.5-0.5B": {
+      "model_path": "data/models/qwen",
+      "config_sha256": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+      "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "architecture": "Qwen2ForCausalLM",
+      "device": "cuda:1",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "torch": "2.12.0a0+0291f960b6.nv26.04.48445190",
+      "prompts": [
+        "Write a function that counts the lowercase a characters in a string.",
+        "A town map shows streets labeled Elm, Oak, Birch, and Ash. Sort these street names alphabetically.",
+        "Explain in one sentence why a paper bookmark helps a reader pick up a book where they left off.",
+        "Implement a Python function that takes a rectangular matrix of integers, returns a new list with each row reversed, and does not modify the input. Include a small example and handle the case of an empty matrix.",
+        "What is twenty plus six?",
+        "A museum receives five small boxes on Monday and nine more on Thursday. It puts twelve boxes in the archive. How many boxes remain outside the archive? Show the subtraction.",
+        "Give three names of kitchen utensils.",
+        "For a beginner learning Python, explain how the zero-based index of a list element differs from its ordinary position in a count starting at one. Illustrate the explanation with the second item in a three-item list.",
+        "Complete this Python function: def middle_word(words):",
+        "Summarize the purpose of a bicycle bell in one plain sentence, and then provide one safe situation in which a rider might use it.",
+        "Write the number 42 in words.",
+        "A library stores a basket of returned books by the entrance. Describe a simple way for a librarian to divide the books into fiction and nonfiction, record the totals on paper, and set aside any book whose category is unclear."
+      ],
+      "results": [
+        {
+          "prompt_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "prompt_lengths": [
+            13,
+            22,
+            21,
+            41
+          ],
+          "prefill": {
+            "shape": [
+              4,
+              1,
+              896
+            ],
+            "stride": [
+              36736,
+              896,
+              1
+            ],
+            "logits": 607744,
+            "logit_dtype": "torch.bfloat16",
+            "comparisons": {
+              "same_view": {
+                "stride": [
+                  36736,
+                  896,
+                  1
+                ],
+                "storage_offset": 35840,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "contiguous_clone": {
+                "stride": [
+                  896,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "original_stride_copy": {
+                "stride": [
+                  36736,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              }
+            }
+          },
+          "cached_decode": {
+            "shape": [
+              4,
+              1,
+              896
+            ],
+            "stride": [
+              896,
+              896,
+              1
+            ],
+            "logits": 607744,
+            "logit_dtype": "torch.bfloat16",
+            "comparisons": {
+              "same_view": {
+                "stride": [
+                  896,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "contiguous_clone": {
+                "stride": [
+                  896,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "original_stride_copy": {
+                "stride": [
+                  896,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              }
+            }
+          }
+        },
+        {
+          "prompt_indices": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "prompt_lengths": [
+            6,
+            34,
+            8,
+            42
+          ],
+          "prefill": {
+            "shape": [
+              4,
+              1,
+              896
+            ],
+            "stride": [
+              37632,
+              896,
+              1
+            ],
+            "logits": 607744,
+            "logit_dtype": "torch.bfloat16",
+            "comparisons": {
+              "same_view": {
+                "stride": [
+                  37632,
+                  896,
+                  1
+                ],
+                "storage_offset": 36736,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "contiguous_clone": {
+                "stride": [
+                  896,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "original_stride_copy": {
+                "stride": [
+                  37632,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              }
+            }
+          },
+          "cached_decode": {
+            "shape": [
+              4,
+              1,
+              896
+            ],
+            "stride": [
+              896,
+              896,
+              1
+            ],
+            "logits": 607744,
+            "logit_dtype": "torch.bfloat16",
+            "comparisons": {
+              "same_view": {
+                "stride": [
+                  896,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "contiguous_clone": {
+                "stride": [
+                  896,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "original_stride_copy": {
+                "stride": [
+                  896,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              }
+            }
+          }
+        },
+        {
+          "prompt_indices": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "prompt_lengths": [
+            10,
+            28,
+            9,
+            45
+          ],
+          "prefill": {
+            "shape": [
+              4,
+              1,
+              896
+            ],
+            "stride": [
+              40320,
+              896,
+              1
+            ],
+            "logits": 607744,
+            "logit_dtype": "torch.bfloat16",
+            "comparisons": {
+              "same_view": {
+                "stride": [
+                  40320,
+                  896,
+                  1
+                ],
+                "storage_offset": 39424,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "contiguous_clone": {
+                "stride": [
+                  896,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "original_stride_copy": {
+                "stride": [
+                  40320,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              }
+            }
+          },
+          "cached_decode": {
+            "shape": [
+              4,
+              1,
+              896
+            ],
+            "stride": [
+              896,
+              896,
+              1
+            ],
+            "logits": 607744,
+            "logit_dtype": "torch.bfloat16",
+            "comparisons": {
+              "same_view": {
+                "stride": [
+                  896,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "contiguous_clone": {
+                "stride": [
+                  896,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "original_stride_copy": {
+                "stride": [
+                  896,
+                  896,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              }
+            }
+          }
+        }
+      ],
+      "weights_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+      "source": {
+        "repo": "Qwen/Qwen2.5-0.5B",
+        "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+        "manifest_sha256": "0482acefc55423de8e4eba552e5458cb98198dc5b1096005bbe5dec9e436a290"
+      }
+    },
+    "Qwen2.5-1.5B": {
+      "model_path": "data/models/qwen-1.5b",
+      "config_sha256": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+      "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "architecture": "Qwen2ForCausalLM",
+      "device": "cuda:1",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "torch": "2.12.0a0+0291f960b6.nv26.04.48445190",
+      "prompts": [
+        "Write a function that counts the lowercase a characters in a string.",
+        "A town map shows streets labeled Elm, Oak, Birch, and Ash. Sort these street names alphabetically.",
+        "Explain in one sentence why a paper bookmark helps a reader pick up a book where they left off.",
+        "Implement a Python function that takes a rectangular matrix of integers, returns a new list with each row reversed, and does not modify the input. Include a small example and handle the case of an empty matrix.",
+        "What is twenty plus six?",
+        "A museum receives five small boxes on Monday and nine more on Thursday. It puts twelve boxes in the archive. How many boxes remain outside the archive? Show the subtraction.",
+        "Give three names of kitchen utensils.",
+        "For a beginner learning Python, explain how the zero-based index of a list element differs from its ordinary position in a count starting at one. Illustrate the explanation with the second item in a three-item list.",
+        "Complete this Python function: def middle_word(words):",
+        "Summarize the purpose of a bicycle bell in one plain sentence, and then provide one safe situation in which a rider might use it.",
+        "Write the number 42 in words.",
+        "A library stores a basket of returned books by the entrance. Describe a simple way for a librarian to divide the books into fiction and nonfiction, record the totals on paper, and set aside any book whose category is unclear."
+      ],
+      "results": [
+        {
+          "prompt_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "prompt_lengths": [
+            13,
+            22,
+            21,
+            41
+          ],
+          "prefill": {
+            "shape": [
+              4,
+              1,
+              1536
+            ],
+            "stride": [
+              62976,
+              1536,
+              1
+            ],
+            "logits": 607744,
+            "logit_dtype": "torch.bfloat16",
+            "comparisons": {
+              "same_view": {
+                "stride": [
+                  62976,
+                  1536,
+                  1
+                ],
+                "storage_offset": 61440,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "contiguous_clone": {
+                "stride": [
+                  1536,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "original_stride_copy": {
+                "stride": [
+                  62976,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              }
+            }
+          },
+          "cached_decode": {
+            "shape": [
+              4,
+              1,
+              1536
+            ],
+            "stride": [
+              1536,
+              1536,
+              1
+            ],
+            "logits": 607744,
+            "logit_dtype": "torch.bfloat16",
+            "comparisons": {
+              "same_view": {
+                "stride": [
+                  1536,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "contiguous_clone": {
+                "stride": [
+                  1536,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "original_stride_copy": {
+                "stride": [
+                  1536,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              }
+            }
+          }
+        },
+        {
+          "prompt_indices": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "prompt_lengths": [
+            6,
+            34,
+            8,
+            42
+          ],
+          "prefill": {
+            "shape": [
+              4,
+              1,
+              1536
+            ],
+            "stride": [
+              64512,
+              1536,
+              1
+            ],
+            "logits": 607744,
+            "logit_dtype": "torch.bfloat16",
+            "comparisons": {
+              "same_view": {
+                "stride": [
+                  64512,
+                  1536,
+                  1
+                ],
+                "storage_offset": 62976,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "contiguous_clone": {
+                "stride": [
+                  1536,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "original_stride_copy": {
+                "stride": [
+                  64512,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              }
+            }
+          },
+          "cached_decode": {
+            "shape": [
+              4,
+              1,
+              1536
+            ],
+            "stride": [
+              1536,
+              1536,
+              1
+            ],
+            "logits": 607744,
+            "logit_dtype": "torch.bfloat16",
+            "comparisons": {
+              "same_view": {
+                "stride": [
+                  1536,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "contiguous_clone": {
+                "stride": [
+                  1536,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "original_stride_copy": {
+                "stride": [
+                  1536,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              }
+            }
+          }
+        },
+        {
+          "prompt_indices": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "prompt_lengths": [
+            10,
+            28,
+            9,
+            45
+          ],
+          "prefill": {
+            "shape": [
+              4,
+              1,
+              1536
+            ],
+            "stride": [
+              69120,
+              1536,
+              1
+            ],
+            "logits": 607744,
+            "logit_dtype": "torch.bfloat16",
+            "comparisons": {
+              "same_view": {
+                "stride": [
+                  69120,
+                  1536,
+                  1
+                ],
+                "storage_offset": 67584,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "contiguous_clone": {
+                "stride": [
+                  1536,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "original_stride_copy": {
+                "stride": [
+                  69120,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              }
+            }
+          },
+          "cached_decode": {
+            "shape": [
+              4,
+              1,
+              1536
+            ],
+            "stride": [
+              1536,
+              1536,
+              1
+            ],
+            "logits": 607744,
+            "logit_dtype": "torch.bfloat16",
+            "comparisons": {
+              "same_view": {
+                "stride": [
+                  1536,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "contiguous_clone": {
+                "stride": [
+                  1536,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              },
+              "original_stride_copy": {
+                "stride": [
+                  1536,
+                  1536,
+                  1
+                ],
+                "storage_offset": 0,
+                "changed_logits": 0,
+                "changed_logits_per_row": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "max_abs": 0.0,
+                "mean_abs": 0.0,
+                "greedy_flips": [],
+                "changed_top5_order_rows": 0,
+                "changed_top20_order_rows": 0,
+                "changed_full_rank_positions": 0
+              }
+            }
+          }
+        }
+      ],
+      "weights_sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+      "source": {
+        "repo": "Qwen/Qwen2.5-1.5B",
+        "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+        "manifest_sha256": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e"
+      }
+    }
+  }
+}

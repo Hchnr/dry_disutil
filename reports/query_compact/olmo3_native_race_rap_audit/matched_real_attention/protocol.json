@@ -1,0 +1,57 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/compare_olmo_full_race_fair_budget.py": "92f748585e8c057e55d9dfcaa07a8aca4db09d0d15e74197d780e927fc7931f4",
+    "scripts/export_olmo_full_race_reference.py": "6926f28f632d6661770e524de7550537362dff50c0c0902c3552836fbb1b4329",
+    "reports/query_compact/olmo3_native_race_rap_audit/full_race_protocol.json": "332b7804c6b1788602fb24b6d5f3c8f96efbed73728936465d45018856da57bd",
+    "reports/query_compact/olmo3_native_race_rap_audit/full_race_construction.json": "79275c48edc7635cc835761f95256d3af9a71e170781ab30a26154d8cef42ab4",
+    "reports/query_compact/olmo3_native_race_rap_audit/full_race_quality.json": "65075d20fb4d5b8465f663d99b95ac9c25699915f051f79b263b67a8b0d03360",
+    "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/construction.json": "59bb2a0820405def9d8147d72d123de144c97d0d66dbb4a9e6e9f1c172992623",
+    "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/protocol.json": "f334a24399f5935b7a34efc90a1cf194cdd2dd7b135e57b4cc2fab7be480757d",
+    "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/quality.json": "ab2e9012b3772e3bf34a42f9d2ffe11edf695b977964a487c6b3135839ee8b94",
+    "src/drydistill/olmo_vocab_paired_parent.py": "266814d9e57d52df044634a55bc1017a72429f65f687b01fb15135a869337080",
+    "src/drydistill/olmo_vocab_parent.py": "8fe36a95c678767ae161517a08d50c5d81ddc4f584ce12a00a7c7cb9a0517610",
+    "src/drydistill/olmo_vocab_tail.py": "5884145cf94c0466c229bbd22a9265ef9b485e586eed7c40bbf77bad871a2ee3",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716",
+    "reports/query_compact/olmo3_native_race_rap_audit/wiki_pg19_validation_stock.jsonl": "00758cc13e90ddaafa4d612ac2ce9690f217d74964252b0aa6553ca6fe684c20",
+    "data/pg19/wiki_pg19_validation.jsonl": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+    "reports/query_compact/olmo3_native_race_rap_audit/wiki_c4_validation_stock.jsonl": "921aa400f6c73a3660b0ceaaf0663f1223dd6216a97584ff64ba84ca4887b9fe",
+    "data/compression_cross_domain/wiki_c4_validation.jsonl": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0"
+  },
+  "model": {
+    "path": "/tmp/dry_disutil_20261218/olmo3_vocab_paired_parent/real_attention_swap/rank384_real_attention",
+    "parameters": 6849500672,
+    "untouched_tensors": 229,
+    "sha256": {
+      "model.safetensors": "f1291ad272c501e0512942d7d0e0b6a49c87a43328d1a04c2c28af7ab10b8b91",
+      "embedding_parent.safetensors": "4dc5f0a4026913ba02d8193c53ccbf4a10e5abd2d4a7ef4c2521d9515cf2932b",
+      "embedding_second_parent.safetensors": "ef476d13b83d24123a08a7b19c28f6d3e4189c9799ff70f16cc7fe150c2d350a",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "config.json": "f2095ec0af74be5dbcc73d0ee448debccd1b784f4a73fcdf981cdb50cf5abd99",
+      "mapping.json": "298391f0d74c54da0cb8cc7022a8305db50bc2c21add695140ea2b45344654b2"
+    }
+  },
+  "race_parameters": 6849482752,
+  "tasks": {
+    "wiki_pg19_validation": {
+      "folder": "data/pg19",
+      "race_stock_raw": "reports/query_compact/olmo3_native_race_rap_audit/wiki_pg19_validation_stock.jsonl",
+      "corpus": "data/pg19/wiki_pg19_validation.jsonl"
+    },
+    "wiki_c4_validation": {
+      "folder": "data/compression_cross_domain",
+      "race_stock_raw": "reports/query_compact/olmo3_native_race_rap_audit/wiki_c4_validation_stock.jsonl",
+      "corpus": "data/compression_cross_domain/wiki_c4_validation.jsonl"
+    }
+  },
+  "settings": {
+    "context": 2048,
+    "batch": 16384,
+    "chunk": 4096,
+    "fused": true
+  },
+  "comparison_seed": 2026121906,
+  "scope": "Run only the unchanged real-attention model, with its registered native vocabulary load and stock attention, on the identical RACE stock cohorts, tokenizer IDs and scoring windows. Reuse the complete RACE stock rows. Compare paired NLL and disclose parameter difference."
+}

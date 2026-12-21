@@ -1,0 +1,24 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "210df79cb617279e7c20bbaa4129acbb8ec399d42f3cda07868f921690867bce",
+  "omitted_payload_fields": {
+    "input": 1
+  },
+  "public_evidence": {
+    "source_benchmark_sha256": "380862f47b474b55fb98b043826dc9f35c23ebc2319e3a28724cef7f054c11fb",
+    "code_sha256": "497ad2e1e0a261d2a4d1c7b64a313560cb7b33c0cad31fe8b2ad8f74106617df",
+    "layers": [
+      1,
+      17,
+      33,
+      64
+    ],
+    "alignment": 128,
+    "gpu": "cuda:3",
+    "pairs": 20,
+    "hypothesis": "Changing GEMM output-row alignment alone may make the operation faster, but can also change rounded BF16 active values. Compare all original columns before Q/K restoration on the same hidden tensor with unchanged learned rows.",
+    "measurement": "Standalone native CUDA-event time per F.linear. Reuse preallocated padded weight; slice padded output. Alternating native/native control and padded. No output restoration, model-wide latency or resource accounting inferred.",
+    "initial_invalid_pre_norm_plan_sha256": "588f9933df3e1163764804a34d61872745b9a9aeeb4470149b2e257cc5ff68f6",
+    "initial_failure": "The installed OLMo3 layer normalizes after attention; no input norm exists."
+  }
+}

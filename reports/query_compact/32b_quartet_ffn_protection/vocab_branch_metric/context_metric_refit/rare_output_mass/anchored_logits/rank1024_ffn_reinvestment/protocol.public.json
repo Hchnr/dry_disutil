@@ -1,0 +1,94 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "cd06e6e4a91b1d5bf0d905ace6f90130a5469ea0e960cf47c8212ad40c316d44",
+  "omitted_payload_fields": {
+    "ids": 8
+  },
+  "public_evidence": {
+    "devices": [
+      "cuda:5",
+      "cuda:6"
+    ],
+    "parameters": 30804500736,
+    "roles": [
+      "weight_reinvestment",
+      "native_reinvestment"
+    ],
+    "base_parameters": 30802534656,
+    "approved_parameters": 30805942528,
+    "fit": [
+      {
+        "domain": "pg19",
+        "document": 0,
+        "offset": 384
+      },
+      {
+        "domain": "wiki",
+        "document": 0,
+        "offset": 384
+      },
+      {
+        "domain": "wiki",
+        "document": 1,
+        "offset": 384
+      },
+      {
+        "domain": "wiki",
+        "document": 2,
+        "offset": 384
+      }
+    ],
+    "check": [
+      {
+        "domain": "pg19",
+        "document": 0,
+        "offset": 384
+      },
+      {
+        "domain": "wiki",
+        "document": 0,
+        "offset": 384
+      },
+      {
+        "domain": "wiki",
+        "document": 1,
+        "offset": 384
+      },
+      {
+        "domain": "wiki",
+        "document": 2,
+        "offset": 384
+      }
+    ],
+    "groups": 8,
+    "layers_per_group": 8,
+    "restored_per_group": 16,
+    "weight_score": "For each omitted exact teacher channel multiply squared row norms of gate and up and squared RMS-gain-weighted down column norm. Normalize the packet average by the median same-layer channel score. One candidate per layer, top two layers per eight-layer group, one 16-channel packet per group. The first packet is the control.",
+    "native_score": "Start from the weight-only control. Visit groups in increasing depth one time. Compare replacing the selected group packet by its second candidate with all other groups at their current full dose. Use four old 256-target TRAIN FIT windows. Accept only a reduction in mean domain NLL plus worse domain NLL relative to the unmodified rank-1024 source. Both trials use actual BF16 expanded weight shapes.",
+    "selection": "Score both distinct frozen artifacts on original development. Prefer eligible native arm, then eligible weight-only arm. Only that selection proceeds to original holdout and full downstream quality. Historical TRAIN CHECK only supplies diagnosis.",
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_rank1024_ffn_reinvestment.py": "c9a26a3eb5276da30e0c0816f54a232118886288e946e6acc82397936a9790d3",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_ffn_signed_teacher_residual.py": "c5d6ba6482ced03c1ad1ca75c65ec8abd5742707926d8c8f58a8aa305237af5f",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_ffn_to_readout_budget.py": "ce10547c2fbc8de9b43f71650786788de8d47eaaba47f372a2b05b0b29fb7082",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo32b_rank1280_tail_guard.py": "fd14dfa980ee8c67e5d6c1fbda16846756a406efa1e2349d0e228c2ee1f9cf6c",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1024_projected_risk/protocol.json": "6699ac599636b00129f804d65fddf3bb6410fdfb8f54849936ad65b5a146f37b",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1024_projected_risk/outcome.json": "8a6bf7faf3de4c0132d4410ef89c033e45e40e05146e69836877bfec57e853a6",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/outcome.json": "16b98576cb2c3692ad4b20d2bca94e30907816fcbec2c97b1f0c2d63f8a6e3b5",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1024_projected_risk/nested_refit_1024/vocab_branch.json": "b92dc599f8fbba49db2425638a3ee133fb1f48a0f3563a5150dda9b98f37fdf8",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1024_projected_risk/nested_refit_1024/model.safetensors.index.json": "266aec53704f305da3ad7cf4df0b21768c130bdde5b56143565a9951b5beb333",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1024_projected_risk/nested_refit_1024/overlay.json": "dadf1a4ef06496846b413d3a10c4fe13f028006dcc84d2ded817191c88c998b2",
+      "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1024_projected_risk/nested_refit_1024/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "/tmp/dry_disutil_20261218/olmo32b/source/source.json": "42989239726a58e42a28a2182996af65e04dcc8d13f9d8122aab2c08c818d4b8",
+      "/tmp/dry_disutil_20261218/olmo32b/source/model.safetensors.index.json": "3205da1ac0415defc36d21c9d3bbaea984a6697f34a229659ed069b3eea8958b",
+      "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/protocol.json": "abdf145061080136d24fd4a789b083960fa1ed6dc466bb7024c98611997cdc62",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/global_c4_anchor_confirmation/protocol.json": "853267988a3c4758b850725ae9082b222126006a63cdc6a9353f99fdbdada650",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/global_c4_anchor_confirmation/teacher/fresh_c4.jsonl": "30d4d909a8c59baee61cca3b610b9878b8deba5299c6e32ddb6a6a8850739217",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1024_projected_risk/nested_refit_1024/fresh_c4.jsonl": "2eeb0a5a671d7292cf1c426ee61f6cd43a0d734142ed0283bdb1dc4eaab6237e",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1024_projected_risk/nested_refit_1024/development/wiki_pg19_validation.jsonl": "2d0955e32f35eb0f0f8bd0c292141a3cc5211f1490845a4a8d36368761a66071",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1024_projected_risk/nested_refit_1024/development/wiki_c4_validation.jsonl": "1e1f3e9d4c78fa0b035ff60fd9502e6211ee6578da594ac2b2eee6eb8286d3cc",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/fresh_c4.jsonl": "2393066773755177499a149e1c3954a428a0bdf7edd77aac96c9c40a566e99a2",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/development/wiki_pg19_validation.jsonl": "456be4f1aa32b336f1204762ec358dfb7737cf4ac8c7fc6ea421a362c8be34e5",
+      "reports/query_compact/32b_quartet_ffn_protection/vocab_branch_metric/context_metric_refit/rare_output_mass/anchored_logits/nested_rank1280_guard/guarded_refit_1280/development/wiki_c4_validation.jsonl": "3e5b1dad0d0bc0b1081cea55603163b466b3d87bda0c91ce66a8a35a4c6f2259"
+    }
+  }
+}

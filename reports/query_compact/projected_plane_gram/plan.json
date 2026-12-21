@@ -1,0 +1,34 @@
+{
+  "teacher": "data/models/olmo-base",
+  "teacher_config_sha256": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+  "anchor": "/tmp/dry_disutil_20261218/query_history_cross_ffn_shift54/historycorrffn2048",
+  "anchor_mapping_sha256": "6297206c561b4d47c20312a893b7186d14a16164e0e5f77fb67d2392c501ead8",
+  "anchor_config_sha256": "fbe5f184f965690ff1123725c432318e00f904a3b4d0b82ce7c8f7fc0c8212a8",
+  "anchor_score_sha256": "79a2d6df2cfc33a9f5fb7fc6eda3fedcf7d7beae5f050dcb92cb186cfbf46116",
+  "short_scores": "/tmp/dry_disutil_20261218/query_calibration_context/plane_scores.safetensors",
+  "short_scores_sha256": "050d5fbcf25418e4beafc1cc222fe05332c2fa3284d118f786915c4ce10e201c",
+  "long_scores": "/tmp/dry_disutil_20261218/query_history_correlated/plane_scores.safetensors",
+  "long_scores_sha256": "c2788267dd6629f43e55c88fd9f4739c31b91c913b13520d89ec6faff384aca8",
+  "base_scores": "/tmp/dry_disutil_20261218/query_body_fisher/plane_scores.safetensors",
+  "base_scores_sha256": "bc83345244f6eb247066bc4d259def0bca7e6f10d292f0db13640529a6b29cd0",
+  "training_corpus": "data/eval/wiki_train.jsonl",
+  "training_dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+  "documents": {
+    "train-0000": "1d1e32364949ddf85edd7f08b4998392432e086a6e0bbfe1c7509a775ed8e043",
+    "train-0001": "b88565357206d603125ee99e3f0b4db587ed8c052ad00396162e9f981233e64d",
+    "train-0002": "17d6c748e32fc5c31f9bb169126ff8050adb97995d5524b5d366b7cdd6ea5be6"
+  },
+  "artifact": "/tmp/dry_disutil_20261218/query_projected_plane_gram",
+  "seed": 20261218,
+  "length": 2048,
+  "tail_queries": 128,
+  "query_chunk": 8,
+  "diagonal_bounds": [0.25, 4.0],
+  "projected_weight": 0.30,
+  "selection": "Choose the first three training articles with at least 2048 tokens. Measure the signed rotary-plane Gram of the local softmax-V-O-post-attention-RMS Jacobian, per head, on the final 128 queries with all causally visible positions. Balance the three document Grams by eligible diagonal mass. Cap each diagonal against the prior, preserve its cross-plane correlations, and blend 30% with the previously frozen global 6% objective. Export only the global exact-budget mask at unchanged rank and frozen FFN weights.",
+  "holdout_gate": {
+    "maximum_teacher_relative_ppl_95_upper_percent_both_dev": 2.0,
+    "maximum_anchor_relative_ppl_95_upper_percent_pg19_dev": 0.1,
+    "strict_anchor_relative_ppl_95_upper_percent_c4_dev": 0.0
+  }
+}

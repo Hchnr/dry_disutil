@@ -1,0 +1,63 @@
+{
+  "device": "cuda:6",
+  "checkpoint": "/tmp/dry_disutil_20261218/olmo2_7b/ffn_diagonal_propagation_4pct",
+  "parameters": 7004286976,
+  "weight_sha256": "420a071e3caa442a56ca9a4b09dcc976b8f754b2ed16a6baa15a9abf9f2bb21b",
+  "original_request_plan_sha256": "e32b93e54f4bff0af259b28bfd6dad9f746e80cf97dd1a883cb96802b0416de4",
+  "prefill_plan_sha256": "7ff4c8e30cb5963b0affa777fe26d13c25918d3455d7f411c4a293fed77fe23d",
+  "prefill_results_sha256": "aa9b97ea93f3fa30a68ce1fc7513faf37c8da542234cb3f406efcbd5e41eff7f",
+  "prompts": {
+    "c4": {
+      "path": "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl",
+      "sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "content": [
+        {
+          "id": "c4-host-holdout-2-033814",
+          "token_sha256": "6a136fb7ec5fa9eca6fb84865be8266573c80448cd6d44dc14ef8692abe2e72b"
+        },
+        {
+          "id": "c4-host-holdout-3-026611",
+          "token_sha256": "312041a4b0d2ba2510aa45a792a7a27fc25410922705a22a992fd29b96ff84b3"
+        }
+      ],
+      "prompt_tokens": 1024
+    },
+    "pg19": {
+      "path": "data/pg19_long/wiki_pg19_validation.jsonl",
+      "sha256": "3658731d0f69813317d161a4eac249f157ab50d790d16d78f1a861aed57aed79",
+      "content": [
+        {
+          "id": "pg19-validation-34100",
+          "token_sha256": "d9acafcc5f9c5eaf53bbfd9f1e6c48ad10d52cee00c99c9998e06d2e349d616c"
+        },
+        {
+          "id": "pg19-validation-51859",
+          "token_sha256": "7e48f91b0808c285274efa253f0744ec70bef7efe4e6c89dae8672c3f3b5f25e"
+        }
+      ],
+      "prompt_tokens": 3968
+    }
+  },
+  "batches": [
+    1,
+    2
+  ],
+  "layer_numbers": [
+    1,
+    16,
+    32
+  ],
+  "alignment_rows": 128,
+  "rounds": 9,
+  "gemm_pairs_per_round": 3,
+  "dtype": "bfloat16",
+  "exactness": "trim the padded output to the original rank and retained rows, then require exact Q/K results",
+  "gate": "all 24 original Q/K outputs must be exactly equal; every real shape below minus 5% on the upper CI over same-round three-layer pair GEMM sums",
+  "gate_upper_percent": -5,
+  "cublas_workspace_config": ":4096:8",
+  "code_sha256": {
+    "scripts/bench_olmo2_prefill_gemm_alignment.py": "f35cc0c15ab42a6f1536ee1226ef45010db399321f8bc111270a45e6d7d22e83",
+    "scripts/olmo2_plane_validation.py": "115c54a9744ba6f9f8a6034b728013a96b24ea8343581ffe3063cf0d56657e08",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498"
+  }
+}

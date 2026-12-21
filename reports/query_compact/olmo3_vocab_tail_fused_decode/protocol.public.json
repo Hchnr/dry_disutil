@@ -1,0 +1,138 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "067bf6acebd44cf31dfdc03618ef297ffbd0751a444448913774d17316f02aca",
+  "omitted_payload_fields": {
+    "ids": 4
+  },
+  "public_evidence": {
+    "teacher": {
+      "path": "data/models/olmo-base",
+      "params": 7298011136,
+      "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+      "sha256": {
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      }
+    },
+    "student": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_vocab_tail_sides/input",
+      "params": 6851915776,
+      "sha256": {
+        "model.safetensors": "622034979e98f938365b374b4eee98793947e77a9ea13d6a3b13a733e19941e9",
+        "mapping.json": "ff00c295c75a8a0ac5e18813bfe6f0bf5042c587e850114ea17f8aa13999497e",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "config.json": "69bbb2305d9c44d8c0b292630366e1b1eaf5a404b144225a3991d073444289f0"
+      }
+    },
+    "steps_including_first": 32,
+    "bootstrap": {
+      "seed": 2026121939,
+      "replicates": 10000
+    },
+    "batch": 1,
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo_vocab_tail_fused_decode.py": "0b4b1cd8666a271d253738a9f77238114646ae81ecdb24fe119fec22ba1e712e",
+      "reports/query_compact/olmo3_vocab_tail_graph_decode_profile/protocol.json": "6ee9ef75f3561c83318c9aa5966c99faf5d98c69338b064a4721af3c0d8d4f90",
+      "reports/query_compact/olmo3_vocab_tail_graph_decode_profile/result.json": "14357877f63341b4696990d8cb6232086d4fad3d2900b861ece7b2b2919963d6",
+      "reports/query_compact/olmo3_vocab_tail_mask_exact_rollout/protocol.json": "0d077fecdbd49bd0967ad896a05c4196f9722923178532a48b181bd09d8887ff",
+      "reports/query_compact/olmo3_vocab_tail_mask_exact_rollout/result.json": "3f029d146922ef94f39767820f221b68f1cf53e8a619d0d9ad3dc1ace963b58c",
+      "reports/query_compact/olmo3_vocab_tail_qk_transfer/protocol.json": "125a68a652167247a847cc94fc2b66f977fa6c5778e0241365565bc93e43333b",
+      "reports/query_compact/olmo3_vocab_tail_sides/plan.json": "5e606a8e90316ac502ea02f5f24c780426eff311693f3d9a312caf73aeaccb92",
+      "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+      "src/drydistill/olmo3_fused_dynamic_rollout.py": "4c7ef537a761734d89ccc633c037d9e2fa8a1f682fb16030ca4ac1bd7c1f23a8",
+      "src/drydistill/compact_olmo3_short_rank.py": "87eda6381ab34bc5c61a89d7e5ecc0d4c0f1765eb028f12c88140a7785b143e3",
+      "src/drydistill/compact_olmo3_energy.py": "bf44c7725f8e4416cbf0288d0e035faed68af29d3edc4b8b45b35dd9f84e1154",
+      "src/drydistill/compact_decode_norm.py": "86251ee8a2f1dc42c998c4db8d041b85e3cdcda14fc0d5890a5551572c6dd6d4",
+      "src/drydistill/olmo3_dynamic_rollout.py": "e4ddb752bd2a7be08269516a7d8709150673a6380d02a477116854e75857a3d8",
+      "src/drydistill/qwen_vocab_subspace_runtime.py": "e403109bfaf8a272caf70bc0801547a665e87d6c3c2f84e169cf73ef311fee7b"
+    },
+    "cases": {
+      "c4": {
+        "length": 128,
+        "measured": {
+          "id": "olmo-tail-c4-validation07-039557"
+        },
+        "seed": {
+          "id": "olmo-tail-c4-validation07-032703"
+        }
+      },
+      "pg19": {
+        "length": 384,
+        "measured": {
+          "id": "pg19-test-30752"
+        },
+        "seed": {
+          "id": "pg19-test-26493"
+        }
+      }
+    },
+    "selection_namespace": "drydistill/olmo3-vocab-tail-fused-decode-v1/",
+    "orders": [
+      [
+        "teacher_graph",
+        "base_graph",
+        "fused_graph"
+      ],
+      [
+        "teacher_graph",
+        "fused_graph",
+        "base_graph"
+      ],
+      [
+        "base_graph",
+        "teacher_graph",
+        "fused_graph"
+      ],
+      [
+        "base_graph",
+        "fused_graph",
+        "teacher_graph"
+      ],
+      [
+        "fused_graph",
+        "teacher_graph",
+        "base_graph"
+      ],
+      [
+        "fused_graph",
+        "base_graph",
+        "teacher_graph"
+      ],
+      [
+        "teacher_graph",
+        "base_graph",
+        "fused_graph"
+      ],
+      [
+        "teacher_graph",
+        "fused_graph",
+        "base_graph"
+      ],
+      [
+        "base_graph",
+        "teacher_graph",
+        "fused_graph"
+      ],
+      [
+        "base_graph",
+        "fused_graph",
+        "teacher_graph"
+      ],
+      [
+        "fused_graph",
+        "teacher_graph",
+        "base_graph"
+      ],
+      [
+        "fused_graph",
+        "base_graph",
+        "teacher_graph"
+      ]
+    ],
+    "warmup": 2,
+    "candidate": "Single fixed B1 CompactOlmo3ShortRankPairs in the existing exact native-mask DynamicCache graph. Old and candidate use the same BF16 thin GEMVs and FP32 RMS means. Precompute diagonal squares, share hidden squares, inverse-map restoration and fuse RMS writeback, preserving original BF16 energy roundoff. Prefill unchanged, no new weights or masks.",
+    "precision": "For each genuinely new measured prefix, compare native teacher vs teacher graph, native compact student vs original student graph, and original student graph vs fused student graph. Require all vocabulary BF16 vectors, forced and free IDs, and occupied KV bytes. Also preserve normalized Q/K on three actual previously untimed layer states.",
+    "timing": "Balance all three full graph arms on the same shared H100. Native prefill unchanged, first host token delivered before bulk returning the remaining 31. Report paired request and decode medians, +5% reference upper bound, graph creation and allocation separately."
+  }
+}

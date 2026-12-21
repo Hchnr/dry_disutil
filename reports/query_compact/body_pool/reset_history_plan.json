@@ -1,0 +1,23 @@
+{
+  "dataset": "data/eval/wiki_train.jsonl",
+  "dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+  "tokenizer": "data/models/olmo-base/tokenizer.json",
+  "tokenizer_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+  "token_count_per_pool": 512,
+  "pool_full": [
+    {"id": "train-0000", "tokens": 512, "sha256": "86ad800d071020e8086da4471ebc0db30bd0066a9730958389784d1b016dc6db"}
+  ],
+  "score_only_block_boundaries": [0, 128, 256, 384, 512],
+  "source_scores_sha256": "9697ea7d12844d900df1162a2ed9e4f41358b7368fca5c9a5907f945d8cf353a",
+  "source_score_key": "blocks_fisher",
+  "blocks": [
+    {"id": "train-0000", "start_token": 0, "sha256": "8456b19816ea9dae4e260528c554696a8ac11ed4edf3266a25d721b5d0d47299"},
+    {"id": "train-0000", "start_token": 128, "sha256": "812d83e0fd767725933cf21d36ae8e0c4cdf322a2d11d4da7c13b25959050a97"},
+    {"id": "train-0000", "start_token": 256, "sha256": "fa1ed8f63e7d142ac4a076ec927abe7fd9df765f40159c13921533d321e14879"},
+    {"id": "train-0000", "start_token": 384, "sha256": "68b00f7b1c61b2b962366df418c05a4eb7c70a8d96dd2b8c5abcee56ea65a5e0"}
+  ],
+  "teacher_forward": "Read scores already captured by one teacher call on a batch of four independent 128-token blocks. No new forward pass when exporting.",
+  "aggregation": "Arithmetic mean of cached per-block body Fisher without the ranking-margin term.",
+  "net_qk_rows": 106905,
+  "rms_rank": 9
+}

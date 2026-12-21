@@ -1,0 +1,114 @@
+{
+  "models": {
+    "teacher": {
+      "path": "data/models/olmo-base",
+      "files": {
+        "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      },
+      "encoding": "native",
+      "parameters": 7298011136,
+      "reindexed": false
+    },
+    "anchor": {
+      "path": "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098",
+      "files": {
+        "config.json": "69bbb2305d9c44d8c0b292630366e1b1eaf5a404b144225a3991d073444289f0",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "model.safetensors": "e68fbeaa3e5407ee27751c55c03c5b1cafe17c8b7a69d2f794b44d8e3b6a00eb",
+        "mapping.json": "43ac7ac025de4982339180b83ab491e3eedeb28a31c676e9d0a149d6a4ac5f10"
+      },
+      "encoding": "native",
+      "parameters": 6925971456,
+      "reindexed": false
+    },
+    "broad": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/broad",
+      "files": {
+        "config.json": "423921b33a199acd128596088b792f9f0d097eac1021d7f428a5041c91403e89",
+        "merge_graph.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "visibility.json": "8660721d3ba854ec79ddbc8749db83cacde28738f27f70a4ec6891a6222cd536",
+        "model.safetensors": "c49b6954452e89c40ee313bf1ff226d32cf5f5492c1c8213ac5bb755faf92572",
+        "mapping.json": "65a85b64dfcce3fd286a5485252d6c93ea3454a702a23660bb232d8c0162b54e"
+      },
+      "encoding": "visibility",
+      "parameters": 6791753728,
+      "reindexed": true
+    },
+    "ascii": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/ascii",
+      "files": {
+        "config.json": "423921b33a199acd128596088b792f9f0d097eac1021d7f428a5041c91403e89",
+        "merge_graph.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "visibility.json": "d5732a7e1969d60f390568dd510d19facbd46f88bf8df546144b86ec828e5ac2",
+        "model.safetensors": "93b822ae6a6c297843b26f761caf129c4e6d3ff30e0741e4b5c40e6fba1c4b7d",
+        "mapping.json": "30687c05e2f939c7c0a7fc1efbd328309f27cc1ad2ef5cb6ac88cdbf1dc22ede"
+      },
+      "encoding": "visibility",
+      "parameters": 6791753728,
+      "reindexed": true
+    }
+  },
+  "corpora": {
+    "pg19": {
+      "path": "data/pg19/wiki_pg19_test.jsonl",
+      "documents": 100
+    },
+    "c4": {
+      "path": "data/query_frontier_confirmation/wiki_c4_confirmation.jsonl",
+      "documents": 128
+    }
+  },
+  "cached_scores": {
+    "teacher": {
+      "path": "reports/query_compact/olmo3_bpe_weight_trim/holdout_per_document.csv",
+      "name": "teacher"
+    },
+    "anchor": {
+      "path": "reports/query_compact/olmo3_bpe_joint_frontier/12288/holdout_per_document.csv",
+      "name": "teacher"
+    },
+    "broad_cached": {
+      "path": "reports/query_compact/olmo3_bpe_visibility/holdout_per_document.csv",
+      "name": "broad_visibility"
+    }
+  },
+  "pairs": [
+    [
+      "ascii",
+      "teacher"
+    ],
+    [
+      "ascii",
+      "anchor"
+    ],
+    [
+      "ascii",
+      "broad_cached"
+    ]
+  ],
+  "scope": "ASCII-only cut at same 6.937% parameter budget. No reference corpus is involved in selecting tokens; OPUS-100 test is independently pinned from the WMT24++ diagnostic.",
+  "byte_limit": 4096,
+  "context": 2048,
+  "tokens_per_batch": 8192,
+  "checksums": {
+    "scripts/score_olmo_ascii_bpe.py": "c8dcdf9fbd3acce9dce79dc53c6a3e48de262eccc3a4bfcbbf6ced4b18ff6615",
+    "scripts/score_olmo_wmt_bpe.py": "6f6a1e5a3e7d4f0677a5a5731489f1efffacb987a5157afa3244d313f5d79372",
+    "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_plan.json": "a2200ea3dfaa9ef43209f9d90dd2c1500a01d8ba64091c72d89cb09bad04d4a4",
+    "reports/query_compact/olmo3_bpe_weight_trim/holdout_per_document.csv": "e13510ab9e3f5c050d25c17dfd75f6b90b4125b027e27e8b290bcad9983ec1c1",
+    "reports/query_compact/olmo3_bpe_joint_frontier/12288/holdout_per_document.csv": "8d749eb660aea1691f8ea93e09c92ad9ae9d5ee4352c330a077634d6b0eb68c1",
+    "reports/query_compact/olmo3_bpe_visibility/holdout_per_document.csv": "ec7999b47d059ae73726841dd0e7d2270813ffc525591a387f28482b1aaa4f45",
+    "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+    "data/query_frontier_confirmation/wiki_c4_confirmation.jsonl": "c1fc0ae2ee6e026892b0a57a97c93da23381bda1925de9757c0face4a9e3e13f"
+  },
+  "prerequisite": {
+    "path": "reports/query_compact/olmo3_bpe_visibility/ascii_development/decision.json",
+    "plan_sha256": "793117ba494724fd7df854297c53a9dcd919011cf66a249ac77e25c6eb6691c2"
+  }
+}

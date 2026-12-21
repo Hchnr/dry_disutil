@@ -1,0 +1,156 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "f9581ed9f6252194f1cc16d1f98cdbb1a02eb9a636b61a7f8dc8f88689eb7956",
+  "omitted_payload_fields": {
+    "continuation": 16,
+    "prompt": 16
+  },
+  "public_evidence": {
+    "domain": "c4",
+    "requests": [
+      {
+        "id": "c4-host-holdout-2-015375",
+        "limit": 20
+      },
+      {
+        "id": "c4-host-holdout-3-014644",
+        "limit": 36
+      },
+      {
+        "id": "c4-host-holdout-2-041658",
+        "limit": 24
+      },
+      {
+        "id": "c4-host-holdout-2-038468",
+        "limit": 64
+      },
+      {
+        "id": "c4-host-holdout-3-025820",
+        "limit": 48
+      },
+      {
+        "id": "c4-host-holdout-3-035939",
+        "limit": 76
+      },
+      {
+        "id": "c4-host-holdout-2-006546",
+        "limit": 32
+      },
+      {
+        "id": "c4-host-holdout-2-015572",
+        "limit": 56
+      },
+      {
+        "id": "c4-host-holdout-3-031196",
+        "limit": 64
+      },
+      {
+        "id": "c4-host-holdout-2-040494",
+        "limit": 48
+      },
+      {
+        "id": "c4-host-holdout-3-014794",
+        "limit": 76
+      },
+      {
+        "id": "c4-host-holdout-3-025973",
+        "limit": 32
+      },
+      {
+        "id": "c4-host-holdout-3-021297",
+        "limit": 56
+      },
+      {
+        "id": "c4-host-holdout-3-000495",
+        "limit": 20
+      },
+      {
+        "id": "c4-host-holdout-3-030494",
+        "limit": 36
+      },
+      {
+        "id": "c4-host-holdout-3-023150",
+        "limit": 24
+      }
+    ],
+    "batch": 8,
+    "capacity": 1920,
+    "device": "cuda:7",
+    "device_name": "NVIDIA H100 80GB HBM3",
+    "dtype": "BF16",
+    "timing_orders": [
+      [
+        "teacher_a",
+        "teacher_b",
+        "student_original",
+        "student_skip_empty"
+      ],
+      [
+        "teacher_b",
+        "student_original",
+        "student_skip_empty",
+        "teacher_a"
+      ],
+      [
+        "student_original",
+        "student_skip_empty",
+        "teacher_a",
+        "teacher_b"
+      ],
+      [
+        "student_skip_empty",
+        "teacher_a",
+        "teacher_b",
+        "student_original"
+      ],
+      [
+        "teacher_a",
+        "teacher_b",
+        "student_original",
+        "student_skip_empty"
+      ],
+      [
+        "teacher_b",
+        "student_original",
+        "student_skip_empty",
+        "teacher_a"
+      ],
+      [
+        "student_original",
+        "student_skip_empty",
+        "teacher_a",
+        "teacher_b"
+      ],
+      [
+        "student_skip_empty",
+        "teacher_a",
+        "teacher_b",
+        "student_original"
+      ]
+    ],
+    "seed": 20261220,
+    "teacher": "data/models/olmo-base",
+    "student": "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098",
+    "sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo3_ragged_slot_delivery.py": "08d136901f409f953620d4e79e16a91457e955790b5cdf7ffbcf5457650dd8cc",
+      "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl": "466382e112e233192b049a24d00ad04f956312a5e24fdc2386dbee375c1b127c",
+      "data/models/olmo-base/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098/mapping.json": "43ac7ac025de4982339180b83ab491e3eedeb28a31c676e9d0a149d6a4ac5f10",
+      "data/models/olmo-base/source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+      "src/drydistill/head_major_decode.py": "a8100f931bf4f1eda8015fb446e5a18f00cc450665c7584ebaacb260aee7f643",
+      "src/drydistill/packed_attention_kernels.py": "4b6cf1ca14d61551f0c73e4bac9b18a577df0f45eae380e3f1c501448b662dcc",
+      "src/drydistill/static_packed_decode.py": "97282953e09acfdb6495ba91f090eb09ac717ee7c2df9b09cbf87f74366abdd4",
+      "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+      "reports/query_compact/olmo3_ragged_slot_delivery/c4_restore/protocol.json": "a7fcc4e9a27ee3a69b7e719b8174569106ada62e1560a1ee4214fba6ffd4b313",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo3_slot_projection_dispatch.py": "3962c688d16ac5f12744dd9424967fca9d27d5813b5b8b883ee6bc65917a477b",
+      "/tmp/dry_disutil_20261218/olmo3_slot_projection_build/slot_projection_pitched.so": "1e4d0a2f46fcbfc0a668045d9c2d00a36c14e003dc8331a9a8e57b2f44a15f35",
+      "scripts/olmo3_slot_parallel_projection.cu": "2bc8f66e6f73f073c8cc25ab08c38b29d537429b597f4956cd031cfc4f5f2ef0",
+      "src/drydistill/olmo3_slot_projection_dispatch.py": "46fd17be4aefbf152254351eb1052963684d6a6180f5f615aba5a48ba6117c7c",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/src/drydistill/olmo3_slot_prefill_rotary.py": "6561b49b6384f6420bd3ee9a355c24b7470baac92c6a484ff2110589d7fc15c2",
+      "src/drydistill/olmo3_dense_slot_rotary.py": "fd10da3253453fe671106ef4ee4f56e9c2812d9c4ec440e7cb5a9c7e7d7d80ab",
+      "reports/query_compact/olmo3_slot_prefill_fusion/c4_matched_dense/outcome.json": "f949cc5f6a93c37ea13aa30cc8094bfa15ecac9e76982f575511ca5c4a94409e",
+      "/tmp/dry_disutil_20261218/slot_projection_c4_registry/qualification.json": "dbee265c0f32b8e323e83f6dded0ba5df222bf220a536f918d95f0fc07ab4e68"
+    },
+    "scope": "A fixed queue refills the next free slot, with native unpadded prefill, one shared CUDA whole-step graph per arm, host greedy delivery, actual EOS or length, and the same 32-layer BF16 checkpoint RoPE policy. Repeat two teacher arms. Predeclared natural token PPL uses a separate stock teacher-forced score on real next tokens. Both student arms use exact compact prefill RMS/RoPE and the same skip-empty decode. Register only known CUTLASS families, matching native MMA shape, K-tile boundaries and final rounding. Select by two exact witnesses and at least 5% local eager savings. Check the second real document of each length independently prior to whole-model timing. Both dense arms use the previously bitwise-qualified fused dense prefill and the same graph."
+  }
+}

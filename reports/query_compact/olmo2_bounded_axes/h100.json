@@ -1,0 +1,72 @@
+{
+  "context": 2048,
+  "batch": 1,
+  "warmups": 2,
+  "repeats": 5,
+  "seed": 20261218,
+  "decode_steps": 8,
+  "device": "NVIDIA H100 80GB HBM3",
+  "dtype": "bfloat16",
+  "input": "synthetic seeded uniform token IDs, fixed continuations",
+  "plan_sha256": "e032c6d1d0c0a253a94d1b326a7bde0fd1823e3b1c28ed09c10c3cc5760538e6",
+  "checkpoints": {
+    "product_rank16": "44d865c470c62063a606364560056f24c145151f8609f038fc3531608eb48c55",
+    "bounded_axes": "5204ea880e4abafedb5b6d24d3f348d989eaff58ec0025b627c13cc7fa98e47e"
+  },
+  "measurements": {
+    "product_rank16": [
+      {
+        "prefill_ms": 173.48956298828125,
+        "decode_ms_per_token": 40.80436706542969
+      },
+      {
+        "prefill_ms": 304.11602783203125,
+        "decode_ms_per_token": 52.01780319213867
+      },
+      {
+        "prefill_ms": 320.11962890625,
+        "decode_ms_per_token": 41.61065673828125
+      },
+      {
+        "prefill_ms": 390.103515625,
+        "decode_ms_per_token": 43.726810455322266
+      },
+      {
+        "prefill_ms": 223.06748962402344,
+        "decode_ms_per_token": 49.43912887573242
+      }
+    ],
+    "bounded_axes": [
+      {
+        "prefill_ms": 347.7938232421875,
+        "decode_ms_per_token": 45.59908676147461
+      },
+      {
+        "prefill_ms": 312.39617919921875,
+        "decode_ms_per_token": 39.24989700317383
+      },
+      {
+        "prefill_ms": 199.1530303955078,
+        "decode_ms_per_token": 32.97799301147461
+      },
+      {
+        "prefill_ms": 307.6106262207031,
+        "decode_ms_per_token": 49.211219787597656
+      },
+      {
+        "prefill_ms": 295.4770202636719,
+        "decode_ms_per_token": 38.76887130737305
+      }
+    ]
+  },
+  "medians": {
+    "product_rank16": {
+      "prefill_ms": 304.11602783203125,
+      "decode_ms_per_token": 43.726810455322266
+    },
+    "bounded_axes": {
+      "prefill_ms": 307.6106262207031,
+      "decode_ms_per_token": 39.24989700317383
+    }
+  }
+}

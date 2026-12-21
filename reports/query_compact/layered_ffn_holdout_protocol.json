@@ -1,0 +1,49 @@
+{
+  "decision": "Accept only when the relative PPL increase compared with the teacher has a document-paired 95% interval upper bound of at most 2% on every specified cohort.",
+  "selection": "tail_transport5098, selected on the 50-book PG-19 and the first C4 shard development files before running these cohorts",
+  "paired_bootstrap": {
+    "replicates": 10000,
+    "seed": 20261218
+  },
+  "models": {
+    "teacher": "data/models/olmo-base",
+    "frozen5": "artifacts/query_compact_frontier/plane_moment_qk_only_5_r9",
+    "tail_transport5098": "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098"
+  },
+  "cohorts": {
+    "pg19_2048": {
+      "task": "wiki_pg19_test",
+      "data": "data/pg19",
+      "documents": 100,
+      "context": 2048,
+      "tokens_per_batch": 16384,
+      "logits_chunk": 4096,
+      "script": "scripts/compression_nll.py",
+      "fused_cross_entropy": true
+    },
+    "c4_2048": {
+      "task": "wiki_c4_confirmation",
+      "data": "data/query_frontier_confirmation",
+      "documents": 128,
+      "context": 2048,
+      "tokens_per_batch": 16384,
+      "logits_chunk": 4096,
+      "script": "scripts/compression_nll.py",
+      "fused_cross_entropy": true
+    },
+    "pg19_8192": {
+      "task": "wiki_pg19_test",
+      "data": "data/pg19_long",
+      "documents": 48,
+      "selection": "drydistill-long-ppl-v1/ plus book ID, sorted by SHA256 and take the first 48",
+      "context": 8192,
+      "tokens_per_batch": 8192,
+      "logits_chunk": 2048,
+      "script": "scripts/long_book_nll.py",
+      "fused_cross_entropy": true
+    }
+  },
+  "precision": "bfloat16",
+  "rotary": "plain RoPE on sliding layers and original YaRN on full layers",
+  "notes": "The 8K cohort uses different extracted spans from a subset of the PG-19 test books. It is a context stress test and is not an independent corpus."
+}

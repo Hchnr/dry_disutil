@@ -1,0 +1,1179 @@
+{
+  "units": "microseconds unless named otherwise",
+  "trace_sha256": "f443a31717206ec4bd0a77e68e36948b354d0b953415ff6d93720bf1ee1e04a9",
+  "scope": "Profiler-instrumented timings are separate from uninstrumented A/A and replays. Correlation maps launched GPU activities to module CPU ranges. Busy duration is a time union across the two GPUs, not a sum of streams. GPU inactivity is a gap bound and does not by itself prove CPU contention.",
+  "median_wall_us": 149049.4833984375,
+  "median_any_gpu_active_us": 41024.6962890625,
+  "rows": [
+    {
+      "step": 4,
+      "trace_wall_us": 151888.1591796875,
+      "any_gpu_active_us": 41014.7158203125,
+      "both_gpus_inactive_us": 110873.443359375,
+      "cuda_wait_cpu_union_us": 11.125,
+      "cuda_wait_cpu_overlapping_any_gpu_us": 1.49609375,
+      "gpu_by_device": {
+        "5": {
+          "count": 5014,
+          "union_us": 20918.23828125,
+          "sum_us": 20918.23828125
+        },
+        "6": {
+          "count": 4946,
+          "union_us": 20096.4775390625,
+          "sum_us": 20096.4775390625
+        }
+      },
+      "gpu_by_activity": {
+        "kernel": {
+          "count": 9548,
+          "union_us": 40189.833984375,
+          "sum_us": 40189.833984375
+        },
+        "gpu_memcpy": {
+          "count": 164,
+          "union_us": 576.865234375,
+          "sum_us": 576.865234375
+        },
+        "gpu_memset": {
+          "count": 248,
+          "union_us": 248.0166015625,
+          "sum_us": 248.0166015625
+        }
+      },
+      "gpu_copy_time_by_direction": {
+        "Memcpy DtoH (Device -> Pinned)": {
+          "count": 1,
+          "union_us": 3.48828125,
+          "sum_us": 3.48828125
+        },
+        "Memcpy DtoD (Device -> Device)": {
+          "count": 64,
+          "union_us": 85.35546875,
+          "sum_us": 85.35546875
+        },
+        "Memcpy PtoP (Device -> Device)": {
+          "count": 98,
+          "union_us": 485.173828125,
+          "sum_us": 485.173828125
+        },
+        "Memcpy DtoH (Device -> Pageable)": {
+          "count": 1,
+          "union_us": 2.84765625,
+          "sum_us": 2.84765625
+        }
+      },
+      "gpu_by_launch_role": {
+        "embedding": {
+          "count": 10,
+          "union_us": 18.1767578125,
+          "sum_us": 18.1767578125
+        },
+        "outside_module_or_unattributed": {
+          "count": 1656,
+          "union_us": 3604.833984375,
+          "sum_us": 3604.833984375
+        },
+        "attn": {
+          "count": 7947,
+          "union_us": 18764.5869140625,
+          "sum_us": 18764.5869140625
+        },
+        "ffn": {
+          "count": 320,
+          "union_us": 18185.361328125,
+          "sum_us": 18185.361328125
+        },
+        "readout": {
+          "count": 27,
+          "union_us": 441.7568359375,
+          "sum_us": 441.7568359375
+        }
+      },
+      "cpu_by_module": {
+        "embedding": {
+          "count": 1,
+          "union_us": 2833.62890625,
+          "sum_us": 2833.62890625
+        },
+        "attn": {
+          "count": 64,
+          "union_us": 88596.5322265625,
+          "sum_us": 88596.5322265625
+        },
+        "ffn": {
+          "count": 64,
+          "union_us": 21561.2431640625,
+          "sum_us": 21561.2431640625
+        },
+        "readout": {
+          "count": 1,
+          "union_us": 752.912109375,
+          "sum_us": 752.912109375
+        }
+      },
+      "cpu_cuda_api_by_name": {
+        "cudaLaunchKernel": {
+          "count": 4274,
+          "union_us": 19750.3564453125,
+          "sum_us": 19750.3564453125
+        },
+        "cudaPeekAtLastError": {
+          "count": 6,
+          "union_us": 0.814453125,
+          "sum_us": 0.814453125
+        },
+        "cudaMemcpyAsync": {
+          "count": 164,
+          "union_us": 2086.8876953125,
+          "sum_us": 2086.8876953125
+        },
+        "cudaStreamSynchronize": {
+          "count": 2,
+          "union_us": 11.125,
+          "sum_us": 11.125
+        },
+        "cudaStreamIsCapturing": {
+          "count": 459,
+          "union_us": 196.5810546875,
+          "sum_us": 196.5810546875
+        },
+        "cudaDeviceGetAttribute": {
+          "count": 4,
+          "union_us": 4.5283203125,
+          "sum_us": 4.5283203125
+        },
+        "cuLaunchKernel": {
+          "count": 4,
+          "union_us": 24.458984375,
+          "sum_us": 24.458984375
+        },
+        "cudaGraphLaunch": {
+          "count": 64,
+          "union_us": 13136.154296875,
+          "sum_us": 13136.154296875
+        },
+        "cuLaunchKernelEx": {
+          "count": 322,
+          "union_us": 1802.9404296875,
+          "sum_us": 1802.9404296875
+        },
+        "cudaLaunchKernelExC": {
+          "count": 65,
+          "union_us": 381.9091796875,
+          "sum_us": 381.9091796875
+        },
+        "cudaFuncSetAttribute": {
+          "count": 64,
+          "union_us": 240.947265625,
+          "sum_us": 240.947265625
+        },
+        "cudaEventRecordWithFlags": {
+          "count": 196,
+          "union_us": 210.455078125,
+          "sum_us": 210.455078125
+        },
+        "cudaStreamWaitEvent": {
+          "count": 196,
+          "union_us": 539.1279296875,
+          "sum_us": 539.1279296875
+        }
+      },
+      "memcpy_by_direction": {
+        "Memcpy DtoH (Device -> Pinned)": {
+          "bytes": 4,
+          "count": 1
+        },
+        "Memcpy DtoD (Device -> Device)": {
+          "bytes": 1310720,
+          "count": 64
+        },
+        "Memcpy PtoP (Device -> Device)": {
+          "bytes": 57600,
+          "count": 98
+        },
+        "Memcpy DtoH (Device -> Pageable)": {
+          "bytes": 16,
+          "count": 1
+        }
+      },
+      "peer_copy_sizes": [
+        {
+          "from": 5,
+          "to": 6,
+          "bytes": 8,
+          "count": 32
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "bytes": 256,
+          "count": 64
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "bytes": 20480,
+          "count": 1
+        },
+        {
+          "from": 6,
+          "to": 5,
+          "bytes": 20480,
+          "count": 1
+        }
+      ],
+      "qk_graph_kernels": {
+        "launches": 64,
+        "kernels": 4883,
+        "sum_us": 10548.994140625,
+        "by_family": {
+          "void cutlass::Kernel2": {
+            "count": 81,
+            "sum_us": 1121.6953125
+          },
+          "void cublasLt::splitKreduce_kernel": {
+            "count": 89,
+            "sum_us": 210.1494140625
+          },
+          "void at::native::vectorized_elementwise_kernel": {
+            "count": 2816,
+            "sum_us": 3323.1865234375
+          },
+          "void at::native::reduce_kernel": {
+            "count": 384,
+            "sum_us": 1015.400390625
+          },
+          "void at::native::_assert_async_cuda_kernel": {
+            "count": 256,
+            "sum_us": 583.62890625
+          },
+          "void at::native::elementwise_kernel": {
+            "count": 384,
+            "sum_us": 659.7880859375
+          },
+          "void (anonymous namespace)::elementwise_kernel_with_index": {
+            "count": 128,
+            "sum_us": 135.4833984375
+          },
+          "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortSingleTileKernel": {
+            "count": 66,
+            "sum_us": 269.69140625
+          },
+          "void (anonymous namespace)::indexing_backward_kernel_stride_1": {
+            "count": 128,
+            "sum_us": 294.916015625
+          },
+          "void at::native::unrolled_elementwise_kernel": {
+            "count": 128,
+            "sum_us": 400.09765625
+          },
+          "void dot_kernel": {
+            "count": 64,
+            "sum_us": 117.677734375
+          },
+          "void reduce_1Block_kernel": {
+            "count": 64,
+            "sum_us": 98.720703125
+          },
+          "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortHistogramKernel": {
+            "count": 62,
+            "sum_us": 144.80078125
+          },
+          "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortExclusiveSumKernel": {
+            "count": 62,
+            "sum_us": 99.326171875
+          },
+          "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortOnesweepKernel": {
+            "count": 124,
+            "sum_us": 865.6318359375
+          },
+          "void gemmSN_TN_kernel": {
+            "count": 39,
+            "sum_us": 1129.0244140625
+          },
+          "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_TNT": {
+            "count": 1,
+            "sum_us": 17.7275390625
+          },
+          "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_splitK_TNT": {
+            "count": 7,
+            "sum_us": 62.0478515625
+          }
+        }
+      },
+      "largest_gpu_kernels": [
+        {
+          "role": "ffn",
+          "kernel": "nvjet_sm90_tst_128x8_64x12_2x1_v_bz_TNT",
+          "sum_us": 9465.1875
+        },
+        {
+          "role": "ffn",
+          "kernel": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_TNT",
+          "sum_us": 5951.025390625
+        },
+        {
+          "role": "ffn",
+          "kernel": "nvjet_sm90_tst_384x8_64x4_4x1_v_bz_TNT",
+          "sum_us": 2510.689453125
+        },
+        {
+          "role": "attn",
+          "kernel": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_TNT",
+          "sum_us": 1517.9140625
+        },
+        {
+          "role": "attn",
+          "kernel": "void gemmSN_TN_kernel<float, 128, 16, 2, 4, 2, 2, true, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16> >(cublasGemmSmallNParams<cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float>)",
+          "sum_us": 1129.0244140625
+        },
+        {
+          "role": "attn",
+          "kernel": "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::detail::radix::policy_hub<long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long>::Policy1000, (at_cuda_detail::cub::SortOrder)0, long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long, int, int, at_cuda_detail::cub::detail::identity_decomposer_t>(int*, int*, unsigned long long*, unsigned long long const*, long*, long const*, at::cuda::cub::detail::OpaqueType<8>*, at::cuda::cub::detail::OpaqueType<8> const*, int, int, int, at_cuda_detail::cub::detail::identity_decomposer_t)",
+          "sum_us": 865.6318359375
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+          "sum_us": 784.283203125
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<long>, std::array<char*, 1ul>)",
+          "sum_us": 780.2890625
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+          "sum_us": 684.6015625
+        },
+        {
+          "role": "outside_module_or_unattributed",
+          "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "sum_us": 667.583984375
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 128, 1, 16, 8>(char*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "sum_us": 666.35546875
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+          "sum_us": 650.4873046875
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "sum_us": 648.6953125
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "sum_us": 600.6552734375
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::_assert_async_cuda_kernel<bool>(bool const*, at::native::Msg)",
+          "sum_us": 583.62890625
+        },
+        {
+          "role": "attn",
+          "kernel": "void pytorch_flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, false, true, false>(pytorch_flash::Flash_fwd_params)",
+          "sum_us": 513.185546875
+        },
+        {
+          "role": "attn",
+          "kernel": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_64x64_tn_align1::Params)",
+          "sum_us": 505.34375
+        },
+        {
+          "role": "attn",
+          "kernel": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_splitK_TNT",
+          "sum_us": 461.6279296875
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "trace_wall_us": 149049.4833984375,
+      "any_gpu_active_us": 41024.6962890625,
+      "both_gpus_inactive_us": 108024.787109375,
+      "cuda_wait_cpu_union_us": 10.287109375,
+      "cuda_wait_cpu_overlapping_any_gpu_us": 2.431640625,
+      "gpu_by_device": {
+        "5": {
+          "count": 5014,
+          "union_us": 20937.6201171875,
+          "sum_us": 20937.6201171875
+        },
+        "6": {
+          "count": 4946,
+          "union_us": 20087.076171875,
+          "sum_us": 20087.076171875
+        }
+      },
+      "gpu_by_activity": {
+        "kernel": {
+          "count": 9548,
+          "union_us": 40179.845703125,
+          "sum_us": 40179.845703125
+        },
+        "gpu_memcpy": {
+          "count": 164,
+          "union_us": 587.560546875,
+          "sum_us": 587.560546875
+        },
+        "gpu_memset": {
+          "count": 248,
+          "union_us": 257.2900390625,
+          "sum_us": 257.2900390625
+        }
+      },
+      "gpu_copy_time_by_direction": {
+        "Memcpy DtoH (Device -> Pinned)": {
+          "count": 1,
+          "union_us": 2.431640625,
+          "sum_us": 2.431640625
+        },
+        "Memcpy DtoD (Device -> Device)": {
+          "count": 64,
+          "union_us": 84.9111328125,
+          "sum_us": 84.9111328125
+        },
+        "Memcpy PtoP (Device -> Device)": {
+          "count": 98,
+          "union_us": 497.7548828125,
+          "sum_us": 497.7548828125
+        },
+        "Memcpy DtoH (Device -> Pageable)": {
+          "count": 1,
+          "union_us": 2.462890625,
+          "sum_us": 2.462890625
+        }
+      },
+      "gpu_by_launch_role": {
+        "embedding": {
+          "count": 10,
+          "union_us": 17.08984375,
+          "sum_us": 17.08984375
+        },
+        "outside_module_or_unattributed": {
+          "count": 1656,
+          "union_us": 3612.080078125,
+          "sum_us": 3612.080078125
+        },
+        "attn": {
+          "count": 7947,
+          "union_us": 18754.0361328125,
+          "sum_us": 18754.0361328125
+        },
+        "ffn": {
+          "count": 320,
+          "union_us": 18198.962890625,
+          "sum_us": 18198.962890625
+        },
+        "readout": {
+          "count": 27,
+          "union_us": 442.52734375,
+          "sum_us": 442.52734375
+        }
+      },
+      "cpu_by_module": {
+        "embedding": {
+          "count": 1,
+          "union_us": 559.41796875,
+          "sum_us": 559.41796875
+        },
+        "attn": {
+          "count": 64,
+          "union_us": 85408.498046875,
+          "sum_us": 85408.498046875
+        },
+        "ffn": {
+          "count": 64,
+          "union_us": 22314.2177734375,
+          "sum_us": 22314.2177734375
+        },
+        "readout": {
+          "count": 1,
+          "union_us": 789.6201171875,
+          "sum_us": 789.6201171875
+        }
+      },
+      "cpu_cuda_api_by_name": {
+        "cudaLaunchKernel": {
+          "count": 4274,
+          "union_us": 21799.6162109375,
+          "sum_us": 21799.6162109375
+        },
+        "cudaPeekAtLastError": {
+          "count": 6,
+          "union_us": 0.9638671875,
+          "sum_us": 0.9638671875
+        },
+        "cudaMemcpyAsync": {
+          "count": 164,
+          "union_us": 2095.7509765625,
+          "sum_us": 2095.7509765625
+        },
+        "cudaStreamSynchronize": {
+          "count": 2,
+          "union_us": 10.287109375,
+          "sum_us": 10.287109375
+        },
+        "cudaStreamIsCapturing": {
+          "count": 459,
+          "union_us": 197.66015625,
+          "sum_us": 197.66015625
+        },
+        "cudaDeviceGetAttribute": {
+          "count": 4,
+          "union_us": 4.0888671875,
+          "sum_us": 4.0888671875
+        },
+        "cuLaunchKernel": {
+          "count": 4,
+          "union_us": 21.25,
+          "sum_us": 21.25
+        },
+        "cudaGraphLaunch": {
+          "count": 64,
+          "union_us": 9507.1611328125,
+          "sum_us": 9507.1611328125
+        },
+        "cuLaunchKernelEx": {
+          "count": 322,
+          "union_us": 1797.6279296875,
+          "sum_us": 1797.6279296875
+        },
+        "cudaLaunchKernelExC": {
+          "count": 65,
+          "union_us": 382.5400390625,
+          "sum_us": 382.5400390625
+        },
+        "cudaFuncSetAttribute": {
+          "count": 64,
+          "union_us": 227.36328125,
+          "sum_us": 227.36328125
+        },
+        "cudaEventRecordWithFlags": {
+          "count": 196,
+          "union_us": 210.2666015625,
+          "sum_us": 210.2666015625
+        },
+        "cudaStreamWaitEvent": {
+          "count": 196,
+          "union_us": 544.0751953125,
+          "sum_us": 544.0751953125
+        }
+      },
+      "memcpy_by_direction": {
+        "Memcpy DtoH (Device -> Pinned)": {
+          "bytes": 4,
+          "count": 1
+        },
+        "Memcpy DtoD (Device -> Device)": {
+          "bytes": 1310720,
+          "count": 64
+        },
+        "Memcpy PtoP (Device -> Device)": {
+          "bytes": 57600,
+          "count": 98
+        },
+        "Memcpy DtoH (Device -> Pageable)": {
+          "bytes": 16,
+          "count": 1
+        }
+      },
+      "peer_copy_sizes": [
+        {
+          "from": 5,
+          "to": 6,
+          "bytes": 8,
+          "count": 32
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "bytes": 256,
+          "count": 64
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "bytes": 20480,
+          "count": 1
+        },
+        {
+          "from": 6,
+          "to": 5,
+          "bytes": 20480,
+          "count": 1
+        }
+      ],
+      "qk_graph_kernels": {
+        "launches": 64,
+        "kernels": 4883,
+        "sum_us": 10540.7890625,
+        "by_family": {
+          "void cutlass::Kernel2": {
+            "count": 81,
+            "sum_us": 1119.32421875
+          },
+          "void cublasLt::splitKreduce_kernel": {
+            "count": 89,
+            "sum_us": 210.4619140625
+          },
+          "void at::native::vectorized_elementwise_kernel": {
+            "count": 2816,
+            "sum_us": 3322.8310546875
+          },
+          "void at::native::reduce_kernel": {
+            "count": 384,
+            "sum_us": 1015.501953125
+          },
+          "void at::native::_assert_async_cuda_kernel": {
+            "count": 256,
+            "sum_us": 583.3056640625
+          },
+          "void at::native::elementwise_kernel": {
+            "count": 384,
+            "sum_us": 660.2724609375
+          },
+          "void (anonymous namespace)::elementwise_kernel_with_index": {
+            "count": 128,
+            "sum_us": 135.484375
+          },
+          "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortSingleTileKernel": {
+            "count": 66,
+            "sum_us": 269.6044921875
+          },
+          "void (anonymous namespace)::indexing_backward_kernel_stride_1": {
+            "count": 128,
+            "sum_us": 294.681640625
+          },
+          "void at::native::unrolled_elementwise_kernel": {
+            "count": 128,
+            "sum_us": 398.8212890625
+          },
+          "void dot_kernel": {
+            "count": 64,
+            "sum_us": 117.8310546875
+          },
+          "void reduce_1Block_kernel": {
+            "count": 64,
+            "sum_us": 98.4912109375
+          },
+          "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortHistogramKernel": {
+            "count": 62,
+            "sum_us": 143.998046875
+          },
+          "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortExclusiveSumKernel": {
+            "count": 62,
+            "sum_us": 98.75
+          },
+          "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortOnesweepKernel": {
+            "count": 124,
+            "sum_us": 865.9267578125
+          },
+          "void gemmSN_TN_kernel": {
+            "count": 39,
+            "sum_us": 1125.5986328125
+          },
+          "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_TNT": {
+            "count": 1,
+            "sum_us": 16.83203125
+          },
+          "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_splitK_TNT": {
+            "count": 7,
+            "sum_us": 63.072265625
+          }
+        }
+      },
+      "largest_gpu_kernels": [
+        {
+          "role": "ffn",
+          "kernel": "nvjet_sm90_tst_128x8_64x12_2x1_v_bz_TNT",
+          "sum_us": 9467.208984375
+        },
+        {
+          "role": "ffn",
+          "kernel": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_TNT",
+          "sum_us": 5962.1572265625
+        },
+        {
+          "role": "ffn",
+          "kernel": "nvjet_sm90_tst_384x8_64x4_4x1_v_bz_TNT",
+          "sum_us": 2511.580078125
+        },
+        {
+          "role": "attn",
+          "kernel": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_TNT",
+          "sum_us": 1516.2890625
+        },
+        {
+          "role": "attn",
+          "kernel": "void gemmSN_TN_kernel<float, 128, 16, 2, 4, 2, 2, true, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16> >(cublasGemmSmallNParams<cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float>)",
+          "sum_us": 1125.5986328125
+        },
+        {
+          "role": "attn",
+          "kernel": "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::detail::radix::policy_hub<long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long>::Policy1000, (at_cuda_detail::cub::SortOrder)0, long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long, int, int, at_cuda_detail::cub::detail::identity_decomposer_t>(int*, int*, unsigned long long*, unsigned long long const*, long*, long const*, at::cuda::cub::detail::OpaqueType<8>*, at::cuda::cub::detail::OpaqueType<8> const*, int, int, int, at_cuda_detail::cub::detail::identity_decomposer_t)",
+          "sum_us": 865.9267578125
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+          "sum_us": 782.7138671875
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<long>, std::array<char*, 1ul>)",
+          "sum_us": 779.69140625
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+          "sum_us": 685.0146484375
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 128, 1, 16, 8>(char*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "sum_us": 665.96875
+        },
+        {
+          "role": "outside_module_or_unattributed",
+          "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "sum_us": 665.7353515625
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+          "sum_us": 650.4228515625
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "sum_us": 648.09375
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "sum_us": 600.69921875
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::_assert_async_cuda_kernel<bool>(bool const*, at::native::Msg)",
+          "sum_us": 583.3056640625
+        },
+        {
+          "role": "attn",
+          "kernel": "void pytorch_flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, false, true, false>(pytorch_flash::Flash_fwd_params)",
+          "sum_us": 513.564453125
+        },
+        {
+          "role": "attn",
+          "kernel": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_64x64_tn_align1::Params)",
+          "sum_us": 504.671875
+        },
+        {
+          "role": "attn",
+          "kernel": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_splitK_TNT",
+          "sum_us": 463.67578125
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "trace_wall_us": 147940.8642578125,
+      "any_gpu_active_us": 41025.7919921875,
+      "both_gpus_inactive_us": 106915.072265625,
+      "cuda_wait_cpu_union_us": 10.4697265625,
+      "cuda_wait_cpu_overlapping_any_gpu_us": 2.4326171875,
+      "gpu_by_device": {
+        "5": {
+          "count": 5014,
+          "union_us": 20921.5107421875,
+          "sum_us": 20921.5107421875
+        },
+        "6": {
+          "count": 4946,
+          "union_us": 20104.28125,
+          "sum_us": 20104.28125
+        }
+      },
+      "gpu_by_activity": {
+        "kernel": {
+          "count": 9548,
+          "union_us": 40176.40234375,
+          "sum_us": 40176.40234375
+        },
+        "gpu_memcpy": {
+          "count": 164,
+          "union_us": 590.2412109375,
+          "sum_us": 590.2412109375
+        },
+        "gpu_memset": {
+          "count": 248,
+          "union_us": 259.1484375,
+          "sum_us": 259.1484375
+        }
+      },
+      "gpu_copy_time_by_direction": {
+        "Memcpy DtoH (Device -> Pinned)": {
+          "count": 1,
+          "union_us": 2.4326171875,
+          "sum_us": 2.4326171875
+        },
+        "Memcpy DtoD (Device -> Device)": {
+          "count": 64,
+          "union_us": 85.294921875,
+          "sum_us": 85.294921875
+        },
+        "Memcpy PtoP (Device -> Device)": {
+          "count": 98,
+          "union_us": 500.08203125,
+          "sum_us": 500.08203125
+        },
+        "Memcpy DtoH (Device -> Pageable)": {
+          "count": 1,
+          "union_us": 2.431640625,
+          "sum_us": 2.431640625
+        }
+      },
+      "gpu_by_launch_role": {
+        "embedding": {
+          "count": 10,
+          "union_us": 17.1875,
+          "sum_us": 17.1875
+        },
+        "outside_module_or_unattributed": {
+          "count": 1656,
+          "union_us": 3619.44140625,
+          "sum_us": 3619.44140625
+        },
+        "attn": {
+          "count": 7947,
+          "union_us": 18775.9296875,
+          "sum_us": 18775.9296875
+        },
+        "ffn": {
+          "count": 320,
+          "union_us": 18172.6865234375,
+          "sum_us": 18172.6865234375
+        },
+        "readout": {
+          "count": 27,
+          "union_us": 440.546875,
+          "sum_us": 440.546875
+        }
+      },
+      "cpu_by_module": {
+        "embedding": {
+          "count": 1,
+          "union_us": 563.853515625,
+          "sum_us": 563.853515625
+        },
+        "attn": {
+          "count": 64,
+          "union_us": 84923.044921875,
+          "sum_us": 84923.044921875
+        },
+        "ffn": {
+          "count": 64,
+          "union_us": 21864.21875,
+          "sum_us": 21864.21875
+        },
+        "readout": {
+          "count": 1,
+          "union_us": 738.69921875,
+          "sum_us": 738.69921875
+        }
+      },
+      "cpu_cuda_api_by_name": {
+        "cudaLaunchKernel": {
+          "count": 4274,
+          "union_us": 21693.861328125,
+          "sum_us": 21693.861328125
+        },
+        "cudaPeekAtLastError": {
+          "count": 6,
+          "union_us": 0.849609375,
+          "sum_us": 0.849609375
+        },
+        "cudaMemcpyAsync": {
+          "count": 164,
+          "union_us": 2079.7119140625,
+          "sum_us": 2079.7119140625
+        },
+        "cudaStreamSynchronize": {
+          "count": 2,
+          "union_us": 10.4697265625,
+          "sum_us": 10.4697265625
+        },
+        "cudaStreamIsCapturing": {
+          "count": 459,
+          "union_us": 205.9423828125,
+          "sum_us": 205.9423828125
+        },
+        "cudaDeviceGetAttribute": {
+          "count": 4,
+          "union_us": 3.857421875,
+          "sum_us": 3.857421875
+        },
+        "cuLaunchKernel": {
+          "count": 4,
+          "union_us": 21.0322265625,
+          "sum_us": 21.0322265625
+        },
+        "cudaGraphLaunch": {
+          "count": 64,
+          "union_us": 9227.69921875,
+          "sum_us": 9227.69921875
+        },
+        "cuLaunchKernelEx": {
+          "count": 322,
+          "union_us": 1797.7080078125,
+          "sum_us": 1797.7080078125
+        },
+        "cudaLaunchKernelExC": {
+          "count": 65,
+          "union_us": 394.412109375,
+          "sum_us": 394.412109375
+        },
+        "cudaFuncSetAttribute": {
+          "count": 64,
+          "union_us": 223.640625,
+          "sum_us": 223.640625
+        },
+        "cudaEventRecordWithFlags": {
+          "count": 196,
+          "union_us": 206.87890625,
+          "sum_us": 206.87890625
+        },
+        "cudaStreamWaitEvent": {
+          "count": 196,
+          "union_us": 562.0400390625,
+          "sum_us": 562.0400390625
+        }
+      },
+      "memcpy_by_direction": {
+        "Memcpy DtoH (Device -> Pinned)": {
+          "bytes": 4,
+          "count": 1
+        },
+        "Memcpy DtoD (Device -> Device)": {
+          "bytes": 1310720,
+          "count": 64
+        },
+        "Memcpy PtoP (Device -> Device)": {
+          "bytes": 57600,
+          "count": 98
+        },
+        "Memcpy DtoH (Device -> Pageable)": {
+          "bytes": 16,
+          "count": 1
+        }
+      },
+      "peer_copy_sizes": [
+        {
+          "from": 5,
+          "to": 6,
+          "bytes": 8,
+          "count": 32
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "bytes": 256,
+          "count": 64
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "bytes": 20480,
+          "count": 1
+        },
+        {
+          "from": 6,
+          "to": 5,
+          "bytes": 20480,
+          "count": 1
+        }
+      ],
+      "qk_graph_kernels": {
+        "launches": 64,
+        "kernels": 4883,
+        "sum_us": 10550.7705078125,
+        "by_family": {
+          "void cutlass::Kernel2": {
+            "count": 81,
+            "sum_us": 1124.6640625
+          },
+          "void cublasLt::splitKreduce_kernel": {
+            "count": 89,
+            "sum_us": 210.0859375
+          },
+          "void at::native::vectorized_elementwise_kernel": {
+            "count": 2816,
+            "sum_us": 3324.5419921875
+          },
+          "void at::native::reduce_kernel": {
+            "count": 384,
+            "sum_us": 1013.986328125
+          },
+          "void at::native::_assert_async_cuda_kernel": {
+            "count": 256,
+            "sum_us": 583.78515625
+          },
+          "void at::native::elementwise_kernel": {
+            "count": 384,
+            "sum_us": 661.03515625
+          },
+          "void (anonymous namespace)::elementwise_kernel_with_index": {
+            "count": 128,
+            "sum_us": 135.6376953125
+          },
+          "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortSingleTileKernel": {
+            "count": 66,
+            "sum_us": 270.1474609375
+          },
+          "void (anonymous namespace)::indexing_backward_kernel_stride_1": {
+            "count": 128,
+            "sum_us": 294.435546875
+          },
+          "void at::native::unrolled_elementwise_kernel": {
+            "count": 128,
+            "sum_us": 398.9462890625
+          },
+          "void dot_kernel": {
+            "count": 64,
+            "sum_us": 117.7353515625
+          },
+          "void reduce_1Block_kernel": {
+            "count": 64,
+            "sum_us": 98.55859375
+          },
+          "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortHistogramKernel": {
+            "count": 62,
+            "sum_us": 145.1240234375
+          },
+          "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortExclusiveSumKernel": {
+            "count": 62,
+            "sum_us": 99.3564453125
+          },
+          "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortOnesweepKernel": {
+            "count": 124,
+            "sum_us": 866.6162109375
+          },
+          "void gemmSN_TN_kernel": {
+            "count": 39,
+            "sum_us": 1127.1689453125
+          },
+          "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_TNT": {
+            "count": 1,
+            "sum_us": 16.9921875
+          },
+          "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_splitK_TNT": {
+            "count": 7,
+            "sum_us": 61.953125
+          }
+        }
+      },
+      "largest_gpu_kernels": [
+        {
+          "role": "ffn",
+          "kernel": "nvjet_sm90_tst_128x8_64x12_2x1_v_bz_TNT",
+          "sum_us": 9459.044921875
+        },
+        {
+          "role": "ffn",
+          "kernel": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_TNT",
+          "sum_us": 5947.6005859375
+        },
+        {
+          "role": "ffn",
+          "kernel": "nvjet_sm90_tst_384x8_64x4_4x1_v_bz_TNT",
+          "sum_us": 2507.5849609375
+        },
+        {
+          "role": "attn",
+          "kernel": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_TNT",
+          "sum_us": 1516.4111328125
+        },
+        {
+          "role": "attn",
+          "kernel": "void gemmSN_TN_kernel<float, 128, 16, 2, 4, 2, 2, true, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16> >(cublasGemmSmallNParams<cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float>)",
+          "sum_us": 1127.1689453125
+        },
+        {
+          "role": "attn",
+          "kernel": "void at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::detail::radix::policy_hub<long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long>::Policy1000, (at_cuda_detail::cub::SortOrder)0, long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long, int, int, at_cuda_detail::cub::detail::identity_decomposer_t>(int*, int*, unsigned long long*, unsigned long long const*, long*, long const*, at::cuda::cub::detail::OpaqueType<8>*, at::cuda::cub::detail::OpaqueType<8> const*, int, int, int, at_cuda_detail::cub::detail::identity_decomposer_t)",
+          "sum_us": 866.6162109375
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+          "sum_us": 784.1484375
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::vectorized_elementwise_kernel<2, at::native::FillFunctor<long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<long>, std::array<char*, 1ul>)",
+          "sum_us": 779.2109375
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+          "sum_us": 684.962890625
+        },
+        {
+          "role": "outside_module_or_unattributed",
+          "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "sum_us": 669.83984375
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 128, 1, 16, 8>(char*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+          "sum_us": 666.8251953125
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+          "sum_us": 651.890625
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "sum_us": 646.9140625
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "sum_us": 598.7744140625
+        },
+        {
+          "role": "attn",
+          "kernel": "void at::native::_assert_async_cuda_kernel<bool>(bool const*, at::native::Msg)",
+          "sum_us": 583.78515625
+        },
+        {
+          "role": "attn",
+          "kernel": "void pytorch_flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, false, true, false>(pytorch_flash::Flash_fwd_params)",
+          "sum_us": 513.6728515625
+        },
+        {
+          "role": "attn",
+          "kernel": "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_64x64_tn_align1::Params)",
+          "sum_us": 506.431640625
+        },
+        {
+          "role": "attn",
+          "kernel": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_splitK_TNT",
+          "sum_us": 462.71875
+        }
+      ]
+    }
+  ]
+}

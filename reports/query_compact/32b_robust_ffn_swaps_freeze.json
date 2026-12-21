@@ -1,0 +1,136 @@
+{
+  "method": "paired robust FFN swaps of exact prior widths, across fresh WikiText-2 training documents",
+  "training": {
+    "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "source_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "items": 600,
+    "sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4"
+  },
+  "training_namespace": "drydistill/olmo32b/ffn-robust-prior/v1/",
+  "training_manifest_sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+  "excluded_previous_fit_and_probe_ids": [
+    "train-0137",
+    "train-0227",
+    "train-0228",
+    "train-0341",
+    "train-0375",
+    "train-0410",
+    "train-0513",
+    "train-0589"
+  ],
+  "snippets": [
+    {
+      "id": "train-0407",
+      "offset": 898,
+      "sha256": "59dae78a7a5cc9b06e9238a04052a7611b927bcabc2dbff09af18876d1e12f0b",
+      "role": "fit"
+    },
+    {
+      "id": "train-0261",
+      "offset": 96,
+      "sha256": "b4c32fa283b74cd1db74c941c4187f274bc326881839aa8bbd864dfca0e07fae",
+      "role": "fit"
+    },
+    {
+      "id": "train-0256",
+      "offset": 404,
+      "sha256": "05f5c7977f89a4af051ba782f23d3756e6e4c971d82a1b0eb9e7f5ddce8494ab",
+      "role": "fit"
+    },
+    {
+      "id": "train-0251",
+      "offset": 766,
+      "sha256": "a9643380c6eaf02e6d16e04faa5adf4065915ece646cc857b6bb02c3cc996cde",
+      "role": "fit"
+    },
+    {
+      "id": "train-0487",
+      "offset": 612,
+      "sha256": "85d7b9636791a2dce76fdfc8176fd0f976d63606de4d2e50f303cebea1f7b4d4",
+      "role": "fit"
+    },
+    {
+      "id": "train-0017",
+      "offset": 603,
+      "sha256": "dd0720f2f07417fc186379672a0d136140558d8e0bc017f5fa64b29f196bb723",
+      "role": "fit"
+    },
+    {
+      "id": "train-0248",
+      "offset": 2227,
+      "sha256": "6baf97742413fb90e8c6873d57f4a3b8ecb2a3cb6f2070325479959e16ef6b0f",
+      "role": "fit"
+    },
+    {
+      "id": "train-0106",
+      "offset": 508,
+      "sha256": "e3b6d210fbdfbb4a526f19017891f7cbf8551095ee941b0677ff3caeb0243ad9",
+      "role": "fit"
+    },
+    {
+      "id": "train-0419",
+      "offset": 148,
+      "sha256": "455cd3e00eb46e4069f7c636c0096fc23b91c19e7d1acfb9f46a20dbf302564a",
+      "role": "independent_training_probe"
+    },
+    {
+      "id": "train-0458",
+      "offset": 579,
+      "sha256": "dc7aa114bf4b575ef9e13c801db88c5e27aef9a53b9012c0dc4b1dc215b577dd",
+      "role": "independent_training_probe"
+    },
+    {
+      "id": "train-0444",
+      "offset": 461,
+      "sha256": "f0b6a503042d5414aaa2a011b861b38673ec9d9eb712666e4510b9c6998b7ed1",
+      "role": "independent_training_probe"
+    },
+    {
+      "id": "train-0421",
+      "offset": 336,
+      "sha256": "a03912cfbbeb8f3312cbaf7c0e58c2bec3d9e59e1d0359a0bd4f9980319280d7",
+      "role": "independent_training_probe"
+    }
+  ],
+  "fit_tokens": 2048,
+  "probe_tokens": 1024,
+  "vjp_draws_per_document": 2,
+  "prior_structure": "exact Gram Q/K weights, Q/K masks, rank, per-layer FFN widths and 3.313229% mandatory FFN deletions",
+  "max_swaps_per_layer": 8,
+  "max_swap_fraction_denominator": 16,
+  "pool_per_direction": 16,
+  "selection": "for each layer shortlist prior extra FFN deletions by highest median normalized channel risk and current live channels by lowest. Greedy maximize minimum paired document bootstrap lower bound for marginal and whole same-layer signed error",
+  "minimum_doc_signs": {
+    "diagonal": 7,
+    "coherent": 6
+  },
+  "bootstrap_draws": 256,
+  "bootstrap_seed": 32321,
+  "bootstrap_quantile": 0.05,
+  "probe_admission": {
+    "required_aggregate_reduction_each_metric": 0.01,
+    "minimum_documents_improved_each_metric": 3,
+    "probe_used_for_selection": false
+  },
+  "expected_parameters": 30929622016,
+  "base_overlay_sha256": "2330313f4ec9d08faa2f3e8dfb24e51537d82ca78027e41d8d735155ea908f4c",
+  "base_result_sha256": "e75f8e20239b11bb8a572a8d6d5fe29e7851ec025d19c094d59c8944c7901140",
+  "source_sha256": "42989239726a58e42a28a2182996af65e04dcc8d13f9d8122aab2c08c818d4b8",
+  "original_32b_freeze_sha256": "bdf2dd6d51f2fafcad4c1ee897f05c64d81c5cbf0d31a2a7d0ccb23c8e4702e2",
+  "previous_overlay_sha256": "7d1a2b3fcedec368a33d7f263e44964a5928f75d0a95a17650fa5fc09db38bf4",
+  "previous_result_sha256": "01ec6e7772351e65894374ce442dc1be04727a2e05f97d6f8eb292cf4f9b5cd3",
+  "previous_ffn_mask_sha256": "3f5e8e4d5e824f619054c8109c355f9dc543c3b093b642f5bd62e0a6cd2f7ce0",
+  "q_mask_sha256": "445909a589ff99b0ab0b2ed862eb874b1a422eb4dfc589795ec9b1bd7112f40f",
+  "anchor_overlay_sha256": "d084ce5a032b16010ecfd2c364d8455abe865e4ad135320191a4092abcfd12e0",
+  "anchor_ffn_mask_sha256": "c8dd3a32a3f4b07beacbf1a66da2b84439d0df5c9fe00569d25b8b0157b1db6e",
+  "code_sha256": {
+    "scripts/olmo32b_robust_ffn_swaps.py": "b2b0c2b9b7a6e3fa11022b6af2685c32dd26b48c4718f4a4ac034930c1da9ca6",
+    "scripts/olmo32b_end_to_end_budget.py": "a4d33c7d555c9c617178a0bed9bcf9dc97e012ebd14e3b3f4eae794e2f0c7e39",
+    "scripts/olmo32b_ffn_residual_fold.py": "fc1478271ec595e30e5d33192d90d504ba7b0d433dd1cc7a146ac33cd6a5103f",
+    "scripts/score_olmo32b_ffn.py": "d75bf2f6bd0a59d690051c9dcf2baf80501572a8d5f96e0b7e00fc030484890f",
+    "scripts/score_sharded_olmo_qk.py": "79f5e4944fb87c37578ef1d31a3601a5787006de4708c641c203914c5c916f07",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0"
+  },
+  "decision": "export only after both fixed training probe gates. Then original dual development and independent quality stages apply."
+}

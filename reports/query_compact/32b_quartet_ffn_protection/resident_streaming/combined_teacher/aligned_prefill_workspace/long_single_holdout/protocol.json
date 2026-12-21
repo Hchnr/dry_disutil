@@ -1,0 +1,22 @@
+{
+  "scope": "pg19_8192",
+  "devices": [
+    "cuda:0",
+    "cuda:2"
+  ],
+  "split": 32,
+  "sequence_limits": [
+    4096,
+    8192
+  ],
+  "checkpoint": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_olmo32b_aligned_long_prefill.py": "85170db42f8b3f8fc34765c2e1f70812c736e1969a4f26af3a5a3635f446b413",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_olmo32b_aligned_prefill.py": "853c611b4921beb5a07a9e654d3b9ee5acb606cce0c6b6280966b0e61710f4e3",
+    "reports/query_compact/32b_quartet_ffn_protection/group_value_metric/protocol.json": "abdf145061080136d24fd4a789b083960fa1ed6dc466bb7024c98611997cdc62",
+    "reports/query_compact/32b_quartet_ffn_protection/resident_streaming/combined_teacher/aligned_prefill_workspace/result.json": "4fab47186f11d81ec623dfdb15f502b9f493e0ce785ef00d506041e671e4111b",
+    "reports/query_compact/32b_quartet_ffn_protection/holdout_pg19_8192.jsonl": "36822449520b5b7007e0534b7a8e034b1a5df519218323d26077b64484413a9c",
+    "/tmp/dry_disutil_20261218/olmo32b/quartet_ffn_protection/standalone/standalone.json": "f324a4fb2222ee12db8c7c1ef2c386fdde215bc6634c57f1b2fffc769ac7048e"
+  },
+  "baseline_rows": "reports/query_compact/32b_quartet_ffn_protection/holdout_pg19_8192.jsonl",
+  "decision": "Prospective check specific to batch-one 4096–8192 prefill on the original 48 frozen books. Require the original +2% teacher PPL upper and +0.10% upper against the same weights using native GEMMs. The batch-two decision remains independent."
+}

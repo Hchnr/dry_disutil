@@ -1,0 +1,1044 @@
+{
+  "interpretation": "Only selection geometry, no model forwards. Same orphan support is inherited by rank128. Each two-row removal uses a BF16 top singular rank1 factor, buys one projection row. Frobenius residual is divided by the trace of the original compact K physical-row Gram, including old sketches.",
+  "gain_distribution": {
+    "sides": {
+      "q": {
+        "full_extent": 327680,
+        "live_positions": 217351,
+        "structural_positive_zeros": 110329,
+        "distinct_live_bf16_values": 2767
+      },
+      "k": {
+        "full_extent": 65536,
+        "live_positions": 47629,
+        "structural_positive_zeros": 17907,
+        "distinct_live_bf16_values": 2394
+      }
+    },
+    "all_distinct_live_bf16_values": 3367
+  },
+  "rank1_orphan_pairs": {
+    "layers": [
+      {
+        "zero_based_layer": 0,
+        "available_orphans": 14,
+        "best_pair": {
+          "rows": [
+            522,
+            835
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.00011756602832562602,
+          "top_axis_trace_share": 0.7429988155177559,
+          "removed_terms_trace_over_full_k_trace": 0.0004574425003094437
+        },
+        "all_orphans": {
+          "rows": [
+            417,
+            522,
+            547,
+            571,
+            635,
+            683,
+            693,
+            749,
+            753,
+            770,
+            834,
+            835,
+            850,
+            855
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.0008165909696152695,
+          "top_axis_trace_share": 0.16490391762863915,
+          "removed_terms_trace_over_full_k_trace": 0.0030282865021849397
+        }
+      },
+      {
+        "zero_based_layer": 1,
+        "available_orphans": 14,
+        "best_pair": {
+          "rows": [
+            597,
+            707
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 7.353157203273684e-06,
+          "top_axis_trace_share": 0.9079461966887722,
+          "removed_terms_trace_over_full_k_trace": 7.985646870770077e-05
+        },
+        "all_orphans": {
+          "rows": [
+            216,
+            274,
+            338,
+            535,
+            597,
+            650,
+            659,
+            707,
+            714,
+            790,
+            799,
+            855,
+            863,
+            883
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.00010780670306153315,
+          "top_axis_trace_share": 0.45075610813259104,
+          "removed_terms_trace_over_full_k_trace": 0.0005392198004461753
+        }
+      },
+      {
+        "zero_based_layer": 2,
+        "available_orphans": 5,
+        "best_pair": {
+          "rows": [
+            591,
+            823
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 9.552215902250973e-06,
+          "top_axis_trace_share": 0.7806249914403145,
+          "removed_terms_trace_over_full_k_trace": 4.354136596876158e-05
+        },
+        "all_orphans": {
+          "rows": [
+            16,
+            80,
+            527,
+            591,
+            823
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 5.045689172350136e-05,
+          "top_axis_trace_share": 0.66731642521108,
+          "removed_terms_trace_over_full_k_trace": 0.0002577251362316066
+        }
+      },
+      {
+        "zero_based_layer": 3,
+        "available_orphans": 8,
+        "best_pair": {
+          "rows": [
+            159,
+            533
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 2.0784321571384114e-05,
+          "top_axis_trace_share": 0.8041284641449701,
+          "removed_terms_trace_over_full_k_trace": 0.00010610708871797457
+        },
+        "all_orphans": {
+          "rows": [
+            159,
+            525,
+            533,
+            589,
+            597,
+            601,
+            669,
+            733
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.0001738736857993601,
+          "top_axis_trace_share": 0.4976971430795799,
+          "removed_terms_trace_over_full_k_trace": 0.0007327369185980388
+        }
+      },
+      {
+        "zero_based_layer": 4,
+        "available_orphans": 6,
+        "best_pair": {
+          "rows": [
+            138,
+            1011
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 3.7947188652606165e-05,
+          "top_axis_trace_share": 0.6539709801643294,
+          "removed_terms_trace_over_full_k_trace": 0.00010966372695981808
+        },
+        "all_orphans": {
+          "rows": [
+            138,
+            202,
+            523,
+            587,
+            862,
+            1011
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.0007875686949430527,
+          "top_axis_trace_share": 0.4760918952775144,
+          "removed_terms_trace_over_full_k_trace": 0.00190568538846225
+        }
+      },
+      {
+        "zero_based_layer": 5,
+        "available_orphans": 4,
+        "best_pair": {
+          "rows": [
+            899,
+            961
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 3.777783709379341e-06,
+          "top_axis_trace_share": 0.9995777435619574,
+          "removed_terms_trace_over_full_k_trace": 0.0015697810056893866
+        },
+        "all_orphans": {
+          "rows": [
+            899,
+            907,
+            961,
+            971
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 6.52219531457131e-05,
+          "top_axis_trace_share": 0.946838616723119,
+          "removed_terms_trace_over_full_k_trace": 0.0016744703110949833
+        }
+      },
+      {
+        "zero_based_layer": 7,
+        "available_orphans": 9,
+        "best_pair": {
+          "rows": [
+            823,
+            887
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.00010077575282001563,
+          "top_axis_trace_share": 0.7198123299706308,
+          "removed_terms_trace_over_full_k_trace": 0.00035966579044490485
+        },
+        "all_orphans": {
+          "rows": [
+            515,
+            516,
+            578,
+            579,
+            580,
+            799,
+            823,
+            863,
+            887
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.0005585616281033706,
+          "top_axis_trace_share": 0.19405499733360904,
+          "removed_terms_trace_over_full_k_trace": 0.0018544840129285601
+        }
+      },
+      {
+        "zero_based_layer": 8,
+        "available_orphans": 5,
+        "best_pair": {
+          "rows": [
+            83,
+            649
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 3.487931411849759e-06,
+          "top_axis_trace_share": 0.583308190271761,
+          "removed_terms_trace_over_full_k_trace": 8.370485701314028e-06
+        },
+        "all_orphans": {
+          "rows": [
+            83,
+            647,
+            649,
+            711,
+            713
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.0003104530159237764,
+          "top_axis_trace_share": 0.6543499129460298,
+          "removed_terms_trace_over_full_k_trace": 0.0009534127656539066
+        }
+      },
+      {
+        "zero_based_layer": 9,
+        "available_orphans": 2,
+        "best_pair": {
+          "rows": [
+            661,
+            725
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 8.318946652615801e-06,
+          "top_axis_trace_share": 0.988306095394727,
+          "removed_terms_trace_over_full_k_trace": 0.0007112747819005272
+        },
+        "all_orphans": {
+          "rows": [
+            661,
+            725
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 8.318946652615801e-06,
+          "top_axis_trace_share": 0.988306095394727,
+          "removed_terms_trace_over_full_k_trace": 0.0007112747819005272
+        }
+      },
+      {
+        "zero_based_layer": 11,
+        "available_orphans": 2,
+        "best_pair": {
+          "rows": [
+            772,
+            836
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.0002854335855000153,
+          "top_axis_trace_share": 0.657583522470292,
+          "removed_terms_trace_over_full_k_trace": 0.0008335774314939275
+        },
+        "all_orphans": {
+          "rows": [
+            772,
+            836
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.0002854335855000153,
+          "top_axis_trace_share": 0.657583522470292,
+          "removed_terms_trace_over_full_k_trace": 0.0008335774314939275
+        }
+      },
+      {
+        "zero_based_layer": 12,
+        "available_orphans": 6,
+        "best_pair": {
+          "rows": [
+            323,
+            324
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 2.905004829686882e-06,
+          "top_axis_trace_share": 0.8546520099947736,
+          "removed_terms_trace_over_full_k_trace": 1.998461002700532e-05
+        },
+        "all_orphans": {
+          "rows": [
+            259,
+            260,
+            276,
+            323,
+            324,
+            340
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 9.97106332797999e-05,
+          "top_axis_trace_share": 0.6042416738946408,
+          "removed_terms_trace_over_full_k_trace": 0.00036350874610161557
+        }
+      },
+      {
+        "zero_based_layer": 13,
+        "available_orphans": 2,
+        "best_pair": {
+          "rows": [
+            411,
+            475
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 7.145428768446989e-07,
+          "top_axis_trace_share": 0.9954531983440356,
+          "removed_terms_trace_over_full_k_trace": 0.0001562948392859903
+        },
+        "all_orphans": {
+          "rows": [
+            411,
+            475
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 7.145428768446989e-07,
+          "top_axis_trace_share": 0.9954531983440356,
+          "removed_terms_trace_over_full_k_trace": 0.0001562948392859903
+        }
+      },
+      {
+        "zero_based_layer": 14,
+        "available_orphans": 2,
+        "best_pair": {
+          "rows": [
+            155,
+            219
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 7.579143098084849e-06,
+          "top_axis_trace_share": 0.9825842649745516,
+          "removed_terms_trace_over_full_k_trace": 0.0004345663268533684
+        },
+        "all_orphans": {
+          "rows": [
+            155,
+            219
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 7.579143098084849e-06,
+          "top_axis_trace_share": 0.9825842649745516,
+          "removed_terms_trace_over_full_k_trace": 0.0004345663268533684
+        }
+      },
+      {
+        "zero_based_layer": 15,
+        "available_orphans": 4,
+        "best_pair": {
+          "rows": [
+            325,
+            407
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 2.7223915265210525e-05,
+          "top_axis_trace_share": 0.7346648681388049,
+          "removed_terms_trace_over_full_k_trace": 0.00010259981740964369
+        },
+        "all_orphans": {
+          "rows": [
+            261,
+            325,
+            407,
+            471
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 8.90871801357155e-05,
+          "top_axis_trace_share": 0.3429110845290686,
+          "removed_terms_trace_over_full_k_trace": 0.0002218833627557384
+        }
+      },
+      {
+        "zero_based_layer": 18,
+        "available_orphans": 2,
+        "best_pair": {
+          "rows": [
+            778,
+            842
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 6.898112776917078e-06,
+          "top_axis_trace_share": 0.9921106878966252,
+          "removed_terms_trace_over_full_k_trace": 0.0008743610843177949
+        },
+        "all_orphans": {
+          "rows": [
+            778,
+            842
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 6.898112776917078e-06,
+          "top_axis_trace_share": 0.9921106878966252,
+          "removed_terms_trace_over_full_k_trace": 0.0008743610843177949
+        }
+      },
+      {
+        "zero_based_layer": 28,
+        "available_orphans": 3,
+        "best_pair": {
+          "rows": [
+            726,
+            772
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 8.338177802221553e-07,
+          "top_axis_trace_share": 0.9946295181996282,
+          "removed_terms_trace_over_full_k_trace": 0.00015520486313279743
+        },
+        "all_orphans": {
+          "rows": [
+            726,
+            772,
+            836
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.0001541187311825646,
+          "top_axis_trace_share": 0.7842359958674584,
+          "removed_terms_trace_over_full_k_trace": 0.0007181194228201606
+        }
+      },
+      {
+        "zero_based_layer": 33,
+        "available_orphans": 4,
+        "best_pair": {
+          "rows": [
+            655,
+            961
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 1.4675213201446521e-08,
+          "top_axis_trace_share": 0.9997509444404145,
+          "removed_terms_trace_over_full_k_trace": 5.742301780811006e-05
+        },
+        "all_orphans": {
+          "rows": [
+            655,
+            719,
+            897,
+            961
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.00022990264564047927,
+          "top_axis_trace_share": 0.6096849272726179,
+          "removed_terms_trace_over_full_k_trace": 0.0007080740231750485
+        }
+      },
+      {
+        "zero_based_layer": 34,
+        "available_orphans": 9,
+        "best_pair": {
+          "rows": [
+            527,
+            783
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 1.5620058927295046e-06,
+          "top_axis_trace_share": 0.7683265514608879,
+          "removed_terms_trace_over_full_k_trace": 6.742069805445809e-06
+        },
+        "all_orphans": {
+          "rows": [
+            527,
+            553,
+            591,
+            615,
+            617,
+            783,
+            847,
+            913,
+            977
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.0006889899227104161,
+          "top_axis_trace_share": 0.3391654903772592,
+          "removed_terms_trace_over_full_k_trace": 0.001732372753334467
+        }
+      },
+      {
+        "zero_based_layer": 41,
+        "available_orphans": 3,
+        "best_pair": {
+          "rows": [
+            508,
+            711
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 5.2559209514019275e-06,
+          "top_axis_trace_share": 0.937969145389221,
+          "removed_terms_trace_over_full_k_trace": 8.467821624628451e-05
+        },
+        "all_orphans": {
+          "rows": [
+            508,
+            647,
+            711
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 7.954432845422805e-05,
+          "top_axis_trace_share": 0.9570875755889728,
+          "removed_terms_trace_over_full_k_trace": 0.001970736323627263
+        }
+      },
+      {
+        "zero_based_layer": 43,
+        "available_orphans": 3,
+        "best_pair": {
+          "rows": [
+            240,
+            250
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 3.958110428028023e-07,
+          "top_axis_trace_share": 0.989123694510721,
+          "removed_terms_trace_over_full_k_trace": 3.557327859472302e-05
+        },
+        "all_orphans": {
+          "rows": [
+            176,
+            240,
+            250
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 5.595738350269612e-06,
+          "top_axis_trace_share": 0.8645717926904215,
+          "removed_terms_trace_over_full_k_trace": 4.3613078182303375e-05
+        }
+      },
+      {
+        "zero_based_layer": 46,
+        "available_orphans": 4,
+        "best_pair": {
+          "rows": [
+            654,
+            662
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 2.2065945722394093e-07,
+          "top_axis_trace_share": 0.5524887269137464,
+          "removed_terms_trace_over_full_k_trace": 4.930792290648163e-07
+        },
+        "all_orphans": {
+          "rows": [
+            649,
+            654,
+            662,
+            713
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 6.515519565542372e-05,
+          "top_axis_trace_share": 0.8569593707367127,
+          "removed_terms_trace_over_full_k_trace": 0.0004588853297934918
+        }
+      },
+      {
+        "zero_based_layer": 54,
+        "available_orphans": 2,
+        "best_pair": {
+          "rows": [
+            12,
+            76
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 1.6058097168287473e-07,
+          "top_axis_trace_share": 0.7551040777431851,
+          "removed_terms_trace_over_full_k_trace": 6.556938783942072e-07
+        },
+        "all_orphans": {
+          "rows": [
+            12,
+            76
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 1.6058097168287473e-07,
+          "top_axis_trace_share": 0.7551040777431851,
+          "removed_terms_trace_over_full_k_trace": 6.556938783942072e-07
+        }
+      },
+      {
+        "zero_based_layer": 56,
+        "available_orphans": 2,
+        "best_pair": {
+          "rows": [
+            927,
+            991
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 8.318484197220583e-06,
+          "top_axis_trace_share": 0.9839241717515899,
+          "removed_terms_trace_over_full_k_trace": 0.0005174529144084799
+        },
+        "all_orphans": {
+          "rows": [
+            927,
+            991
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 8.318484197220583e-06,
+          "top_axis_trace_share": 0.9839241717515899,
+          "removed_terms_trace_over_full_k_trace": 0.0005174529144084799
+        }
+      },
+      {
+        "zero_based_layer": 59,
+        "available_orphans": 4,
+        "best_pair": {
+          "rows": [
+            652,
+            665
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 8.288320104414823e-06,
+          "top_axis_trace_share": 0.6296118094263762,
+          "removed_terms_trace_over_full_k_trace": 2.2377213210718167e-05
+        },
+        "all_orphans": {
+          "rows": [
+            652,
+            665,
+            716,
+            729
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.00016971729996790897,
+          "top_axis_trace_share": 0.5705002107223514,
+          "removed_terms_trace_over_full_k_trace": 0.00044484918205724047
+        }
+      },
+      {
+        "zero_based_layer": 60,
+        "available_orphans": 2,
+        "best_pair": {
+          "rows": [
+            240,
+            316
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 1.200423305691139e-07,
+          "top_axis_trace_share": 0.9760018713861628,
+          "removed_terms_trace_over_full_k_trace": 4.97970253888461e-06
+        },
+        "all_orphans": {
+          "rows": [
+            240,
+            316
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 1.200423305691139e-07,
+          "top_axis_trace_share": 0.9760018713861628,
+          "removed_terms_trace_over_full_k_trace": 4.97970253888461e-06
+        }
+      },
+      {
+        "zero_based_layer": 61,
+        "available_orphans": 10,
+        "best_pair": {
+          "rows": [
+            291,
+            615
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 7.328628463783116e-07,
+          "top_axis_trace_share": 0.8532146531763272,
+          "removed_terms_trace_over_full_k_trace": 4.9923058526720115e-06
+        },
+        "all_orphans": {
+          "rows": [
+            291,
+            527,
+            529,
+            534,
+            570,
+            591,
+            593,
+            598,
+            615,
+            638
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.000665362059973351,
+          "top_axis_trace_share": 0.36084836923240815,
+          "removed_terms_trace_over_full_k_trace": 0.0017146896357951133
+        }
+      },
+      {
+        "zero_based_layer": 63,
+        "available_orphans": 10,
+        "best_pair": {
+          "rows": [
+            434,
+            872
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 3.746011631750867e-07,
+          "top_axis_trace_share": 0.9822029473494917,
+          "removed_terms_trace_over_full_k_trace": 2.0876802572127562e-05
+        },
+        "all_orphans": {
+          "rows": [
+            434,
+            446,
+            498,
+            808,
+            812,
+            816,
+            872,
+            876,
+            880,
+            890
+          ],
+          "relative_frobenius_residual_over_full_k_trace": 0.00010736213488829238,
+          "top_axis_trace_share": 0.4931796950011659,
+          "removed_terms_trace_over_full_k_trace": 0.0003638093618424742
+        }
+      }
+    ],
+    "screen": [
+      {
+        "limit": 1e-08,
+        "one_pair_per_layer": 0,
+        "additional_k_projection_parameters": 0,
+        "pairs": []
+      },
+      {
+        "limit": 1e-07,
+        "one_pair_per_layer": 1,
+        "additional_k_projection_parameters": 5120,
+        "pairs": [
+          {
+            "rows": [
+              655,
+              961
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 1.4675213201446521e-08,
+            "top_axis_trace_share": 0.9997509444404145,
+            "removed_terms_trace_over_full_k_trace": 5.742301780811006e-05,
+            "zero_based_layer": 33
+          }
+        ]
+      },
+      {
+        "limit": 1e-06,
+        "one_pair_per_layer": 9,
+        "additional_k_projection_parameters": 46080,
+        "pairs": [
+          {
+            "rows": [
+              411,
+              475
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 7.145428768446989e-07,
+            "top_axis_trace_share": 0.9954531983440356,
+            "removed_terms_trace_over_full_k_trace": 0.0001562948392859903,
+            "zero_based_layer": 13
+          },
+          {
+            "rows": [
+              726,
+              772
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 8.338177802221553e-07,
+            "top_axis_trace_share": 0.9946295181996282,
+            "removed_terms_trace_over_full_k_trace": 0.00015520486313279743,
+            "zero_based_layer": 28
+          },
+          {
+            "rows": [
+              655,
+              961
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 1.4675213201446521e-08,
+            "top_axis_trace_share": 0.9997509444404145,
+            "removed_terms_trace_over_full_k_trace": 5.742301780811006e-05,
+            "zero_based_layer": 33
+          },
+          {
+            "rows": [
+              240,
+              250
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 3.958110428028023e-07,
+            "top_axis_trace_share": 0.989123694510721,
+            "removed_terms_trace_over_full_k_trace": 3.557327859472302e-05,
+            "zero_based_layer": 43
+          },
+          {
+            "rows": [
+              654,
+              662
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 2.2065945722394093e-07,
+            "top_axis_trace_share": 0.5524887269137464,
+            "removed_terms_trace_over_full_k_trace": 4.930792290648163e-07,
+            "zero_based_layer": 46
+          },
+          {
+            "rows": [
+              12,
+              76
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 1.6058097168287473e-07,
+            "top_axis_trace_share": 0.7551040777431851,
+            "removed_terms_trace_over_full_k_trace": 6.556938783942072e-07,
+            "zero_based_layer": 54
+          },
+          {
+            "rows": [
+              240,
+              316
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 1.200423305691139e-07,
+            "top_axis_trace_share": 0.9760018713861628,
+            "removed_terms_trace_over_full_k_trace": 4.97970253888461e-06,
+            "zero_based_layer": 60
+          },
+          {
+            "rows": [
+              291,
+              615
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 7.328628463783116e-07,
+            "top_axis_trace_share": 0.8532146531763272,
+            "removed_terms_trace_over_full_k_trace": 4.9923058526720115e-06,
+            "zero_based_layer": 61
+          },
+          {
+            "rows": [
+              434,
+              872
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 3.746011631750867e-07,
+            "top_axis_trace_share": 0.9822029473494917,
+            "removed_terms_trace_over_full_k_trace": 2.0876802572127562e-05,
+            "zero_based_layer": 63
+          }
+        ]
+      },
+      {
+        "limit": 1e-05,
+        "one_pair_per_layer": 21,
+        "additional_k_projection_parameters": 107520,
+        "pairs": [
+          {
+            "rows": [
+              597,
+              707
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 7.353157203273684e-06,
+            "top_axis_trace_share": 0.9079461966887722,
+            "removed_terms_trace_over_full_k_trace": 7.985646870770077e-05,
+            "zero_based_layer": 1
+          },
+          {
+            "rows": [
+              591,
+              823
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 9.552215902250973e-06,
+            "top_axis_trace_share": 0.7806249914403145,
+            "removed_terms_trace_over_full_k_trace": 4.354136596876158e-05,
+            "zero_based_layer": 2
+          },
+          {
+            "rows": [
+              899,
+              961
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 3.777783709379341e-06,
+            "top_axis_trace_share": 0.9995777435619574,
+            "removed_terms_trace_over_full_k_trace": 0.0015697810056893866,
+            "zero_based_layer": 5
+          },
+          {
+            "rows": [
+              83,
+              649
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 3.487931411849759e-06,
+            "top_axis_trace_share": 0.583308190271761,
+            "removed_terms_trace_over_full_k_trace": 8.370485701314028e-06,
+            "zero_based_layer": 8
+          },
+          {
+            "rows": [
+              661,
+              725
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 8.318946652615801e-06,
+            "top_axis_trace_share": 0.988306095394727,
+            "removed_terms_trace_over_full_k_trace": 0.0007112747819005272,
+            "zero_based_layer": 9
+          },
+          {
+            "rows": [
+              323,
+              324
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 2.905004829686882e-06,
+            "top_axis_trace_share": 0.8546520099947736,
+            "removed_terms_trace_over_full_k_trace": 1.998461002700532e-05,
+            "zero_based_layer": 12
+          },
+          {
+            "rows": [
+              411,
+              475
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 7.145428768446989e-07,
+            "top_axis_trace_share": 0.9954531983440356,
+            "removed_terms_trace_over_full_k_trace": 0.0001562948392859903,
+            "zero_based_layer": 13
+          },
+          {
+            "rows": [
+              155,
+              219
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 7.579143098084849e-06,
+            "top_axis_trace_share": 0.9825842649745516,
+            "removed_terms_trace_over_full_k_trace": 0.0004345663268533684,
+            "zero_based_layer": 14
+          },
+          {
+            "rows": [
+              778,
+              842
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 6.898112776917078e-06,
+            "top_axis_trace_share": 0.9921106878966252,
+            "removed_terms_trace_over_full_k_trace": 0.0008743610843177949,
+            "zero_based_layer": 18
+          },
+          {
+            "rows": [
+              726,
+              772
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 8.338177802221553e-07,
+            "top_axis_trace_share": 0.9946295181996282,
+            "removed_terms_trace_over_full_k_trace": 0.00015520486313279743,
+            "zero_based_layer": 28
+          },
+          {
+            "rows": [
+              655,
+              961
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 1.4675213201446521e-08,
+            "top_axis_trace_share": 0.9997509444404145,
+            "removed_terms_trace_over_full_k_trace": 5.742301780811006e-05,
+            "zero_based_layer": 33
+          },
+          {
+            "rows": [
+              527,
+              783
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 1.5620058927295046e-06,
+            "top_axis_trace_share": 0.7683265514608879,
+            "removed_terms_trace_over_full_k_trace": 6.742069805445809e-06,
+            "zero_based_layer": 34
+          },
+          {
+            "rows": [
+              508,
+              711
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 5.2559209514019275e-06,
+            "top_axis_trace_share": 0.937969145389221,
+            "removed_terms_trace_over_full_k_trace": 8.467821624628451e-05,
+            "zero_based_layer": 41
+          },
+          {
+            "rows": [
+              240,
+              250
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 3.958110428028023e-07,
+            "top_axis_trace_share": 0.989123694510721,
+            "removed_terms_trace_over_full_k_trace": 3.557327859472302e-05,
+            "zero_based_layer": 43
+          },
+          {
+            "rows": [
+              654,
+              662
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 2.2065945722394093e-07,
+            "top_axis_trace_share": 0.5524887269137464,
+            "removed_terms_trace_over_full_k_trace": 4.930792290648163e-07,
+            "zero_based_layer": 46
+          },
+          {
+            "rows": [
+              12,
+              76
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 1.6058097168287473e-07,
+            "top_axis_trace_share": 0.7551040777431851,
+            "removed_terms_trace_over_full_k_trace": 6.556938783942072e-07,
+            "zero_based_layer": 54
+          },
+          {
+            "rows": [
+              927,
+              991
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 8.318484197220583e-06,
+            "top_axis_trace_share": 0.9839241717515899,
+            "removed_terms_trace_over_full_k_trace": 0.0005174529144084799,
+            "zero_based_layer": 56
+          },
+          {
+            "rows": [
+              652,
+              665
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 8.288320104414823e-06,
+            "top_axis_trace_share": 0.6296118094263762,
+            "removed_terms_trace_over_full_k_trace": 2.2377213210718167e-05,
+            "zero_based_layer": 59
+          },
+          {
+            "rows": [
+              240,
+              316
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 1.200423305691139e-07,
+            "top_axis_trace_share": 0.9760018713861628,
+            "removed_terms_trace_over_full_k_trace": 4.97970253888461e-06,
+            "zero_based_layer": 60
+          },
+          {
+            "rows": [
+              291,
+              615
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 7.328628463783116e-07,
+            "top_axis_trace_share": 0.8532146531763272,
+            "removed_terms_trace_over_full_k_trace": 4.9923058526720115e-06,
+            "zero_based_layer": 61
+          },
+          {
+            "rows": [
+              434,
+              872
+            ],
+            "relative_frobenius_residual_over_full_k_trace": 3.746011631750867e-07,
+            "top_axis_trace_share": 0.9822029473494917,
+            "removed_terms_trace_over_full_k_trace": 2.0876802572127562e-05,
+            "zero_based_layer": 63
+          }
+        ]
+      }
+    ]
+  }
+}

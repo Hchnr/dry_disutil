@@ -1,0 +1,8 @@
+{
+  "reference_ablation": "reports/query_compact/olmo2_ffn_ablation/plan.json",
+  "reference_ablation_sha256": "157eb59c5691a3dff093a5ad8f6ea012d02b2130064451b27185e98d47b04ac9",
+  "reference_results": "results/olmo2_ffn_ablation",
+  "results": "results/olmo2_ffn_diagonal_control",
+  "selection": "Run the original full weight-only Gaussian propagation and post-RMS output sensitivity at every layer. Only in the SwiGLU moment used to select channels, remove the input covariance off-diagonals while keeping its mean and per-coordinate variances. Fix 128 removals per layer with raw retained FFN slices and no fold. Validate all original full-moment A masks again.",
+  "evaluation": "Use the same native BF16 PG-19 and C4 development inputs and paired teacher and full-moment A scores. The resulting single control E is a test of the off-diagonal covariance contribution under this fixed moment selector."
+}

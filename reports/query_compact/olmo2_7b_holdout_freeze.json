@@ -1,0 +1,69 @@
+{
+  "frozen_at_utc": "2026-12-18T12:35:57+00:00",
+  "development_summary_files_present": 0,
+  "development_document_outputs_present": 1,
+  "teacher": "data/models/olmo2-7b",
+  "teacher_hashes": {
+    "source.json": "455483126b927c17842a7ef02ecab1b04db6bdc68612bf7228da4de94cc65e04",
+    "config.json": "f1e210de0ba704c579768c154bf57e36e170868ffecb060a6e0d3f2e6b0b9710",
+    "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+  },
+  "modes": {
+    "conservative": {
+      "mapping.json": "83601b53e2550c1cfe28eca8a4a13ede812e435576bad3eec0c5f6f409c81581",
+      "config.json": "170fb7bd7826cc4dd7a91ba5745dd2fa76f3f973f70245ad40a49ac972d71b61",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+    },
+    "moment": {
+      "mapping.json": "6d5c7532d1bdcbf49d5b39df9fa0d8a5474b6383a17838f88f6d3a4023d74836",
+      "config.json": "5885358a5240e90af10a6c5da3eac6794b8a478ade6670596d9bc1fdda449182",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+    }
+  },
+  "development_tasks": {
+    "wiki_pg19_validation": "data/pg19",
+    "wiki_c4_validation": "data/compression_cross_domain"
+  },
+  "cohorts": {
+    "pg19_2048": {
+      "task": "wiki_pg19_test",
+      "data": "data/pg19",
+      "documents": 100,
+      "corpus_sha256": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+      "manifest_sha256": "6a9388ae049066a878dfec74d43f453cfe8dca5967ef0721a4439fa55f3c7607"
+    },
+    "c4_2048": {
+      "task": "wiki_c4_confirmation",
+      "data": "data/query_frontier_confirmation",
+      "documents": 128,
+      "corpus_sha256": "c1fc0ae2ee6e026892b0a57a97c93da23381bda1925de9757c0face4a9e3e13f",
+      "manifest_sha256": "ecb877b38c98c9873e296adc85b3be69ef5671e876c4539d273d2d94425c4c11"
+    }
+  },
+  "runtime": {
+    "device": "cuda:2",
+    "precision": "bfloat16",
+    "rope": "native Olmo2 RoPE",
+    "context_length": 2048,
+    "tokens_per_batch": 16384,
+    "logits_chunk": 4096,
+    "attention_implementation": "sdpa",
+    "fused_cross_entropy": true
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261218
+  },
+  "paired_ratio_upper": 1.02,
+  "development_admission": "A mode enters only if both original development paired PPL 95% ratio bounds have upper endpoints at most 1.02.",
+  "holdout_decision": "Each admitted mode must pass the same upper-endpoint threshold on both independent 2048-token cohorts.",
+  "selection": "Evaluate every admitted mode with its already exported checkpoint; apply no candidate edits or changes based on holdout performance.",
+  "code_sha256": {
+    "scripts/olmo2_plane_validation.py": "115c54a9744ba6f9f8a6034b728013a96b24ea8343581ffe3063cf0d56657e08",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498"
+  }
+}

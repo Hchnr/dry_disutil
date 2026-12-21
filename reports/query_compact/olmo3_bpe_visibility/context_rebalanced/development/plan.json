@@ -1,0 +1,118 @@
+{
+  "models": {
+    "teacher": {
+      "path": "data/models/olmo-base",
+      "files": {
+        "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      },
+      "encoding": "native",
+      "parameters": 7298011136,
+      "reindexed": false
+    },
+    "anchor": {
+      "path": "/tmp/dry_disutil_20261218/query_layered_frontier/tail_transport5098",
+      "files": {
+        "config.json": "69bbb2305d9c44d8c0b292630366e1b1eaf5a404b144225a3991d073444289f0",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "model.safetensors": "e68fbeaa3e5407ee27751c55c03c5b1cafe17c8b7a69d2f794b44d8e3b6a00eb",
+        "mapping.json": "43ac7ac025de4982339180b83ab491e3eedeb28a31c676e9d0a149d6a4ac5f10"
+      },
+      "encoding": "native",
+      "parameters": 6925971456,
+      "reindexed": false
+    },
+    "ascii": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_bpe_visibility/context_rebalanced",
+      "files": {
+        "model.safetensors": "0096f820cdc83192def92b69ecff4be43a620000246b4766529cce9e1e9739ce",
+        "merge_graph.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "visibility.json": "ea654830e88a9acb026e917afbe20db04fe90e6eb114752fca441888e7f5e96e",
+        "mapping.json": "dd57153bd282d76bf4300e0cd41d95b70456002d1f504f4ec236a3fbd58c0d1b",
+        "config.json": "d6428e0f6c6e2dfbf1ca0cadcf162692d511393bd067391c120d9978ce88142b",
+        "generation_config.json": "52e8c2bef1d50a9aa99ce1da2a586ec40f524c1eded9c9ece289f3146b909ded"
+      },
+      "encoding": "visibility",
+      "parameters": 6791753728,
+      "reindexed": true
+    }
+  },
+  "corpora": {
+    "pg19": {
+      "path": "data/pg19/wiki_pg19_validation.jsonl",
+      "documents": 50
+    },
+    "c4": {
+      "path": "data/compression_cross_domain/wiki_c4_validation.jsonl",
+      "documents": 128
+    }
+  },
+  "cached_scores": {
+    "teacher": {
+      "path": "reports/query_compact/olmo3_bpe_weight_trim/development_per_document.csv",
+      "name": "teacher"
+    },
+    "anchor": {
+      "path": "reports/query_compact/olmo3_bpe_joint_trim/development_per_document.csv",
+      "name": "teacher"
+    },
+    "context16384": {
+      "path": "reports/query_compact/olmo3_bpe_visibility/context_risk/development/per_document.csv",
+      "name": "ascii"
+    },
+    "ascii45": {
+      "path": "reports/query_compact/olmo3_bpe_visibility/ascii_development/per_document.csv",
+      "name": "ascii"
+    },
+    "ascii25": {
+      "path": "reports/query_compact/olmo3_bpe_visibility/ascii_wide/ascii_development/per_document.csv",
+      "name": "ascii"
+    }
+  },
+  "pairs": [
+    [
+      "ascii",
+      "teacher"
+    ],
+    [
+      "ascii",
+      "anchor"
+    ],
+    [
+      "ascii",
+      "context16384"
+    ],
+    [
+      "ascii",
+      "ascii45"
+    ],
+    [
+      "ascii",
+      "ascii25"
+    ]
+  ],
+  "scope": "One same-parameter FFN/vocabulary reallocation. Original English development and the legacy OPUS six-way are development for this variant; a mutually disjoint fresh OPUS gate is the independent multilingual result. The old context-risk gate stands unchanged.",
+  "byte_limit": 4096,
+  "context": 2048,
+  "tokens_per_batch": 8192,
+  "checksums": {
+    "scripts/score_olmo_ascii_bpe.py": "c8dcdf9fbd3acce9dce79dc53c6a3e48de262eccc3a4bfcbbf6ced4b18ff6615",
+    "scripts/score_olmo_wmt_bpe.py": "6f6a1e5a3e7d4f0677a5a5731489f1efffacb987a5157afa3244d313f5d79372",
+    "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_plan.json": "a2200ea3dfaa9ef43209f9d90dd2c1500a01d8ba64091c72d89cb09bad04d4a4",
+    "reports/query_compact/olmo3_bpe_weight_trim/development_per_document.csv": "b31908c6a324a3c53f50995f4218f929c820ac30a9d5d53f2a6fe94d906f9364",
+    "reports/query_compact/olmo3_bpe_joint_trim/development_per_document.csv": "109169828e8d256d6cd245d12fb03364de196ba8663c8a24156b5ade57d4e79f",
+    "reports/query_compact/olmo3_bpe_visibility/development_per_document.csv": "ffdd1447317ce9635904a5d64e947005e79febf1b61ab73902e07a7d8c288fdc",
+    "data/pg19/wiki_pg19_validation.jsonl": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+    "data/compression_cross_domain/wiki_c4_validation.jsonl": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0",
+    "reports/query_compact/olmo3_bpe_visibility/context_risk/development/per_document.csv": "1ea0698bc2827889eb20ae7ac6e775e48034920f2c21132764258bae1848d08b",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_development/per_document.csv": "ea7557c54fc3816c9074f77355a5069faa117d1a09719558a0c5446bd92b836d",
+    "reports/query_compact/olmo3_bpe_visibility/ascii_wide/ascii_development/per_document.csv": "4dcfded923ceb4cdb1777ace3f8d1f52602a5efaaa69ca020caacb93c119ee96",
+    "reports/query_compact/olmo3_bpe_visibility/context_rebalanced/plan.json": "05021e37c4a966ddcbf96adfee077642dc77140d44f221598323da230e19d817"
+  }
+}
