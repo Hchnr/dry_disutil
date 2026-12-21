@@ -1,0 +1,180 @@
+{
+  "original_file": "math_code_readiness_lock.json",
+  "original_sha256": "f95b3a6fb38f41fa300ab747a89c38b061f103239924c70e7c12f35a700bdd25",
+  "omitted_payload_fields": {
+    "ids": 11,
+    "question": 10,
+    "reference": 5
+  },
+  "public_evidence": {
+    "plan_sha256": "1cc7ef3eb079eb48ee72d7bbca3f83835a82e9be59f6a3fc35a98e9452da3f48",
+    "script_sha256": "f1db7d84da210412f0d0a1afa2c9597faad2a89745fd4a5c4233413b9ff1ba72",
+    "source_hashes": {
+      "configs/generation.json": "b8b592f4ddaf525e82653ca9abaae53ce9fcda0b7c3373f0084e0730d47e1ee4",
+      "src/drydistill/generation.py": "4ab9dfafeee3ed7c777e0b8030d4aa711743d752f42932640f7991963cbbd273",
+      "src/drydistill/code_test.py": "9015bc1798e5eb302019fa77228ba1dedee7a1a3fde7d3a70bfb7c64d928f884",
+      "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+      "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+      "configs/generation_data.json": "1e0ff352345719f7f2481b9398000e7d46200f72210a7547a5347340f87134b3",
+      "data/diagnostics/manifest.json": "f0b9ac05a2a20654f8881191a05034c663684930f2c914112a9e53f189211feb"
+    },
+    "tokenizer": {
+      "path": "data/models/olmo-math/tokenizer.json",
+      "sha256": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+    },
+    "evaluation_only_samples": {
+      "math": [
+        {
+          "id": "gsm-train-05429",
+          "task": "gsm_diag",
+          "answer": "20"
+        },
+        {
+          "id": "gsm-train-04938",
+          "task": "gsm_diag",
+          "answer": "160"
+        },
+        {
+          "id": "gsm-train-04880",
+          "task": "gsm_diag",
+          "answer": "10"
+        },
+        {
+          "id": "gsm-train-05937",
+          "task": "gsm_diag",
+          "answer": "42"
+        },
+        {
+          "id": "gsm-train-00567",
+          "task": "gsm_diag",
+          "answer": "9"
+        },
+        {
+          "id": "gsm-train-01605",
+          "task": "gsm_diag",
+          "answer": "27"
+        }
+      ],
+      "code": [
+        {
+          "id": "mbpp-val-571",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert max_sum_pair_diff_lessthan_K([3, 5, 10, 15, 17, 12, 9], 7, 4) == 62",
+            "assert max_sum_pair_diff_lessthan_K([5, 15, 10, 300], 4, 12) == 25",
+            "assert max_sum_pair_diff_lessthan_K([1, 2, 3, 4, 5, 6], 6, 6) == 21"
+          ]
+        },
+        {
+          "id": "mbpp-val-583",
+          "task": "mbpp_diag",
+          "question": "Write a function for nth catalan number.",
+          "tests": [
+            "assert catalan_number(10)==16796",
+            "assert catalan_number(9)==4862",
+            "assert catalan_number(7)==429"
+          ],
+          "ids": [
+            2,
+            9842,
+            264,
+            734,
+            369,
+            56229,
+            34454,
+            276,
+            1396,
+            627,
+            2,
+            13688,
+            25,
+            2105,
+            34454,
+            276,
+            5617,
+            7,
+            605,
+            15708,
+            11515,
+            4161,
+            198
+          ]
+        },
+        {
+          "id": "mbpp-val-530",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert negative_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8])==0.31",
+            "assert negative_count([2, 1, 2, -1, -5, 6, 4, -3, -2, 3, 4, 6, 8])==0.31",
+            "assert negative_count([2, 4, -6, -9, 11, -12, 14, -5, 17])==0.44"
+          ]
+        },
+        {
+          "id": "mbpp-val-551",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert extract_column([[1, 2, 3], [2, 4, 5], [1, 1, 1]],0)==[1, 2, 1]",
+            "assert extract_column([[1, 2, 3], [-2, 4, -5], [1, -1, 1]],2)==[3, -5, 1]",
+            "assert extract_column([[1, 3], [5, 7], [1, 3], [13, 15, 17], [5, 7], [9, 11]],0)==[1, 5, 1, 13, 5, 9]"
+          ]
+        },
+        {
+          "id": "mbpp-val-536",
+          "task": "mbpp_diag",
+          "question": "Write a function to select the nth items of a list.",
+          "tests": [
+            "assert nth_items([1, 2, 3, 4, 5, 6, 7, 8, 9],2)==[1, 3, 5, 7, 9] ",
+            "assert nth_items([10,15,19,17,16,18],3)==[10,17] ",
+            "assert nth_items([14,16,19,15,17],4)==[14,17]"
+          ],
+          "reference": "def nth_items(list,n):\r\n return list[::n]"
+        },
+        {
+          "id": "mbpp-val-514",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert sum_elements((7, 8, 9, 1, 10, 7)) == 42",
+            "assert sum_elements((1, 2, 3, 4, 5, 6)) == 21",
+            "assert sum_elements((11, 12 ,13 ,45, 14)) == 95"
+          ]
+        }
+      ]
+    },
+    "deduplication": {
+      "gsm_diag": {
+        "items": 32,
+        "exact_matches": 0,
+        "embedded_prompts": 0,
+        "eightgrams": 0
+      },
+      "gsm8k": {
+        "items": 1319,
+        "exact_matches": 0,
+        "embedded_prompts": 0,
+        "eightgrams": 0
+      },
+      "mbpp_diag": {
+        "items": 32,
+        "exact_matches": 0,
+        "embedded_prompts": 0,
+        "eightgrams": 0
+      },
+      "humaneval": {
+        "items": 164,
+        "exact_matches": 0,
+        "embedded_prompts": 0,
+        "eightgrams": 0
+      },
+      "ifeval_all": {
+        "items": 541,
+        "exact_matches": 0,
+        "embedded_prompts": 0,
+        "eightgrams": 0
+      }
+    },
+    "stops": [
+      100257,
+      100265
+    ]
+  }
+}

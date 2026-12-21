@@ -1,0 +1,32 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_trajectory_nullspace_fit.py": "849315d4c70bcf52f4d732d2dedd80e59b0d7526b1b9c0f7db7607f66aea49df",
+    "reports/delta_geometry/olmo3_think_complementarity/trajectory_nullspace/oracle_protocol.json": "f626cc961b08720abb759ce9c005aad888e90659bc1e115c3e0fd0b325c440aa",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_trajectory_nullspace_capture.py": "388f71f0e24808f68c6237aa60ff856b7ec7cc46075a2d2b44cf9420e74d0b9a",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_causal_late_margin_fit.py": "7bdd76b9302ee4513d3aaeca7383fb6edd8f6045c6277c4cd73883b1fb985e40",
+    "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619"
+  },
+  "target_tensor": "model.layers.31.mlp.down_proj.weight",
+  "scales": [
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "feedback_rounds": [
+    0,
+    2,
+    6
+  ],
+  "body_relative_frobenius_cap": 0.002,
+  "fork_margin": 0.375,
+  "ridge": 0.02,
+  "minimum_exact_oracle_paths": 2,
+  "minimum_old_guard_winners": 22,
+  "maximum_equal_dose_error": 0.005,
+  "basis": "FP64 thin QR of all exact baseline inputs outside the five forced actions, including pre-fork and natural EOS states, and all previously frozen old guards. No score filters.",
+  "solve": "Project the fork input to the QR complement. Use derivatives through the two real RMS normalizations for the top three rivals at each of the five branches. Solve the normalized ridge Gram system in closed form. All continuous edited outputs are zero on protected inputs.",
+  "rounding": "For each scale and fixed feedback count, subtract the protected component of the actual BF16-rounded update from the shadow delta at unit rate. Use a fresh shadow for every scale.",
+  "admission": "Before searching, verify exact native BF16 winners, top values and down outputs for the unchanged shape-preserving tail graph. Scan the frozen order SCALES × FEEDBACK; first candidate preserving every action and native EOS on at least two complete oracle paths, at least 22 old guard winners, and with both matched reverse norm and superior complete oracle count qualifies. Cold native free generation validates the predicted paths."
+}

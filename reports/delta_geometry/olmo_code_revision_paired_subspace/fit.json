@@ -1,0 +1,150 @@
+{
+  "plan_sha256": "119c92f0edf97859bd093b7b4273f1b463afc3e228b2ff087470ea0ca7ab0c1f",
+  "positive_ids": [
+    "gsm8k-author-train-6931",
+    "gsm8k-author-train-4413"
+  ],
+  "positive_teacher_outcomes": [
+    {
+      "id": "gsm8k-author-train-6931",
+      "old": [
+        1,
+        "eos",
+        372
+      ],
+      "new": [
+        1,
+        "length",
+        512
+      ]
+    },
+    {
+      "id": "gsm8k-author-train-4413",
+      "old": [
+        1,
+        "eos",
+        463
+      ],
+      "new": [
+        1,
+        "length",
+        512
+      ]
+    }
+  ],
+  "guard_code_ids": [
+    "code-revision-guard-first_cold",
+    "code-revision-guard-reflect_edges",
+    "code-revision-guard-twice_left",
+    "code-revision-guard-letter_pairs",
+    "code-revision-guard-clip_word"
+  ],
+  "guard_positions": 62,
+  "target_positions": 4,
+  "replay_tokens_per_full_pass": 11236,
+  "trace_sha256": {
+    "old": "79004252f01dd54ee6c934daff28cc7f4cbce1c3d0f3f0de7762a7472730e263",
+    "new": "df1440bfd71b5e87e110dda30ef04361112963cea017b5ab2ec44a829a89f99b"
+  },
+  "diagnostic": {
+    "guard_rank": 62,
+    "positive_rank": 4,
+    "maximum_linearized_margin_change": 0.007585630752146244,
+    "target_guard_dot_max": 0.043468475341796875,
+    "control_guard_dot_max": 0.0006272792816162109
+  },
+  "actual_edits": {
+    "repair": {
+      "storage_sha256": "e7f1068c6c796e6db16cc0adf40182332e8ee51397073db30750171442af13f6",
+      "scale": 1.0,
+      "squared_displacement": 5.077915669258253e-05,
+      "coordinates_changed": 424740,
+      "max_guard_logit_change": 0.25,
+      "changed_guard_top1": 0,
+      "positions": [
+        {
+          "id": "gsm8k-author-train-6931",
+          "kind": "branch",
+          "prefix_tokens": 104,
+          "old_token": 374,
+          "pre_edit_margin": -0.2265625,
+          "post_edit_margin_fixed_competitor": -0.21875,
+          "old_token_now_top1": false
+        },
+        {
+          "id": "gsm8k-author-train-6931",
+          "kind": "old_correct_eos",
+          "prefix_tokens": 468,
+          "old_token": 100257,
+          "pre_edit_margin": 2.5078125,
+          "post_edit_margin_fixed_competitor": 2.5078125,
+          "old_token_now_top1": true
+        },
+        {
+          "id": "gsm8k-author-train-4413",
+          "kind": "branch",
+          "prefix_tokens": 122,
+          "old_token": 2100,
+          "pre_edit_margin": -0.5,
+          "post_edit_margin_fixed_competitor": -0.5,
+          "old_token_now_top1": false
+        },
+        {
+          "id": "gsm8k-author-train-4413",
+          "kind": "old_correct_eos",
+          "prefix_tokens": 579,
+          "old_token": 100257,
+          "pre_edit_margin": 6.625,
+          "post_edit_margin_fixed_competitor": 6.625,
+          "old_token_now_top1": true
+        }
+      ]
+    },
+    "control": {
+      "storage_sha256": "f603c86a92454594ed8e951f905c4c82567997dd8f9d51d906c15ba73d39c483",
+      "scale": 1.628349781036377,
+      "squared_displacement": 5.0779150443250586e-05,
+      "coordinates_changed": 1099442,
+      "max_guard_logit_change": 0.25,
+      "changed_guard_top1": 0,
+      "positions": [
+        {
+          "id": "gsm8k-author-train-6931",
+          "kind": "branch",
+          "prefix_tokens": 104,
+          "old_token": 374,
+          "pre_edit_margin": -0.2265625,
+          "post_edit_margin_fixed_competitor": -0.2265625,
+          "old_token_now_top1": false
+        },
+        {
+          "id": "gsm8k-author-train-6931",
+          "kind": "old_correct_eos",
+          "prefix_tokens": 468,
+          "old_token": 100257,
+          "pre_edit_margin": 2.5078125,
+          "post_edit_margin_fixed_competitor": 2.5078125,
+          "old_token_now_top1": true
+        },
+        {
+          "id": "gsm8k-author-train-4413",
+          "kind": "branch",
+          "prefix_tokens": 122,
+          "old_token": 2100,
+          "pre_edit_margin": -0.5,
+          "post_edit_margin_fixed_competitor": -0.5,
+          "old_token_now_top1": false
+        },
+        {
+          "id": "gsm8k-author-train-4413",
+          "kind": "old_correct_eos",
+          "prefix_tokens": 579,
+          "old_token": 100257,
+          "pre_edit_margin": 6.625,
+          "post_edit_margin_fixed_competitor": 6.625,
+          "old_token_now_top1": true
+        }
+      ]
+    }
+  }
+}

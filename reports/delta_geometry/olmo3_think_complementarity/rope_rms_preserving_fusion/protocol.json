@@ -1,0 +1,81 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_rope_rms_preserving_fusion.py": "b06a89f78587982f2957edae850654f61d61ce3609227d12e1e91cfda6dbadf0",
+    "reports/delta_geometry/olmo3_think_complementarity/swiglu_moment_interpolation/protocol.json": "37db82c9b8b40d34c3c02c784679c10009227f5ae79bdf5833f3f87a6df335a3",
+    "reports/delta_geometry/olmo3_think_complementarity/weight_only_row_transport/anchor_alias_rows/interpolate_75.json": "e238cf50acc68252f48019cacb719eb464acd943925768a8813d591f8afec5cb",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model/config.json": "c395e580e9e181b271048bbef57d0316ea7f2aea17761340c7cc6ccec6241119",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/weight_only_row_transport/interpolate_75/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973"
+  },
+  "sources": {
+    "anchor": {
+      "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked",
+      "shards": {
+        "model.safetensors": "33a0a644ffb511bdca87fbd74449644527c1d79aed9050283760bba8be8ad512"
+      },
+      "receipt": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked.json"
+    },
+    "think": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model",
+      "shards": {
+        "model-00001-of-00003.safetensors": "611c266f99a1e0575ba9f595e2f44e103aaa03a0c83b244725d6598aee934a7d",
+        "model-00002-of-00003.safetensors": "a032a27f1768184ad0d955752e3564c14b7d1c673d1630f0df7429a439da4f41",
+        "model-00003-of-00003.safetensors": "50ba91f88796c1ed04cacdb9271fa02d213722734dffe05d399eb27bcff7129b"
+      }
+    },
+    "mixed": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/weight_only_row_transport/interpolate_75",
+      "shards": {
+        "model-00001-of-00003.safetensors": "441287310557cbd39bc1ccd577a48421495f7bdd7b1f1f6e885a9ddac11c9c81",
+        "model-00002-of-00003.safetensors": "89d1f8d7514a33933e35951bd8462c9b3722d0422923ed3fe89b3f0a2ef7aee0",
+        "model-00003-of-00003.safetensors": "f0e3c26548797842b86b8f57e15906885670b98af6e51fc4cc89b22ba4b51b24"
+      }
+    }
+  },
+  "parameters": 7298011136,
+  "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "alpha": 0.75,
+  "maximum_abs_radians": 0.03125,
+  "angle_step": 0.00390625,
+  "roles": [
+    "aligned",
+    "reversed"
+  ],
+  "calibration_tokens": 0,
+  "sample_forwards": 0,
+  "gradients": 0,
+  "scope": "Select independent real 2x2 Q and K rotations within every native RoPE plane. Fit both real and imaginary parts of the anchor/Think complex kernel by a fixed angular grid. Retain the mixed gains, relative positions and all other weights. Each real rotation preserves the exact input RMS quadratic form before BF16 rounding. Normalize the target teacher factors by weight-only isotropic projection RMS. Select identity if rounding removes local geometric improvement. Compare identical per-plane angles with reversed signs and unchanged physical interpolation."
+}

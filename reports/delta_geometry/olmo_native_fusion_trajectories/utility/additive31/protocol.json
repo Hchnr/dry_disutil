@@ -1,0 +1,113 @@
+{
+  "model_paths": {
+    "additive31": "/tmp/dry_disutil_20261218/olmo_swiglu_function_arithmetic/control"
+  },
+  "frozen_files": {
+    "additive31": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo_swiglu_function_arithmetic/control/config.json",
+        "sha256": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo_swiglu_function_arithmetic/control/tokenizer.json",
+        "sha256": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+      }
+    }
+  },
+  "gate": {
+    "wiki_test_ppl_upper_relative_percent": 5,
+    "macro_tasks": [
+      "piqa",
+      "arc_easy",
+      "hellaswag"
+    ],
+    "macro_accuracy_lower_pp": -1,
+    "each_core_task_lower_pp": -3,
+    "secondary_tasks": [
+      "boolq_validation",
+      "arc_challenge_test"
+    ]
+  },
+  "datasets": {
+    "piqa": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/piqa.jsonl",
+        "sha256": "e1fbce1cb24def23191ca111d1d266332abb98860e0948b71dda41cddd07195f"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 1838
+    },
+    "arc_easy": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/arc_easy.jsonl",
+        "sha256": "4b7fd03ace8e5389f1dce63b632ea5b89d7871265ca21694233f075c0f559b84"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 2376
+    },
+    "hellaswag": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/hellaswag.jsonl",
+        "sha256": "3d34b737c1fe218c8b890cf71e26aff20dea7d8c6b83d0eea6780032535dfa78"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 10042
+    }
+  },
+  "scorer": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_olmo31_topology_utility.py": "0c6e662302206e541d51ef97635853b3d1ca19d95f684721b3270eb3832e00d8",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_rebalanced_fusion_utility.py": "4df1377b8f25786e67ee62aa209320fbeae5aafa9a9a95637bbd289a0a9a3f2e",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/report_query_quality_gate.py": "d2525aa8a4a1b966ec96c7718ce5e927fb3b318fdb80e66111b89548cec1cb74",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498"
+  },
+  "settings": {
+    "context_length": 2048,
+    "tokens_per_batch": 8192,
+    "logits_chunk": 4096,
+    "precision": "BF16",
+    "cross_entropy": "FP32 fused",
+    "rope": "default sliding, YaRN global",
+    "choice_score": "log likelihood per Unicode code point, original repository protocol",
+    "paired_bootstrap": 10000,
+    "seed": 20261218
+  },
+  "reference_outputs": {
+    "results/query_quality_gate/piqa/teacher/piqa.jsonl": "5f5699ec342ae3ff35a2f60c931dccab2dfecf8d4a7740400b24645a75c3a956",
+    "results/query_quality_gate/piqa/teacher/collected.json": "eeb028e1bce79b617637fb059d1522bd72de5e370267463259b4889f9a235553",
+    "results/ifeval_fusion/olmo31_ffn128_topology/utility/piqa/teacher/piqa.jsonl": "9d0755a4d586485bbe84b781858c61bb7990d12562f9e5433479f573fe33c69d",
+    "results/ifeval_fusion/olmo31_ffn128_topology/utility/piqa/teacher/collected.json": "d931e55cddfb2a4de4ddb6ee5b10886fd6c0d0b903231af13c2d591c1a72ad91",
+    "results/query_quality_gate/arc_easy/teacher/arc_easy.jsonl": "e261a1ba4f4d4760e18da78f2b2dfe988a921d60fb643b98342bc8e240703fab",
+    "results/query_quality_gate/arc_easy/teacher/collected.json": "8f3b72a4afe532c8e05f0c4b5875b7b508744eefa6b88a5415217fb74755021b",
+    "results/ifeval_fusion/olmo31_ffn128_topology/utility/arc_easy/teacher/arc_easy.jsonl": "450324c7c4ae023062edda9e18a3379f63ee473762f9ba9319876dadfe3987c7",
+    "results/ifeval_fusion/olmo31_ffn128_topology/utility/arc_easy/teacher/collected.json": "0ec6503db701b75d72e8f3902e50d69070a5e07a33b3f5e2da9359a6adbb7bd1",
+    "results/query_quality_gate/hellaswag/teacher/hellaswag.jsonl": "667333e8440cb248ffb3d63a48fe7934feb932fd4cb2f081f882f284fcb1d0cd",
+    "results/query_quality_gate/hellaswag/teacher/collected.json": "8a48a2bc18dfb55bcbd243e976a44883139c6724dbc6abd234e7a17836b66e94",
+    "results/ifeval_fusion/olmo31_ffn128_topology/utility/hellaswag/teacher/hellaswag.jsonl": "be8776aadf7a6cc2fb3c9a65086b63b6e4eb42f0d49d42d5fc8319d0970f0080",
+    "results/ifeval_fusion/olmo31_ffn128_topology/utility/hellaswag/teacher/collected.json": "b6929576094112391b96ba271938a9dc9d3c820c1b24b5d52e1af52397e611b0"
+  },
+  "count": 7298011136,
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_native_fusion_utility.py": "31f4c564b6be0ebf45f566ad1ebac0fe5ad5f58800efff976bb136cfeb669f06",
+    "/tmp/dry_disutil_20261218/olmo_swiglu_function_arithmetic/control/fusion.json": "e45fc03891a523c567f5d974a28c29b55ae2c67a752da786bb061f293fa687dc",
+    "reports/delta_geometry/olmo_native_fusion_trajectories/protocol.json": "ca336d7bbb9b84228e8271f9269a691f14aaf345957f949bcb6d77ca655fd802",
+    "reports/delta_geometry/olmo31_ffn128_topology/utility/protocol.json": "0f09036a7b33a53a581747672df9b04417668c7da1d598796761b633176887a9",
+    "reports/query_compact/quality_gate_protocol.json": "54435001d293d5af2ddf978a2b77f953d7b3035e095cc07b0ce84ec57c19a85b"
+  },
+  "parameters": "Stock-size parameter budget; common-base three-task gate and Code 3.1 reference."
+}

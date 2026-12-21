@@ -1,0 +1,24 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_causal_late_margin_fit.py": "7bdd76b9302ee4513d3aaeca7383fb6edd8f6045c6277c4cd73883b1fb985e40",
+    "reports/delta_geometry/olmo3_think_complementarity/causal_late_margin/development_protocol.json": "3e8199f17fa8cc38af136ee2faf6d99e5973fcaa1bd967401b211d405d6c1afe",
+    "reports/delta_geometry/olmo3_think_complementarity/causal_late_margin/development_scope_review.json": "05d1e74cef8945c3e25895a1aa66043d3f6a234a8495e048551187d094f1b76d",
+    "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619"
+  },
+  "target_tensor": "model.layers.31.mlp.down_proj.weight",
+  "roles": [
+    "fitted",
+    "reverse"
+  ],
+  "minimum_positive_teacher_advantage": 0.0625,
+  "competing_mixed_logits_per_action": 3,
+  "dual_ridge": 0.02,
+  "chosen_grid": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "body_dose_cap": 0.0015,
+  "linearization": "Pull back target-minus-competitor through the last output norm and post-MLP norm. Use its outer product with the incoming down-projection activation. Joint Gram is (gradient inner product) times (feature inner product). Solve a nonnegative dual for minimum-norm margin inequalities with ridge. Guard natural mixed winners.",
+  "finite_checks": "Each consecutive forced action needs a native B1 teacher edge >=0.0625 on the exact captured prefix. Use at least two complete causal witnesses. Require a >=0.25 physical native target margin over each of three competitors on at least half the first actions, 90% guard winner retention, and higher median first-action margin than equal physical dose reversed direction. Choose the smallest frozen scale that qualifies."
+}

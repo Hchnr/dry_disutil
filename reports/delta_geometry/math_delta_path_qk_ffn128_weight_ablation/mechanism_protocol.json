@@ -1,0 +1,79 @@
+{
+  "source_files": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_fused_qk_ffn_balanced.py": "101048044a539595e382f589c438c8975cefaa9a41746d4cc5cfd2d1aca98bf7",
+    "reports/delta_geometry/math_delta_path_qk_energy_calibration/protocol.json": "0464cd7a4ae8de3fbcaa576e1a28ec12cbb9fdf26accf988b5ca6943664097a4",
+    "reports/delta_geometry/math_delta_path_qk_ffn128_weight_ablation/scores.json": "bbbe353cf53ee92374282e9e16c4e7ac07f8541b9bfa9d01d0fa9c5a4e9ff135",
+    "/tmp/dry_disutil_20261218/math_delta_path/directional/fusion.json": "b9c67cc49ac64a2fa4d6f455d12efae05f46729eec40e9f08aec257a02399851",
+    "reports/delta_geometry/math_delta_path_qk_ffn_budget/ffn128.json": "bb3ee6b9b19db9d4cef941c304e70616955901b975a925922e38c91e885d9d61",
+    "reports/delta_geometry/math_delta_path_qk_ffn128_weight_ablation/mapping.json": "1b20a0b972a3fdc80547b6da1d7d84ae77862cba79be8e68ee8e4d4ed35f797b",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "scripts/ifeval_rollout_margin.py": "85adf0b875c543e6d33d9e3138fd34ecae5748f1e5ea56fe69816cf53eb30b63"
+  },
+  "dense_checkpoint_sha256": "b9c67cc49ac64a2fa4d6f455d12efae05f46729eec40e9f08aec257a02399851",
+  "masks": {
+    "diagonal": "reports/delta_geometry/math_delta_path_qk_ffn_budget/ffn128.json",
+    "balanced": "reports/delta_geometry/math_delta_path_qk_ffn128_weight_ablation/mapping.json"
+  },
+  "frozen_prompt_positions": [
+    {
+      "id": "readout-train-1307",
+      "task": "gsm_diag",
+      "positions": 230
+    },
+    {
+      "id": "readout-train-4899",
+      "task": "gsm_diag",
+      "positions": 242
+    },
+    {
+      "id": "readout-train-2335",
+      "task": "gsm_diag",
+      "positions": 226
+    },
+    {
+      "id": "readout-train-396",
+      "task": "gsm_diag",
+      "positions": 230
+    },
+    {
+      "id": "readout-train-6141",
+      "task": "gsm_diag",
+      "positions": 261
+    },
+    {
+      "id": "mbpp-author-919",
+      "task": "mbpp_diag",
+      "positions": 89
+    },
+    {
+      "id": "mbpp-author-825",
+      "task": "mbpp_diag",
+      "positions": 84
+    },
+    {
+      "id": "mbpp-author-635",
+      "task": "mbpp_diag",
+      "positions": 141
+    },
+    {
+      "id": "mbpp-author-943",
+      "task": "mbpp_diag",
+      "positions": 139
+    },
+    {
+      "id": "mbpp-author-796",
+      "task": "mbpp_diag",
+      "positions": 105
+    }
+  ],
+  "input_tokens": 1747,
+  "scope": "All tokens from the existing separate mechanism-only replay. None were used by either zero-data FFN128 mask construction. Measure original dense directional layer states with native layered RoPE and no cache. No model updates, no replacement hooks, fresh performance selection or backward.",
+  "definitions": {
+    "channel_h2": "Squared activation mass on deleted columns divided by complete native SwiGLU mass.",
+    "removed_pre_fp32": "Squared contribution of removed columns using the same dense down weights and identical BF16 h, computed with FP32, divided by the complete FP32 contribution.",
+    "native_pre_bf16": "Squared difference between the native dense down_proj and BF16 down_proj of the actual retained columns in source order, divided by the dense native output energy.",
+    "post_rms_bf16": "Apply the original post-FFN RMSNorm to both BF16 branch outputs at the original position. Divide squared difference by squared energy of the dense normalized branch.",
+    "after_residual_bf16": "Apply the original additive BF16 residual after post-FFN RMSNorm. Divide the squared difference by squared dense residual-plus-branch energy."
+  },
+  "aggregation": "For each layer and domain pool denominators and numerators across its exact positions. Report per-layer ratios, 32-layer medians, quartiles, worst layer, max paired gap, and four 8-layer bands."
+}

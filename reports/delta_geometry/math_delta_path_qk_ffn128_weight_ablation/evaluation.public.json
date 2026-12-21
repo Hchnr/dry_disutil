@@ -1,0 +1,51 @@
+{
+  "original_file": "evaluation.json",
+  "original_sha256": "a2fa47c727dd0a64a00b177c8a53c3124cca95ed668b8a0eb355c1b0f4c57cf2",
+  "omitted_payload_fields": {
+    "prefix": 1,
+    "prompt": 1
+  },
+  "public_evidence": {
+    "original_reserve_protocol_sha256": "17c4a899db715b4dc4e660f75ae8f98076d218769f2ddfe8dd3f676fa87243cc",
+    "original_reserve_score_sha256": "af4116f5a4847e37994087bcbd2ca2876938892192400e959e8d504442ec1254",
+    "original_model_file_sha256": "bb3ee6b9b19db9d4cef941c304e70616955901b975a925922e38c91e885d9d61",
+    "candidate_mapping_sha256": "1b20a0b972a3fdc80547b6da1d7d84ae77862cba79be8e68ee8e4d4ed35f797b",
+    "construction_protocol_sha256": "bdc5c69faed7c69882a2dd1d6e4e91d33517cad3beb062757cca95e3b7b24d33",
+    "settings": {
+      "version": "olmo3-dry-v1",
+      "seed": 20261217,
+      "math": {
+        "max_new": 512,
+        "suffix": "\n\nRemember to put your answer on its own line after \"Answer:\"\n"
+      },
+      "human": {
+        "max_new": 384,
+        "prompt": "raw function completion"
+      },
+      "mbpp": {
+        "max_new": 384
+      },
+      "decoder": "greedy",
+      "bos": false,
+      "stops": [
+        100257,
+        100265
+      ],
+      "batch_size": 24,
+      "cache_length": 896,
+      "bootstrap": 10000,
+      "tokenizer": "data/models/olmo-math/tokenizer.json"
+    },
+    "frozen_cohort": "reserve",
+    "checkpoint_params": 6932262912,
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_fused_qk_ffn_balanced.py": "80d55af410549a5f0c1b07aca652ab26ca0154ac76c3f49d8800e9267a1425ff",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/math_counterfactual_protocol.py": "413a02e590bbb661be075ba1254cb195f6c122edae0d729739403c5d7046e1e6",
+      "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+      "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+      "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+      "src/drydistill/generation.py": "4ab9dfafeee3ed7c777e0b8030d4aa711743d752f42932640f7991963cbbd273"
+    },
+    "comparison": "The original 160-item reserve with the same Prompt, BF16, native CompactProjection, layered RoPE, Flash Decoder and stopping rules. Retain original FFN128 scores for identical IDs."
+  }
+}

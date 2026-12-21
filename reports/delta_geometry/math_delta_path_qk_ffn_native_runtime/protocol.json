@@ -1,0 +1,106 @@
+{
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_fused_qk_ffn_native.py": "ba4be26118d973c0ac45b8923902b811408c7ca2a2e63fc551de497e8c3caac5",
+    "reports/delta_geometry/math_delta_path_qk_ffn_budget/protocol.json": "17c4a899db715b4dc4e660f75ae8f98076d218769f2ddfe8dd3f676fa87243cc",
+    "reports/delta_geometry/math_delta_path_qk_ffn_budget/ffn128.json": "bb3ee6b9b19db9d4cef941c304e70616955901b975a925922e38c91e885d9d61",
+    "reports/delta_geometry/math_delta_path_direct_qk/deployment.json": "fb562b44b54b666558b88bc8e751b98ab38db9384bb44db1c150c6f39a551d3e",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "data/models/olmo-math/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+  },
+  "roles": {
+    "dense": {
+      "path": "/tmp/dry_disutil_20261218/math_delta_path/directional",
+      "params": 7298011136,
+      "receipt_sha256": "b9c67cc49ac64a2fa4d6f455d12efae05f46729eec40e9f08aec257a02399851",
+      "shards": {
+        "model-00001-of-00003.safetensors": "1c5c0c02d60b8b03667db664c95b6c2021c723b221468ad1d5a99b87bef775dd",
+        "model-00002-of-00003.safetensors": "2871ba7e93a29c3244657b33db3d70d685e1356c209a6181f651a389369f9cbb",
+        "model-00003-of-00003.safetensors": "7ef282c8e6c7bcfdfe68bbfa4a369877b2afa424be6f3494748a829a2baf9447"
+      },
+      "config_sha256": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85"
+    },
+    "qk_only": {
+      "path": "/tmp/dry_disutil_20261218/math_delta_path/directional-direct-qk-eval-single",
+      "params": 6932262912,
+      "receipt_sha256": "fb562b44b54b666558b88bc8e751b98ab38db9384bb44db1c150c6f39a551d3e",
+      "shards": {
+        "model.safetensors": "e39221c781555a4ef17c126f284e0720336652eaaf9d609668fa5675754a2c63"
+      },
+      "config_sha256": "ca883a07e88c445b046568967acea657ca61e6b470f09f5ef845f75998d12ba4"
+    },
+    "ffn128": {
+      "path": "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128",
+      "params": 6932262912,
+      "receipt_sha256": "bb3ee6b9b19db9d4cef941c304e70616955901b975a925922e38c91e885d9d61",
+      "shards": {
+        "model.safetensors": "ab4a9b36ec3ecd7428cdbc7e87216583148f9c21d30f212362923e63ecd11cad"
+      },
+      "config_sha256": "8388a601fd6a2f1fe80660228b5f3f87fe5328e43a44d3d2f3a60ae616383f83"
+    }
+  },
+  "prefixes": {
+    "c4": {
+      "id": "c4-host-holdout-3-020143",
+      "prompt_tokens": 384,
+      "dataset": "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl",
+      "data_sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "token_fingerprint": "b03e527bd332c81c0738b2a80f0ac409c034988e4780d28ede770ee45861a2b3",
+      "next64_fingerprint": "1a4c5c0822065d1c30816ee620c8716b24b91c460a9e5998c5b3a02f0e3bc3fe"
+    },
+    "pg19": {
+      "id": "pg19-validation-16959",
+      "prompt_tokens": 768,
+      "dataset": "data/pg19_long/wiki_pg19_validation.jsonl",
+      "data_sha256": "3658731d0f69813317d161a4eac249f157ab50d790d16d78f1a861aed57aed79",
+      "token_fingerprint": "5cfd8ba2389ecc9d6a44e072544e61bdf8900371390f12180d3113da015fd55f",
+      "next64_fingerprint": "ba41540c90b268e0e54bfff878d82240a81f4a67edf8bc1f30a68f1f202e46d5"
+    }
+  },
+  "excluded_runtime_protocols": {
+    "reports/query_compact/olmo2_qk_pair_graph/plan.json": "e32b93e54f4bff0af259b28bfd6dad9f746e80cf97dd1a883cb96802b0416de4",
+    "reports/query_compact/olmo2_qk_pair_graph/teacher_plan.json": "5c75b52350662c5b11ea7a88cb1717d3871ebb1afb7d8ef9df78c87af0267c2f",
+    "reports/query_compact/olmo2_prefill_restore/plan.json": "7ff4c8e30cb5963b0affa777fe26d13c25918d3455d7f411c4a293fed77fe23d",
+    "reports/query_compact/olmo2_prefill_restore/alignment_plan.json": "370191808a84a5a5bb95778eb469657bed5a39513a35df600ca3f4c8a39f2443",
+    "reports/query_compact/olmo2_aligned_prefill/plan.json": "bb13234a64631697027e72ba83b9de27c1b5e10bad5965be36b4664a54795c5f",
+    "reports/query_compact/olmo2_physical_qk_alignment/timing_protocol.json": "d221ad7a0cf9d3c3954f972c2c7d2eabc4647f61d382607cd4cc19b04d09b8ee",
+    "reports/query_compact/olmo2_decode_norm_independent/protocol.json": "307353d6b86062798e24504f30d13ff52decea0fe8cf3c036105246fe44faa3e",
+    "reports/query_compact/olmo2_decode_norm_b2/protocol.json": "95499d3fadef94d46e1fc1abdaf6ee02418dd68dca7e95eca4c15f2f76e4cb6b"
+  },
+  "excluded_prior_document_ids": [
+    "c4-host-holdout-2-007495",
+    "c4-host-holdout-2-010956",
+    "c4-host-holdout-2-026026",
+    "c4-host-holdout-2-028449",
+    "c4-host-holdout-2-033814",
+    "c4-host-holdout-3-004546",
+    "c4-host-holdout-3-011584",
+    "c4-host-holdout-3-025973",
+    "c4-host-holdout-3-026611",
+    "c4-host-holdout-3-044358",
+    "pg19-test-2544",
+    "pg19-test-3247",
+    "pg19-test-37006",
+    "pg19-test-58598",
+    "pg19-validation-28776",
+    "pg19-validation-34016",
+    "pg19-validation-34100",
+    "pg19-validation-43423",
+    "pg19-validation-51859",
+    "pg19-validation-6404"
+  ],
+  "batch": 1,
+  "cache": 896,
+  "decode_steps": 64,
+  "repeat_rounds": 9,
+  "warmup_steps": 4,
+  "rope": "Original layered Olmo3 decoder",
+  "runtime": "Default structure/Flash, prior Decoder.prefill and Step, no extra restoration/fusion or runtime replacement.",
+  "residency": "All CPU checkpoints use the same default loader and BF16. Rotate GPU one arm at a time due memory. Each residency uses the same fresh capture, warmup and timing. Transfers, model load and capture are outside request timing.",
+  "prefix_selection": "drydistill/olmo3-math-code-native-allocation-speed/v1/",
+  "phase": "Use event and wall time for first-token argmax, 64 corpus continuation steps with standard host synchronization, and complete requests.",
+  "behavior": "Distinguish weight divergence from loader math. Finite same-model raw scores only. Different weights may produce different logits or free generations; disagreement never rejects a timing arm."
+}

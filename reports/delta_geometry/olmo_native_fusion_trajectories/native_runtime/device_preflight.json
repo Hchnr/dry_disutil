@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_native_fusion_legacy.py": "59d7f906d397934c90fd0c26404dc1e1bfcbe679be0b244b56cc42b442516814",
+    "reports/delta_geometry/olmo_native_fusion_trajectories/lift_legacy.json": "ceb0b4afc75195cfb6f0347631ced42cfa9b6da07b1ce0127cfc9df41c617ae4",
+    "data/models/olmo-code/source.json": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c",
+    "reports/delta_geometry/math_delta_path_qk_ffn_native_runtime/protocol.json": "b83f3affbda53bf56b5d1f5e896a9d0e0ad599e500905d35dcc49e742aab8c5d",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_fused_qk_ffn_native.py": "ba4be26118d973c0ac45b8923902b811408c7ca2a2e63fc551de497e8c3caac5",
+    "results/ifeval_fusion/olmo_native_fusion_trajectories/lift_legacy/formal.done.json": "2142dbc65bb4e755bf938ca1172dfbe5c8c4e728912f879f90c3751be8e5379c"
+  },
+  "prefixes": {
+    "c4": {
+      "id": "c4-host-holdout-3-020143",
+      "prompt_tokens": 384,
+      "dataset": "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl",
+      "data_sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "token_fingerprint": "b03e527bd332c81c0738b2a80f0ac409c034988e4780d28ede770ee45861a2b3",
+      "next64_fingerprint": "1a4c5c0822065d1c30816ee620c8716b24b91c460a9e5998c5b3a02f0e3bc3fe"
+    },
+    "pg19": {
+      "id": "pg19-validation-16959",
+      "prompt_tokens": 768,
+      "dataset": "data/pg19_long/wiki_pg19_validation.jsonl",
+      "data_sha256": "3658731d0f69813317d161a4eac249f157ab50d790d16d78f1a861aed57aed79",
+      "token_fingerprint": "5cfd8ba2389ecc9d6a44e072544e61bdf8900371390f12180d3113da015fd55f",
+      "next64_fingerprint": "ba41540c90b268e0e54bfff878d82240a81f4a67edf8bc1f30a68f1f202e46d5"
+    }
+  },
+  "models": {
+    "teacher": "data/models/olmo-code",
+    "student": "/tmp/dry_disutil_20261218/olmo_native_fusion_trajectories/lift_legacy"
+  },
+  "checkpoints": {
+    "teacher": {
+      "model-00001-of-00003.safetensors": "7714e11a8d367ebc1b9dfb687ebbe88fb7243f2f7556afc500a270238e1f5107",
+      "model-00002-of-00003.safetensors": "1a86b0add5c62209e1661460690c56532843e596d4abd85c4c1e604af710aaf6",
+      "model-00003-of-00003.safetensors": "c8b77ff7162e6f4c1458668fe9eac752e60e18c5848727c68964adb3359bd852",
+      "config.json": "ef558ed6af54ec61e9547b60523a6a066f891d1e8d52331fdaeb685864378e30",
+      "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+    },
+    "student": {
+      "model.safetensors": "f7eb0b2da4efb8522282ba1ca15f7771a14128c75261fdd6d126c4271483d32e",
+      "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+      "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+    }
+  },
+  "cache": 896,
+  "parameters": 7298011136,
+  "rounds": 12,
+  "steps": 64,
+  "batch": 1,
+  "execution": "Both stock-sized checkpoints share the same stock BF16 Flash decoder and CUDA graph. Both resident during interleaved paired timing; load and capture are outside wall time. Reuse the frozen C4 and PG19 text continuations verbatim. Different learned weights may yield different logits between models; independent repeatability within each is checked."
+}

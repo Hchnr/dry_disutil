@@ -1,0 +1,66 @@
+{
+  "posthoc_case": "mbpp-val-540",
+  "phase_lock_sha256": "0a4eea2d93e46d7d5be4c1d7c3206106eb3ef600e14b8d125b770325bacd5dae",
+  "script_sha256": "b9e20575029f5f99d5f2436f4f67333a9c8af9bc43c5a4f468ae8816301a0c2f",
+  "trajectories_sha256": {
+    "code": "94e3ea7eba826d31e38b67f51c57d3af62c271bbc94c965efd2c956243c260c9",
+    "student": "7aa075c14a50c0d43c2da89414a95e97cd250e2bf25f8c537029ace9f60f8c03"
+  },
+  "prefixes": {
+    "code": "# Write a python function to find the difference between highest and least frequencies in a given array.\n# Example: assert find_Diff([1,1,2,2,7,8,4,5,1,4],10) == 2\n# Explanation: The highest frequency is 2 and the least frequency is 1. The difference between them is 2.\n\ndef find_Diff(arr,n):\n    d = {}\n    for i in arr:\n        if i in d:\n            d[i] += 1\n        else:\n            d[i] = 1\n    max = 0\n    min =",
+    "student": "# Write a python function to find the difference between highest and least frequencies in a given array.\n# Example: assert find_Diff([1,1,2,2,7,8,4,5,1,4],10) == 2\n# Explanation: The highest frequency is 2 and the least frequency is 1. So the difference is 2-1 = 1\n\ndef find_Diff(arr,n):\n    d = {}\n    for i in arr:\n        if i in d:\n            d[i] += 1\n        else:\n            d[i] = 1\n    max = 0\n    min ="
+  },
+  "candidate_tokens": {
+    "from_length": [
+      308,
+      198
+    ],
+    "from_zero": [
+      220,
+      15,
+      198
+    ]
+  },
+  "scores_by_weights_and_prefix": {
+    "code": {
+      "code": {
+        "sequence_logprob": {
+          "from_length": -1.128924012184143,
+          "from_zero": -1.8804996013641357
+        },
+        "log_odds_length_vs_zero": 0.7515755891799927,
+        "first_distinct_token_log_odds_length_vs_zero": 0.0625,
+        "top_choice_at_first_divergence": " n"
+      },
+      "student": {
+        "sequence_logprob": {
+          "from_length": -1.192567229270935,
+          "from_zero": -1.6769731044769287
+        },
+        "log_odds_length_vs_zero": 0.48440587520599365,
+        "first_distinct_token_log_odds_length_vs_zero": -0.0625,
+        "top_choice_at_first_divergence": " "
+      }
+    },
+    "student": {
+      "code": {
+        "sequence_logprob": {
+          "from_length": -1.1035866737365723,
+          "from_zero": -1.894606113433838
+        },
+        "log_odds_length_vs_zero": 0.7910194396972656,
+        "first_distinct_token_log_odds_length_vs_zero": 0.09375,
+        "top_choice_at_first_divergence": " n"
+      },
+      "student": {
+        "sequence_logprob": {
+          "from_length": -1.193208932876587,
+          "from_zero": -1.6770341396331787
+        },
+        "log_odds_length_vs_zero": 0.4838252067565918,
+        "first_distinct_token_log_odds_length_vs_zero": -0.0625,
+        "top_choice_at_first_divergence": " "
+      }
+    }
+  }
+}

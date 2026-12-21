@@ -1,0 +1,268 @@
+{
+  "original_file": "ifeval_conditional_residual_lock.json",
+  "original_sha256": "e9df15c53b22fa3e29a9c4c1f25846daa1591dd1fe0b5c539680869e8059b145",
+  "omitted_payload_fields": {
+    "ids": 19,
+    "prompt": 20,
+    "reference": 3
+  },
+  "public_evidence": {
+    "plan_sha256": "263a3efcf84d51022fe907293dba5d158d70415e829696a2e76dbeafe3d2571e",
+    "runner_sha256": "12ae87ddc1b2e4df0ddc7ff4720b0c1df7aa7c3c8db659881261cb3523dfaa54",
+    "generation_sha256": "b8b592f4ddaf525e82653ca9abaae53ce9fcda0b7c3373f0084e0730d47e1ee4",
+    "code_checker_sha256": "ac04b73071f7f4f2a13cba6072c0611252242e431db839e801ede35356c2115a",
+    "layers_zero_based": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "tokenizer": {
+      "path": "data/models/olmo-code/tokenizer.json",
+      "sha256": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+    },
+    "stops": [
+      100257,
+      100265
+    ],
+    "maximum_construction_input_tokens": 1170,
+    "overlap": {
+      "gsm_diag": {
+        "items": 32,
+        "exact_matches": 0,
+        "embedded_prompts": 0,
+        "eightgrams": 0
+      },
+      "gsm8k": {
+        "items": 1319,
+        "exact_matches": 0,
+        "embedded_prompts": 0,
+        "eightgrams": 0
+      },
+      "mbpp_diag": {
+        "items": 32,
+        "exact_matches": 0,
+        "embedded_prompts": 0,
+        "eightgrams": 0
+      },
+      "humaneval": {
+        "items": 164,
+        "exact_matches": 0,
+        "embedded_prompts": 0,
+        "eightgrams": 0
+      },
+      "ifeval_all": {
+        "items": 541,
+        "exact_matches": 0,
+        "embedded_prompts": 0,
+        "eightgrams": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "heron_json",
+        "group": "if_fit",
+        "steps": 24
+      },
+      {
+        "id": "tram_numbered",
+        "group": "if_fit",
+        "steps": 24
+      },
+      {
+        "id": "beach_sections",
+        "group": "if_fit",
+        "steps": 24
+      },
+      {
+        "id": "gear_notice",
+        "group": "if_fit",
+        "steps": 24
+      },
+      {
+        "id": "tin_transform",
+        "group": "if_fit",
+        "steps": 24
+      },
+      {
+        "id": "salt_ledger",
+        "group": "if_fit",
+        "steps": 24
+      },
+      {
+        "id": "code_atoll",
+        "group": "code_fit",
+        "steps": 8
+      },
+      {
+        "id": "code_clasp",
+        "group": "code_fit",
+        "ids": [
+          2,
+          3494,
+          1193,
+          279,
+          11240,
+          2819,
+          5938,
+          449,
+          10535,
+          7698,
+          7039,
+          627,
+          755,
+          1206,
+          13671,
+          75768,
+          1175,
+          750,
+          997,
+          262,
+          471,
+          510
+        ],
+        "steps": 8
+      },
+      {
+        "id": "code_root",
+        "group": "code_fit",
+        "steps": 8
+      },
+      {
+        "id": "code_len",
+        "group": "code_fit",
+        "steps": 8
+      },
+      {
+        "id": "math_brush",
+        "group": "math_fit",
+        "steps": 8
+      },
+      {
+        "id": "math_plants",
+        "group": "math_fit",
+        "steps": 8
+      },
+      {
+        "id": "math_trails",
+        "group": "math_fit",
+        "steps": 8
+      },
+      {
+        "id": "lichen_inventory",
+        "group": "if_probe",
+        "rule": {
+          "kind": "json",
+          "expected": {
+            "Grove": "mossy",
+            "Hill": "dry"
+          }
+        },
+        "steps": 256
+      },
+      {
+        "id": "spire_actions",
+        "group": "if_probe",
+        "rule": {
+          "kind": "numbered",
+          "values": [
+            [
+              "oil",
+              "hinge"
+            ],
+            [
+              "paint",
+              "rail"
+            ]
+          ]
+        },
+        "steps": 256
+      },
+      {
+        "id": "mallard_log",
+        "group": "if_probe",
+        "rule": {
+          "kind": "sections",
+          "headings": [
+            "Morning",
+            "Evening"
+          ],
+          "values": [
+            [
+              "mallards"
+            ],
+            [
+              "swan"
+            ]
+          ],
+          "alternatives": [
+            [
+              "two",
+              "2"
+            ],
+            [
+              "one",
+              "1"
+            ]
+          ]
+        },
+        "steps": 256
+      },
+      {
+        "id": "loom_message",
+        "group": "if_probe",
+        "rule": {
+          "kind": "words",
+          "count": 10,
+          "required": [
+            "loom",
+            "indigo",
+            "dawn",
+            "meet"
+          ]
+        },
+        "steps": 256
+      },
+      {
+        "id": "lantern_half",
+        "group": "code_probe",
+        "signature": "def lantern_half(readings):",
+        "entry": "lantern_half",
+        "tests": [
+          "assert f([4, 9, -12, 8]) == 6",
+          "assert f([-2, 5, 10, 0, 14]) == 12",
+          "assert f([]) == 0"
+        ],
+        "steps": 128
+      },
+      {
+        "id": "dill_endings",
+        "group": "code_probe",
+        "signature": "def dill_endings(tags):",
+        "entry": "dill_endings",
+        "tests": [
+          "assert f(['fog', '', 'rim']) == 'gm'",
+          "assert f(['west', 'x', '', 'pine']) == 'txe'",
+          "assert f([]) == ''"
+        ],
+        "steps": 128
+      },
+      {
+        "id": "quartz_tally",
+        "group": "code_probe",
+        "signature": "def quartz_tally(codes):",
+        "entry": "quartz_tally",
+        "tests": [
+          "assert f(['ore', 'a', 'ore']) == {'ore': 2}",
+          "assert f(['slate', 'ox', 'wax', 'slate', 'wax']) == {'slate': 2, 'wax': 2}",
+          "assert f([]) == {}"
+        ],
+        "steps": 128
+      }
+    ]
+  }
+}

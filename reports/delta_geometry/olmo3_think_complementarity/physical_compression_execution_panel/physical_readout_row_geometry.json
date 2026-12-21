@@ -1,0 +1,42 @@
+{
+  "tensor": "lm_head.weight",
+  "files": {
+    "base": {
+      "manifest": "physical_compression_execution_suffix_joint/joint_suffix_readout.json",
+      "manifest_sha256": "e03d1ab34ebaa839586b710b7b7946e76667531cf79abc059fe92efc58a5e7a4",
+      "shard": "model.safetensors"
+    },
+    "edit": {
+      "manifest": "physical_compression_execution_panel/released_readout.json",
+      "manifest_sha256": "71aa4056a27a0d02d1db8b9d9d1cdca28f85fa7f5d177fae5320fad70e59d468",
+      "shard": "model.safetensors"
+    }
+  },
+  "method": "读取两份实体保存的 BF16 行，在 FP64 中作差并计算欧氏范数与平方能量。前 10% 按绝对值降序，平手沿原坐标顺序，选取向上取整的 10% 列。",
+  "rows": {
+    "422": {
+      "n": 4096,
+      "changed": 3428,
+      "relative_l2_percent": 1.151769977804664,
+      "cos_delta_base": 0.14934510279614563,
+      "original_rms": 0.017986789348938593,
+      "new_rms": 0.01801889303250212,
+      "decile_size": 410,
+      "top_base_decile_base_energy_percent": 45.15662349403669,
+      "top_base_decile_delta_energy_percent": 10.561835575914076,
+      "top_delta_decile_delta_energy_percent": 52.631412093773044
+    },
+    "10839": {
+      "n": 4096,
+      "changed": 3397,
+      "relative_l2_percent": 1.2001547619657065,
+      "cos_delta_base": 0.1742395672059789,
+      "original_rms": 0.01953143170092311,
+      "new_rms": 0.01957363577413158,
+      "decile_size": 410,
+      "top_base_decile_base_energy_percent": 44.790308129843126,
+      "top_base_decile_delta_energy_percent": 19.06821274115967,
+      "top_delta_decile_delta_energy_percent": 61.972765780681115
+    }
+  }
+}

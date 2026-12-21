@@ -1,0 +1,47 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_math31_sparse_updates.py": "24142939d1b751ed073d7cfa94773fed603a7b7e903ea327ef570a96579dfaad",
+    "reports/delta_geometry/olmo3_think_complementarity/protocol.json": "0f10a887dc8f9ae508b4c63eafd5f31b37350735c87a903e1b35a5041bb9cf58",
+    "reports/delta_geometry/olmo3_think_complementarity/full_weight_geometry/verified_shards.json": "aaa05f74051a459c93556a9f2ac903d2abefc1e2d01d9f30ddfe2f7ea8eed642",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_think_complementarity.py": "8f774a8df656d7c66587a27a3eb3491a516de6d37a27a4ecd8676a2d0346c1f8",
+    "scripts/olmo3_think_row_transport.py": "ef5f7cb7b9afb9a3ef44d21509c3d088123b265c84aa8820c72e901282d30447",
+    "data/models/olmo-base/config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+    "data/models/olmo-base/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "data/models/olmo-base/model.safetensors.index.json": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95",
+    "data/models/olmo-math31/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+    "data/models/olmo-math31/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "data/models/olmo-math31/model.safetensors.index.json": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95"
+  },
+  "models": {
+    "base": {
+      "path": "data/models/olmo-base",
+      "shards": {
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      }
+    },
+    "math31": {
+      "path": "data/models/olmo-math31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      }
+    }
+  },
+  "parameters": 7298011136,
+  "roles": [
+    "base_magnitude",
+    "update_magnitude",
+    "uniform"
+  ],
+  "retained": "Floor one fifth of stored nonzero BF16 updates separately in each of the 224 trunk projection matrices. All normalization and vocabulary tensors use the full Math3.1 teacher identically in every arm. The unchanged physical BF16 tensor shapes preserve the endpoint parameter count. This experiment changes only stored update support.",
+  "priority": {
+    "base_magnitude": "Descending absolute base weight",
+    "update_magnitude": "Descending absolute stored change relative to base",
+    "uniform": "Fixed per-tensor random coordinate order among nonzero updates"
+  },
+  "ties": "For equal scored coordinates choose increasing physical flattened index.",
+  "eval": "Previously used 16 exact mathematics tasks in the frozen complete-teacher protocol, same raw prompt, batch, native decoder, cap and parser; bootstrap paired by problem. No new task, closed-code score, calibration, gradient or generation enters construction."
+}

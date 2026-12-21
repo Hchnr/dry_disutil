@@ -1,0 +1,285 @@
+{
+  "protocol_sha256": "65a20d2fbba423861f9cde97c324a4e65fccc9d0b9782e4223c5e5a6259edeac",
+  "kind": "same-device candidate-to-baseline exposed math comparison and same-weights A/A across devices",
+  "domain": "math",
+  "n": 16,
+  "counts": {
+    "action_exchange_gpu1": {
+      "n": 16,
+      "strict": 9,
+      "correct": 11,
+      "eos": 9
+    },
+    "local_kl_exchange_gpu2": {
+      "n": 16,
+      "strict": 7,
+      "correct": 8,
+      "eos": 7
+    },
+    "baseline_gpu3": {
+      "n": 16,
+      "strict": 9,
+      "correct": 10,
+      "eos": 9
+    },
+    "baseline_gpu7": {
+      "n": 16,
+      "strict": 10,
+      "correct": 11,
+      "eos": 10
+    },
+    "baseline_gpu1": {
+      "n": 16,
+      "strict": 7,
+      "correct": 8,
+      "eos": 7
+    },
+    "baseline_gpu2": {
+      "n": 16,
+      "strict": 9,
+      "correct": 10,
+      "eos": 9
+    }
+  },
+  "candidate_vs_same_device_baseline": {
+    "action_exchange_minus_baseline_gpu1": {
+      "delta_pp": 12.5,
+      "paired_95ci_pp": [
+        0.0,
+        31.25
+      ],
+      "wins": [
+        "math-train-algebra-0093",
+        "math-train-number_theory-0426"
+      ],
+      "losses": [],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 14,
+      "same_strict": 14,
+      "same_extracted_score": 11,
+      "median_shared_generated_prefix_tokens": 188.0
+    },
+    "local_kl_exchange_minus_baseline_gpu2": {
+      "delta_pp": -12.5,
+      "paired_95ci_pp": [
+        -31.25,
+        0.0
+      ],
+      "wins": [],
+      "losses": [
+        "math-train-algebra-0631",
+        "math-train-number_theory-0426"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 14,
+      "same_strict": 14,
+      "same_extracted_score": 14,
+      "median_shared_generated_prefix_tokens": 147.5
+    }
+  },
+  "same_weights_aa_across_devices": {
+    "gpu1_minus_gpu2": {
+      "delta_pp": -12.5,
+      "paired_95ci_pp": [
+        -31.25,
+        0.0
+      ],
+      "wins": [],
+      "losses": [
+        "math-train-algebra-0609",
+        "math-train-number_theory-0426"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 14,
+      "same_strict": 14,
+      "same_extracted_score": 12,
+      "median_shared_generated_prefix_tokens": 362.0
+    },
+    "gpu1_minus_gpu3": {
+      "delta_pp": -12.5,
+      "paired_95ci_pp": [
+        -31.25,
+        0.0
+      ],
+      "wins": [],
+      "losses": [
+        "math-train-algebra-0609",
+        "math-train-algebra-0093"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 14,
+      "same_strict": 14,
+      "same_extracted_score": 12,
+      "median_shared_generated_prefix_tokens": 257.0
+    },
+    "gpu1_minus_gpu7": {
+      "delta_pp": -18.75,
+      "paired_95ci_pp": [
+        -37.5,
+        0.0
+      ],
+      "wins": [],
+      "losses": [
+        "math-train-algebra-0090",
+        "math-train-algebra-0093",
+        "math-train-number_theory-0807"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 13,
+      "same_strict": 13,
+      "same_extracted_score": 11,
+      "median_shared_generated_prefix_tokens": 210.0
+    },
+    "gpu2_minus_gpu3": {
+      "delta_pp": 0.0,
+      "paired_95ci_pp": [
+        -18.75,
+        18.75
+      ],
+      "wins": [
+        "math-train-number_theory-0426"
+      ],
+      "losses": [
+        "math-train-algebra-0093"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 14,
+      "same_strict": 14,
+      "same_extracted_score": 14,
+      "median_shared_generated_prefix_tokens": 515.0
+    },
+    "gpu2_minus_gpu7": {
+      "delta_pp": -6.25,
+      "paired_95ci_pp": [
+        -31.25,
+        18.75
+      ],
+      "wins": [
+        "math-train-algebra-0609",
+        "math-train-number_theory-0426"
+      ],
+      "losses": [
+        "math-train-algebra-0090",
+        "math-train-algebra-0093",
+        "math-train-number_theory-0807"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 11,
+      "same_strict": 11,
+      "same_extracted_score": 11,
+      "median_shared_generated_prefix_tokens": 326.0
+    },
+    "gpu3_minus_gpu7": {
+      "delta_pp": -6.25,
+      "paired_95ci_pp": [
+        -25.0,
+        12.5
+      ],
+      "wins": [
+        "math-train-algebra-0609"
+      ],
+      "losses": [
+        "math-train-algebra-0090",
+        "math-train-number_theory-0807"
+      ],
+      "exact_tokens_and_finish": 1,
+      "same_finish": 13,
+      "same_strict": 13,
+      "same_extracted_score": 11,
+      "median_shared_generated_prefix_tokens": 348.5
+    }
+  },
+  "baseline_device_sensitivity": {
+    "n": 16,
+    "different_tokens_or_finish_on_any_device": 16,
+    "different_finish_on_any_device": 5,
+    "different_strict_on_any_device": 5,
+    "different_extracted_score_on_any_device": 7
+  },
+  "raw_receipts": {
+    "action_exchange_gpu1": {
+      "role": "action_exchange",
+      "gpu": 1,
+      "device_source": "original action-exchange job owner",
+      "protocol_sha256": "0bd818d1bd1c843336a2b95c3a56a28d68d30724ec099214b9415cb245cc61a4",
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_action_exchange/action_exchange_math.json",
+      "raw_sha256": "791b63ffb96e20faa92bf1aa0f7acaf964b212f5d66a3c2d341fadad56141504",
+      "score_path": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_action_exchange/action_exchange_scores.json",
+      "score_sha256": "a054cc11c61679d669356146523d6bd25630140197368b3a937c9ed3d111bdaf",
+      "checkpoint_receipt_sha256": "f0b78924d8961fafc5eb71ca895069337580f83675791eb6895820d5b7ea0059"
+    },
+    "local_kl_exchange_gpu2": {
+      "role": "local_kl_exchange",
+      "gpu": 2,
+      "device_source": "original action-exchange job owner",
+      "protocol_sha256": "0bd818d1bd1c843336a2b95c3a56a28d68d30724ec099214b9415cb245cc61a4",
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_action_exchange/local_kl_exchange_math.json",
+      "raw_sha256": "9645dbb3743cf04e664a62c1d3f5854909325ffaaab776323b90cc7bcaa8d503",
+      "score_path": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_action_exchange/local_kl_exchange_scores.json",
+      "score_sha256": "5537a9cc30bbdf2e5596d54ea9e3517caaee999f4838cfa3248c905872567046",
+      "checkpoint_receipt_sha256": "9c2986de74f53f9a385943452c45e410357a790df789f62350994b05ad77c034"
+    },
+    "baseline_gpu3": {
+      "role": "gain_weighted_20480",
+      "gpu": 3,
+      "device_source": "original action-exchange job owner",
+      "protocol_sha256": "0bd818d1bd1c843336a2b95c3a56a28d68d30724ec099214b9415cb245cc61a4",
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_action_exchange/gain_weighted_20480_math.json",
+      "raw_sha256": "2f3cd94d86adb76598a75aea4285885c77f801ac3ecdb846767d9d1d1234082e",
+      "score_path": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_action_exchange/gain_weighted_20480_scores.json",
+      "score_sha256": "3217775ced198a47b1c1a5b008e153e0133ce55604b28e18660d0674fb99d172"
+    },
+    "baseline_gpu7": {
+      "role": "gain_weighted_20480",
+      "gpu": 7,
+      "device_source": "repair protocol arm_gpu",
+      "protocol_sha256": "a7c98dfb777bfe4d1a77979b87aa395ba15d21b648d37c2499aa6149b4389d08",
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_gain_weighted/o31_closed_code_repair/gain_weighted_20480_math.json",
+      "raw_sha256": "0ec0ab4a9e04206435c86f5ba45cdb14f8180d1b9b2c00774fc7e063375dd9b6",
+      "score_path": "reports/weight_statistics/olmo3_fused_qk_sensitivity/fixed_weight_budget/o31_closed_code_repair/gain_weighted_20480_scores.json",
+      "score_sha256": "37f029df4ac41c55a6200beba58c5d85875fb116e70e4a112cf83649c0cab687"
+    },
+    "baseline_gpu1": {
+      "protocol_sha256": "65a20d2fbba423861f9cde97c324a4e65fccc9d0b9782e4223c5e5a6259edeac",
+      "role": "gain_weighted_20480",
+      "gpu": 1,
+      "device_source": "this run under CUDA lease",
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_action_exchange/math_matched_device/baseline_gpu1_math.json",
+      "raw_sha256": "859879295fded3aa219dc9a6bfffaced6396fcaea69d0f98fdcba02aa36981a0",
+      "counts": {
+        "n": 16,
+        "strict": 7,
+        "correct": 8,
+        "eos": 7
+      },
+      "device": {
+        "gpu": 1,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "ad8f952c-dca6-1372-7085-9305e62af0ca",
+        "cuda_device_order": "PCI_BUS_ID",
+        "cuda_visible_devices": null
+      }
+    },
+    "baseline_gpu2": {
+      "protocol_sha256": "65a20d2fbba423861f9cde97c324a4e65fccc9d0b9782e4223c5e5a6259edeac",
+      "role": "gain_weighted_20480",
+      "gpu": 2,
+      "device_source": "this run under CUDA lease",
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_action_exchange/math_matched_device/baseline_gpu2_math.json",
+      "raw_sha256": "b2df237391c35b2340161ed2f41fb470a50981c9c19ab523e3e4596250eb3f37",
+      "counts": {
+        "n": 16,
+        "strict": 9,
+        "correct": 10,
+        "eos": 9
+      },
+      "device": {
+        "gpu": 2,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "0b977568-6f6b-0032-2c1c-d2110cabb64f",
+        "cuda_device_order": "PCI_BUS_ID",
+        "cuda_visible_devices": null
+      }
+    }
+  }
+}

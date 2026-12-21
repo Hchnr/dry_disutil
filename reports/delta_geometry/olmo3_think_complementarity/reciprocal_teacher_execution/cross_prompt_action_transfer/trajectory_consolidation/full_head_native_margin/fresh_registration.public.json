@@ -1,0 +1,514 @@
+{
+  "original_file": "fresh_registration.json",
+  "original_sha256": "23ca4f95ef62282bd91c0c24fcdead00ac2105cfbb3b52ef34edc8769bb732cd",
+  "omitted_payload_fields": {
+    "input_ids": 32,
+    "prompt": 32
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_native_margin.py": "5296f6b9fdde7278c72fc317e6a6816e221c939d40ec70249019f7bbd3dd5c58",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_trajectory_consolidation.py": "3c2175239a3ef31296cfa5b17c73a83e4ce2bc7cfab901ffbd8e2785f354759a",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_native_margin_holdout.py": "1a330b2a8c8636ee0fcfa8305b94171d577476cf4c55c1243d3077b61bc5549c",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/protocol.json": "230d3a877f130fae2772a5cc253fb6c4d2147af4102e75a68c881f1bfed78fcc",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/fit.json": "3a94d7c1d5170d1d1778d528b39bc3bae4f543da1b0400b6f416efd3651c4084",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/reloaded_b4.json": "cb34545b0328e38b2219dd1ac22b5a2a0e9ad2c684db7fdb9603c58228bc48b4",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/archived_free_b4.json": "131d4d168b613c783e7aa3e73b5f6aac5fbe60546c9ba7f88be006737395c9b2",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/midpoint.json": "d7ab15d8c35be4d27d3be444dfb64985f2f7e5961cc3bfeec7acc78f8687ef2c",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/consolidated.json": "610d72cc8c1755853d2e7fe1938a32147a96caeb7aebea3f5e9073643265db19",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/native_margin.json": "ea6c005bb6cc57c7212f5b9a1d7ea8a7725727d3c36974bb091b78eb913c4401"
+    },
+    "roles": [
+      "prior_two_teacher",
+      "midpoint",
+      "consolidated",
+      "native_margin"
+    ],
+    "gpu": 2,
+    "cases": [
+      {
+        "id": "native-margin-holdout-odometer_column_crossings",
+        "function": "odometer_column_crossings",
+        "family": "carry",
+        "stratum": "paraphrase",
+        "heading": "def odometer_column_crossings(base, upper, lower):",
+        "tests": [
+          "assert odometer_column_crossings(10, 785, 215) == 3",
+          "assert odometer_column_crossings(10, 521, 268) == 0",
+          "assert odometer_column_crossings(2, 42, 22) == 5",
+          "assert odometer_column_crossings(7, 47, 5) == 2",
+          "assert odometer_column_crossings(16, 145, 111) == 2",
+          "assert odometer_column_crossings(12, 0, 0) == 0"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-addition_carries_by_base",
+        "function": "addition_carries_by_base",
+        "family": "carry",
+        "stratum": "paraphrase",
+        "heading": "def addition_carries_by_base(number_a, number_b, bases):",
+        "tests": [
+          "assert addition_carries_by_base(15, 1, [2, 8, 10, 16]) == [4, 1, 0, 1]",
+          "assert addition_carries_by_base(8, 8, [2, 3, 4, 10]) == [1, 2, 1, 1]",
+          "assert addition_carries_by_base(12, 3, [5, 5]) == [1, 1]",
+          "assert addition_carries_by_base(0, 18, [2, 7]) == [0, 0]",
+          "assert addition_carries_by_base(1, 59, []) == []",
+          "assert addition_carries_by_base(53, 47, [9, 10]) == [2, 2]"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-paired_register_roll_total",
+        "function": "paired_register_roll_total",
+        "family": "carry",
+        "stratum": "paraphrase",
+        "heading": "def paired_register_roll_total(numbers, offsets, radix):",
+        "tests": [
+          "assert paired_register_roll_total([498, 12, 79], [503, 7, 31], 10) == 5",
+          "assert paired_register_roll_total([0, 2], [11, 5], 2) == 0",
+          "assert paired_register_roll_total([], [], 9) == 0",
+          "assert paired_register_roll_total([15, 6], [1, 7], 4) == 3",
+          "assert paired_register_roll_total([48], [1], 7) == 2",
+          "assert paired_register_roll_total([255, 24], [1, 24], 16) == 3"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-carry_tally_by_label",
+        "function": "carry_tally_by_label",
+        "family": "carry",
+        "stratum": "paraphrase",
+        "heading": "def carry_tally_by_label(operations, radix):",
+        "tests": [
+          "assert carry_tally_by_label([('A', 999, 2), ('B', 451, 76)], 10) == {'A': 3, 'B': 1}",
+          "assert carry_tally_by_label([('left', 3, 6), ('right', 0, 12)], 2) == {'left': 2, 'right': 0}",
+          "assert carry_tally_by_label([], 12) == {}",
+          "assert carry_tally_by_label([('x', 9, 8)], 16) == {'x': 1}",
+          "assert carry_tally_by_label([('', 0, 0), ('zero', 32, 1)], 4) == {'': 0, 'zero': 0}",
+          "assert carry_tally_by_label([('cash', 26, 2), ('shift', 2, 3)], 3) == {'cash': 3, 'shift': 0}"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-decimal_reading_carries",
+        "function": "decimal_reading_carries",
+        "family": "carry",
+        "stratum": "paraphrase",
+        "heading": "def decimal_reading_carries(first, second, radix):",
+        "tests": [
+          "assert decimal_reading_carries('0031', '0009', 10) == 1",
+          "assert decimal_reading_carries('63', '9', 2) == 6",
+          "assert decimal_reading_carries('0000', '16', 16) == 0",
+          "assert decimal_reading_carries('124', '0001', 5) == 3",
+          "assert decimal_reading_carries('12', '12', 7) == 1",
+          "assert decimal_reading_carries('0062', '0029', 10) == 1"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-sum_indices_of_carrying_columns",
+        "function": "sum_indices_of_carrying_columns",
+        "family": "carry",
+        "stratum": "substantive",
+        "heading": "def sum_indices_of_carrying_columns(first, second, radix):",
+        "tests": [
+          "assert sum_indices_of_carrying_columns(9096, 1024, 10) == 4",
+          "assert sum_indices_of_carrying_columns(37, 3, 10) == 0",
+          "assert sum_indices_of_carrying_columns(1023, 1, 2) == 45",
+          "assert sum_indices_of_carrying_columns(300, 400, 10) == 0",
+          "assert sum_indices_of_carrying_columns(14, 11, 5) == 1",
+          "assert sum_indices_of_carrying_columns(104, 222, 6) == 1"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-first_outgoing_carry_column",
+        "function": "first_outgoing_carry_column",
+        "family": "carry",
+        "stratum": "substantive",
+        "heading": "def first_outgoing_carry_column(left, right, radix):",
+        "tests": [
+          "assert first_outgoing_carry_column(4708, 3701, 10) == 2",
+          "assert first_outgoing_carry_column(7, 8, 10) == 0",
+          "assert first_outgoing_carry_column(1000, 99, 10) == -1",
+          "assert first_outgoing_carry_column(20, 12, 2) == 2",
+          "assert first_outgoing_carry_column(0, 0, 5) == -1",
+          "assert first_outgoing_carry_column(25, 25, 5) == -1"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-count_nonfinal_carries",
+        "function": "count_nonfinal_carries",
+        "family": "carry",
+        "stratum": "substantive",
+        "heading": "def count_nonfinal_carries(left, right, base):",
+        "tests": [
+          "assert count_nonfinal_carries(1239, 6, 10) == 1",
+          "assert count_nonfinal_carries(555, 555, 10) == 2",
+          "assert count_nonfinal_carries(7, 3, 10) == 0",
+          "assert count_nonfinal_carries(8, 8, 2) == 0",
+          "assert count_nonfinal_carries(27, 5, 2) == 4",
+          "assert count_nonfinal_carries(0, 0, 6) == 0"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-count_zero_digit_carries",
+        "function": "count_zero_digit_carries",
+        "family": "carry",
+        "stratum": "substantive",
+        "heading": "def count_zero_digit_carries(left, right, base):",
+        "tests": [
+          "assert count_zero_digit_carries(594, 416, 10) == 2",
+          "assert count_zero_digit_carries(97, 19, 10) == 0",
+          "assert count_zero_digit_carries(15, 1, 2) == 4",
+          "assert count_zero_digit_carries(3, 3, 2) == 1",
+          "assert count_zero_digit_carries(24, 11, 5) == 1",
+          "assert count_zero_digit_carries(0, 15, 8) == 0"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-count_high_column_carries",
+        "function": "count_high_column_carries",
+        "family": "carry",
+        "stratum": "substantive",
+        "heading": "def count_high_column_carries(left, right, base, cutoff):",
+        "tests": [
+          "assert count_high_column_carries(2999, 2, 10, 2) == 1",
+          "assert count_high_column_carries(999, 1, 10, 3) == 0",
+          "assert count_high_column_carries(127, 1, 2, 4) == 3",
+          "assert count_high_column_carries(38, 63, 10, 0) == 2",
+          "assert count_high_column_carries(0, 91, 12, 0) == 0",
+          "assert count_high_column_carries(6, 6, 8, 1) == 0"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-count_circular_landing_options",
+        "function": "count_circular_landing_options",
+        "family": "residue",
+        "stratum": "paraphrase",
+        "heading": "def count_circular_landing_options(phase, period, streams):",
+        "tests": [
+          "assert count_circular_landing_options(1, 4, ([0, 1], [1, 5, 0])) == 3",
+          "assert count_circular_landing_options(-4, 5, ([-7, 3], [3, 8, 7])) == 4",
+          "assert count_circular_landing_options(0, 1, ([-10, 2, 2], [20, -5])) == 6",
+          "assert count_circular_landing_options(1, 3, ([], [1, 1])) == 0",
+          "assert count_circular_landing_options(9, 11, ([2, 13], [7, -4, 6])) == 4",
+          "assert count_circular_landing_options(0, 8, ([1, 1], [0, 5])) == 0"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-route_match_tallies",
+        "function": "route_match_tallies",
+        "family": "residue",
+        "stratum": "paraphrase",
+        "heading": "def route_match_tallies(starts, finishes, period, markers):",
+        "tests": [
+          "assert route_match_tallies([0, 1], [0, 1], 3, [0, 1, 2, -2]) == [1, 2, 1, 2]",
+          "assert route_match_tallies([-5, 5], [2, 7], 5, [2, 3]) == [4, 0]",
+          "assert route_match_tallies([], [8], 7, [-6, 1]) == [0, 0]",
+          "assert route_match_tallies([5, -5], [0], 1, [0, 1]) == [2, 2]",
+          "assert route_match_tallies([3], [5], 4, []) == []",
+          "assert route_match_tallies([7], [3, 10, 11], 7, [3, 4]) == [2, 1]"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-pairing_counts_by_signal",
+        "function": "pairing_counts_by_signal",
+        "family": "residue",
+        "stratum": "paraphrase",
+        "heading": "def pairing_counts_by_signal(signal_by_name, samples, period, reference):",
+        "tests": [
+          "assert pairing_counts_by_signal({'a': [1, 6], 'b': [-1]}, [2, 7, 4], 5, 3) == {'a': 4, 'b': 1}",
+          "assert pairing_counts_by_signal({'q': []}, [2], 1, 5) == {'q': 0}",
+          "assert pairing_counts_by_signal({}, [0], 4, 0) == {}",
+          "assert pairing_counts_by_signal({'x': [0, 1], 'y': [-2]}, [], 2, 0) == {'x': 0, 'y': 0}",
+          "assert pairing_counts_by_signal({'p': [4, 8, 4]}, [1], 4, -3) == {'p': 3}",
+          "assert pairing_counts_by_signal({'': [1, 2]}, [-1, 0, -1], 9, 0) == {'': 2}"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-total_circular_ticket_choices",
+        "function": "total_circular_ticket_choices",
+        "family": "residue",
+        "stratum": "paraphrase",
+        "heading": "def total_circular_ticket_choices(entries, modulus):",
+        "tests": [
+          "assert total_circular_ticket_choices([(0, [0, 1], [1, -1]), (2, [1], [1, 4])], 3) == 3",
+          "assert total_circular_ticket_choices([], 1) == 0",
+          "assert total_circular_ticket_choices([(-2, [1, 1], [2, -3]), (3, [], [3])], 5) == 4",
+          "assert total_circular_ticket_choices([(9, [3], [2])], 7) == 0",
+          "assert total_circular_ticket_choices([(42, [0, 1, 2], [9, 9])], 1) == 6",
+          "assert total_circular_ticket_choices([(5, [-8, 0], [1]), (0, [8], [-8])], 4) == 3"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-frequency_of_compatible_beacon_offsets",
+        "function": "frequency_of_compatible_beacon_offsets",
+        "family": "residue",
+        "stratum": "paraphrase",
+        "heading": "def frequency_of_compatible_beacon_offsets(left, target, right, modulus):",
+        "tests": [
+          "assert frequency_of_compatible_beacon_offsets([3, 3, -2], -3, [4, 9], 5) == 6",
+          "assert frequency_of_compatible_beacon_offsets([1, 2, 3], 0, [0, 1], 4) == 1",
+          "assert frequency_of_compatible_beacon_offsets([-7], 20, [-3, 3, 9], 6) == 3",
+          "assert frequency_of_compatible_beacon_offsets([0], 0, [], 3) == 0",
+          "assert frequency_of_compatible_beacon_offsets([5, 6], -9, [0, 3, 6], 1) == 6",
+          "assert frequency_of_compatible_beacon_offsets([-13, 8], 7, [0, 5, 7], 7) == 0"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-count_off_diagonal_cycle_pairs",
+        "function": "count_off_diagonal_cycle_pairs",
+        "family": "residue",
+        "stratum": "substantive",
+        "heading": "def count_off_diagonal_cycle_pairs(left, right, marker, period):",
+        "tests": [
+          "assert count_off_diagonal_cycle_pairs([1, 1, 1], [2, 2], 0, 3) == 4",
+          "assert count_off_diagonal_cycle_pairs([0, 1], [0, 1], 0, 2) == 0",
+          "assert count_off_diagonal_cycle_pairs([3], [3, 9], 0, 6) == 1",
+          "assert count_off_diagonal_cycle_pairs([-3, 2], [1, 0, 1], -2, 5) == 3",
+          "assert count_off_diagonal_cycle_pairs([], [1], 0, 1) == 0",
+          "assert count_off_diagonal_cycle_pairs([1, 2], [3, 4], 4, 1) == 2"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-first_qualifying_cycle_pair",
+        "function": "first_qualifying_cycle_pair",
+        "family": "residue",
+        "stratum": "substantive",
+        "heading": "def first_qualifying_cycle_pair(left, right, marker, period):",
+        "tests": [
+          "assert first_qualifying_cycle_pair([2, 3], [0, 1], 3, 7) == (0, 1)",
+          "assert first_qualifying_cycle_pair([-1, 1], [7, 0, -1], 0, 4) == (1, 0)",
+          "assert first_qualifying_cycle_pair([2, 2], [1, 1], 0, 4) == None",
+          "assert first_qualifying_cycle_pair([], [0], 0, 1) == None",
+          "assert first_qualifying_cycle_pair([3, 2], [2, 1], 0, 1) == (0, 0)",
+          "assert first_qualifying_cycle_pair([5, 3], [2, 6, 0], -2, 5) == (1, 2)"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-sum_residue_pair_histogram",
+        "function": "sum_residue_pair_histogram",
+        "family": "residue",
+        "stratum": "substantive",
+        "heading": "def sum_residue_pair_histogram(left, right, period):",
+        "tests": [
+          "assert sum_residue_pair_histogram([0, 1], [0, 1], 3) == [1, 2, 1]",
+          "assert sum_residue_pair_histogram([-2, 4], [1, 1], 3) == [0, 0, 4]",
+          "assert sum_residue_pair_histogram([], [0, 7], 2) == [0, 0]",
+          "assert sum_residue_pair_histogram([0, 1], [9, 10, 11], 1) == [6]",
+          "assert sum_residue_pair_histogram([4], [0, 1, 2, 3], 4) == [1, 1, 1, 1]",
+          "assert sum_residue_pair_histogram([0, 7, 8], [2, -1], 4) == [0, 1, 3, 2]"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-count_pairs_at_wrapped_distance",
+        "function": "count_pairs_at_wrapped_distance",
+        "family": "residue",
+        "stratum": "substantive",
+        "heading": "def count_pairs_at_wrapped_distance(left, right, period, distance):",
+        "tests": [
+          "assert count_pairs_at_wrapped_distance([0, 1], [3, 4], 4, 1) == 2",
+          "assert count_pairs_at_wrapped_distance([0, 2, 4], [2, 0], 4, 2) == 3",
+          "assert count_pairs_at_wrapped_distance([-7, 1], [-3, 5], 4, 0) == 4",
+          "assert count_pairs_at_wrapped_distance([8], [1], 5, 2) == 1",
+          "assert count_pairs_at_wrapped_distance([1], [2], 1, 1) == 0",
+          "assert count_pairs_at_wrapped_distance([], [5], 5, 0) == 0"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-largest_disjoint_modular_pairing",
+        "function": "largest_disjoint_modular_pairing",
+        "family": "residue",
+        "stratum": "substantive",
+        "heading": "def largest_disjoint_modular_pairing(left, right, period, marker):",
+        "tests": [
+          "assert largest_disjoint_modular_pairing([0, 0, 1], [2, 1, 1], 3, 0) == 1",
+          "assert largest_disjoint_modular_pairing([-1, 2, 3], [4, 1, 2], 3, 0) == 2",
+          "assert largest_disjoint_modular_pairing([0, 4, 8], [1, 5], 4, 1) == 2",
+          "assert largest_disjoint_modular_pairing([5, 1], [7, 8, 9], 1, 0) == 2",
+          "assert largest_disjoint_modular_pairing([0], [], 6, 0) == 0",
+          "assert largest_disjoint_modular_pairing([7, 8], [0, 5], 10, 3) == 1"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-strip_tagged_prefixes",
+        "function": "strip_tagged_prefixes",
+        "family": "retention",
+        "stratum": "control",
+        "heading": "def strip_tagged_prefixes(items, prefix):",
+        "tests": [
+          "assert strip_tagged_prefixes(['tag:a', 'not:a', 'tag:b'], 'tag:') == ['a', 'b']",
+          "assert strip_tagged_prefixes(['aa', 'a', 'z'], 'a') == ['a', '']",
+          "assert strip_tagged_prefixes([], 'f') == []",
+          "assert strip_tagged_prefixes(['z', '', 'z'], '') == ['z', '', 'z']",
+          "assert strip_tagged_prefixes(['Cat', 'catch', 'cat'], 'cat') == ['ch', '']",
+          "assert strip_tagged_prefixes(['no', 'none'], 'never') == []"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-delete_first_occurrence",
+        "function": "delete_first_occurrence",
+        "family": "retention",
+        "stratum": "control",
+        "heading": "def delete_first_occurrence(items, target):",
+        "tests": [
+          "assert delete_first_occurrence([8, 1, 8], 8) == [1, 8]",
+          "assert delete_first_occurrence([2, 3, 2, 4], 3) == [2, 2, 4]",
+          "assert delete_first_occurrence([], 0) == []",
+          "assert delete_first_occurrence(['m'], 'm') == []",
+          "assert delete_first_occurrence([1, 2], 8) == [1, 2]",
+          "assert delete_first_occurrence(['a', 'B', 'a'], 'B') == ['a', 'a']"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-merge_status_overrides",
+        "function": "merge_status_overrides",
+        "family": "retention",
+        "stratum": "control",
+        "heading": "def merge_status_overrides(defaults, overrides):",
+        "tests": [
+          "assert merge_status_overrides({'a': 1, 'b': 2}, {'b': 0, 'c': 3}) == {'a': 1, 'b': 0}",
+          "assert merge_status_overrides({}, {'z': 8}) == {}",
+          "assert merge_status_overrides({'k': 1}, {}) == {'k': 1}",
+          "assert merge_status_overrides({'k': 1}, {'k': None}) == {'k': None}",
+          "assert merge_status_overrides({'A': 2, 'a': 3}, {'a': 10}) == {'A': 2, 'a': 10}",
+          "assert merge_status_overrides({'': 'x'}, {'': ''}) == {'': ''}"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-glossary_label",
+        "function": "glossary_label",
+        "family": "retention",
+        "stratum": "control",
+        "heading": "def glossary_label(term, aliases):",
+        "tests": [
+          "assert glossary_label('sun', []) == 'sun'",
+          "assert glossary_label('bright', ['light']) == 'bright (light)'",
+          "assert glossary_label('wind', ['air', 'gust']) == 'wind (air, gust)'",
+          "assert glossary_label('', ['x']) == ' (x)'",
+          "assert glossary_label('leaf', ['bud', 'bud']) == 'leaf (bud, bud)'",
+          "assert glossary_label('red ', ['', 'r']) == 'red  (, r)'"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-first_long_nonempty_line",
+        "function": "first_long_nonempty_line",
+        "family": "retention",
+        "stratum": "control",
+        "heading": "def first_long_nonempty_line(lines, minimum):",
+        "tests": [
+          "assert first_long_nonempty_line([' ', 'a', 'x x ', 'long'], 3) == 'x x'",
+          "assert first_long_nonempty_line(['\\n', ' ok '], 0) == 'ok'",
+          "assert first_long_nonempty_line([' a ', ' b '], 2) == ''",
+          "assert first_long_nonempty_line([], 0) == ''",
+          "assert first_long_nonempty_line(['\\t123', 'abcd'], 3) == '123'",
+          "assert first_long_nonempty_line(['α β\\n', 'θ'], 3) == 'α β'"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-clip_and_scale_samples",
+        "function": "clip_and_scale_samples",
+        "family": "retention",
+        "stratum": "control",
+        "heading": "def clip_and_scale_samples(samples, lower, upper, multiplier):",
+        "tests": [
+          "assert clip_and_scale_samples([-5, 0, 7], -2, 4, 3) == [-6, 0, 12]",
+          "assert clip_and_scale_samples([2, 3, 4], 3, 3, -2) == [-6, -6, -6]",
+          "assert clip_and_scale_samples([], 1, 9, 4) == []",
+          "assert clip_and_scale_samples([8], 0, 10, 0) == [0]",
+          "assert clip_and_scale_samples([-8, -2, -1], -5, -2, 2) == [-10, -4, -4]",
+          "assert clip_and_scale_samples([1, 2, 4], 1, 4, -3) == [-3, -6, -12]"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-widen_odd_length_rows",
+        "function": "widen_odd_length_rows",
+        "family": "retention",
+        "stratum": "control",
+        "heading": "def widen_odd_length_rows(rows, fill):",
+        "tests": [
+          "assert widen_odd_length_rows([], 0) == []",
+          "assert widen_odd_length_rows([[1], [2, 3], []], 0) == [[1, 0], [2, 3], []]",
+          "assert widen_odd_length_rows([['a', 'b', 'c']], '!') == [['a', 'b', 'c', '!']]",
+          "assert widen_odd_length_rows([[0], [0, 0]], 0) == [[0, 0], [0, 0]]",
+          "assert widen_odd_length_rows([[], []], -1) == [[], []]",
+          "assert widen_odd_length_rows([[1, 2, 3, 4], [None]], None) == [[1, 2, 3, 4], [None, None]]"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-nonzero_rectangle_intersection",
+        "function": "nonzero_rectangle_intersection",
+        "family": "retention",
+        "stratum": "control",
+        "heading": "def nonzero_rectangle_intersection(first, second):",
+        "tests": [
+          "assert nonzero_rectangle_intersection((0, 0, 4, 4), (2, 1, 6, 3)) == 4",
+          "assert nonzero_rectangle_intersection((-3, -3, 0, 0), (0, -3, 3, 0)) == 0",
+          "assert nonzero_rectangle_intersection((0, 0, 5, 5), (1, 2, 4, 4)) == 6",
+          "assert nonzero_rectangle_intersection((1, 1, 2, 2), (1, 1, 2, 2)) == 1",
+          "assert nonzero_rectangle_intersection((0, 0, 3, 2), (1, 4, 2, 5)) == 0",
+          "assert nonzero_rectangle_intersection((-5, -2, -1, 5), (-3, 2, 2, 7)) == 6"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-longest_opening_name",
+        "function": "longest_opening_name",
+        "family": "retention",
+        "stratum": "control",
+        "heading": "def longest_opening_name(names):",
+        "tests": [
+          "assert longest_opening_name([]) == None",
+          "assert longest_opening_name(['q']) == 'q'",
+          "assert longest_opening_name(['a', 'long', 'tiny']) == 'long'",
+          "assert longest_opening_name(['', '']) == ''",
+          "assert longest_opening_name(['a b', 'word']) == 'word'",
+          "assert longest_opening_name(['aaa', 'b b', 'z']) == 'aaa'"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-prefix_index_map",
+        "function": "prefix_index_map",
+        "family": "retention",
+        "stratum": "control",
+        "heading": "def prefix_index_map(labels):",
+        "tests": [
+          "assert prefix_index_map([]) == {}",
+          "assert prefix_index_map(['red']) == {'red': 0}",
+          "assert prefix_index_map(['b', 'a', 'b', 'z']) == {'b': 0, 'a': 1, 'z': 3}",
+          "assert prefix_index_map(['', '', 'B']) == {'': 0, 'B': 2}",
+          "assert prefix_index_map(['A', 'a', 'A']) == {'A': 0, 'a': 1}",
+          "assert prefix_index_map(['k', 'k', 'k', 'k']) == {'k': 0}"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-equally_spaced_step",
+        "function": "equally_spaced_step",
+        "family": "retention",
+        "stratum": "control",
+        "heading": "def equally_spaced_step(signals):",
+        "tests": [
+          "assert equally_spaced_step([]) == None",
+          "assert equally_spaced_step([1]) == None",
+          "assert equally_spaced_step([9, 4]) == -5",
+          "assert equally_spaced_step([-3, 0, 3, 6]) == 3",
+          "assert equally_spaced_step([4, 4, 4]) == 0",
+          "assert equally_spaced_step([2, 1, 0, -2]) == None"
+        ]
+      },
+      {
+        "id": "native-margin-holdout-reverse_nonspace_fields",
+        "function": "reverse_nonspace_fields",
+        "family": "retention",
+        "stratum": "control",
+        "heading": "def reverse_nonspace_fields(text):",
+        "tests": [
+          "assert reverse_nonspace_fields('') == ''",
+          "assert reverse_nonspace_fields(' a\\tb\\n c ') == 'c b a'",
+          "assert reverse_nonspace_fields('  solo') == 'solo'",
+          "assert reverse_nonspace_fields('\\n\\t ') == ''",
+          "assert reverse_nonspace_fields('hot,cold day') == 'day hot,cold'",
+          "assert reverse_nonspace_fields('x y x z') == 'z x y x'"
+        ]
+      }
+    ],
+    "batch": 4,
+    "cap": 768,
+    "outcomes": "Strict isolated pass AND natural EOS. Also EOS, delivered tokens including EOS, fixed-B4 decode rounds, first closed fence and repeated suffix at cap. Report paired bootstrap by group against approximate, midpoint and parent."
+  }
+}

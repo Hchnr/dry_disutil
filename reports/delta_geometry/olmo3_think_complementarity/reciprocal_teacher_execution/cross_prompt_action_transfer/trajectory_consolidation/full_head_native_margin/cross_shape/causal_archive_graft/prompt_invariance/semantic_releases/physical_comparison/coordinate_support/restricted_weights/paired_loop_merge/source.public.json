@@ -1,0 +1,470 @@
+{
+  "original_file": "source.json",
+  "original_sha256": "777a65c313effee2a3b3089da9e6f437d53ee755201ff0d7bfea33af8048ab33",
+  "omitted_payload_fields": {
+    "input_ids": 46,
+    "prompt": 10,
+    "question": 10,
+    "tokens": 21
+  },
+  "public_evidence": {
+    "pins": {
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/prompt_invariance/semantic_releases/physical_comparison/coordinate_support/restricted_weights/paired_loop_merge/source_protocol.json": "1d22b659cfdc4f203cd9dc126c9e206fe45afd7c5615bd1eb2b82ce824186670",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/prompt_invariance/semantic_releases/physical_comparison/coordinate_support/restricted_weights/revealed_transfer/joint_b1_b4_refitted_comparison_support_b4.json": "38729e5bf4b889abaa0c4b82094a5f381bdb4ec8c86ec614abb0f298866a006a",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/prompt_invariance/semantic_releases/physical_comparison/coordinate_support/restricted_weights/revealed_transfer/joint_b1_b4_refitted_comparison_support_b1.json": "7ce7bc97e79da82b8771366bf98289e7ddc864bec0418ecdbd036d3f5442e698"
+    },
+    "stages": {
+      "B4": {
+        "ordered": {
+          "baseline": {
+            "id": "comparison-transfer-cross_bucket_square_score-ordered",
+            "shape": 4,
+            "focal_lane": 1,
+            "batch_ids": [
+              "comparison-transfer-nonempty_bucket_links-forward",
+              "comparison-transfer-cross_bucket_square_score-ordered",
+              "comparison-transfer-control-remove_earliest_adjacent_repeat",
+              "comparison-transfer-control-record_prefix_minima"
+            ],
+            "padded_width": 154,
+            "native": true,
+            "ordered_lanes": [
+              {
+                "id": "comparison-transfer-nonempty_bucket_links-forward"
+              },
+              {
+                "id": "comparison-transfer-cross_bucket_square_score-ordered"
+              },
+              {
+                "id": "comparison-transfer-control-remove_earliest_adjacent_repeat"
+              },
+              {
+                "id": "comparison-transfer-control-record_prefix_minima"
+              }
+            ],
+            "strict": false,
+            "correct": false,
+            "score": "wrong",
+            "terminal": 100257,
+            "forced_steps": [],
+            "blocker": null,
+            "batch_rows": [
+              {
+                "id": "comparison-transfer-nonempty_bucket_links-forward",
+                "native_terminal": 100257,
+                "strict": true
+              },
+              {
+                "id": "comparison-transfer-cross_bucket_square_score-ordered",
+                "native_terminal": 100257,
+                "strict": false
+              },
+              {
+                "id": "comparison-transfer-control-remove_earliest_adjacent_repeat",
+                "native_terminal": 100257,
+                "strict": true
+              },
+              {
+                "id": "comparison-transfer-control-record_prefix_minima",
+                "native_terminal": 100257,
+                "strict": true
+              }
+            ]
+          },
+          "cases": [
+            {
+              "id": "comparison-transfer-nonempty_bucket_links-forward",
+              "function": "nonempty_bucket_links",
+              "heading": "def nonempty_bucket_links(groups, period, marker):",
+              "tests": [
+                "assert nonempty_bucket_links([[]], 3, -1) == 0",
+                "assert nonempty_bucket_links([[], [], []], 1, 0) == 0",
+                "assert nonempty_bucket_links([[0], [0]], 2, 0) == 1",
+                "assert nonempty_bucket_links([[0, -8, 1, 3], [-2, -4, 0, -2], [4]], 1, 3) == 3",
+                "assert nonempty_bucket_links([[-2, 3, -8, 2], [-5, -6]], 4, -7) == 1",
+                "assert nonempty_bucket_links([[-2, -9], [1, 5, -5], [7]], 1, 5) == 3",
+                "assert nonempty_bucket_links([[-6, 4, -9], [-8, 7, -1], [-3], [3, -2, 6, 9]], 2, -1) == 6",
+                "assert nonempty_bucket_links([[-9, -1, -9, 9], [6, -7, 4, -9]], 1, -5) == 1"
+              ],
+              "stratum": "forward",
+              "pair": "nonempty_bucket_links"
+            },
+            {
+              "id": "comparison-transfer-cross_bucket_square_score-ordered",
+              "function": "cross_bucket_square_score",
+              "heading": "def cross_bucket_square_score(groups, period, marker):",
+              "tests": [
+                "assert cross_bucket_square_score([[]], 3, -1) == 0",
+                "assert cross_bucket_square_score([[], [], []], 1, 0) == 0",
+                "assert cross_bucket_square_score([[0], [0]], 2, 0) == 0",
+                "assert cross_bucket_square_score([[0, -8, 1, 3], [-2, -4, 0, -2], [4]], 1, 3) == 1300",
+                "assert cross_bucket_square_score([[-2, 3, -8, 2], [-5, -6]], 4, -7) == 148",
+                "assert cross_bucket_square_score([[-2, -9], [1, 5, -5], [7]], 1, 5) == 1800",
+                "assert cross_bucket_square_score([[-6, 4, -9], [-8, 7, -1], [-3], [3, -2, 6, 9]], 2, -1) == 3084",
+                "assert cross_bucket_square_score([[-9, -1, -9, 9], [6, -7, 4, -9]], 1, -5) == 3168"
+              ],
+              "stratum": "ordered",
+              "pair": "cross_bucket_square_score"
+            },
+            {
+              "id": "comparison-transfer-control-remove_earliest_adjacent_repeat",
+              "function": "remove_earliest_adjacent_repeat",
+              "heading": "def remove_earliest_adjacent_repeat(values):",
+              "tests": [
+                "assert remove_earliest_adjacent_repeat([]) == []",
+                "assert remove_earliest_adjacent_repeat([3, 2, 2, 2]) == [3, 2, 2]",
+                "assert remove_earliest_adjacent_repeat([1, 2, 1]) == [1, 2, 1]",
+                "assert remove_earliest_adjacent_repeat([5, 5, 6, 6]) == [5, 6, 6]",
+                "assert remove_earliest_adjacent_repeat([-1, -1, 2]) == [-1, 2]"
+              ],
+              "stratum": "control",
+              "pair": null
+            },
+            {
+              "id": "comparison-transfer-control-record_prefix_minima",
+              "function": "record_prefix_minima",
+              "heading": "def record_prefix_minima(values):",
+              "tests": [
+                "assert record_prefix_minima([]) == []",
+                "assert record_prefix_minima([2, 2, 1, 1]) == [0, 2]",
+                "assert record_prefix_minima([7, 6, 5]) == [0, 1, 2]",
+                "assert record_prefix_minima([1, 2, 3]) == [0]",
+                "assert record_prefix_minima([0, -2, -1, -3, -3]) == [0, 1, 3]"
+              ],
+              "stratum": "control",
+              "pair": null
+            }
+          ],
+          "release": {
+            "id": "comparison-transfer-cross_bucket_square_score-ordered",
+            "shape": 4,
+            "focal_lane": 1,
+            "batch_ids": [
+              "comparison-transfer-nonempty_bucket_links-forward",
+              "comparison-transfer-cross_bucket_square_score-ordered",
+              "comparison-transfer-control-remove_earliest_adjacent_repeat",
+              "comparison-transfer-control-record_prefix_minima"
+            ],
+            "padded_width": 154,
+            "native": false,
+            "ordered_lanes": [
+              {
+                "id": "comparison-transfer-nonempty_bucket_links-forward"
+              },
+              {
+                "id": "comparison-transfer-cross_bucket_square_score-ordered"
+              },
+              {
+                "id": "comparison-transfer-control-remove_earliest_adjacent_repeat"
+              },
+              {
+                "id": "comparison-transfer-control-record_prefix_minima"
+              }
+            ],
+            "strict": true,
+            "correct": true,
+            "score": "pass",
+            "terminal": 100257,
+            "forced_steps": [
+              {
+                "offset": 43,
+                "native": 1998,
+                "chosen": 1471,
+                "rank": 2,
+                "native_logit": 21.125,
+                "chosen_logit": 20.25,
+                "gap": 0.875,
+                "editable_competition": true,
+                "strongest_immutable": 1998
+              }
+            ],
+            "blocker": null,
+            "batch_rows": [
+              {
+                "id": "comparison-transfer-nonempty_bucket_links-forward",
+                "native_terminal": 100257,
+                "strict": true
+              },
+              {
+                "id": "comparison-transfer-cross_bucket_square_score-ordered",
+                "native_terminal": 100257,
+                "strict": true
+              },
+              {
+                "id": "comparison-transfer-control-remove_earliest_adjacent_repeat",
+                "native_terminal": 100257,
+                "strict": true
+              },
+              {
+                "id": "comparison-transfer-control-record_prefix_minima",
+                "native_terminal": 100257,
+                "strict": true
+              }
+            ]
+          }
+        },
+        "forward": {
+          "baseline": {
+            "id": "comparison-transfer-cross_bucket_square_score-forward",
+            "shape": 4,
+            "focal_lane": 0,
+            "batch_ids": [
+              "comparison-transfer-cross_bucket_square_score-forward",
+              "comparison-transfer-nonempty_bucket_links-ordered",
+              "comparison-transfer-control-count_queue_panics",
+              "comparison-transfer-control-collect_transient_parities"
+            ],
+            "padded_width": 151,
+            "native": true,
+            "ordered_lanes": [
+              {
+                "id": "comparison-transfer-cross_bucket_square_score-forward"
+              },
+              {
+                "id": "comparison-transfer-nonempty_bucket_links-ordered"
+              },
+              {
+                "id": "comparison-transfer-control-count_queue_panics"
+              },
+              {
+                "id": "comparison-transfer-control-collect_transient_parities"
+              }
+            ],
+            "strict": true,
+            "correct": true,
+            "score": "pass",
+            "terminal": 100257,
+            "forced_steps": [],
+            "blocker": null,
+            "batch_rows": [
+              {
+                "id": "comparison-transfer-cross_bucket_square_score-forward",
+                "native_terminal": 100257,
+                "strict": true
+              },
+              {
+                "id": "comparison-transfer-nonempty_bucket_links-ordered",
+                "native_terminal": 100257,
+                "strict": false
+              },
+              {
+                "id": "comparison-transfer-control-count_queue_panics",
+                "native_terminal": 100257,
+                "strict": true
+              },
+              {
+                "id": "comparison-transfer-control-collect_transient_parities",
+                "native_terminal": 100257,
+                "strict": true
+              }
+            ]
+          },
+          "cases": [
+            {
+              "id": "comparison-transfer-cross_bucket_square_score-forward",
+              "function": "cross_bucket_square_score",
+              "heading": "def cross_bucket_square_score(groups, period, marker):",
+              "tests": [
+                "assert cross_bucket_square_score([[]], 3, -1) == 0",
+                "assert cross_bucket_square_score([[], [], []], 1, 0) == 0",
+                "assert cross_bucket_square_score([[0], [0]], 2, 0) == 0",
+                "assert cross_bucket_square_score([[0, -8, 1, 3], [-2, -4, 0, -2], [4]], 1, 3) == 650",
+                "assert cross_bucket_square_score([[-2, 3, -8, 2], [-5, -6]], 4, -7) == 58",
+                "assert cross_bucket_square_score([[-2, -9], [1, 5, -5], [7]], 1, 5) == 900",
+                "assert cross_bucket_square_score([[-6, 4, -9], [-8, 7, -1], [-3], [3, -2, 6, 9]], 2, -1) == 1542",
+                "assert cross_bucket_square_score([[-9, -1, -9, 9], [6, -7, 4, -9]], 1, -5) == 1584"
+              ],
+              "stratum": "forward",
+              "pair": "cross_bucket_square_score"
+            },
+            {
+              "id": "comparison-transfer-nonempty_bucket_links-ordered",
+              "function": "nonempty_bucket_links",
+              "heading": "def nonempty_bucket_links(groups, period, marker):",
+              "tests": [
+                "assert nonempty_bucket_links([[]], 3, -1) == 0",
+                "assert nonempty_bucket_links([[], [], []], 1, 0) == 0",
+                "assert nonempty_bucket_links([[0], [0]], 2, 0) == 2",
+                "assert nonempty_bucket_links([[0, -8, 1, 3], [-2, -4, 0, -2], [4]], 1, 3) == 6",
+                "assert nonempty_bucket_links([[-2, 3, -8, 2], [-5, -6]], 4, -7) == 2",
+                "assert nonempty_bucket_links([[-2, -9], [1, 5, -5], [7]], 1, 5) == 6",
+                "assert nonempty_bucket_links([[-6, 4, -9], [-8, 7, -1], [-3], [3, -2, 6, 9]], 2, -1) == 12",
+                "assert nonempty_bucket_links([[-9, -1, -9, 9], [6, -7, 4, -9]], 1, -5) == 2"
+              ],
+              "stratum": "ordered",
+              "pair": "nonempty_bucket_links"
+            },
+            {
+              "id": "comparison-transfer-control-count_queue_panics",
+              "function": "count_queue_panics",
+              "heading": "def count_queue_panics(values):",
+              "tests": [
+                "assert count_queue_panics([]) == 0",
+                "assert count_queue_panics([2, 1, 2]) == 1",
+                "assert count_queue_panics([3, 2, 1]) == 0",
+                "assert count_queue_panics([5, 0, 3, -1, 8]) == 2",
+                "assert count_queue_panics([3, 3, 3]) == 0"
+              ],
+              "stratum": "control",
+              "pair": null
+            },
+            {
+              "id": "comparison-transfer-control-collect_transient_parities",
+              "function": "collect_transient_parities",
+              "heading": "def collect_transient_parities(values):",
+              "tests": [
+                "assert collect_transient_parities([]) == []",
+                "assert collect_transient_parities([2, 2]) == []",
+                "assert collect_transient_parities([7, 2, 7, -1, 2, 2]) == [2, -1]",
+                "assert collect_transient_parities([0, 9, 0]) == [9]",
+                "assert collect_transient_parities([9, 3, 9, 9]) == [9, 3]"
+              ],
+              "stratum": "control",
+              "pair": null
+            }
+          ]
+        }
+      },
+      "B1": {
+        "ordered": {
+          "baseline": {
+            "id": "comparison-transfer-cross_bucket_square_score-ordered",
+            "shape": 1,
+            "focal_lane": 0,
+            "batch_ids": [
+              "comparison-transfer-cross_bucket_square_score-ordered"
+            ],
+            "padded_width": 143,
+            "native": true,
+            "ordered_lanes": [
+              {
+                "id": "comparison-transfer-cross_bucket_square_score-ordered"
+              }
+            ],
+            "strict": false,
+            "correct": false,
+            "score": "wrong",
+            "terminal": 100257,
+            "forced_steps": [],
+            "blocker": null,
+            "batch_rows": [
+              {
+                "id": "comparison-transfer-cross_bucket_square_score-ordered",
+                "native_terminal": 100257,
+                "strict": false
+              }
+            ]
+          },
+          "cases": [
+            {
+              "id": "comparison-transfer-cross_bucket_square_score-ordered",
+              "function": "cross_bucket_square_score",
+              "heading": "def cross_bucket_square_score(groups, period, marker):",
+              "tests": [
+                "assert cross_bucket_square_score([[]], 3, -1) == 0",
+                "assert cross_bucket_square_score([[], [], []], 1, 0) == 0",
+                "assert cross_bucket_square_score([[0], [0]], 2, 0) == 0",
+                "assert cross_bucket_square_score([[0, -8, 1, 3], [-2, -4, 0, -2], [4]], 1, 3) == 1300",
+                "assert cross_bucket_square_score([[-2, 3, -8, 2], [-5, -6]], 4, -7) == 148",
+                "assert cross_bucket_square_score([[-2, -9], [1, 5, -5], [7]], 1, 5) == 1800",
+                "assert cross_bucket_square_score([[-6, 4, -9], [-8, 7, -1], [-3], [3, -2, 6, 9]], 2, -1) == 3084",
+                "assert cross_bucket_square_score([[-9, -1, -9, 9], [6, -7, 4, -9]], 1, -5) == 3168"
+              ],
+              "stratum": "ordered",
+              "pair": "cross_bucket_square_score"
+            }
+          ],
+          "release": {
+            "id": "comparison-transfer-cross_bucket_square_score-ordered",
+            "shape": 1,
+            "focal_lane": 0,
+            "batch_ids": [
+              "comparison-transfer-cross_bucket_square_score-ordered"
+            ],
+            "padded_width": 143,
+            "native": false,
+            "ordered_lanes": [
+              {
+                "id": "comparison-transfer-cross_bucket_square_score-ordered"
+              }
+            ],
+            "strict": true,
+            "correct": true,
+            "score": "pass",
+            "terminal": 100257,
+            "forced_steps": [
+              {
+                "offset": 43,
+                "native": 1998,
+                "chosen": 1471,
+                "rank": 2,
+                "native_logit": 21.125,
+                "chosen_logit": 20.25,
+                "gap": 0.875,
+                "editable_competition": true,
+                "strongest_immutable": 1998
+              }
+            ],
+            "blocker": null,
+            "batch_rows": [
+              {
+                "id": "comparison-transfer-cross_bucket_square_score-ordered",
+                "native_terminal": 100257,
+                "strict": true
+              }
+            ]
+          }
+        },
+        "forward": {
+          "baseline": {
+            "id": "comparison-transfer-cross_bucket_square_score-forward",
+            "shape": 1,
+            "focal_lane": 0,
+            "batch_ids": [
+              "comparison-transfer-cross_bucket_square_score-forward"
+            ],
+            "padded_width": 146,
+            "native": true,
+            "ordered_lanes": [
+              {
+                "id": "comparison-transfer-cross_bucket_square_score-forward"
+              }
+            ],
+            "strict": true,
+            "correct": true,
+            "score": "pass",
+            "terminal": 100257,
+            "forced_steps": [],
+            "blocker": null,
+            "batch_rows": [
+              {
+                "id": "comparison-transfer-cross_bucket_square_score-forward",
+                "native_terminal": 100257,
+                "strict": true
+              }
+            ]
+          },
+          "cases": [
+            {
+              "id": "comparison-transfer-cross_bucket_square_score-forward",
+              "function": "cross_bucket_square_score",
+              "heading": "def cross_bucket_square_score(groups, period, marker):",
+              "tests": [
+                "assert cross_bucket_square_score([[]], 3, -1) == 0",
+                "assert cross_bucket_square_score([[], [], []], 1, 0) == 0",
+                "assert cross_bucket_square_score([[0], [0]], 2, 0) == 0",
+                "assert cross_bucket_square_score([[0, -8, 1, 3], [-2, -4, 0, -2], [4]], 1, 3) == 650",
+                "assert cross_bucket_square_score([[-2, 3, -8, 2], [-5, -6]], 4, -7) == 58",
+                "assert cross_bucket_square_score([[-2, -9], [1, 5, -5], [7]], 1, 5) == 900",
+                "assert cross_bucket_square_score([[-6, 4, -9], [-8, 7, -1], [-3], [3, -2, 6, 9]], 2, -1) == 1542",
+                "assert cross_bucket_square_score([[-9, -1, -9, 9], [6, -7, 4, -9]], 1, -5) == 1584"
+              ],
+              "stratum": "forward",
+              "pair": "cross_bucket_square_score"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

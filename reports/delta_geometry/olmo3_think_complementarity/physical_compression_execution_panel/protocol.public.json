@@ -1,0 +1,575 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "8463ddd3cef81ee68a838c513c55dab383e6673ca4431b0cd5b0c65e149c2919",
+  "omitted_payload_fields": {
+    "input_ids": 26,
+    "prompt": 26,
+    "question": 26,
+    "reference": 12,
+    "tokens": 2
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_execution_panel.py": "fab13683312dfb2938eb629ace31194f8245612467093f78de84e9b0e677d237",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_execution_panel_programs.py": "8ec6391a46fe0899f6e89e0d9395d3d0a2d767a08a7d5cc5ebd8478798a7f1cb",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_compose_execution_suffix.py": "8975807595dbe992ec4757d2f3984b557839dbd970da4ce15f0f01fe075a52dc",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_execution_prefix_oracle.py": "879628730474aa21bea9c7032f949128165909bafc8f7cb1b74a16bd9835a349",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_action_exchange_code_confirmation.py": "247284a9b191c34999b25086527791485514d1c2ecb04afa967bb2b828fd3739",
+      "reports/delta_geometry/olmo3_think_complementarity/physical_compression_execution_suffix_joint/protocol.json": "8b3690dcf40b597cc73f8f413067b3d6d08f793bac7ff45f58dfe93caa29f876",
+      "reports/delta_geometry/olmo3_think_complementarity/physical_compression_execution_suffix_joint/joint_suffix_readout.json": "e03d1ab34ebaa839586b710b7b7946e76667531cf79abc059fe92efc58a5e7a4",
+      "reports/delta_geometry/olmo3_think_complementarity/physical_compression_execution_suffix_joint/paired_old16.json": "3b10f475ca09038b5bb7015ec4536b9f01bc5f6cba26730a0d7df3ed7e8561fe",
+      "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_execution_suffix_joint/joint_suffix_readout.json": "2336b9aa09282e1a865f0245ebd426882d0e80d5630b5b335a41e8871489e0b0"
+    },
+    "baseline": {
+      "protocol_sha256": "8b3690dcf40b597cc73f8f413067b3d6d08f793bac7ff45f58dfe93caa29f876",
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_execution_suffix_joint/joint_suffix_readout",
+      "files": {
+        "config.json": "8c707044484daab542e54d63b473de9394e5d876fb5f52c1883bbdea43f01867",
+        "mapping.json": "96f0d5c9059619558cba90d03d1c8f402b7df6b529fa5af63e74e5053bc61dc1",
+        "model.safetensors": "64168e1fe88dad260b3bd2c5be6ab38db59b1cc1f496367ec823eb77425d721e",
+        "embedding_parent.safetensors": "7b4b5472f0223583c181b899b57bb476e699581e34bd8019742e4f2ce6a125de",
+        "embedding_second_parent.safetensors": "8d7aa8e2999ca8475896b068d12778283faf69d2a33db79d56f4e7b8451a9255",
+        "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+        "tokenizer_config.json": "5b602e67ef60c878dc2c1bc626532171b4e17034a95b97fdb7c95931943921cc",
+        "merges.txt": "b6fe424e334903f7fb84d3a106d9730455f4744b9fe3c21ee136d97a00e72502",
+        "vocab.json": "1ff0268113f38035e61859dad673eee8a485073d62986a30e43b2c78d918a545",
+        "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+        "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b"
+      },
+      "parameters": 6933386752,
+      "text_tokens": 0,
+      "model_forwards": 0,
+      "gradient_updates": 0,
+      "changed_tensors": [
+        "lm_head.weight"
+      ],
+      "changed_readout_rows": [
+        7824
+      ],
+      "fit_sha256": "304b6eccba08193e4cd286f1d2299f801e68c9c2329287485aecd6068d4eb691",
+      "parent_manifest_sha256": "89d92b46afadb3eef1411dd75125dd3dd521fc4739fd5dd0e0e60f26db81ab6c",
+      "construction": "five real cache states and original development guards; no gradients"
+    },
+    "cases": {
+      "adapt": [
+        {
+          "id": "execution-adapt-leased_machine_owners",
+          "function": "leased_machine_owners",
+          "tests": [
+            "assert leased_machine_owners([]) == []",
+            "assert leased_machine_owners([(0, 'x', 'a', 3), (2, 'x', 'b', 1), (3, 'x', 'b', 2)]) == [True, False, True]",
+            "assert leased_machine_owners([(0, 'x', 'a', 8), (2, 'x', 'a', 1), (3, 'x', 'b', 2)]) == [True, True, True]",
+            "assert leased_machine_owners([(1, 'x', 'b', 0), (1, 'x', 'a', 2), (1, 'x', 'a', 0), (1, 'x', 'b', 2)]) == [False, True, True, True]",
+            "assert leased_machine_owners([(2, 'm', 'a', 5), (2, 'n', 'b', 5), (3, 'm', 'b', 0), (7, 'm', 'a', 0)]) == [True, True, False, False]",
+            "assert leased_machine_owners([(0, 'x', 'a', 3), (0, 'x', 'a', 3), (2, 'x', 'a', 0), (2, 'x', 'a', 0)]) == [True, True, True, False]"
+          ]
+        },
+        {
+          "id": "execution-adapt-aligned_build_manifest",
+          "function": "aligned_build_manifest",
+          "tests": [
+            "assert aligned_build_manifest([]) == ([], 0)",
+            "assert aligned_build_manifest([(3, 4), (2, 8), (5, 3)]) == ([0, 8, 12], 17)",
+            "assert aligned_build_manifest([(1, 1), (0, 4), (1, 2)]) == ([0, 4, 4], 5)",
+            "assert aligned_build_manifest([(0, 7), (0, 4)]) == ([0, 0], 0)",
+            "assert aligned_build_manifest([(8, 8), (2, 4)]) == ([0, 8], 10)",
+            "assert aligned_build_manifest([(1, 10), (9, 1), (7, 5)]) == ([0, 1, 10], 17)"
+          ]
+        },
+        {
+          "id": "execution-adapt-deterministic_expense_settlement",
+          "function": "deterministic_expense_settlement",
+          "tests": [
+            "assert deterministic_expense_settlement([]) == []",
+            "assert deterministic_expense_settlement([('al', 'bea', 7)]) == [('bea', 'al', 7)]",
+            "assert deterministic_expense_settlement([('b', 'a', 4), ('c', 'a', 3), ('b', 'd', 2)]) == [('a', 'b', 6), ('a', 'c', 1), ('d', 'c', 2)]",
+            "assert deterministic_expense_settlement([('a', 'b', 3), ('b', 'a', 3), ('c', 'c', 9)]) == []",
+            "assert deterministic_expense_settlement([('c', 'b', 6), ('b', 'a', 4), ('d', 'a', 2), ('a', 'd', 1)]) == [('a', 'c', 5), ('b', 'c', 1), ('b', 'd', 1)]",
+            "assert deterministic_expense_settlement([('z', 'x', 0), ('z', 'y', 1), ('a', 'x', 2)]) == [('x', 'a', 2), ('y', 'z', 1)]"
+          ]
+        },
+        {
+          "id": "execution-adapt-filter_sensor_patch",
+          "function": "filter_sensor_patch",
+          "tests": [
+            "assert filter_sensor_patch([[1, 2, 4], [3, 7, 8]], [[2, -1]]) == [[0, 0], [-1, 6]]",
+            "assert filter_sensor_patch([], [[1]]) == []",
+            "assert filter_sensor_patch([[1], [2]], [[1, 2]]) == []",
+            "assert filter_sensor_patch([[1, 2]], [[1], [2]]) == []",
+            "assert filter_sensor_patch([[1, 2], [3, 4]], [[1, 0], [0, -1]]) == [[-3]]",
+            "assert filter_sensor_patch([[-1, 2], [0, 4]], [[-3]]) == [[3, -6], [0, -12]]"
+          ]
+        },
+        {
+          "id": "execution-adapt-count_bend_limited_paths",
+          "function": "count_bend_limited_paths",
+          "tests": [
+            "assert count_bend_limited_paths(['...', '...', '...'], 2) == 2",
+            "assert count_bend_limited_paths(['.'], 0) == 1",
+            "assert count_bend_limited_paths(['#'], 0) == 0",
+            "assert count_bend_limited_paths([], 1) == 0",
+            "assert count_bend_limited_paths(['....'], 1) == 0",
+            "assert count_bend_limited_paths(['...', '.#.', '...'], 1) == 2"
+          ]
+        },
+        {
+          "id": "execution-adapt-resolve_catalog_aliases",
+          "function": "resolve_catalog_aliases",
+          "tests": [
+            "assert resolve_catalog_aliases([]) == []",
+            "assert resolve_catalog_aliases([('a', '@b'), ('b', 'blue'), ('c', '@a')]) == ['blue', 'blue', 'blue']",
+            "assert resolve_catalog_aliases([('a', '@a')]) == [None]",
+            "assert resolve_catalog_aliases([('a', '@b'), ('b', '@a'), ('c', 'ok'), ('d', '@b')]) == [None, None, 'ok', None]",
+            "assert resolve_catalog_aliases([('a', '@unknown'), ('b', ''), ('c', '@b')]) == [None, '', '']",
+            "assert resolve_catalog_aliases([('a', 'b'), ('b', '@a')]) == ['b', 'b']"
+          ]
+        },
+        {
+          "id": "execution-adapt-ranked_ballot_finalist",
+          "function": "ranked_ballot_finalist",
+          "tests": [
+            "assert ranked_ballot_finalist([], []) == None",
+            "assert ranked_ballot_finalist(['x'], []) == 'x'",
+            "assert ranked_ballot_finalist(['a', 'b', 'c'], [['a'], ['b', 'a'], ['c', 'b'], ['b']]) == 'b'",
+            "assert ranked_ballot_finalist(['ivy', 'oak', 'ash'], []) == 'ash'",
+            "assert ranked_ballot_finalist(['a', 'b', 'c'], [['c'], ['b'], ['c'], ['a', 'b']]) == 'c'",
+            "assert ranked_ballot_finalist(['b', 'a'], [[], ['b'], ['b'], ['a']]) == 'b'"
+          ]
+        },
+        {
+          "id": "execution-adapt-divide_monic_linear",
+          "function": "divide_monic_linear",
+          "tests": [
+            "assert divide_monic_linear([1, -3, 2], 1) == ([1, -2], 0)",
+            "assert divide_monic_linear([1, -3, 2], 3) == ([1, 0], 2)",
+            "assert divide_monic_linear([7], 8) == ([], 7)",
+            "assert divide_monic_linear([0, 0, 0], 5) == ([0, 0], 0)",
+            "assert divide_monic_linear([2, 1, -5, 2], -2) == ([2, -3, 1], 0)",
+            "assert divide_monic_linear([4, 3, 0], 0) == ([4, 3], 0)"
+          ]
+        },
+        {
+          "id": "execution-adapt-apply_atomic_stock_moves",
+          "function": "apply_atomic_stock_moves",
+          "tests": [
+            "assert apply_atomic_stock_moves([], []) == ([], [])",
+            "assert apply_atomic_stock_moves([4, 0], [(0, 1, 3), (0, 1, 2), (1, 0, 2)]) == ([3, 1], [0, 2])",
+            "assert apply_atomic_stock_moves([1], [(0, 0, 1), (0, 0, 2), (0, 0, 0)]) == ([1], [0, 2])",
+            "assert apply_atomic_stock_moves([0, 0], [(1, 0, 0), (1, 0, 1)]) == ([0, 0], [0])",
+            "assert apply_atomic_stock_moves([0, 2, 0], [(1, 2, 2), (2, 0, 2)]) == ([2, 0, 0], [0, 1])",
+            "assert apply_atomic_stock_moves([5], []) == ([5], [])"
+          ]
+        },
+        {
+          "id": "execution-adapt-nth_distinct_tile_arrangement",
+          "function": "nth_distinct_tile_arrangement",
+          "tests": [
+            "assert nth_distinct_tile_arrangement('aba', 1) == 'aba'",
+            "assert nth_distinct_tile_arrangement('aba', 2) == 'baa'",
+            "assert nth_distinct_tile_arrangement('zz', 1) == None",
+            "assert nth_distinct_tile_arrangement('', 0) == ''",
+            "assert nth_distinct_tile_arrangement('', 1) == None",
+            "assert nth_distinct_tile_arrangement('baaC', 6) == 'aabC'"
+          ]
+        },
+        {
+          "id": "execution-adapt-normalize_dimension_factors",
+          "function": "normalize_dimension_factors",
+          "tests": [
+            "assert normalize_dimension_factors([]) == []",
+            "assert normalize_dimension_factors([([('s', -1), ('m', 1)], 2), ([('s', 1)], 2)]) == [('m', 2)]",
+            "assert normalize_dimension_factors([([('x', 1), ('x', 2)], -2)]) == [('x', -6)]",
+            "assert normalize_dimension_factors([([('x', 999)], 0), ([], 3)]) == []",
+            "assert normalize_dimension_factors([([('kg', 1)], 1), ([('m', 2), ('s', -2)], 1)]) == [('kg', 1), ('m', 2), ('s', -2)]",
+            "assert normalize_dimension_factors([([('a', 1), ('z', -1)], 2), ([('a', -2), ('z', 1)], 1)]) == [('z', -1)]"
+          ]
+        },
+        {
+          "id": "execution-adapt-count_record_shuffles",
+          "function": "count_record_shuffles",
+          "tests": [
+            "assert count_record_shuffles('ab', 'ab', 'aabb') == 4",
+            "assert count_record_shuffles('a', 'a', 'a') == 0",
+            "assert count_record_shuffles('ab', 'ab', 'abba') == 0",
+            "assert count_record_shuffles('', '', '') == 1",
+            "assert count_record_shuffles('x', '', 'x') == 1",
+            "assert count_record_shuffles('aa', 'aa', 'aaaa') == 6"
+          ]
+        }
+      ],
+      "check": [
+        {
+          "id": "execution-check-thermostat_activation_indices",
+          "function": "thermostat_activation_indices",
+          "tests": [
+            "assert thermostat_activation_indices([], 0, 1) == []",
+            "assert thermostat_activation_indices([5, 3, 4, 5, 2, 5], 2, 5) == [0, 5]",
+            "assert thermostat_activation_indices([4, 4, 4], 0, 4) == [0]",
+            "assert thermostat_activation_indices([-4, -2, -4, -2], -4, -2) == [1, 3]",
+            "assert thermostat_activation_indices([0, 2, 4], 3, 5) == []",
+            "assert thermostat_activation_indices([4, 0, 4, 0], 1, 3) == [0, 2]"
+          ]
+        },
+        {
+          "id": "execution-check-shortest_repeating_header",
+          "function": "shortest_repeating_header",
+          "tests": [
+            "assert shortest_repeating_header([1, 2, 1, 2, 1]) == [1, 2]",
+            "assert shortest_repeating_header([]) == []",
+            "assert shortest_repeating_header([1]) == [1]",
+            "assert shortest_repeating_header([7, 7, 7]) == [7]",
+            "assert shortest_repeating_header([1, 2, 3, 1, 4]) == [1, 2, 3, 1, 4]",
+            "assert shortest_repeating_header(['a', 'b', 'a', 'a', 'b']) == ['a', 'b', 'a']"
+          ]
+        },
+        {
+          "id": "execution-check-fifo_inventory_sales",
+          "function": "fifo_inventory_sales",
+          "tests": [
+            "assert fifo_inventory_sales([]) == []",
+            "assert fifo_inventory_sales([('sell', 1, 9), ('sell', 0, 9)]) == [None, 0]",
+            "assert fifo_inventory_sales([('add', 2, 4), ('add', 1, 7), ('sell', 2, 0), ('sell', 1, 0)]) == [8, 7]",
+            "assert fifo_inventory_sales([('add', 2, 3), ('sell', 3, 0), ('sell', 1, 0), ('sell', 1, 0)]) == [None, 3, 3]",
+            "assert fifo_inventory_sales([('add', 0, 99), ('add', 2, 0), ('sell', 2, 8)]) == [0]",
+            "assert fifo_inventory_sales([('add', 2, 4), ('add', 3, 6), ('sell', 4, 7), ('sell', 1, 0)]) == [20, 6]"
+          ]
+        },
+        {
+          "id": "execution-check-first_sensor_intersection",
+          "function": "first_sensor_intersection",
+          "tests": [
+            "assert first_sensor_intersection([], []) == None",
+            "assert first_sensor_intersection([3], [3]) == (0, 1)",
+            "assert first_sensor_intersection([2], [3]) == None",
+            "assert first_sensor_intersection([0, 4], [2, 2]) == (1, 2)",
+            "assert first_sensor_intersection([0, 1, 6], [4, 4, 4]) == (8, 5)",
+            "assert first_sensor_intersection([5, 4, 3, 0], [2, 2, 3, 4]) == (2, 1)"
+          ]
+        },
+        {
+          "id": "execution-check-connected_weight_at_events",
+          "function": "connected_weight_at_events",
+          "tests": [
+            "assert connected_weight_at_events([], []) == []",
+            "assert connected_weight_at_events([3], [('ask', 0, -1)]) == [3]",
+            "assert connected_weight_at_events([2, -5, 3], [('ask', 1, 0), ('link', 0, 1), ('ask', 1, 0), ('link', 1, 2), ('ask', 2, 0)]) == [-5, -3, 0]",
+            "assert connected_weight_at_events([5, 6], [('link', 1, 0), ('link', 0, 1), ('ask', 0, 2)]) == [11]",
+            "assert connected_weight_at_events([0, 1], [('link', 0, 0), ('ask', 0, 0), ('ask', 1, 0)]) == [0, 1]",
+            "assert connected_weight_at_events([1, 2, 3, 4], [('link', 0, 1), ('link', 2, 3), ('link', 1, 3), ('ask', 3, 0)]) == [10]"
+          ]
+        },
+        {
+          "id": "execution-check-conflicting_catalog_labels",
+          "function": "conflicting_catalog_labels",
+          "tests": [
+            "assert conflicting_catalog_labels([]) == []",
+            "assert conflicting_catalog_labels(['a', 'ab', 'abc', 'b']) == [(0, 1), (0, 2), (1, 2)]",
+            "assert conflicting_catalog_labels(['x', 'x', 'X']) == [(0, 1)]",
+            "assert conflicting_catalog_labels(['', 'x', '', 'y']) == [(0, 1), (0, 2), (0, 3), (1, 2), (2, 3)]",
+            "assert conflicting_catalog_labels(['ax', 'ba', 'bc']) == []",
+            "assert conflicting_catalog_labels(['z']) == []"
+          ]
+        },
+        {
+          "id": "execution-check-visible_paint_totals",
+          "function": "visible_paint_totals",
+          "tests": [
+            "assert visible_paint_totals(0, 7, []) == []",
+            "assert visible_paint_totals(2, 3, [(0, 0, 2, 2, 'a'), (1, 1, 2, 3, 'b')]) == [('a', 3), ('b', 2)]",
+            "assert visible_paint_totals(1, 1, [(0, 0, 1, 1, 'x'), (0, 0, 1, 1, 'y')]) == [('y', 1)]",
+            "assert visible_paint_totals(3, 4, [(0, 0, 0, 4, 'z')]) == []",
+            "assert visible_paint_totals(1, 3, [(0, 0, 1, 1, ''), (0, 2, 1, 3, '')]) == [('', 2)]",
+            "assert visible_paint_totals(2, 0, []) == []"
+          ]
+        },
+        {
+          "id": "execution-check-fewest_swaps_to_group_markers",
+          "function": "fewest_swaps_to_group_markers",
+          "tests": [
+            "assert fewest_swaps_to_group_markers([]) == 0",
+            "assert fewest_swaps_to_group_markers([0, 0]) == 0",
+            "assert fewest_swaps_to_group_markers([0, 1, 0]) == 0",
+            "assert fewest_swaps_to_group_markers([1, 0, 1, 0, 1]) == 2",
+            "assert fewest_swaps_to_group_markers([1, 0, 0, 0, 1, 1]) == 3",
+            "assert fewest_swaps_to_group_markers([0, 1, 1, 1, 0]) == 0"
+          ]
+        },
+        {
+          "id": "execution-check-ordered_triple_sum_inventory",
+          "function": "ordered_triple_sum_inventory",
+          "tests": [
+            "assert ordered_triple_sum_inventory([-1, 0, 1, 2, -1, -4], 0) == [(-1, -1, 2), (-1, 0, 1)]",
+            "assert ordered_triple_sum_inventory([], 0) == []",
+            "assert ordered_triple_sum_inventory([2, 2, 2, 2], 6) == [(2, 2, 2)]",
+            "assert ordered_triple_sum_inventory([1, 2], 3) == []",
+            "assert ordered_triple_sum_inventory([0, 0, 1, 1, 2, 3], 3) == [(0, 0, 3), (0, 1, 2)]",
+            "assert ordered_triple_sum_inventory([-4, -4, -2, 0, 1, 5], -3) == [(-4, -4, 5), (-4, 0, 1)]"
+          ]
+        },
+        {
+          "id": "execution-check-peak_service_backlog",
+          "function": "peak_service_backlog",
+          "tests": [
+            "assert peak_service_backlog([], 1) == 0",
+            "assert peak_service_backlog([(0, 3), (0, 4), (1, 2)], 3) == 7",
+            "assert peak_service_backlog([(2, 1), (9, 2)], 1) == 2",
+            "assert peak_service_backlog([(0, 4), (2, 3)], 0) == 7",
+            "assert peak_service_backlog([(1, 5), (3, 2)], 2) == 5",
+            "assert peak_service_backlog([(3, 0), (3, 0)], 7) == 0"
+          ]
+        },
+        {
+          "id": "execution-check-dispatch_priority_packets",
+          "function": "dispatch_priority_packets",
+          "tests": [
+            "assert dispatch_priority_packets([]) == []",
+            "assert dispatch_priority_packets([(0, 0), (0, 3), (1, 6)]) == [1, 2, 0]",
+            "assert dispatch_priority_packets([(4, -1), (2, 0), (2, 0), (6, 1)]) == [1, 2, 0, 3]",
+            "assert dispatch_priority_packets([(2, 3), (1, 3), (1, 5)]) == [2, 1, 0]",
+            "assert dispatch_priority_packets([(5, 0)]) == [0]",
+            "assert dispatch_priority_packets([(0, -1), (4, 2), (0, -2)]) == [0, 2, 1]"
+          ]
+        },
+        {
+          "id": "execution-check-read_grouped_whole_amount",
+          "function": "read_grouped_whole_amount",
+          "tests": [
+            "assert read_grouped_whole_amount('+1,234,567') == 1234567",
+            "assert read_grouped_whole_amount('-0007') == -7",
+            "assert read_grouped_whole_amount('1,23,456') == None",
+            "assert read_grouped_whole_amount('1234,567') == None",
+            "assert read_grouped_whole_amount('-0,000') == 0",
+            "assert read_grouped_whole_amount(' 42') == None"
+          ]
+        }
+      ]
+    },
+    "old_repaired": [
+      {
+        "id": "think-author-code-last_valid_window_ending",
+        "heading": "def last_valid_window_ending(weights, size, limit):",
+        "tests": [
+          "assert last_valid_window_ending([5, 1, 4, 0], 2, 4) == 3",
+          "assert last_valid_window_ending([2, 2], 2, 4) == 1",
+          "assert last_valid_window_ending([], 4, 0) == -1",
+          "assert last_valid_window_ending([-4, 9, -3], 1, -1) == 2",
+          "assert last_valid_window_ending([1, 2, 3], 4, 9) == -1",
+          "assert last_valid_window_ending([9, 8, 4], 2, 5) == -1"
+        ],
+        "function": "last_valid_window_ending",
+        "think_chat_ids": [
+          100264,
+          9125,
+          198,
+          2675,
+          527,
+          507,
+          11237,
+          78,
+          11,
+          264,
+          11190,
+          734,
+          1824,
+          17157,
+          15592,
+          18328,
+          5918,
+          555,
+          57086,
+          17,
+          13,
+          4718,
+          2457,
+          45379,
+          374,
+          6841,
+          220,
+          2366,
+          19,
+          11,
+          323,
+          701,
+          1646,
+          14661,
+          527,
+          2561,
+          520,
+          3788,
+          1129,
+          71,
+          36368,
+          1594,
+          6973,
+          32506,
+          268,
+          2192,
+          13,
+          1472,
+          656,
+          539,
+          5131,
+          617,
+          2680,
+          311,
+          904,
+          5865,
+          13,
+          366,
+          22124,
+          1500,
+          22124,
+          29,
+          100265,
+          198,
+          100264,
+          882,
+          198,
+          8144,
+          264,
+          4686,
+          13325,
+          734,
+          369,
+          279,
+          2768,
+          3465,
+          13,
+          5560,
+          279,
+          5300,
+          734,
+          12223,
+          323,
+          471,
+          279,
+          11472,
+          907,
+          13,
+          10435,
+          279,
+          8292,
+          304,
+          832,
+          13325,
+          2082,
+          2565,
+          382,
+          38275,
+          1475,
+          24871,
+          3321,
+          315,
+          279,
+          2728,
+          6928,
+          1404,
+          304,
+          264,
+          1160,
+          315,
+          8667,
+          7698,
+          14661,
+          13,
+          3494,
+          279,
+          12474,
+          7315,
+          6108,
+          1620,
+          1963,
+          315,
+          904,
+          3321,
+          6832,
+          2694,
+          374,
+          520,
+          1455,
+          279,
+          4017,
+          11,
+          477,
+          482,
+          16,
+          422,
+          912,
+          3321,
+          81007,
+          382,
+          755,
+          1566,
+          8501,
+          12856,
+          62,
+          2518,
+          63701,
+          11,
+          1404,
+          11,
+          4017,
+          1680,
+          100265,
+          198,
+          100264,
+          78191,
+          198,
+          14023,
+          771,
+          29
+        ],
+        "archive": {
+          "id": "think-author-code-last_valid_window_ending",
+          "finish": "eos",
+          "score": "pass",
+          "correct": true,
+          "strict": true
+        }
+      },
+      {
+        "id": "think-author-code-overlap_with_residue_bound",
+        "heading": "def overlap_with_residue_bound(left, right, modulus):",
+        "tests": [
+          "assert overlap_with_residue_bound([18, 1, 4, 7], [11, 14, 17, 2], 5) == 3",
+          "assert overlap_with_residue_bound([3, 4], [9, 10], 3) == 2",
+          "assert overlap_with_residue_bound([], [9], 1) == 0",
+          "assert overlap_with_residue_bound([0, 1], [2, 2], 2) == 0",
+          "assert overlap_with_residue_bound([-3], [2], 5) == 1",
+          "assert overlap_with_residue_bound([10, 2, 1], [5, 7], 4) == 1"
+        ],
+        "function": "overlap_with_residue_bound",
+        "archive": {
+          "id": "think-author-code-overlap_with_residue_bound",
+          "finish": "eos",
+          "score": "pass",
+          "correct": true,
+          "strict": true
+        }
+      }
+    ],
+    "batch": 4,
+    "cap": 768,
+    "pilot_cap": 320,
+    "stops": [
+      100257,
+      100265
+    ],
+    "samples": 8,
+    "temperatures": [
+      0.35,
+      0.65
+    ],
+    "doses": [
+      1,
+      4,
+      12,
+      24,
+      48
+    ],
+    "seed": 719309,
+    "max_donors": 3,
+    "primary_gpu": 0,
+    "scope": "Authored fresh support and sequestered program panels locked together. Only support failures are explored. Compiled checkpoints undergo a same-device test on both splits; the old two repaired cases are separate regression guards."
+  }
+}

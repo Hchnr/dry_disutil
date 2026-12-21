@@ -1,0 +1,1022 @@
+{
+  "protocol_sha256": "e1c0f6602df7b9bd3abccf47ee407c4a5659d02b58dda0a3a86be24437930025",
+  "gpu_start": {
+    "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+    "values": "NVIDIA H100 80GB HBM3, 535.183.06, 100 %, 49964 MiB, 1830 MHz, 50",
+    "processes": [
+      "228488, [Not Found], 26522 MiB",
+      "1000797, [Not Found], 22900 MiB",
+      "336167, [Not Found], 522 MiB"
+    ]
+  },
+  "cases": {
+    "c4": {
+      "layers": [
+        {
+          "layer": 1,
+          "tokens": 640,
+          "k_logical_width": 1099,
+          "q_logical_width": 978,
+          "k_aligned_width": 1104,
+          "row_strides": {
+            "native": 1099,
+            "mm_out": 1099,
+            "pad16": 1104,
+            "stride16": 1104
+          },
+          "parity": {
+            "mm_out": {
+              "bitwise": true,
+              "different_values": 0,
+              "elements": 703360,
+              "absolute_max": 0.0,
+              "relative_l2": 0.0
+            },
+            "pad16": {
+              "bitwise": false,
+              "different_values": 1538,
+              "elements": 703360,
+              "absolute_max": 0.0078125,
+              "relative_l2": 0.00012790960317943245
+            },
+            "stride16": {
+              "bitwise": true,
+              "different_values": 0,
+              "elements": 703360,
+              "absolute_max": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "raw_us": [
+            {
+              "mm_out": 80.27549833059311,
+              "pad16": 13.736000284552574,
+              "stride16": 80.28499782085419,
+              "native": 80.28250187635422
+            },
+            {
+              "pad16": 13.660999946296215,
+              "stride16": 80.28999716043472,
+              "native": 80.19249886274338,
+              "mm_out": 80.01799881458282
+            },
+            {
+              "stride16": 80.2680030465126,
+              "native": 80.25500178337097,
+              "mm_out": 79.96200025081635,
+              "pad16": 14.004000462591648
+            },
+            {
+              "native": 80.2920013666153,
+              "mm_out": 80.01849800348282,
+              "pad16": 13.616000302135944,
+              "stride16": 80.16499876976013
+            },
+            {
+              "mm_out": 80.05499839782715,
+              "pad16": 13.705999590456486,
+              "stride16": 81.0220018029213,
+              "native": 80.74799925088882
+            },
+            {
+              "pad16": 13.973000459372997,
+              "stride16": 80.93100041151047,
+              "native": 80.77950030565262,
+              "mm_out": 80.66099882125854
+            },
+            {
+              "stride16": 80.874502658844,
+              "native": 80.85600286722183,
+              "mm_out": 80.54500073194504,
+              "pad16": 14.007999561727047
+            },
+            {
+              "native": 80.76400309801102,
+              "mm_out": 80.74849843978882,
+              "pad16": 13.674500398337841,
+              "stride16": 80.8044970035553
+            }
+          ],
+          "timing": {
+            "median_us": {
+              "native": 80.52000030875206,
+              "mm_out": 80.16524836421013,
+              "pad16": 13.72099993750453,
+              "stride16": 80.54724708199501
+            },
+            "contrasts": {
+              "mm_out_vs_native": {
+                "change_percent": -0.44057618378247065,
+                "paired_95_percent": [
+                  -0.8582266551378948,
+                  -0.008723626690032571
+                ]
+              },
+              "pad16_vs_native": {
+                "change_percent": -82.95951330738738,
+                "paired_95_percent": [
+                  -83.06689261545029,
+                  -82.59325906405223
+                ]
+              },
+              "stride16_vs_native": {
+                "change_percent": 0.03383851606864052,
+                "paired_95_percent": [
+                  -0.01930570002997012,
+                  0.19715891549128006
+                ]
+              },
+              "stride16_vs_mm_out": {
+                "change_percent": 0.4765141075212087,
+                "paired_95_percent": [
+                  0.011833611075151573,
+                  1.0236765691311156
+                ]
+              }
+            }
+          }
+        },
+        {
+          "layer": 16,
+          "tokens": 640,
+          "k_logical_width": 2931,
+          "q_logical_width": 2942,
+          "k_aligned_width": 2944,
+          "row_strides": {
+            "native": 2931,
+            "mm_out": 2931,
+            "pad16": 2944,
+            "stride16": 2944
+          },
+          "parity": {
+            "mm_out": {
+              "bitwise": true,
+              "different_values": 0,
+              "elements": 1875840,
+              "absolute_max": 0.0,
+              "relative_l2": 0.0
+            },
+            "pad16": {
+              "bitwise": false,
+              "different_values": 2531,
+              "elements": 1875840,
+              "absolute_max": 0.0078125,
+              "relative_l2": 8.372279262403026e-05
+            },
+            "stride16": {
+              "bitwise": true,
+              "different_values": 0,
+              "elements": 1875840,
+              "absolute_max": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "raw_us": [
+            {
+              "native": 182.97749757766724,
+              "mm_out": 182.9884946346283,
+              "pad16": 24.206500500440598,
+              "stride16": 182.6844960451126
+            },
+            {
+              "mm_out": 182.80699849128723,
+              "pad16": 24.06099997460842,
+              "stride16": 182.56449699401855,
+              "native": 182.5914978981018
+            },
+            {
+              "pad16": 24.168500676751137,
+              "stride16": 182.5830042362213,
+              "native": 183.03200602531433,
+              "mm_out": 183.05300176143646
+            },
+            {
+              "stride16": 183.17900598049164,
+              "native": 183.0735057592392,
+              "mm_out": 183.33399295806885,
+              "pad16": 24.277999997138977
+            },
+            {
+              "native": 183.21450054645538,
+              "mm_out": 183.61550569534302,
+              "pad16": 24.144500494003296,
+              "stride16": 183.26599895954132
+            },
+            {
+              "mm_out": 183.40599536895752,
+              "pad16": 24.15649965405464,
+              "stride16": 182.91699886322021,
+              "native": 182.49349296092987
+            },
+            {
+              "pad16": 24.110499769449234,
+              "stride16": 182.82799422740936,
+              "native": 182.76900053024292,
+              "mm_out": 182.74599313735962
+            },
+            {
+              "stride16": 182.64150619506836,
+              "native": 182.68750607967377,
+              "mm_out": 182.81599879264832,
+              "pad16": 23.979000747203827
+            }
+          ],
+          "timing": {
+            "median_us": {
+              "native": 182.87324905395508,
+              "mm_out": 183.02074819803238,
+              "pad16": 24.15050007402897,
+              "stride16": 182.756245136261
+            },
+            "contrasts": {
+              "mm_out_vs_native": {
+                "change_percent": 0.08065649013202503,
+                "paired_95_percent": [
+                  0.006010059765082509,
+                  0.3494142248897214
+                ]
+              },
+              "pad16_vs_native": {
+                "change_percent": -86.79385847904764,
+                "paired_95_percent": [
+                  -86.82596058761027,
+                  -86.77077737924259
+                ]
+              },
+              "stride16_vs_native": {
+                "change_percent": -0.06398088200399998,
+                "paired_95_percent": [
+                  -0.2133505711520045,
+                  0.1275707357333733
+                ]
+              },
+              "stride16_vs_mm_out": {
+                "change_percent": -0.1445208067258008,
+                "paired_95_percent": [
+                  -0.2567548855755275,
+                  0.006561479761213462
+                ]
+              }
+            }
+          },
+          "dispatch": {
+            "native": {
+              "cuda_kernels": [
+                "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+                "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)"
+              ],
+              "selected_aten_operators": [
+                "aten::linear",
+                "aten::t",
+                "aten::transpose",
+                "aten::as_strided",
+                "aten::matmul",
+                "aten::reshape",
+                "aten::view",
+                "aten::mm",
+                "aten::_unsafe_view"
+              ]
+            },
+            "mm_out": {
+              "cuda_kernels": [
+                "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+                "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)"
+              ],
+              "selected_aten_operators": [
+                "aten::mm",
+                "aten::unsqueeze",
+                "aten::as_strided"
+              ]
+            },
+            "pad16": {
+              "cuda_kernels": [
+                "nvjet_sm90_tst_128x128_64x6_4x1_v_bz_TNT"
+              ],
+              "selected_aten_operators": [
+                "aten::linear",
+                "aten::t",
+                "aten::transpose",
+                "aten::as_strided",
+                "aten::matmul",
+                "aten::reshape",
+                "aten::view",
+                "aten::mm",
+                "aten::_unsafe_view",
+                "aten::slice",
+                "aten::as_strided"
+              ]
+            },
+            "stride16": {
+              "cuda_kernels": [
+                "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_256x128_tn_align1::Params)",
+                "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)"
+              ],
+              "selected_aten_operators": [
+                "aten::mm",
+                "aten::unsqueeze",
+                "aten::as_strided"
+              ]
+            },
+            "q_native": {
+              "cuda_kernels": [
+                "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)",
+                "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_bfloat16, false, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)"
+              ],
+              "selected_aten_operators": [
+                "aten::slice",
+                "aten::as_strided",
+                "aten::linear",
+                "aten::t",
+                "aten::transpose",
+                "aten::as_strided",
+                "aten::matmul",
+                "aten::reshape",
+                "aten::view",
+                "aten::mm",
+                "aten::_unsafe_view"
+              ]
+            }
+          }
+        },
+        {
+          "layer": 32,
+          "tokens": 640,
+          "k_logical_width": 2685,
+          "q_logical_width": 2726,
+          "k_aligned_width": 2688,
+          "row_strides": {
+            "native": 2685,
+            "mm_out": 2685,
+            "pad16": 2688,
+            "stride16": 2688
+          },
+          "parity": {
+            "mm_out": {
+              "bitwise": true,
+              "different_values": 0,
+              "elements": 1718400,
+              "absolute_max": 0.0,
+              "relative_l2": 0.0
+            },
+            "pad16": {
+              "bitwise": false,
+              "different_values": 666359,
+              "elements": 1718400,
+              "absolute_max": 0.125,
+              "relative_l2": 0.0023698946461081505
+            },
+            "stride16": {
+              "bitwise": true,
+              "different_values": 0,
+              "elements": 1718400,
+              "absolute_max": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "raw_us": [
+            {
+              "native": 167.37249493598938,
+              "mm_out": 166.7564958333969,
+              "pad16": 21.87499962747097,
+              "stride16": 166.9365018606186
+            },
+            {
+              "mm_out": 166.95599257946014,
+              "pad16": 21.804500371217728,
+              "stride16": 167.29700565338135,
+              "native": 167.17499494552612
+            },
+            {
+              "pad16": 21.764000877738,
+              "stride16": 167.04000532627106,
+              "native": 167.4955040216446,
+              "mm_out": 166.81300103664398
+            },
+            {
+              "stride16": 167.2845035791397,
+              "native": 167.60049760341644,
+              "mm_out": 166.98500514030457,
+              "pad16": 21.934999153017998
+            },
+            {
+              "native": 167.47500002384186,
+              "mm_out": 167.09749400615692,
+              "pad16": 21.97599969804287,
+              "stride16": 167.31099784374237
+            },
+            {
+              "mm_out": 167.11649298667908,
+              "pad16": 21.880000829696655,
+              "stride16": 167.25049912929535,
+              "native": 167.2700047492981
+            },
+            {
+              "pad16": 21.81299962103367,
+              "stride16": 167.10549592971802,
+              "native": 168.2714968919754,
+              "mm_out": 167.35850274562836
+            },
+            {
+              "stride16": 167.01650619506836,
+              "native": 167.0995056629181,
+              "mm_out": 166.62649810314178,
+              "pad16": 21.707499399781227
+            }
+          ],
+          "timing": {
+            "median_us": {
+              "native": 167.42374747991562,
+              "mm_out": 166.97049885988235,
+              "pad16": 21.84399962425232,
+              "stride16": 167.17799752950668
+            },
+            "contrasts": {
+              "mm_out_vs_native": {
+                "change_percent": -0.27071943308857316,
+                "paired_95_percent": [
+                  -0.40137921278463606,
+                  -0.12805088799374698
+                ]
+              },
+              "pad16_vs_native": {
+                "change_percent": -86.95286663149577,
+                "paired_95_percent": [
+                  -87.00144478093802,
+                  -86.90819545625581
+                ]
+              },
+              "stride16_vs_native": {
+                "change_percent": -0.14678320973458003,
+                "paired_95_percent": [
+                  -0.27194681913054186,
+                  0.026911155404607534
+                ]
+              },
+              "stride16_vs_mm_out": {
+                "change_percent": 0.12427265357723982,
+                "paired_95_percent": [
+                  -0.0008961723675593447,
+                  0.19676502448584543
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "median_us": {
+          "native": 430.70750311017036,
+          "mm_out": 430.2642457187176,
+          "pad16": 59.827749617397785,
+          "stride16": 430.54550886154175
+        },
+        "contrasts": {
+          "mm_out_vs_native": {
+            "change_percent": -0.10291378447135902,
+            "paired_95_percent": [
+              -0.19923415714480086,
+              0.02350651883991084
+            ]
+          },
+          "pad16_vs_native": {
+            "change_percent": -86.10942479864474,
+            "paired_95_percent": [
+              -86.16483252042859,
+              -86.08233208932789
+            ]
+          },
+          "stride16_vs_native": {
+            "change_percent": -0.03761119726469753,
+            "paired_95_percent": [
+              -0.18206827931506123,
+              0.07448374754956966
+            ]
+          },
+          "stride16_vs_mm_out": {
+            "change_percent": 0.06536986180536442,
+            "paired_95_percent": [
+              -0.0042449797482246865,
+              0.07672350456793264
+            ]
+          }
+        }
+      }
+    },
+    "pg19": {
+      "layers": [
+        {
+          "layer": 1,
+          "tokens": 832,
+          "k_logical_width": 1099,
+          "q_logical_width": 978,
+          "k_aligned_width": 1104,
+          "row_strides": {
+            "native": 1099,
+            "mm_out": 1099,
+            "pad16": 1104,
+            "stride16": 1104
+          },
+          "parity": {
+            "mm_out": {
+              "bitwise": true,
+              "different_values": 0,
+              "elements": 914368,
+              "absolute_max": 0.0,
+              "relative_l2": 0.0
+            },
+            "pad16": {
+              "bitwise": false,
+              "different_values": 342142,
+              "elements": 914368,
+              "absolute_max": 0.015625,
+              "relative_l2": 0.0021754924673587084
+            },
+            "stride16": {
+              "bitwise": true,
+              "different_values": 0,
+              "elements": 914368,
+              "absolute_max": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "raw_us": [
+            {
+              "mm_out": 256.02948665618896,
+              "pad16": 19.12900060415268,
+              "stride16": 217.19099581241608,
+              "native": 219.2775011062622
+            },
+            {
+              "pad16": 19.139500334858894,
+              "stride16": 218.69400143623352,
+              "native": 326.5730142593384,
+              "mm_out": 283.41150283813477
+            },
+            {
+              "stride16": 226.76199674606323,
+              "native": 221.61850333213806,
+              "mm_out": 227.97800600528717,
+              "pad16": 19.130999222397804
+            },
+            {
+              "native": 226.70499980449677,
+              "mm_out": 224.93749856948853,
+              "pad16": 19.136499613523483,
+              "stride16": 225.9719967842102
+            },
+            {
+              "mm_out": 226.75099968910217,
+              "pad16": 19.108500331640244,
+              "stride16": 240.37550389766693,
+              "native": 228.56150567531586
+            },
+            {
+              "pad16": 19.144000485539436,
+              "stride16": 226.90649330615997,
+              "native": 228.20749878883362,
+              "mm_out": 226.52649879455566
+            },
+            {
+              "stride16": 226.20350122451782,
+              "native": 325.53499937057495,
+              "mm_out": 327.42950320243835,
+              "pad16": 19.07549984753132
+            },
+            {
+              "native": 326.9200026988983,
+              "mm_out": 326.5095055103302,
+              "pad16": 19.091999158263206,
+              "stride16": 326.38150453567505
+            }
+          ],
+          "timing": {
+            "median_us": {
+              "native": 228.38450223207474,
+              "mm_out": 242.00374633073807,
+              "pad16": 19.129999913275242,
+              "stride16": 226.48274898529053
+            },
+            "contrasts": {
+              "mm_out_vs_native": {
+                "change_percent": 5.963296093017734,
+                "paired_95_percent": [
+                  -13.078356065417873,
+                  13.834898582556798
+                ]
+              },
+              "pad16_vs_native": {
+                "change_percent": -91.62377493818029,
+                "paired_95_percent": [
+                  -94.14199815192225,
+                  -91.36850023055874
+                ]
+              },
+              "stride16_vs_native": {
+                "change_percent": -0.8326980281927021,
+                "paired_95_percent": [
+                  -31.66671732364186,
+                  2.320877244720254
+                ]
+              },
+              "stride16_vs_mm_out": {
+                "change_percent": -6.413535980651941,
+                "paired_95_percent": [
+                  -25.863268879174683,
+                  3.006712491724728
+                ]
+              }
+            }
+          }
+        },
+        {
+          "layer": 16,
+          "tokens": 832,
+          "k_logical_width": 2931,
+          "q_logical_width": 2942,
+          "k_aligned_width": 2944,
+          "row_strides": {
+            "native": 2931,
+            "mm_out": 2931,
+            "pad16": 2944,
+            "stride16": 2944
+          },
+          "parity": {
+            "mm_out": {
+              "bitwise": true,
+              "different_values": 0,
+              "elements": 2438592,
+              "absolute_max": 0.0,
+              "relative_l2": 0.0
+            },
+            "pad16": {
+              "bitwise": false,
+              "different_values": 775781,
+              "elements": 2438592,
+              "absolute_max": 0.0625,
+              "relative_l2": 0.0024049931671470404
+            },
+            "stride16": {
+              "bitwise": true,
+              "different_values": 0,
+              "elements": 2438592,
+              "absolute_max": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "raw_us": [
+            {
+              "native": 551.2074828147888,
+              "mm_out": 660.1575016975403,
+              "pad16": 30.81350028514862,
+              "stride16": 529.9310088157654
+            },
+            {
+              "mm_out": 528.919517993927,
+              "pad16": 30.832499265670776,
+              "stride16": 530.2845239639282,
+              "native": 530.6490063667297
+            },
+            {
+              "pad16": 30.83449974656105,
+              "stride16": 547.4845170974731,
+              "native": 534.5374941825867,
+              "mm_out": 307.0409893989563
+            },
+            {
+              "stride16": 513.4009718894958,
+              "native": 721.1440205574036,
+              "mm_out": 528.5580158233643,
+              "pad16": 30.76699934899807
+            },
+            {
+              "native": 348.47548604011536,
+              "mm_out": 277.9189944267273,
+              "pad16": 30.716000124812126,
+              "stride16": 278.77500653266907
+            },
+            {
+              "mm_out": 294.3984866142273,
+              "pad16": 30.693499371409416,
+              "stride16": 285.0930094718933,
+              "native": 281.3684940338135
+            },
+            {
+              "pad16": 30.716000124812126,
+              "stride16": 623.2039928436279,
+              "native": 585.237979888916,
+              "mm_out": 527.3749828338623
+            },
+            {
+              "stride16": 530.197024345398,
+              "native": 531.0850143432617,
+              "mm_out": 545.3014969825745,
+              "pad16": 30.85250034928322
+            }
+          ],
+          "timing": {
+            "median_us": {
+              "native": 532.8112542629242,
+              "mm_out": 527.9664993286133,
+              "pad16": 30.790249817073345,
+              "stride16": 530.0640165805817
+            },
+            "contrasts": {
+              "mm_out_vs_native": {
+                "change_percent": -0.9092816444001395,
+                "paired_95_percent": [
+                  -42.559503731635786,
+                  2.3442152581647058
+                ]
+              },
+              "pad16_vs_native": {
+                "change_percent": -94.2211712739312,
+                "paired_95_percent": [
+                  -94.74717964429784,
+                  -91.18560663366829
+                ]
+              },
+              "stride16_vs_native": {
+                "change_percent": -0.515611796928539,
+                "paired_95_percent": [
+                  -18.188503670219625,
+                  1.181252344598449
+                ]
+              },
+              "stride16_vs_mm_out": {
+                "change_percent": 0.397282262157872,
+                "paired_95_percent": [
+                  -3.160844082234582,
+                  72.70805601622739
+                ]
+              }
+            }
+          },
+          "dispatch": {
+            "native": {
+              "cuda_kernels": [
+                "Memset (Device)",
+                "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)"
+              ],
+              "selected_aten_operators": [
+                "aten::linear",
+                "aten::t",
+                "aten::transpose",
+                "aten::as_strided",
+                "aten::matmul",
+                "aten::reshape",
+                "aten::view",
+                "aten::mm",
+                "aten::_unsafe_view"
+              ]
+            },
+            "mm_out": {
+              "cuda_kernels": [
+                "Memset (Device)",
+                "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)"
+              ],
+              "selected_aten_operators": [
+                "aten::mm",
+                "aten::unsqueeze",
+                "aten::as_strided"
+              ]
+            },
+            "pad16": {
+              "cuda_kernels": [
+                "nvjet_sm90_tst_168x128_64x5_2x1_v_bz_TNN"
+              ],
+              "selected_aten_operators": [
+                "aten::linear",
+                "aten::t",
+                "aten::transpose",
+                "aten::as_strided",
+                "aten::matmul",
+                "aten::reshape",
+                "aten::view",
+                "aten::mm",
+                "aten::_unsafe_view",
+                "aten::slice",
+                "aten::as_strided"
+              ]
+            },
+            "stride16": {
+              "cuda_kernels": [
+                "Memset (Device)",
+                "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)"
+              ],
+              "selected_aten_operators": [
+                "aten::mm",
+                "aten::unsqueeze",
+                "aten::as_strided"
+              ]
+            },
+            "q_native": {
+              "cuda_kernels": [
+                "Memset (Device)",
+                "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2>(cutlass_80_tensorop_bf16_s16816gemm_bf16_256x128_64x3_tn_align2::Params)"
+              ],
+              "selected_aten_operators": [
+                "aten::slice",
+                "aten::as_strided",
+                "aten::linear",
+                "aten::t",
+                "aten::transpose",
+                "aten::as_strided",
+                "aten::matmul",
+                "aten::reshape",
+                "aten::view",
+                "aten::mm",
+                "aten::_unsafe_view"
+              ]
+            }
+          }
+        },
+        {
+          "layer": 32,
+          "tokens": 832,
+          "k_logical_width": 2685,
+          "q_logical_width": 2726,
+          "k_aligned_width": 2688,
+          "row_strides": {
+            "native": 2685,
+            "mm_out": 2685,
+            "pad16": 2688,
+            "stride16": 2688
+          },
+          "parity": {
+            "mm_out": {
+              "bitwise": true,
+              "different_values": 0,
+              "elements": 2233920,
+              "absolute_max": 0.0,
+              "relative_l2": 0.0
+            },
+            "pad16": {
+              "bitwise": false,
+              "different_values": 979836,
+              "elements": 2233920,
+              "absolute_max": 0.125,
+              "relative_l2": 0.00309921707957983
+            },
+            "stride16": {
+              "bitwise": true,
+              "different_values": 0,
+              "elements": 2233920,
+              "absolute_max": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "raw_us": [
+            {
+              "native": 492.4834966659546,
+              "mm_out": 457.88851380348206,
+              "pad16": 27.5494996458292,
+              "stride16": 457.0694863796234
+            },
+            {
+              "mm_out": 457.1545124053955,
+              "pad16": 27.584999799728394,
+              "stride16": 457.3419988155365,
+              "native": 455.72900772094727
+            },
+            {
+              "pad16": 27.565499767661095,
+              "stride16": 455.9360146522522,
+              "native": 456.39899373054504,
+              "mm_out": 457.3880136013031
+            },
+            {
+              "stride16": 457.3405086994171,
+              "native": 456.26649260520935,
+              "mm_out": 457.8869938850403,
+              "pad16": 27.61000022292137
+            },
+            {
+              "native": 456.62298798561096,
+              "mm_out": 393.54801177978516,
+              "pad16": 27.507999911904335,
+              "stride16": 237.58399486541748
+            },
+            {
+              "mm_out": 220.32800316810608,
+              "pad16": 27.915500104427338,
+              "stride16": 219.9375033378601,
+              "native": 219.07900273799896
+            },
+            {
+              "pad16": 27.71800011396408,
+              "stride16": 219.57099437713623,
+              "native": 219.30600702762604,
+              "mm_out": 220.07450461387634
+            },
+            {
+              "stride16": 219.88900005817413,
+              "native": 219.4885015487671,
+              "mm_out": 220.66399455070496,
+              "pad16": 27.84149907529354
+            }
+          ],
+          "timing": {
+            "median_us": {
+              "native": 455.9977501630783,
+              "mm_out": 425.35126209259033,
+              "pad16": 27.597500011324883,
+              "stride16": 346.76000475883484
+            },
+            "contrasts": {
+              "mm_out_vs_native": {
+                "change_percent": -6.720754227302194,
+                "paired_95_percent": [
+                  -13.779702768602032,
+                  0.5355601745163252
+                ]
+              },
+              "pad16_vs_native": {
+                "change_percent": -93.9478868039469,
+                "paired_95_percent": [
+                  -93.96668578440091,
+                  -87.31528126583544
+                ]
+              },
+              "stride16_vs_native": {
+                "change_percent": -23.95576411619944,
+                "paired_95_percent": [
+                  -47.94901246717104,
+                  0.32387445029102846
+                ]
+              },
+              "stride16_vs_mm_out": {
+                "change_percent": -18.47678950030899,
+                "paired_95_percent": [
+                  -39.63023881356549,
+                  0.01104334153001485
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "median_us": {
+          "native": 1171.3169887661934,
+          "mm_out": 1083.6769938468933,
+          "pad16": 77.52224896103144,
+          "stride16": 1136.5905031561852
+        },
+        "contrasts": {
+          "mm_out_vs_native": {
+            "change_percent": -7.482175684279591,
+            "paired_95_percent": [
+              -18.155711190767164,
+              1.3904007953824404
+            ]
+          },
+          "pad16_vs_native": {
+            "change_percent": -93.3816166157814,
+            "paired_95_percent": [
+              -94.09391535600031,
+              -92.50229748343996
+            ]
+          },
+          "stride16_vs_native": {
+            "change_percent": -2.964738490354124,
+            "paired_95_percent": [
+              -15.62230830800565,
+              -0.0952200300027517
+            ]
+          },
+          "stride16_vs_mm_out": {
+            "change_percent": 4.882774997507022,
+            "paired_95_percent": [
+              -9.198057395907522,
+              20.963724892813083
+            ]
+          }
+        }
+      }
+    }
+  },
+  "admission": {
+    "pad16": {
+      "all_exact": false,
+      "both_aggregate_uppers_below_zero": true,
+      "all_six_medians_faster": true,
+      "admitted": false
+    },
+    "stride16": {
+      "all_exact": true,
+      "both_aggregate_uppers_below_zero": false,
+      "all_six_medians_faster": false,
+      "admitted": false
+    }
+  },
+  "selected": null,
+  "gpu_final": {
+    "fields": "name,driver_version,utilization.gpu,memory.used,clocks.sm,temperature.gpu",
+    "values": "NVIDIA H100 80GB HBM3, 535.183.06, 49 %, 64296 MiB, 1830 MHz, 45",
+    "processes": [
+      "228488, [Not Found], 26522 MiB",
+      "1000797, [Not Found], 22900 MiB",
+      "336167, [Not Found], 14854 MiB"
+    ]
+  }
+}

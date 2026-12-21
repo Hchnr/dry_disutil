@@ -1,0 +1,78 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "ebde21b975c0fb21fa2fa0e009c4a824bee6b89817beef51fd36d467d62f7163",
+  "omitted_payload_fields": {
+    "input_ids": 1,
+    "prompt": 1,
+    "question": 1,
+    "tokens": 1
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_verified_arithmetic_argument.py": "a62af150e98bd9592bdf41f78e174d5102530d7cc15c26cb91f75aaec447b5fe",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/conditioned_body_transfer/short_math_action_transfer/verified_proof_transport/protocol.json": "fc16f36c406dc0be2cf97a828ccb6fbd05e748b0ad46f69bbacfc07f9a35dc04",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_verified_proof_transport.py": "848c52ea0183a936778bf73ccc420b8e26e946b3f0add9758c8b3a88b488dea0",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_short_math_action_fit.py": "b197d0edc59fc568a4ff0d25a8109d8363171e53e341dd4c09dda21aaeaf2f73",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_short_math_action_transfer.py": "5cd61c61a75aff7e7349ba0b91fe2d39fd85b23f760ccd44efe83bcc9e1a18e7",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/conditioned_body_transfer/short_math_action_transfer/fit.json": "10f7c129b1382bc5eb1bb5a7ff717db74238362a7fcaf531637540ae76c752c0",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/conditioned_body_transfer/short_math_action_transfer/protocol.json": "2cee3d0f6b94a5ef12e7d7f7d0ad2fb3d488d568cf441496a2f0ea1362e65d8b",
+      "/tmp/dry_disutil_20261218/olmo3_think_complementarity/reciprocal_teacher_execution/conditioned_body_transfer/short_math_action_transfer/discovery.json": "8f70232f4530855724e9fa3be4926ca42dd8172a49676d88e8c5c0ba95266b11",
+      "/tmp/dry_disutil_20261218/olmo3_think_complementarity/reciprocal_teacher_execution/conditioned_body_transfer/short_math_action_transfer/support_math31.json": "edba5f379239bfa883794c1858116680b63d21f67be633ce007838fb82c2e010",
+      "/tmp/dry_disutil_20261218/olmo3_think_complementarity/reciprocal_teacher_execution/conditioned_body_transfer/short_math_action_transfer/support_think.json": "25a8f442ff8e4cab775ab0bb64093c106304f5b16fb4eecf661cadb2f5182b3a"
+    },
+    "cap": 256,
+    "stops": [
+      100257,
+      100265
+    ],
+    "supports": [
+      {
+        "case": {
+          "id": "gsm-author-train-3592",
+          "gold": "6",
+          "source": "GSM8K author-train",
+          "stratum": 2,
+          "verified_equations": 2
+        },
+        "archived_student": {
+          "id": "gsm-author-train-3592",
+          "strict": false,
+          "correct": false,
+          "terminal": null,
+          "answer": "32/3"
+        },
+        "proposals": [
+          {
+            "offset": 33,
+            "force_length": 3,
+            "donor_roles": [
+              "math31"
+            ],
+            "donor_block": [
+              18,
+              14,
+              19
+            ],
+            "corrupted_block": [
+              19,
+              14,
+              19
+            ],
+            "student_argument": "4/3",
+            "donor_text": "3/4",
+            "corrupted_argument": "4/4",
+            "shared_operand": "8",
+            "op": "*",
+            "student_result": "32/3",
+            "teacher_result": "6"
+          }
+        ]
+      }
+    ],
+    "student_competition_max_gap": 8.0,
+    "max_changed_readout_rows": 4,
+    "row_relative_limit": 0.12,
+    "holdout_count": 56,
+    "target": "An already verified student value is the shared arithmetic left operand. Keep its native lexical history. Select only an independently successful teacher's changed numeric operand when the verified result is correct, the student calculation's result is incorrect, and the operand token spans align exactly. Force the original teacher operand, native operand, or same-length first-digit-corrupted operand. Release before equals sign/result/answer/EOS. Gate on teacher-only exact natural strict success."
+  }
+}

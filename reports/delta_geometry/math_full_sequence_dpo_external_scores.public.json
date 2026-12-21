@@ -1,0 +1,3356 @@
+{
+  "original_file": "math_full_sequence_dpo_external_scores.json",
+  "original_sha256": "5ac478f8fc9523074df9344aa8b0175423ab02c059c47f65ee58c447290557af",
+  "omitted_payload_fields": {
+    "ids": 1
+  },
+  "public_evidence": {
+    "seal_sha256": "bd48c46729200299784e95a41aceca1dbc04fb049cf49fa93e5d0a7e28225673",
+    "prior_external_sha256": "08ded908ebf5e82d563f596efacef618861f77f4e69f39e3405facf4ed916a2d",
+    "receipts": {
+      "olmo-math31": {
+        "sha256": "6f258c7df54c8edf2f7f945da549acb685c3b55f3b3316e34c6cebab66e86d42",
+        "checkpoint_sha256": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+        "sentinels": {
+          "relative_logits": [
+            0.0031513418070971966,
+            0.0029949124436825514
+          ],
+          "top1": [
+            true,
+            true
+          ]
+        }
+      },
+      "olmo-code": {
+        "sha256": "6a410045a35c45d2de8d83503cedef82bb15f2bc2c83fe747f4746f959a6b2d6",
+        "checkpoint_sha256": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c",
+        "sentinels": {
+          "relative_logits": [
+            0.002888529561460018,
+            0.003346758196130395
+          ],
+          "top1": [
+            true,
+            true
+          ]
+        }
+      },
+      "math31-code-dpo": {
+        "sha256": "f5b43cbc69439648134893b147a821f6939a1f1ee6fd834a99b592af96936fa1",
+        "checkpoint_sha256": "f37f4e24471cb973b1b4d3bea1fd720ec9ffd0056e2f4023587d97c763ac6bd5",
+        "sentinels": {
+          "relative_logits": [
+            0.004679116886109114,
+            0.004197103437036276
+          ],
+          "top1": [
+            true,
+            false
+          ]
+        },
+        "sentinel_top_two": {
+          "first_case": "nluds-2249",
+          "incremental_given_flash_token": 279,
+          "prefill": {
+            "sdpa": {
+              "token_ids": [
+                279,
+                420
+              ],
+              "text": [
+                " the",
+                " this"
+              ],
+              "logits": [
+                4.4375,
+                1.28125
+              ],
+              "margin": 3.15625
+            },
+            "flash": {
+              "token_ids": [
+                279,
+                420
+              ],
+              "text": [
+                " the",
+                " this"
+              ],
+              "logits": [
+                4.46875,
+                1.328125
+              ],
+              "margin": 3.140625
+            }
+          },
+          "incremental": {
+            "sdpa": {
+              "token_ids": [
+                3575,
+                3488
+              ],
+              "text": [
+                " problem",
+                " question"
+              ],
+              "logits": [
+                1.53125,
+                1.5234375
+              ],
+              "margin": 0.0078125
+            },
+            "flash": {
+              "token_ids": [
+                3488,
+                3575
+              ],
+              "text": [
+                " question",
+                " problem"
+              ],
+              "logits": [
+                1.4921875,
+                1.453125
+              ],
+              "margin": 0.0390625
+            }
+          }
+        }
+      },
+      "math31-code-dpo-sft": {
+        "sha256": "8b80bfce7fa97f27ada17339b6caa274e9cd0d6f71ed1bf6ce1e1d6f7c41bf29",
+        "checkpoint_sha256": "acaef1c9fe04d3116537d136f47a2a8b56c14ef854ef74a8e7a7bdd09f707847",
+        "sentinels": {
+          "relative_logits": [
+            0.0032145073637366295,
+            0.003396963234990835
+          ],
+          "top1": [
+            true,
+            true
+          ]
+        }
+      }
+    },
+    "analysis_sha256": "741147aa41ed3d6c5b72f4e8188490565feea26a3dc6af0cd367cc908f6220a9",
+    "qualification": "DPO strictly above both fixed teachers on numeric and nontruncated math, at least both on executed code; the paired 95 percent lower bound of numeric-math/execution macro above the per-resample max complete teacher must be positive. The old original development decision stands.",
+    "qualifies_progressive_diagnostic": false,
+    "metrics": {
+      "raw_math": {
+        "count": {
+          "olmo-math31": 48,
+          "olmo-code": 50,
+          "math31-code-dpo": 52,
+          "math31-code-dpo-sft": 52
+        },
+        "n": 64,
+        "dpo_vs_each": {
+          "olmo-math31": {
+            "delta_pp": 6.25,
+            "paired_95_pp": [
+              -3.125,
+              15.625
+            ],
+            "gains": 7,
+            "losses": 3
+          },
+          "olmo-code": {
+            "delta_pp": 3.125,
+            "paired_95_pp": [
+              -7.8125,
+              14.0625
+            ],
+            "gains": 7,
+            "losses": 5
+          },
+          "math31-code-dpo-sft": {
+            "delta_pp": 0.0,
+            "paired_95_pp": [
+              -9.375,
+              9.375
+            ],
+            "gains": 4,
+            "losses": 4
+          }
+        }
+      },
+      "completed_math": {
+        "count": {
+          "olmo-math31": 44,
+          "olmo-code": 42,
+          "math31-code-dpo": 46,
+          "math31-code-dpo-sft": 42
+        },
+        "n": 64,
+        "dpo_vs_each": {
+          "olmo-math31": {
+            "delta_pp": 3.125,
+            "paired_95_pp": [
+              -6.25,
+              12.5
+            ],
+            "gains": 6,
+            "losses": 4
+          },
+          "olmo-code": {
+            "delta_pp": 6.25,
+            "paired_95_pp": [
+              -4.6875,
+              17.1875
+            ],
+            "gains": 8,
+            "losses": 4
+          },
+          "math31-code-dpo-sft": {
+            "delta_pp": 6.25,
+            "paired_95_pp": [
+              -4.6875,
+              17.1875
+            ],
+            "gains": 8,
+            "losses": 4
+          }
+        }
+      },
+      "executed": {
+        "count": {
+          "olmo-math31": 4,
+          "olmo-code": 7,
+          "math31-code-dpo": 7,
+          "math31-code-dpo-sft": 5
+        },
+        "n": 24,
+        "dpo_vs_each": {
+          "olmo-math31": {
+            "delta_pp": 12.500000000000004,
+            "paired_95_pp": [
+              0.0,
+              25.000000000000007
+            ],
+            "gains": 3,
+            "losses": 0
+          },
+          "olmo-code": {
+            "delta_pp": 0.0,
+            "paired_95_pp": [
+              -20.83333333333333,
+              20.833333333333332
+            ],
+            "gains": 3,
+            "losses": 3
+          },
+          "math31-code-dpo-sft": {
+            "delta_pp": 8.333333333333332,
+            "paired_95_pp": [
+              -8.333333333333332,
+              25.0
+            ],
+            "gains": 3,
+            "losses": 1
+          }
+        }
+      },
+      "macro_equal_raw_math_execution": {
+        "percentage": {
+          "olmo-math31": 45.83333333333333,
+          "olmo-code": 53.645833333333336,
+          "math31-code-dpo": 55.208333333333336,
+          "math31-code-dpo-sft": 51.041666666666664
+        },
+        "dpo_vs_best_teacher_pp": 1.5625,
+        "dpo_vs_best_teacher_paired_95_pp": [
+          -9.895833333333329,
+          12.506510416666579
+        ],
+        "dpo_vs_sft_pp": 4.166666666666671,
+        "dpo_vs_sft_paired_95_pp": [
+          -4.6875,
+          13.541666666666664
+        ]
+      }
+    },
+    "scored_rows": {
+      "olmo-math31": [
+        {
+          "id": "nluds-2219",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 237,
+          "correct": 1,
+          "answer": "40",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2249",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 239,
+          "correct": 1,
+          "answer": "4",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2098",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 245,
+          "correct": 1,
+          "answer": "31",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0984",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 256,
+          "correct": 1,
+          "answer": "12",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2200",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 278,
+          "correct": 1,
+          "answer": "8",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2253",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 284,
+          "correct": 1,
+          "answer": "16",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2096",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 297,
+          "correct": 1,
+          "answer": "37",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2224",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 300,
+          "correct": 1,
+          "answer": "9",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0205",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 305,
+          "correct": 1,
+          "answer": "30",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2205",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 318,
+          "correct": 1,
+          "answer": "50",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1358",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 330,
+          "correct": 1,
+          "answer": "40",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0346",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 349,
+          "correct": 1,
+          "answer": "117",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2199",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 381,
+          "correct": 1,
+          "answer": "3",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0223",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 384,
+          "correct": 1,
+          "answer": "50",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0667",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 385,
+          "correct": 1,
+          "answer": "76",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0647",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 440,
+          "correct": 1,
+          "answer": "112",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0989",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 221,
+          "correct": 1,
+          "answer": "51",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0750",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 488,
+          "correct": 1,
+          "answer": "93",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1108",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 509,
+          "correct": 1,
+          "answer": "180",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0364",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "200",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0881",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "12",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0203",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "12",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0222",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "13",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0896",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "40",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0240",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "45",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1006",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 267,
+          "correct": 1,
+          "answer": "75",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2255",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 261,
+          "correct": 1,
+          "answer": "32",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2116",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 355,
+          "correct": 1,
+          "answer": "14",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0606",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 193,
+          "correct": 1,
+          "answer": "9",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1109",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "375",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2218",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 333,
+          "correct": 1,
+          "answer": "48",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2234",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 443,
+          "correct": 1,
+          "answer": "7",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0997",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 369,
+          "correct": 1,
+          "answer": "17",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2229",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 299,
+          "correct": 1,
+          "answer": "3",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0911",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "31",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1527",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "10",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1696",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "8",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2239",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "5",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0679",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 372,
+          "correct": 1,
+          "answer": "27",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2223",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 321,
+          "correct": 1,
+          "answer": "9",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0644",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "80",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0905",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "2",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0954",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 370,
+          "correct": 1,
+          "answer": "14",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-337",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "mbpp-test-454",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "nluds-0629",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 381,
+          "correct": 1,
+          "answer": "7",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1005",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 407,
+          "correct": 1,
+          "answer": "33",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-13",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 25,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-261",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 48,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "nluds-1694",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "11.42",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-310",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 11,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-15",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "mbpp-test-241",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 93,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-2094",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 297,
+          "correct": 1,
+          "answer": "21",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2231",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 301,
+          "correct": 1,
+          "answer": "7",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-96",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 63,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "nluds-0348",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "57",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0347",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "391",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2106",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "4",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-210",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 44,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-244",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 48,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-44",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 48,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-128",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-248",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 48,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-2193",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 370,
+          "correct": 1,
+          "answer": "3",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2247",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 272,
+          "correct": 1,
+          "answer": "54",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-94",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 64,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "chal-2",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 252,
+          "correct": 1,
+          "answer": "1",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-421",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 64,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "mbpp-test-48",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 95,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-319",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 48,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-444",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 112,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "mbpp-test-426",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 80,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "nluds-0652",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 332,
+          "correct": 1,
+          "answer": "48",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-423",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 160,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-0206",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 381,
+          "correct": 1,
+          "answer": "55",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-127",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 160,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-0243",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "145",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1501",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 418,
+          "correct": 1,
+          "answer": "76",
+          "has_marker": false
+        },
+        {
+          "id": "chal-952",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 376,
+          "correct": 1,
+          "answer": "16",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-386",
+          "task": "mbpp_diag",
+          "finish": "length",
+          "total_new": 384,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "nluds-0204",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 469,
+          "correct": 1,
+          "answer": "69",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1632",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 489,
+          "correct": 1,
+          "answer": "22",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1088",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 492,
+          "correct": 1,
+          "answer": "40",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2257",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "5",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0833",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "30",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-172",
+          "task": "mbpp_diag",
+          "finish": "length",
+          "total_new": 384,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "mbpp-test-111",
+          "task": "mbpp_diag",
+          "finish": "length",
+          "total_new": 384,
+          "correct": 0,
+          "verdict": "exception"
+        }
+      ],
+      "olmo-code": [
+        {
+          "id": "nluds-2224",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 236,
+          "correct": 1,
+          "answer": "9",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-2249",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 238,
+          "correct": 1,
+          "answer": "4",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-0223",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 265,
+          "correct": 1,
+          "answer": "50",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0222",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 289,
+          "correct": 1,
+          "answer": "78",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-2098",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 313,
+          "correct": 1,
+          "answer": "31",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2205",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 323,
+          "correct": 1,
+          "answer": "50",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-0667",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 364,
+          "correct": 1,
+          "answer": "76",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1358",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 375,
+          "correct": 1,
+          "answer": "40",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0984",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 379,
+          "correct": 1,
+          "answer": "12",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2200",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 403,
+          "correct": 1,
+          "answer": "8",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-2253",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 407,
+          "correct": 1,
+          "answer": "16",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-2199",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 411,
+          "correct": 1,
+          "answer": "3",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-0205",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 426,
+          "correct": 1,
+          "answer": "30",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0750",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 448,
+          "correct": 1,
+          "answer": "93",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2096",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 469,
+          "correct": 1,
+          "answer": "37",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2219",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 473,
+          "correct": 1,
+          "answer": "40",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0346",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 498,
+          "correct": 1,
+          "answer": "117",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-0364",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "166",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0881",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "38",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0203",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "24",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0896",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "32",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0240",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "45",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1108",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "18",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0647",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "112",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0989",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 245,
+          "correct": 1,
+          "answer": "51",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-2116",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 305,
+          "correct": 1,
+          "answer": "14",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-0606",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 145,
+          "correct": 1,
+          "answer": "9",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-2255",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 246,
+          "correct": 1,
+          "answer": "32",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-1006",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 385,
+          "correct": 1,
+          "answer": "75",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2234",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 314,
+          "correct": 1,
+          "answer": "7",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1109",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "2125",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1527",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 451,
+          "correct": 1,
+          "answer": "15",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2239",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 453,
+          "correct": 1,
+          "answer": "5",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0679",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 365,
+          "correct": 1,
+          "answer": "27",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-2223",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 331,
+          "correct": 1,
+          "answer": "9",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0911",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "2",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1696",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "5",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2106",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 382,
+          "correct": 0,
+          "answer": "24",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0954",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 388,
+          "correct": 1,
+          "answer": "14",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0644",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "1",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0905",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "13",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2229",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 424,
+          "correct": 1,
+          "answer": "3",
+          "has_marker": true
+        },
+        {
+          "id": "mbpp-test-337",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "nluds-2218",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 493,
+          "correct": 1,
+          "answer": "48",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0997",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "17",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1694",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "22.84",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2193",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 349,
+          "correct": 1,
+          "answer": "3",
+          "has_marker": true
+        },
+        {
+          "id": "mbpp-test-13",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 30,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-0348",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "185",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1005",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "17",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0347",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "90",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-310",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 16,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-2094",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 383,
+          "correct": 1,
+          "answer": "21",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0629",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 384,
+          "correct": 1,
+          "answer": "7",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-454",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 58,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-241",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 64,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-15",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "mbpp-test-261",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 80,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-44",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 48,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-0243",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 434,
+          "correct": 1,
+          "answer": "145",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-96",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 70,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-386",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 109,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-2231",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 271,
+          "correct": 1,
+          "answer": "7",
+          "has_marker": true
+        },
+        {
+          "id": "mbpp-test-244",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 80,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-210",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 64,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-128",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-426",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "mbpp-test-94",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 48,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-248",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 48,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-421",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 64,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "mbpp-test-111",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 64,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-48",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 80,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-444",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 128,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-127",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 76,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-319",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 46,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-423",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 176,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "chal-2",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 301,
+          "correct": 1,
+          "answer": "1",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-0206",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 342,
+          "correct": 1,
+          "answer": "55",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1632",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 351,
+          "correct": 1,
+          "answer": "22",
+          "has_marker": false
+        },
+        {
+          "id": "chal-952",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 331,
+          "correct": 1,
+          "answer": "16",
+          "has_marker": true
+        },
+        {
+          "id": "nluds-0652",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 438,
+          "correct": 1,
+          "answer": "48",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2247",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 438,
+          "correct": 1,
+          "answer": "54",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0204",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 437,
+          "correct": 1,
+          "answer": "69",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1501",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "20",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1088",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "4",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2257",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "5",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-172",
+          "task": "mbpp_diag",
+          "finish": "length",
+          "total_new": 384,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "nluds-0833",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "10",
+          "has_marker": false
+        }
+      ],
+      "math31-code-dpo": [
+        {
+          "id": "nluds-2219",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 213,
+          "correct": 1,
+          "answer": "40",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2098",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 245,
+          "correct": 1,
+          "answer": "31",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2249",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 254,
+          "correct": 1,
+          "answer": "4",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1358",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 260,
+          "correct": 1,
+          "answer": "40",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0205",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 272,
+          "correct": 1,
+          "answer": "30",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2253",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 281,
+          "correct": 1,
+          "answer": "16",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0984",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 300,
+          "correct": 1,
+          "answer": "12",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0750",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 305,
+          "correct": 1,
+          "answer": "93",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2200",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 323,
+          "correct": 1,
+          "answer": "8",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2205",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 324,
+          "correct": 1,
+          "answer": "50",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0222",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 326,
+          "correct": 1,
+          "answer": "78",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2224",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 362,
+          "correct": 1,
+          "answer": "9",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0667",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 375,
+          "correct": 1,
+          "answer": "76",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0346",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 383,
+          "correct": 1,
+          "answer": "117",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0223",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 384,
+          "correct": 1,
+          "answer": "50",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0647",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 413,
+          "correct": 1,
+          "answer": "112",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2096",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 430,
+          "correct": 1,
+          "answer": "37",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0989",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 196,
+          "correct": 1,
+          "answer": "51",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1108",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 491,
+          "correct": 1,
+          "answer": "180",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0364",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 494,
+          "correct": 1,
+          "answer": "166",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0896",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 502,
+          "correct": 1,
+          "answer": "40",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0203",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 508,
+          "correct": 1,
+          "answer": "70",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0881",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "42",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2199",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "3",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0240",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "10",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1006",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 297,
+          "correct": 1,
+          "answer": "75",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2116",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 334,
+          "correct": 1,
+          "answer": "14",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2255",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 268,
+          "correct": 1,
+          "answer": "32",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1527",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 341,
+          "correct": 1,
+          "answer": "15",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0606",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 193,
+          "correct": 1,
+          "answer": "9",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2218",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 333,
+          "correct": 1,
+          "answer": "48",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0679",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 344,
+          "correct": 1,
+          "answer": "27",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1109",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "375",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0997",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 369,
+          "correct": 1,
+          "answer": "17",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2234",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 429,
+          "correct": 1,
+          "answer": "7",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0911",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "6",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1696",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "8",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2239",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "15",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2223",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 321,
+          "correct": 1,
+          "answer": "9",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0644",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "86",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0905",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "18",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0954",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 369,
+          "correct": 1,
+          "answer": "14",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2094",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 242,
+          "correct": 1,
+          "answer": "21",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0629",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 384,
+          "correct": 1,
+          "answer": "7",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2231",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 255,
+          "correct": 1,
+          "answer": "7",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1694",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "1",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-337",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 48,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-454",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 58,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-261",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 28,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-241",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-310",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 11,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-172",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 16,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-13",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 57,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-386",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 71,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-0348",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "57",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1005",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "33",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0347",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "109",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2106",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "9",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-96",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 49,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-15",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 64,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-2229",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "3",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-128",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 22,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-244",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-444",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 29,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-94",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-127",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 10,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-421",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 12,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "mbpp-test-44",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 48,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-210",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 47,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-2193",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 398,
+          "correct": 1,
+          "answer": "3",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-248",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 21,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-426",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 21,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-48",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 45,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-111",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "nluds-2247",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 294,
+          "correct": 1,
+          "answer": "54",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-319",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-423",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 96,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-0652",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 327,
+          "correct": 1,
+          "answer": "48",
+          "has_marker": false
+        },
+        {
+          "id": "chal-2",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 264,
+          "correct": 1,
+          "answer": "1",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0243",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "145",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2257",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 365,
+          "correct": 1,
+          "answer": "10",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0204",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 369,
+          "correct": 1,
+          "answer": "69",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1501",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 418,
+          "correct": 1,
+          "answer": "76",
+          "has_marker": false
+        },
+        {
+          "id": "chal-952",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 336,
+          "correct": 1,
+          "answer": "16",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1632",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 450,
+          "correct": 1,
+          "answer": "22",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0206",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 420,
+          "correct": 1,
+          "answer": "55",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1088",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "0.05",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0833",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "10",
+          "has_marker": false
+        }
+      ],
+      "math31-code-dpo-sft": [
+        {
+          "id": "nluds-2098",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 188,
+          "correct": 1,
+          "answer": "31",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2224",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 237,
+          "correct": 1,
+          "answer": "9",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2219",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 238,
+          "correct": 1,
+          "answer": "40",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2249",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 240,
+          "correct": 1,
+          "answer": "4",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2200",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 278,
+          "correct": 1,
+          "answer": "8",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2253",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 287,
+          "correct": 1,
+          "answer": "16",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2096",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 292,
+          "correct": 1,
+          "answer": "37",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0205",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 326,
+          "correct": 1,
+          "answer": "30",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2205",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 336,
+          "correct": 1,
+          "answer": "50",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0984",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 346,
+          "correct": 1,
+          "answer": "12",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0346",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 357,
+          "correct": 1,
+          "answer": "117",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0667",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 375,
+          "correct": 1,
+          "answer": "76",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0750",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 393,
+          "correct": 1,
+          "answer": "93",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0647",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 419,
+          "correct": 1,
+          "answer": "112",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1358",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 426,
+          "correct": 1,
+          "answer": "40",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0989",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 199,
+          "correct": 1,
+          "answer": "51",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0222",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 454,
+          "correct": 1,
+          "answer": "78",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1006",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 261,
+          "correct": 1,
+          "answer": "75",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2199",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 506,
+          "correct": 1,
+          "answer": "3",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0364",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "166",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0881",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "34",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0203",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "12",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0223",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "50",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0896",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "8",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0240",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "10",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1108",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "180",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2255",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 264,
+          "correct": 1,
+          "answer": "32",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1109",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 459,
+          "correct": 1,
+          "answer": "2125",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2234",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 329,
+          "correct": 1,
+          "answer": "7",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0606",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 203,
+          "correct": 1,
+          "answer": "9",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2116",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "10",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1527",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 434,
+          "correct": 1,
+          "answer": "15",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2218",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 336,
+          "correct": 1,
+          "answer": "48",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2094",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 294,
+          "correct": 1,
+          "answer": "21",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2223",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 307,
+          "correct": 1,
+          "answer": "9",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2239",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 499,
+          "correct": 1,
+          "answer": "5",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0911",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "62",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1696",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "14.70",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0679",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 427,
+          "correct": 1,
+          "answer": "27",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0997",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 441,
+          "correct": 1,
+          "answer": "17",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0954",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 371,
+          "correct": 1,
+          "answer": "14",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0644",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "86",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0905",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "6",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0629",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 381,
+          "correct": 1,
+          "answer": "7",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-337",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "mbpp-test-241",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 34,
+          "correct": 0,
+          "verdict": "syntax"
+        },
+        {
+          "id": "nluds-2231",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 227,
+          "correct": 1,
+          "answer": "7",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-454",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 58,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-1694",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "3",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2229",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 464,
+          "correct": 1,
+          "answer": "3",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-96",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 40,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-310",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 11,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-172",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "nluds-0348",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "57",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1005",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "17",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0347",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "109",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2106",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 0,
+          "answer": "24",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-261",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 80,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-244",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 48,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-386",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 90,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-2193",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 326,
+          "correct": 1,
+          "answer": "3",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0652",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 329,
+          "correct": 1,
+          "answer": "48",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-128",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 22,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-48",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "mbpp-test-15",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 70,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-44",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 48,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-210",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 50,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-426",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 32,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-421",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 32,
+          "correct": 0,
+          "verdict": "exception"
+        },
+        {
+          "id": "mbpp-test-248",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 34,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-94",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 64,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-13",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 147,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-2247",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 294,
+          "correct": 1,
+          "answer": "54",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-2257",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 270,
+          "correct": 1,
+          "answer": "10",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-319",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 48,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-127",
+          "task": "mbpp_diag",
+          "finish": "eos",
+          "total_new": 68,
+          "correct": 1,
+          "verdict": "pass"
+        },
+        {
+          "id": "mbpp-test-444",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 144,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "mbpp-test-111",
+          "task": "mbpp_diag",
+          "finish": "stop",
+          "total_new": 128,
+          "correct": 0,
+          "verdict": "wrong"
+        },
+        {
+          "id": "nluds-1501",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 415,
+          "correct": 1,
+          "answer": "76",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0243",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "145",
+          "has_marker": false
+        },
+        {
+          "id": "chal-2",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 341,
+          "correct": 1,
+          "answer": "1",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0206",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 410,
+          "correct": 1,
+          "answer": "55",
+          "has_marker": false
+        },
+        {
+          "id": "chal-952",
+          "task": "gsm_diag",
+          "finish": "eos",
+          "total_new": 376,
+          "correct": 1,
+          "answer": "16",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1632",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "22",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-1088",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "40",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0204",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "69",
+          "has_marker": false
+        },
+        {
+          "id": "nluds-0833",
+          "task": "gsm_diag",
+          "finish": "length",
+          "total_new": 512,
+          "correct": 1,
+          "answer": "10",
+          "has_marker": false
+        },
+        {
+          "id": "mbpp-test-423",
+          "task": "mbpp_diag",
+          "finish": "length",
+          "total_new": 384,
+          "correct": 0,
+          "verdict": "syntax"
+        }
+      ]
+    }
+  }
+}

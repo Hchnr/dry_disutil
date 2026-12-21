@@ -1,0 +1,181 @@
+{
+  "protocol_sha256": "b7d465d234af22b4511388071db9c2fe863297b2a9ac3aec346289734dff2f45",
+  "raw_receipts": {
+    "null/math": {
+      "protocol_sha256": "b7d465d234af22b4511388071db9c2fe863297b2a9ac3aec346289734dff2f45",
+      "role": "null",
+      "domain": "math",
+      "n": 48,
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/native_attention_code_null_holdout/null_math.json",
+      "raw_sha256": "36e2b62e32da71c438e3b97711ec4a6e0293791eaa209228f4cf6e2baabec62b"
+    },
+    "interp75/math": {
+      "protocol_sha256": "b7d465d234af22b4511388071db9c2fe863297b2a9ac3aec346289734dff2f45",
+      "role": "interp75",
+      "domain": "math",
+      "n": 48,
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/native_attention_code_null_holdout/interp75_math.json",
+      "raw_sha256": "a1d50a43ac4521cc7e276c7e24756d0bb6e70dd5fdfc9b640507c2be452c8ec6"
+    },
+    "null/code": {
+      "protocol_sha256": "b7d465d234af22b4511388071db9c2fe863297b2a9ac3aec346289734dff2f45",
+      "role": "null",
+      "domain": "code",
+      "n": 28,
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/native_attention_code_null_holdout/null_code.json",
+      "raw_sha256": "050e766e9ca3230b0f7bd615d21877ecb393167d0d0bd90727e7a96f33cf4bc5"
+    },
+    "interp75/code": {
+      "protocol_sha256": "b7d465d234af22b4511388071db9c2fe863297b2a9ac3aec346289734dff2f45",
+      "role": "interp75",
+      "domain": "code",
+      "n": 28,
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/native_attention_code_null_holdout/interp75_code.json",
+      "raw_sha256": "3925f9f5c37370402bb559ee5adcbf345cbcee010d6327dbb1a4108d4ec0d808"
+    }
+  },
+  "domains": {
+    "math": {
+      "per_role": {
+        "null": {
+          "strict": 16,
+          "correct": 17,
+          "n": 48,
+          "eos": 16,
+          "median_new_tokens": 2048.0
+        },
+        "interp75": {
+          "strict": 14,
+          "correct": 16,
+          "n": 48,
+          "eos": 14,
+          "median_new_tokens": 2048.0
+        }
+      },
+      "paired_strict_switches": {
+        "interp75": {
+          "null_gain": 3,
+          "null_loss": 1,
+          "both": 13
+        }
+      },
+      "paired_strict": {
+        "interp75": {
+          "delta_pp": 4.1666666666666625,
+          "paired_95ci_pp": [
+            -4.166666666666666,
+            12.5
+          ],
+          "highest_baselines": [
+            "interp75"
+          ]
+        }
+      },
+      "exact_output_and_finish_vs_parent": 0,
+      "strict_by_family": {
+        "algebra": {
+          "null": 8,
+          "interp75": 8
+        },
+        "counting_and_probability": {
+          "null": 3,
+          "interp75": 3
+        },
+        "intermediate_algebra": {
+          "null": 1,
+          "interp75": 1
+        },
+        "number_theory": {
+          "null": 4,
+          "interp75": 2
+        }
+      }
+    },
+    "code": {
+      "per_role": {
+        "null": {
+          "strict": 14,
+          "correct": 14,
+          "fence_first": 28,
+          "fence_closes": 28,
+          "prefix_768_correct": 14,
+          "prefix_768_strict": 14,
+          "n": 28,
+          "eos": 28,
+          "median_new_tokens": 112.5
+        },
+        "interp75": {
+          "strict": 14,
+          "correct": 14,
+          "fence_first": 28,
+          "fence_closes": 28,
+          "prefix_768_correct": 14,
+          "prefix_768_strict": 14,
+          "n": 28,
+          "eos": 28,
+          "median_new_tokens": 112.5
+        }
+      },
+      "paired_strict_switches": {
+        "interp75": {
+          "null_gain": 0,
+          "null_loss": 0,
+          "both": 14
+        }
+      },
+      "paired_strict": {
+        "interp75": {
+          "delta_pp": 0.0,
+          "paired_95ci_pp": [
+            0.0,
+            0.0
+          ],
+          "highest_baselines": [
+            "interp75"
+          ]
+        }
+      },
+      "exact_output_and_finish_vs_parent": 19,
+      "strict_by_family": {
+        "arithmetic": {
+          "null": 3,
+          "interp75": 3
+        },
+        "graphs": {
+          "null": 2,
+          "interp75": 2
+        },
+        "grids": {
+          "null": 4,
+          "interp75": 4
+        },
+        "optimization": {
+          "null": 1,
+          "interp75": 1
+        },
+        "parsing": {
+          "null": 2,
+          "interp75": 2
+        },
+        "sequences": {
+          "null": 2,
+          "interp75": 2
+        }
+      }
+    }
+  },
+  "strict_macro_pct": {
+    "null": 41.666666666666664,
+    "interp75": 39.583333333333336
+  },
+  "strict_macro_vs_parent": {
+    "delta_pp": 2.083333333333326,
+    "paired_95ci_pp": [
+      -2.0833333333333313,
+      6.25
+    ],
+    "highest_baselines": [
+      "interp75"
+    ]
+  }
+}

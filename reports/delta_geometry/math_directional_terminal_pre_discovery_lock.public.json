@@ -1,0 +1,708 @@
+{
+  "original_file": "math_directional_terminal_pre_discovery_lock.json",
+  "original_sha256": "bb50982a177f33b3586ebdb956862603561ce85abcaf743e52eaebc02c797b12",
+  "omitted_payload_fields": {
+    "input": 61,
+    "prefix": 1,
+    "prompt": 1,
+    "question": 61
+  },
+  "public_evidence": {
+    "engine_sha256": {
+      "configs/math_directional_terminal.json": "09b68e5fdc2c08c34368cbaba0dced6346b3ae04527d8799b27024bce483c0a9",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/math_directional_terminal.py": "5df11dcd2deafbf1bd29a1f6161785f3832d4944f210c536347af57e77eba36b",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/math_counterfactual_protocol.py": "413a02e590bbb661be075ba1254cb195f6c122edae0d729739403c5d7046e1e6",
+      "src/drydistill/generation.py": "4ab9dfafeee3ed7c777e0b8030d4aa711743d752f42932640f7991963cbbd273",
+      "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+      "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0"
+    },
+    "source_sha256": {
+      "directional": "b9c67cc49ac64a2fa4d6f455d12efae05f46729eec40e9f08aec257a02399851",
+      "olmo-code": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c"
+    },
+    "settings": {
+      "version": "olmo3-dry-v1",
+      "seed": 20261217,
+      "math": {
+        "max_new": 512,
+        "suffix": "\n\nRemember to put your answer on its own line after \"Answer:\"\n"
+      },
+      "human": {
+        "max_new": 384,
+        "prompt": "raw function completion"
+      },
+      "mbpp": {
+        "max_new": 384
+      },
+      "decoder": "greedy",
+      "bos": false,
+      "stops": [
+        100257,
+        100265
+      ],
+      "batch_size": 24,
+      "cache_length": 896,
+      "bootstrap": 10000,
+      "tokenizer": "data/models/olmo-math/tokenizer.json"
+    },
+    "qualification": "for both new splits improve noncap math against directional; preserve original numeric and signed-code execution against directional and Code",
+    "target_rule": "same native known-correct numeric conclusion vs earlier verified equation; a single EOS row",
+    "discovery": [
+      {
+        "row": {
+          "id": "carnelian-ladder",
+          "answer": "65",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "dovetail-pines",
+          "answer": "152",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "ember-loom",
+          "answer": "80",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "frost-canteen",
+          "answer": "85",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "garnet-mast",
+          "answer": "222",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "harvest-needles",
+          "answer": "116",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "ink-saucer",
+          "answer": "171",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "junco-tins",
+          "answer": "180",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "kestrel-swings",
+          "answer": "101",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "linden-grapes",
+          "answer": "179",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "marmalade-stack",
+          "answer": "204",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "night-shears",
+          "answer": "101",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "opal-crates",
+          "answer": "133",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "poppy-wire",
+          "answer": "153",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "quill-fabric",
+          "answer": "63",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "river-opera",
+          "answer": "173",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "spruce-keypad",
+          "answer": "159",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "teal-ribbons",
+          "answer": "112",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "urchin-pulleys",
+          "answer": "163",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "violet-cups",
+          "answer": "334",
+          "task": "gsm_diag"
+        },
+        "limit": 512
+      }
+    ],
+    "code_guards": [
+      {
+        "row": {
+          "id": "fern-dowel",
+          "tests": [
+            "assert fern_dowel([1,4,-5])==[1,-5]",
+            "assert fern_dowel([])==[]"
+          ],
+          "task": "humaneval"
+        },
+        "positions": [
+          17,
+          18,
+          21,
+          24,
+          27,
+          30,
+          31
+        ]
+      },
+      {
+        "row": {
+          "id": "hemp-spools",
+          "tests": [
+            "assert hemp_spools('fern')=='nref'",
+            "assert hemp_spools('')==''"
+          ],
+          "task": "humaneval"
+        },
+        "positions": [
+          17,
+          18,
+          21,
+          23
+        ]
+      },
+      {
+        "row": {
+          "id": "indigo-latches",
+          "tests": [
+            "assert indigo_latches(['part','to','wind'])==2",
+            "assert indigo_latches([])==0"
+          ],
+          "task": "humaneval"
+        },
+        "positions": [
+          18,
+          19,
+          22,
+          25,
+          28,
+          31,
+          32
+        ]
+      },
+      {
+        "row": {
+          "id": "juniper-sprigs",
+          "tests": [
+            "assert juniper_sprigs([3,7,2,8])==15",
+            "assert juniper_sprigs([])==0"
+          ],
+          "task": "humaneval"
+        },
+        "positions": [
+          18,
+          19,
+          22,
+          25,
+          27
+        ]
+      },
+      {
+        "row": {
+          "id": "koi-trims",
+          "tests": [
+            "assert koi_trims([0,-3,6])==[7,4,13]",
+            "assert koi_trims([])==[]"
+          ],
+          "task": "humaneval"
+        },
+        "positions": [
+          19,
+          20,
+          23,
+          26,
+          29,
+          31
+        ]
+      }
+    ],
+    "evaluation": {
+      "development": [
+        {
+          "row": {
+            "id": "aspen-nets",
+            "answer": "134",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "beech-dials",
+            "answer": "329",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "chive-brass",
+            "answer": "143",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "dune-shingles",
+            "answer": "150",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "ebony-cairn",
+            "answer": "280",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "flax-globe",
+            "answer": "34",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "ginkgo-bench",
+            "answer": "82",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "heath-ink",
+            "answer": "160",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "ivory-bins",
+            "answer": "18",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "jade-spindles",
+            "answer": "77",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "koi-tallies",
+            "answer": "400",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "lilac-carts",
+            "answer": "85",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "mauve-beads",
+            "tests": [
+              "assert mauve_beads([-5,3,0])==[0,3,5]",
+              "assert mauve_beads([9,1])==[1,9]",
+              "assert mauve_beads([])==[]"
+            ],
+            "task": "humaneval"
+          },
+          "limit": 384
+        },
+        {
+          "row": {
+            "id": "nectar-masts",
+            "tests": [
+              "assert nectar_masts(['ff','north','ps'])=='ff'",
+              "assert nectar_masts(['go','a','o'])=='a'",
+              "assert nectar_masts([]) is None"
+            ],
+            "task": "humaneval"
+          },
+          "limit": 384
+        },
+        {
+          "row": {
+            "id": "opal-spires",
+            "tests": [
+              "assert opal_spires([-7,4,8,0],5)==1",
+              "assert opal_spires([3,-3],3)==0",
+              "assert opal_spires([],1)==0"
+            ],
+            "task": "humaneval"
+          },
+          "limit": 384
+        },
+        {
+          "row": {
+            "id": "pollen-blocks",
+            "tests": [
+              "assert pollen_blocks([1,5,1,8,5])==[1,5,8]",
+              "assert pollen_blocks([0,0])==[0]",
+              "assert pollen_blocks([])==[]"
+            ],
+            "task": "humaneval"
+          },
+          "limit": 384
+        },
+        {
+          "row": {
+            "id": "quarry-panels",
+            "tests": [
+              "assert quarry_panels([[1,2],[],[2],[3,4]])==2",
+              "assert quarry_panels([])==0",
+              "assert quarry_panels([[6,2,8]])==0"
+            ],
+            "task": "humaneval"
+          },
+          "limit": 384
+        },
+        {
+          "row": {
+            "id": "reed-stars",
+            "tests": [
+              "assert reed_stars([-5,4,2])==-20",
+              "assert reed_stars([9])==81",
+              "assert reed_stars([])==0"
+            ],
+            "task": "humaneval"
+          },
+          "limit": 384
+        }
+      ],
+      "independent": [
+        {
+          "row": {
+            "id": "magnolia-stiles",
+            "answer": "163",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "nettle-staples",
+            "answer": "179",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "ochre-buckles",
+            "answer": "129",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "pearl-furnace",
+            "answer": "177",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "quartz-groove",
+            "answer": "54",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "reed-bottles",
+            "answer": "142",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "sorrel-aisles",
+            "answer": "164",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "tamarind-slings",
+            "answer": "130",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "umber-plates",
+            "answer": "85",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "vervain-wick",
+            "answer": "111",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "walnut-buckets",
+            "answer": "29",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "yarrow-clips",
+            "answer": "140",
+            "task": "gsm_diag"
+          },
+          "limit": 512
+        },
+        {
+          "row": {
+            "id": "sedge-shanks",
+            "tests": [
+              "assert sedge_shanks([5,4,2,7,4])==[4,2,4]",
+              "assert sedge_shanks([3,9])==[]",
+              "assert sedge_shanks([])==[]"
+            ],
+            "task": "humaneval"
+          },
+          "limit": 384
+        },
+        {
+          "row": {
+            "id": "taffy-clips",
+            "tests": [
+              "assert taffy_clips([1,1,5,1,1],1)==2",
+              "assert taffy_clips([2,2],2)==1",
+              "assert taffy_clips([],1)==0"
+            ],
+            "task": "humaneval"
+          },
+          "limit": 384
+        },
+        {
+          "row": {
+            "id": "umber-pins",
+            "tests": [
+              "assert umber_pins('AfirSo')=='io'",
+              "assert umber_pins('XYZ')==''",
+              "assert umber_pins('')==''"
+            ],
+            "task": "humaneval"
+          },
+          "limit": 384
+        },
+        {
+          "row": {
+            "id": "vervain-hooks",
+            "tests": [
+              "assert vervain_hooks([[],[6,2,5],[4]])==3",
+              "assert vervain_hooks([[],[]])==0",
+              "assert vervain_hooks([])==0"
+            ],
+            "task": "humaneval"
+          },
+          "limit": 384
+        },
+        {
+          "row": {
+            "id": "wild-barbs",
+            "tests": [
+              "assert wild_barbs([9,1,8,2,7])==[1,2]",
+              "assert wild_barbs([5,5,1])==[]",
+              "assert wild_barbs([])==[]"
+            ],
+            "task": "humaneval"
+          },
+          "limit": 384
+        },
+        {
+          "row": {
+            "id": "yew-buckets",
+            "tests": [
+              "assert yew_buckets([1,7,3],3)==6",
+              "assert yew_buckets([],3)==0",
+              "assert yew_buckets([0,-2],-1)==2"
+            ],
+            "task": "humaneval"
+          },
+          "limit": 384
+        }
+      ]
+    },
+    "overlap": {
+      "discovery_vs_code_guards": {
+        "pairs": 100,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "discovery_vs_development": {
+        "pairs": 360,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "discovery_vs_independent": {
+        "pairs": 360,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "code_guards_vs_development": {
+        "pairs": 90,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "code_guards_vs_independent": {
+        "pairs": 90,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "development_vs_independent": {
+        "pairs": 324,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "discovery_old": {
+        "pairs": 1060,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "code_guards_old": {
+        "pairs": 265,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "development_old": {
+        "pairs": 954,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "independent_old": {
+        "pairs": 954,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "original_file": "math_anchored_function_entry_lock.json",
+  "original_sha256": "9631810d5494a3bb4e4630d5907fd8eb3f49198b294e0e742772ac4d21ecc77f",
+  "omitted_payload_fields": {
+    "forced_ids": 4,
+    "ids": 12,
+    "question": 12
+  },
+  "public_evidence": {
+    "source_lock_sha256": "de621fd39498748acba06ff80b109fbfa7e6524eb87d5502a3616f1f23f68e2b",
+    "script_sha256": "c51bf802289f509d764771f302a2d0c5d15dce6a96c6691351daf04fc02460cd",
+    "context_limit": 896,
+    "stop_ids": [
+      100257,
+      100265
+    ],
+    "batch": 16,
+    "method": "append only the public function signature; deduct those token IDs from the original continuation budget",
+    "models_sha256": {
+      "olmo-math31": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+      "olmo-code": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c",
+      "math31-code-residual-protected": "86682dfe19ece4db012dbe0b21e267bc4882d239157cb51abf3c3971c0724ec9",
+      "math31-code-residual-unprotected": "68a52c8ebd414f18d6ef76c1b2459f2e3779d700d2652eb57b6e2635497c7cf4"
+    },
+    "rows": [
+      {
+        "row": {
+          "id": "russet-endpoints",
+          "tests": [
+            "assert russet_endpoints([[2,4,7],[],[6]]) == [9,0,12]",
+            "assert russet_endpoints([[-3,8]]) == [5]",
+            "assert russet_endpoints([]) == []"
+          ],
+          "task": "mbpp_diag"
+        },
+        "budget": 384,
+        "split": "development",
+        "name": "russet_endpoints",
+        "forced": "def russet_endpoints(groups):\n",
+        "forced_ids": [
+          755,
+          53554,
+          751,
+          6345,
+          7862,
+          68319,
+          997
+        ]
+      },
+      {
+        "row": {
+          "id": "thread-oddkey",
+          "tests": [
+            "assert thread_oddkey([3,2,3,5,5,5]) == [2,5]",
+            "assert thread_oddkey([4,4]) == []",
+            "assert thread_oddkey([-2,7]) == [-2,7]"
+          ],
+          "task": "mbpp_diag"
+        },
+        "budget": 384,
+        "split": "development",
+        "name": "thread_oddkey",
+        "forced": "def thread_oddkey(values):\n",
+        "forced_ids": [
+          755,
+          4617,
+          75768,
+          798,
+          20706,
+          997
+        ]
+      },
+      {
+        "row": {
+          "id": "chestnut-trim",
+          "tests": [
+            "assert chestnut_trim('abbbaa') == 'abbba'",
+            "assert chestnut_trim('zzzz') == 'z'",
+            "assert chestnut_trim('') == ''"
+          ],
+          "task": "mbpp_diag"
+        },
+        "budget": 384,
+        "split": "development",
+        "name": "chestnut_trim",
+        "forced": "def chestnut_trim(text):\n",
+        "forced_ids": [
+          755,
+          15489,
+          24217,
+          71125,
+          7383,
+          997
+        ]
+      },
+      {
+        "row": {
+          "id": "sorrel-stack",
+          "tests": [
+            "assert sorrel_stack([1,5,7,0,2],2) == [6,7,2]",
+            "assert sorrel_stack([2,3],10) == [5]",
+            "assert sorrel_stack([],3) == []"
+          ],
+          "task": "mbpp_diag"
+        },
+        "budget": 384,
+        "split": "development",
+        "name": "sorrel_stack",
+        "forced": "def sorrel_stack(values, width):\n"
+      },
+      {
+        "row": {
+          "id": "spindle-cursor",
+          "tests": [
+            "assert spindle_cursor([4,-6,1]) == -2",
+            "assert spindle_cursor([2,4]) == 0",
+            "assert spindle_cursor([]) == 0"
+          ],
+          "task": "mbpp_diag"
+        },
+        "budget": 384,
+        "split": "development",
+        "name": "spindle_cursor",
+        "forced": "def spindle_cursor(steps):\n",
+        "forced_ids": [
+          755,
+          99291,
+          29701,
+          85371,
+          997
+        ]
+      },
+      {
+        "row": {
+          "id": "marsh-sockets",
+          "tests": [
+            "assert marsh_sockets([[1,2],[],[5],[9,0]]) == [9,5,1]",
+            "assert marsh_sockets([[],[]]) == []",
+            "assert marsh_sockets([[3]]) == [3]"
+          ],
+          "task": "mbpp_diag"
+        },
+        "budget": 384,
+        "split": "development",
+        "name": "marsh_sockets",
+        "forced": "def marsh_sockets(rows):\n",
+        "forced_ids": [
+          755,
+          33096,
+          646,
+          20174,
+          33011,
+          997
+        ]
+      },
+      {
+        "row": {
+          "id": "orbit-ruler",
+          "tests": [
+            "assert orbit_ruler([4,4,3,8,6,11]) == [4,8,11]",
+            "assert orbit_ruler([-3,-2,-4]) == [-3,-2]",
+            "assert orbit_ruler([]) == []"
+          ],
+          "task": "mbpp_diag"
+        },
+        "budget": 384,
+        "split": "independent",
+        "name": "orbit_ruler",
+        "forced": "def orbit_ruler(values):\n",
+        "forced_ids": [
+          755,
+          27605,
+          1745,
+          8646,
+          20706,
+          997
+        ]
+      },
+      {
+        "row": {
+          "id": "mesh-fan",
+          "tests": [
+            "assert mesh_fan([1,4,4,9],4) == (1,1)",
+            "assert mesh_fan([2,2],2) == (0,0)",
+            "assert mesh_fan([],7) == (0,0)"
+          ],
+          "task": "mbpp_diag"
+        },
+        "budget": 384,
+        "split": "independent",
+        "name": "mesh_fan",
+        "forced": "def mesh_fan(scores, cutoff):\n"
+      },
+      {
+        "row": {
+          "id": "chalk-tents",
+          "tests": [
+            "assert chalk_tents('xx-xxx-x','x') == [2,3,1]",
+            "assert chalk_tents('aa','x') == []",
+            "assert chalk_tents('aabbaa','a') == [2,2]"
+          ],
+          "task": "mbpp_diag"
+        },
+        "budget": 384,
+        "split": "independent",
+        "name": "chalk_tents",
+        "forced": "def chalk_tents(text, mark):\n"
+      },
+      {
+        "row": {
+          "id": "cairn-fares",
+          "tests": [
+            "assert cairn_fares([4,7,1,6,4,5]) == 24",
+            "assert cairn_fares([2,2,2]) == 4",
+            "assert cairn_fares([]) == 0"
+          ],
+          "task": "mbpp_diag"
+        },
+        "budget": 384,
+        "split": "independent",
+        "name": "cairn_fares",
+        "forced": "def cairn_fares(prices):\n"
+      },
+      {
+        "row": {
+          "id": "lunar-tag",
+          "tests": [
+            "assert lunar_tag([('q',2),('r',5),('q',4)]) == 'q'",
+            "assert lunar_tag([('z',3),('b',3)]) == 'b'",
+            "assert lunar_tag([]) is None"
+          ],
+          "task": "mbpp_diag"
+        },
+        "budget": 384,
+        "split": "independent",
+        "name": "lunar_tag",
+        "forced": "def lunar_tag(items):\n",
+        "forced_ids": [
+          755,
+          57811,
+          9556,
+          25331,
+          997
+        ]
+      },
+      {
+        "row": {
+          "id": "gypsum-bridge",
+          "tests": [
+            "assert gypsum_bridge([4,1,-2,3]) == 11",
+            "assert gypsum_bridge([]) == 0",
+            "assert gypsum_bridge([7]) == 0"
+          ],
+          "task": "mbpp_diag"
+        },
+        "budget": 384,
+        "split": "independent",
+        "name": "gypsum_bridge",
+        "forced": "def gypsum_bridge(values):\n",
+        "forced_ids": [
+          755,
+          88680,
+          56044,
+          20706,
+          997
+        ]
+      }
+    ]
+  }
+}

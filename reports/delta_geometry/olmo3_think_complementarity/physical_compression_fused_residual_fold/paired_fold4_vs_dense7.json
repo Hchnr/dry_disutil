@@ -1,0 +1,155 @@
+{
+  "case_sha256": "a45de08044893c1faa6ef1f30a871e7ee9352ff8fdd039de07521465d9d562a8",
+  "build_protocol_sha256": "76532ee8976c44dc32215a3317c8f835f3c9624a50fb051d0d4d401c60ac29a8",
+  "baseline_hardcoded_gpus_preserved": {
+    "kl_budget": 4,
+    "interp75": 7
+  },
+  "compared_endpoints": [
+    "fold4",
+    "dense7"
+  ],
+  "domains": {
+    "math": {
+      "endpoints": {
+        "fold4": {
+          "n": 64,
+          "strict": 22,
+          "correct": 24,
+          "eos": 24,
+          "generated_median": 2048.0
+        },
+        "dense7": {
+          "n": 64,
+          "strict": 21,
+          "correct": 21,
+          "eos": 25,
+          "generated_median": 2048.0
+        }
+      },
+      "paired_strict": {
+        "delta_pp": 1.5625,
+        "paired_95ci_pp": [
+          -7.8125,
+          10.9375
+        ]
+      },
+      "paired_raw": {
+        "delta_pp": 4.6875,
+        "paired_95ci_pp": [
+          -4.6875,
+          15.625
+        ]
+      },
+      "gains": [
+        "prealgebra/0424",
+        "number_theory/0308",
+        "prealgebra/0122",
+        "prealgebra/0042",
+        "counting_and_probability/0465"
+      ],
+      "losses": [
+        "prealgebra/0208",
+        "prealgebra/0715",
+        "intermediate_algebra/0101",
+        "number_theory/0444"
+      ],
+      "transitions": {
+        "eos_incorrect -> eos_correct": 3,
+        "cap_no_parsable_final_value -> cap_no_parsable_final_value": 35,
+        "cap_no_parsable_final_value -> cap_correct_final_value": 2,
+        "cap_no_parsable_final_value -> eos_correct": 2,
+        "eos_correct -> eos_correct": 17,
+        "eos_correct -> eos_incorrect": 1,
+        "eos_incorrect -> eos_incorrect": 1,
+        "eos_correct -> cap_no_parsable_final_value": 3
+      },
+      "receipts": {
+        "fold4": {
+          "receipt": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_fused_residual_fold/residual_fold_card4_math_completion.json",
+          "sha256": "d378efac6b8c0c1990e2f449d17ef40c97b3db557ca9195dc1fbec77a668d6ad",
+          "raw": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_fused_residual_fold/residual_fold_card4_math.json",
+          "raw_sha256": "4cb5f64b95faad61feb6892c055e0ee04475a53082633e03fde3c0d90e77f916",
+          "parameters": 6933386752,
+          "device": 4
+        },
+        "dense7": {
+          "receipt": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_kl_budget_fresh_holdout/interp75_math_completion.json",
+          "sha256": "29fa48a26bf4cf3de32d4fb93d9964da9fbe530b283789aab189eb7f37eac6c2",
+          "raw": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_kl_budget_fresh_holdout/interp75_math.json",
+          "raw_sha256": "7183135c81b1429e3c82ce4cf0380707332fffcb098ec921a10eddb5bdd918cf",
+          "parameters": 7298011136,
+          "device": 7
+        }
+      }
+    },
+    "code": {
+      "endpoints": {
+        "fold4": {
+          "n": 36,
+          "strict": 13,
+          "correct": 13,
+          "eos": 36,
+          "generated_median": 111.5
+        },
+        "dense7": {
+          "n": 36,
+          "strict": 14,
+          "correct": 14,
+          "eos": 36,
+          "generated_median": 109.5
+        }
+      },
+      "paired_strict": {
+        "delta_pp": -2.7777777777777777,
+        "paired_95ci_pp": [
+          -11.11111111111111,
+          5.555555555555555
+        ]
+      },
+      "paired_raw": {
+        "delta_pp": -2.7777777777777777,
+        "paired_95ci_pp": [
+          -11.11111111111111,
+          5.555555555555555
+        ]
+      },
+      "gains": [
+        "kl-budget-held-stable_axis_winner"
+      ],
+      "losses": [
+        "kl-budget-held-compare_stock_tag_sequences",
+        "kl-budget-held-knight_distance_mask"
+      ],
+      "transitions": {
+        "eos_incorrect -> eos_incorrect": 21,
+        "eos_correct -> eos_incorrect": 2,
+        "eos_correct -> eos_correct": 12,
+        "eos_incorrect -> eos_correct": 1
+      },
+      "receipts": {
+        "fold4": {
+          "receipt": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_fused_residual_fold/residual_fold_card4_code_completion.json",
+          "sha256": "ef7ceee2e147c0c362456ff5a827e50098d4745a8dc7fdcca32ab487031b6b68",
+          "raw": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_fused_residual_fold/residual_fold_card4_code.json",
+          "raw_sha256": "1e07e3a443a132c29162e8c27d3f5f6196c109633a815912c445b63382b9d43f",
+          "parameters": 6933386752,
+          "device": 4
+        },
+        "dense7": {
+          "receipt": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_kl_budget_fresh_holdout/interp75_code_completion.json",
+          "sha256": "0cd88e04641f8860e9a19c06ee2474e55182ab689fe2315cc99e5ebb77d92835",
+          "raw": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_kl_budget_fresh_holdout/interp75_code.json",
+          "raw_sha256": "01eb774a25d061c37d5b157164beab67980bc5a1e275d58ab31eeddb507c4977",
+          "parameters": 7298011136,
+          "device": 7
+        }
+      }
+    }
+  },
+  "strict_macro_delta_pp": -0.6076388888888888,
+  "strict_macro_95ci_pp": [
+    -7.291666666666666,
+    5.902777777777778
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "original_file": "operation_replay_deterministic.json",
+  "original_sha256": "fcd0ea4426e7b3b2abc05f6710740b42b4187fc9b09d5150eb4b430a35cca7d3",
+  "omitted_payload_fields": {
+    "tokens": 6
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo3_residue_operation_replay.py": "d7229ab76d5f3bf380d7e82ddb7e19fcda5883e8de130d48a8ac4751a7d5a86c",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/prompt_invariance/semantic_releases/physical_comparison/coordinate_support/restricted_weights/paired_loop_merge/prospective_orientation/residue_semantics/operation_protocol.json": "8851ae81dbff4ba39d0c961bffdf257e3be3f4bafba0138532c5a80a9c1880a4",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/prompt_invariance/semantic_releases/physical_comparison/coordinate_support/restricted_weights/paired_loop_merge/prospective_orientation/residue_semantics/student_b4.json": "fd3b31d8491eccda11f741f37e62280b4b640d94125a6e7860aebe70dfaf6bea",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/prompt_invariance/semantic_releases/physical_comparison/coordinate_support/restricted_weights/paired_loop_merge/prospective_orientation/residue_semantics/student_b1.json": "3a61b328ef2dfa41f57823a8696229bdd395834481bdeb91d6e62390105b090a",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo3_residue_operation_deterministic.py": "bc3bef733a11968d0d423b7eff7b9113d028ba5a4bd19637a6b021018ea39579",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/prompt_invariance/semantic_releases/physical_comparison/coordinate_support/restricted_weights/paired_loop_merge/prospective_orientation/residue_semantics/operation_replay.json": "300f8c0edef4d1303c3d862d84ff34232ed0156e26a7e5d73736463ba9820c8d"
+    },
+    "gpu": 7,
+    "results": {
+      "residue-source-neighbor_jump_weight-wrapped": {
+        "4": {
+          "offset": 104,
+          "top": 5573,
+          "expected_top": 5573,
+          "target": 1314,
+          "gap": 3.875,
+          "rank": 3,
+          "baseline": {
+            "id": "residue-source-neighbor_jump_weight-wrapped",
+            "finish": "eos",
+            "correct": false,
+            "strict": false,
+            "score": "wrong",
+            "terminal": 100257,
+            "replayed_per_batch": 2
+          },
+          "arms": {}
+        },
+        "1": {
+          "offset": 104,
+          "top": 5573,
+          "expected_top": 5573,
+          "target": 1314,
+          "gap": 3.875,
+          "rank": 3,
+          "baseline": {
+            "id": "residue-source-neighbor_jump_weight-wrapped",
+            "finish": "eos",
+            "correct": false,
+            "strict": false,
+            "score": "wrong",
+            "terminal": 100257,
+            "replayed_per_batch": 0
+          },
+          "arms": {}
+        }
+      },
+      "residue-source-span_difference_indices-wrapped": {
+        "4": {
+          "offset": 201,
+          "top": 1121,
+          "expected_top": 1121,
+          "target": 10839,
+          "gap": 1.125,
+          "rank": 2,
+          "baseline": {
+            "id": "residue-source-span_difference_indices-wrapped",
+            "finish": "eos",
+            "correct": false,
+            "strict": false,
+            "score": "wrong",
+            "terminal": 100257,
+            "replayed_per_batch": 2
+          },
+          "arms": {
+            "repair": {
+              "id": "residue-source-span_difference_indices-wrapped",
+              "finish": "eos",
+              "correct": true,
+              "strict": true,
+              "score": "pass",
+              "terminal": 100257,
+              "replayed_per_batch": 2,
+              "action": 10839,
+              "exact_scores": true
+            }
+          },
+          "aa_exact": true
+        },
+        "1": {
+          "offset": 174,
+          "top": 1121,
+          "expected_top": 1121,
+          "target": 10839,
+          "gap": 0.375,
+          "rank": 2,
+          "baseline": {
+            "id": "residue-source-span_difference_indices-wrapped",
+            "finish": "eos",
+            "correct": false,
+            "strict": false,
+            "score": "wrong",
+            "terminal": 100257,
+            "replayed_per_batch": 0
+          },
+          "arms": {
+            "repair": {
+              "id": "residue-source-span_difference_indices-wrapped",
+              "finish": "eos",
+              "correct": true,
+              "strict": true,
+              "score": "pass",
+              "terminal": 100257,
+              "replayed_per_batch": 0,
+              "action": 10839,
+              "exact_scores": true
+            }
+          },
+          "aa_exact": true
+        }
+      }
+    },
+    "scope": "Replay earlier source history where needed. Release with unchanged three-logit gate and identical A/A before accepted alternatives.",
+    "settings": {
+      "deterministic_algorithms": true,
+      "precision": "BF16",
+      "controls": "Same full trajectory A/A requirement"
+    }
+  }
+}

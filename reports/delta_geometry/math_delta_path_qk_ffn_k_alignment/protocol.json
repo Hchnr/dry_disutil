@@ -1,0 +1,68 @@
+{
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/profile_fused_qk_ffn_k_alignment.py": "ab9d3ef2cc4434ecb120271ff93e930e0c7699e0eaa3fcbff2481c719467c2c4",
+    "reports/delta_geometry/math_delta_path_qk_ffn_prefill_rms/protocol.json": "cc52f754f4b8c7abfe5b2513c00f9e1e9f2b10ffed3e2d17668d0e463a248fd7",
+    "reports/delta_geometry/math_delta_path_qk_ffn_prefill_rms/result.json": "6f4f2cee949b932cb70b98829f980408ac6eadc90f40a1b405a714672eb6ab0c"
+  },
+  "checkpoints": {
+    "dense": {
+      "path": "/tmp/dry_disutil_20261218/math_delta_path/directional",
+      "params": 7298011136,
+      "receipt_sha256": "b9c67cc49ac64a2fa4d6f455d12efae05f46729eec40e9f08aec257a02399851",
+      "shards": {
+        "model-00001-of-00003.safetensors": "1c5c0c02d60b8b03667db664c95b6c2021c723b221468ad1d5a99b87bef775dd",
+        "model-00002-of-00003.safetensors": "2871ba7e93a29c3244657b33db3d70d685e1356c209a6181f651a389369f9cbb",
+        "model-00003-of-00003.safetensors": "7ef282c8e6c7bcfdfe68bbfa4a369877b2afa424be6f3494748a829a2baf9447"
+      },
+      "config_sha256": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85"
+    },
+    "ffn128": {
+      "path": "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128",
+      "params": 6932262912,
+      "receipt_sha256": "bb3ee6b9b19db9d4cef941c304e70616955901b975a925922e38c91e885d9d61",
+      "shards": {
+        "model.safetensors": "ab4a9b36ec3ecd7428cdbc7e87216583148f9c21d30f212362923e63ecd11cad"
+      },
+      "config_sha256": "8388a601fd6a2f1fe80660228b5f3f87fe5328e43a44d3d2f3a60ae616383f83"
+    }
+  },
+  "diagnostic_cases": {
+    "c4": {
+      "id": "c4-host-holdout-3-036292",
+      "data": "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl",
+      "data_sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "prefix_tokens": 640,
+      "prefix_sha256": "c66dced72a7fa7414cb276094cca2d316c48a3545d719d82064c26f947744dec",
+      "first_256_sha256": "1324b9deaab30c46aa08c5d439aa80a04b79d9a2b7d417738a043d60b5de0639",
+      "suffix_sha256": "74f3b68771cd5a7e43906e621cd54fb5b6b76ca2c759594fa4263ef1febcf36f"
+    },
+    "pg19": {
+      "id": "pg19-validation-356",
+      "data": "data/pg19_long/wiki_pg19_validation.jsonl",
+      "data_sha256": "3658731d0f69813317d161a4eac249f157ab50d790d16d78f1a861aed57aed79",
+      "prefix_tokens": 832,
+      "prefix_sha256": "bbd5663241bd74d14cee3d1b0bb6dfecff6101c68c5f7d5633e5c5ac80ea79e8",
+      "first_256_sha256": "003a9c26bdd56270709f2cc2872d6d53eefa9ee303abfe898aea4115a3d61567",
+      "suffix_sha256": "471202324dfec9cd9f3403c16977e8934c90c5dcde6375bde952d3e809bd6fc0"
+    }
+  },
+  "context_cache": 896,
+  "layers_one_based": [
+    1,
+    16,
+    32
+  ],
+  "alignment": 16,
+  "rounds": 8,
+  "graph_replays_per_round": 64,
+  "arms": [
+    "native",
+    "mm_out",
+    "pad16",
+    "stride16"
+  ],
+  "pad16": "K main GEMM weight gains zero rows to a multiple of 16. Compare logical output slice without a contiguous copy, compatible with a downstream kernel aware of row stride.",
+  "stride16": "Keep weight and exact logical GEMM sizes. Allocate row-aligned output backing, call mm.out on its noncontiguous logical view, and audit that storage was not replaced.",
+  "control": "Native original BF16 F.linear and API-matched contiguous mm.out. Record CPU dispatch and CUDA kernels for layer 16 Q and all K modes on both real inputs.",
+  "admission": "All six raw BF16 logical output tensors bitwise match; each of six paired medians faster than native; both cohort aggregate paired 95% upper endpoints below zero. Candidates are considered in order pad16, stride16. No end-to-end graph if no candidate qualifies."
+}

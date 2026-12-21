@@ -1,0 +1,245 @@
+{
+  "case": "mbpp-val-529",
+  "descriptive_posthoc_only": true,
+  "script_sha256": "672929114ee2478eb2d221016767ad0499d045a9971a786a00d6d833260ef357",
+  "channel_lock_sha256": "7b56483e7558b7b5ed0ee6f996b226d5152b5a780c090f150c7e9e27273db784",
+  "anchor_trajectory_sha256": "65a36e4b5152df03bbc38d2ee3f232420c23c5d657936272dd371c07f27023de",
+  "candidate_trajectory_sha256": "da86377d24495ac59dd417137aee6ae1f0b135bccf07dac9b6e5b60e996d644b",
+  "tests": {
+    "hint": [
+      "# Write a function to find the nth jacobsthal-lucas number.\n# Example: assert jacobsthal_lucas(5) == 31\n# Hint: Use the formula:",
+      [
+        " J(n) = J(n-1) + 2*J(n-2)",
+        " J(n) = 2*J(n-1) + J(n-2)"
+      ]
+    ],
+    "return_under_anchor_prefix": [
+      "# Write a function to find the nth jacobsthal-lucas number.\n# Example: assert jacobsthal_lucas(5) == 31\n# Hint: Use the formula: Jn = 2Jn-1 + Jn-2\n\ndef jacobsthal_lucas(n):\n    if n == 0:\n        return 2\n    elif n == 1:\n        return 1\n    else:\n        return",
+      [
+        " jacobsthal_lucas(n - 1) + 2 * jacobsthal_lucas(n - 2)",
+        " 2 * jacobsthal_lucas(n - 1) + jacobsthal_lucas(n - 2)"
+      ]
+    ],
+    "return_under_full_prefix": [
+      "# Write a function to find the nth jacobsthal-lucas number.\n# Example: assert jacobsthal_lucas(5) == 31\n# Hint: Use the formula: J(n) = J(n-1) + 2*J(n-2)\n\ndef jacobsthal_lucas(n):\n    if n == 0:\n        return 2\n    elif n == 1:\n        return 1\n    else:\n        return",
+      [
+        " jacobsthal_lucas(n - 1) + 2 * jacobsthal_lucas(n - 2)",
+        " 2 * jacobsthal_lucas(n - 1) + jacobsthal_lucas(n - 2)"
+      ]
+    ]
+  },
+  "scores": {
+    "anchor": {
+      "hint": {
+        "first_gap_correct_minus_wrong": 0.25,
+        "continuation_gap_per_token": 0.07502427697181702,
+        "argmax_at_branch": " J",
+        "correct": {
+          "first_token": " J",
+          "first_log_probability": -0.9002230167388916,
+          "mean_log_probability": -0.32816997170448303,
+          "sum_log_probability": -4.594379425048828
+        },
+        "wrong": {
+          "first_token": " ",
+          "first_log_probability": -1.1502230167388916,
+          "mean_log_probability": -0.40319424867630005,
+          "sum_log_probability": -5.644719123840332
+        }
+      },
+      "return_under_anchor_prefix": {
+        "first_gap_correct_minus_wrong": -0.375,
+        "continuation_gap_per_token": -0.03863966464996338,
+        "argmax_at_branch": " ",
+        "correct": {
+          "first_token": " j",
+          "first_log_probability": -1.0829120874404907,
+          "mean_log_probability": -0.18546412885189056,
+          "sum_log_probability": -4.8220672607421875
+        },
+        "wrong": {
+          "first_token": " ",
+          "first_log_probability": -0.7079120874404907,
+          "mean_log_probability": -0.14682446420192719,
+          "sum_log_probability": -3.8174357414245605
+        }
+      },
+      "return_under_full_prefix": {
+        "first_gap_correct_minus_wrong": 4.9843751564621925,
+        "continuation_gap_per_token": 0.23972174525260925,
+        "argmax_at_branch": " j",
+        "correct": {
+          "first_token": " j",
+          "first_log_probability": -0.06564649194478989,
+          "mean_log_probability": -0.12950047850608826,
+          "sum_log_probability": -3.3670122623443604
+        },
+        "wrong": {
+          "first_token": " ",
+          "first_log_probability": -5.050021648406982,
+          "mean_log_probability": -0.3692222237586975,
+          "sum_log_probability": -9.599777221679688
+        }
+      }
+    },
+    "gate_and_up": {
+      "hint": {
+        "first_gap_correct_minus_wrong": 0.3125000596046448,
+        "continuation_gap_per_token": 0.07996195554733276,
+        "argmax_at_branch": " J",
+        "correct": {
+          "first_token": " J",
+          "first_log_probability": -0.8749791979789734,
+          "mean_log_probability": -0.3266552686691284,
+          "sum_log_probability": -4.573173522949219
+        },
+        "wrong": {
+          "first_token": " ",
+          "first_log_probability": -1.1874792575836182,
+          "mean_log_probability": -0.4066172242164612,
+          "sum_log_probability": -5.692640781402588
+        }
+      },
+      "return_under_anchor_prefix": {
+        "first_gap_correct_minus_wrong": -0.375,
+        "continuation_gap_per_token": -0.037724122405052185,
+        "argmax_at_branch": " ",
+        "correct": {
+          "first_token": " j",
+          "first_log_probability": -1.0837602615356445,
+          "mean_log_probability": -0.18460890650749207,
+          "sum_log_probability": -4.799831390380859
+        },
+        "wrong": {
+          "first_token": " ",
+          "first_log_probability": -0.7087602615356445,
+          "mean_log_probability": -0.14688478410243988,
+          "sum_log_probability": -3.8190040588378906
+        }
+      },
+      "return_under_full_prefix": {
+        "first_gap_correct_minus_wrong": 4.953124925494194,
+        "continuation_gap_per_token": 0.23760126531124115,
+        "argmax_at_branch": " j",
+        "correct": {
+          "first_token": " j",
+          "first_log_probability": -0.06722410023212433,
+          "mean_log_probability": -0.12950481474399567,
+          "sum_log_probability": -3.3671250343322754
+        },
+        "wrong": {
+          "first_token": " ",
+          "first_log_probability": -5.020349025726318,
+          "mean_log_probability": -0.3671060800552368,
+          "sum_log_probability": -9.544757843017578
+        }
+      }
+    },
+    "down": {
+      "hint": {
+        "first_gap_correct_minus_wrong": 0.3124999403953552,
+        "continuation_gap_per_token": 0.08009845018386841,
+        "argmax_at_branch": " J",
+        "correct": {
+          "first_token": " J",
+          "first_log_probability": -0.8674188256263733,
+          "mean_log_probability": -0.3261372745037079,
+          "sum_log_probability": -4.565921783447266
+        },
+        "wrong": {
+          "first_token": " ",
+          "first_log_probability": -1.1799187660217285,
+          "mean_log_probability": -0.4062357246875763,
+          "sum_log_probability": -5.687299728393555
+        }
+      },
+      "return_under_anchor_prefix": {
+        "first_gap_correct_minus_wrong": -0.375,
+        "continuation_gap_per_token": -0.038178324699401855,
+        "argmax_at_branch": " ",
+        "correct": {
+          "first_token": " j",
+          "first_log_probability": -1.0785679817199707,
+          "mean_log_probability": -0.18442440032958984,
+          "sum_log_probability": -4.795034408569336
+        },
+        "wrong": {
+          "first_token": " ",
+          "first_log_probability": -0.7035679817199707,
+          "mean_log_probability": -0.146246075630188,
+          "sum_log_probability": -3.8023977279663086
+        }
+      },
+      "return_under_full_prefix": {
+        "first_gap_correct_minus_wrong": 4.953125059604645,
+        "continuation_gap_per_token": 0.23734070360660553,
+        "argmax_at_branch": " j",
+        "correct": {
+          "first_token": " j",
+          "first_log_probability": -0.06709045171737671,
+          "mean_log_probability": -0.12908826768398285,
+          "sum_log_probability": -3.356294870376587
+        },
+        "wrong": {
+          "first_token": " ",
+          "first_log_probability": -5.0202155113220215,
+          "mean_log_probability": -0.3664289712905884,
+          "sum_log_probability": -9.527153015136719
+        }
+      }
+    },
+    "full": {
+      "hint": {
+        "first_gap_correct_minus_wrong": 0.3124999403953552,
+        "continuation_gap_per_token": 0.07621833682060242,
+        "argmax_at_branch": " J",
+        "correct": {
+          "first_token": " J",
+          "first_log_probability": -0.872369110584259,
+          "mean_log_probability": -0.3276837468147278,
+          "sum_log_probability": -4.58757209777832
+        },
+        "wrong": {
+          "first_token": " ",
+          "first_log_probability": -1.1848690509796143,
+          "mean_log_probability": -0.4039020836353302,
+          "sum_log_probability": -5.654628753662109
+        }
+      },
+      "return_under_anchor_prefix": {
+        "first_gap_correct_minus_wrong": -0.3124999403953552,
+        "continuation_gap_per_token": -0.03538541495800018,
+        "argmax_at_branch": " ",
+        "correct": {
+          "first_token": " j",
+          "first_log_probability": -1.0476553440093994,
+          "mean_log_probability": -0.18329429626464844,
+          "sum_log_probability": -4.765651702880859
+        },
+        "wrong": {
+          "first_token": " ",
+          "first_log_probability": -0.7351554036140442,
+          "mean_log_probability": -0.14790888130664825,
+          "sum_log_probability": -3.845630645751953
+        }
+      },
+      "return_under_full_prefix": {
+        "first_gap_correct_minus_wrong": 4.968750096857548,
+        "continuation_gap_per_token": 0.2392977774143219,
+        "argmax_at_branch": " j",
+        "correct": {
+          "first_token": " j",
+          "first_log_probability": -0.0656069740653038,
+          "mean_log_probability": -0.12942001223564148,
+          "sum_log_probability": -3.364920139312744
+        },
+        "wrong": {
+          "first_token": " ",
+          "first_log_probability": -5.034357070922852,
+          "mean_log_probability": -0.3687177896499634,
+          "sum_log_probability": -9.586662292480469
+        }
+      }
+    }
+  }
+}

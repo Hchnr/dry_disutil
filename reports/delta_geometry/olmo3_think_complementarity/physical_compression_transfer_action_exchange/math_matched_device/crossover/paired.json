@@ -1,0 +1,392 @@
+{
+  "protocol_sha256": "c20c2973dc0c70d2f5cd5f1e7f55d3c15729258e6b301009d80e294b43f0fd36",
+  "kind": "fixed-checkpoint two-device crossover on the same 16 exposed math items",
+  "n": 16,
+  "device_balancing": "For each item, take the mean of the two within-device paired strict differences. Resample paired items with equal device weights.",
+  "counts": {
+    "action_exchange_gpu1": {
+      "n": 16,
+      "strict": 9,
+      "correct": 11,
+      "eos": 9
+    },
+    "local_kl_exchange_gpu2": {
+      "n": 16,
+      "strict": 7,
+      "correct": 8,
+      "eos": 7
+    },
+    "baseline_gpu1": {
+      "n": 16,
+      "strict": 7,
+      "correct": 8,
+      "eos": 7
+    },
+    "baseline_gpu2": {
+      "n": 16,
+      "strict": 9,
+      "correct": 10,
+      "eos": 9
+    },
+    "action_exchange_gpu2": {
+      "n": 16,
+      "strict": 8,
+      "correct": 8,
+      "eos": 8
+    },
+    "local_kl_exchange_gpu1": {
+      "n": 16,
+      "strict": 6,
+      "correct": 6,
+      "eos": 6
+    }
+  },
+  "within_device": {
+    "action_exchange_minus_local_kl_exchange_gpu1": {
+      "left_run": "original",
+      "right_run": "crossover",
+      "delta_pp": 18.75,
+      "paired_95ci_pp": [
+        0.0,
+        37.5
+      ],
+      "wins": [
+        "math-train-number_theory-0823",
+        "math-train-number_theory-0141",
+        "math-train-number_theory-0426"
+      ],
+      "losses": [],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 13,
+      "same_strict": 13,
+      "same_extracted_score": 11,
+      "median_shared_generated_prefix_tokens": 233.5
+    },
+    "action_exchange_minus_local_kl_exchange_gpu2": {
+      "left_run": "crossover",
+      "right_run": "original",
+      "delta_pp": 6.25,
+      "paired_95ci_pp": [
+        -18.75,
+        31.25
+      ],
+      "wins": [
+        "math-train-algebra-0631",
+        "math-train-algebra-0093",
+        "math-train-number_theory-0807"
+      ],
+      "losses": [
+        "math-train-algebra-0609",
+        "math-train-number_theory-0823"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 11,
+      "same_strict": 11,
+      "same_extracted_score": 10,
+      "median_shared_generated_prefix_tokens": 233.5
+    },
+    "action_exchange_minus_baseline_gpu1": {
+      "left_run": "original",
+      "right_run": "original",
+      "delta_pp": 12.5,
+      "paired_95ci_pp": [
+        0.0,
+        31.25
+      ],
+      "wins": [
+        "math-train-algebra-0093",
+        "math-train-number_theory-0426"
+      ],
+      "losses": [],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 14,
+      "same_strict": 14,
+      "same_extracted_score": 11,
+      "median_shared_generated_prefix_tokens": 188.0
+    },
+    "action_exchange_minus_baseline_gpu2": {
+      "left_run": "crossover",
+      "right_run": "original",
+      "delta_pp": -6.25,
+      "paired_95ci_pp": [
+        -31.25,
+        18.75
+      ],
+      "wins": [
+        "math-train-algebra-0093",
+        "math-train-number_theory-0807"
+      ],
+      "losses": [
+        "math-train-algebra-0609",
+        "math-train-number_theory-0823",
+        "math-train-number_theory-0426"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 11,
+      "same_strict": 11,
+      "same_extracted_score": 10,
+      "median_shared_generated_prefix_tokens": 125.0
+    },
+    "local_kl_exchange_minus_baseline_gpu1": {
+      "left_run": "crossover",
+      "right_run": "original",
+      "delta_pp": -6.25,
+      "paired_95ci_pp": [
+        -25.0,
+        12.5
+      ],
+      "wins": [
+        "math-train-algebra-0093"
+      ],
+      "losses": [
+        "math-train-number_theory-0823",
+        "math-train-number_theory-0141"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 13,
+      "same_strict": 13,
+      "same_extracted_score": 12,
+      "median_shared_generated_prefix_tokens": 188.5
+    },
+    "local_kl_exchange_minus_baseline_gpu2": {
+      "left_run": "original",
+      "right_run": "original",
+      "delta_pp": -12.5,
+      "paired_95ci_pp": [
+        -31.25,
+        0.0
+      ],
+      "wins": [],
+      "losses": [
+        "math-train-algebra-0631",
+        "math-train-number_theory-0426"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 14,
+      "same_strict": 14,
+      "same_extracted_score": 14,
+      "median_shared_generated_prefix_tokens": 147.5
+    }
+  },
+  "balanced_item_contrasts": {
+    "action_exchange_minus_local_kl_exchange": {
+      "delta_pp": 12.5,
+      "paired_95ci_pp": [
+        0.0,
+        25.0
+      ],
+      "positive_items": [
+        "math-train-algebra-0631",
+        "math-train-algebra-0093",
+        "math-train-number_theory-0141",
+        "math-train-number_theory-0807",
+        "math-train-number_theory-0426"
+      ],
+      "negative_items": [
+        "math-train-algebra-0609"
+      ]
+    },
+    "action_exchange_minus_baseline": {
+      "delta_pp": 3.125,
+      "paired_95ci_pp": [
+        -12.5,
+        18.75
+      ],
+      "positive_items": [
+        "math-train-algebra-0093",
+        "math-train-number_theory-0807"
+      ],
+      "negative_items": [
+        "math-train-algebra-0609",
+        "math-train-number_theory-0823"
+      ]
+    },
+    "local_kl_exchange_minus_baseline": {
+      "delta_pp": -9.375,
+      "paired_95ci_pp": [
+        -21.875,
+        3.125
+      ],
+      "positive_items": [
+        "math-train-algebra-0093"
+      ],
+      "negative_items": [
+        "math-train-algebra-0631",
+        "math-train-number_theory-0823",
+        "math-train-number_theory-0141",
+        "math-train-number_theory-0426"
+      ]
+    }
+  },
+  "same_checkpoint_across_devices": {
+    "baseline_gpu1_minus_gpu2": {
+      "delta_pp": -12.5,
+      "paired_95ci_pp": [
+        -31.25,
+        0.0
+      ],
+      "wins": [],
+      "losses": [
+        "math-train-algebra-0609",
+        "math-train-number_theory-0426"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 14,
+      "same_strict": 14,
+      "same_extracted_score": 12,
+      "median_shared_generated_prefix_tokens": 362.0
+    },
+    "action_exchange_gpu1_minus_gpu2": {
+      "delta_pp": 6.25,
+      "paired_95ci_pp": [
+        -12.5,
+        25.0
+      ],
+      "wins": [
+        "math-train-number_theory-0823",
+        "math-train-number_theory-0426"
+      ],
+      "losses": [
+        "math-train-number_theory-0807"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 13,
+      "same_strict": 13,
+      "same_extracted_score": 11,
+      "median_shared_generated_prefix_tokens": 330.0
+    },
+    "local_kl_exchange_gpu1_minus_gpu2": {
+      "delta_pp": -6.25,
+      "paired_95ci_pp": [
+        -31.25,
+        18.75
+      ],
+      "wins": [
+        "math-train-algebra-0631",
+        "math-train-algebra-0093"
+      ],
+      "losses": [
+        "math-train-algebra-0609",
+        "math-train-number_theory-0823",
+        "math-train-number_theory-0141"
+      ],
+      "exact_tokens_and_finish": 0,
+      "same_finish": 11,
+      "same_strict": 11,
+      "same_extracted_score": 10,
+      "median_shared_generated_prefix_tokens": 297.0
+    }
+  },
+  "raw_receipts": {
+    "action_exchange_gpu1": {
+      "role": "action_exchange",
+      "gpu": 1,
+      "device_source": "original action-exchange job owner",
+      "protocol_sha256": "0bd818d1bd1c843336a2b95c3a56a28d68d30724ec099214b9415cb245cc61a4",
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_action_exchange/action_exchange_math.json",
+      "raw_sha256": "791b63ffb96e20faa92bf1aa0f7acaf964b212f5d66a3c2d341fadad56141504",
+      "score_path": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_action_exchange/action_exchange_scores.json",
+      "score_sha256": "a054cc11c61679d669356146523d6bd25630140197368b3a937c9ed3d111bdaf",
+      "checkpoint_receipt_sha256": "f0b78924d8961fafc5eb71ca895069337580f83675791eb6895820d5b7ea0059",
+      "run": "original"
+    },
+    "local_kl_exchange_gpu2": {
+      "role": "local_kl_exchange",
+      "gpu": 2,
+      "device_source": "original action-exchange job owner",
+      "protocol_sha256": "0bd818d1bd1c843336a2b95c3a56a28d68d30724ec099214b9415cb245cc61a4",
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_action_exchange/local_kl_exchange_math.json",
+      "raw_sha256": "9645dbb3743cf04e664a62c1d3f5854909325ffaaab776323b90cc7bcaa8d503",
+      "score_path": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_action_exchange/local_kl_exchange_scores.json",
+      "score_sha256": "5537a9cc30bbdf2e5596d54ea9e3517caaee999f4838cfa3248c905872567046",
+      "checkpoint_receipt_sha256": "9c2986de74f53f9a385943452c45e410357a790df789f62350994b05ad77c034",
+      "run": "original"
+    },
+    "baseline_gpu1": {
+      "protocol_sha256": "65a20d2fbba423861f9cde97c324a4e65fccc9d0b9782e4223c5e5a6259edeac",
+      "role": "gain_weighted_20480",
+      "gpu": 1,
+      "device_source": "this run under CUDA lease",
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_action_exchange/math_matched_device/baseline_gpu1_math.json",
+      "raw_sha256": "859879295fded3aa219dc9a6bfffaced6396fcaea69d0f98fdcba02aa36981a0",
+      "counts": {
+        "n": 16,
+        "strict": 7,
+        "correct": 8,
+        "eos": 7
+      },
+      "device": {
+        "gpu": 1,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "ad8f952c-dca6-1372-7085-9305e62af0ca",
+        "cuda_device_order": "PCI_BUS_ID",
+        "cuda_visible_devices": null
+      },
+      "run": "original"
+    },
+    "baseline_gpu2": {
+      "protocol_sha256": "65a20d2fbba423861f9cde97c324a4e65fccc9d0b9782e4223c5e5a6259edeac",
+      "role": "gain_weighted_20480",
+      "gpu": 2,
+      "device_source": "this run under CUDA lease",
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_action_exchange/math_matched_device/baseline_gpu2_math.json",
+      "raw_sha256": "b2df237391c35b2340161ed2f41fb470a50981c9c19ab523e3e4596250eb3f37",
+      "counts": {
+        "n": 16,
+        "strict": 9,
+        "correct": 10,
+        "eos": 9
+      },
+      "device": {
+        "gpu": 2,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "0b977568-6f6b-0032-2c1c-d2110cabb64f",
+        "cuda_device_order": "PCI_BUS_ID",
+        "cuda_visible_devices": null
+      },
+      "run": "original"
+    },
+    "action_exchange_gpu2": {
+      "protocol_sha256": "c20c2973dc0c70d2f5cd5f1e7f55d3c15729258e6b301009d80e294b43f0fd36",
+      "role": "action_exchange",
+      "gpu": 2,
+      "device_source": "crossover run under CUDA lease",
+      "run": "crossover",
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_action_exchange/math_matched_device/crossover/action_exchange_gpu2_math.json",
+      "raw_sha256": "77921796d55eae2fd995e71724ab12ef7e5c3b4af8c699c51274964bd171476d",
+      "counts": {
+        "n": 16,
+        "strict": 8,
+        "correct": 8,
+        "eos": 8
+      },
+      "device": {
+        "gpu": 2,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "0b977568-6f6b-0032-2c1c-d2110cabb64f"
+      },
+      "checkpoint_receipt_sha256": "f0b78924d8961fafc5eb71ca895069337580f83675791eb6895820d5b7ea0059"
+    },
+    "local_kl_exchange_gpu1": {
+      "protocol_sha256": "c20c2973dc0c70d2f5cd5f1e7f55d3c15729258e6b301009d80e294b43f0fd36",
+      "role": "local_kl_exchange",
+      "gpu": 1,
+      "device_source": "crossover run under CUDA lease",
+      "run": "crossover",
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_action_exchange/math_matched_device/crossover/local_kl_exchange_gpu1_math.json",
+      "raw_sha256": "bd8f7d0c4eca342d4711244cb054cc9003f56c6c4df1ded427f842067d274f64",
+      "counts": {
+        "n": 16,
+        "strict": 6,
+        "correct": 6,
+        "eos": 6
+      },
+      "device": {
+        "gpu": 1,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "ad8f952c-dca6-1372-7085-9305e62af0ca"
+      },
+      "checkpoint_receipt_sha256": "9c2986de74f53f9a385943452c45e410357a790df789f62350994b05ad77c034"
+    }
+  }
+}

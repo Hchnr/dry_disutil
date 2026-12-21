@@ -1,0 +1,513 @@
+{
+  "method": "code-if-graft-attention",
+  "sources": {
+    "code": {
+      "path": "data/models/olmo-code",
+      "config_sha256": "ef558ed6af54ec61e9547b60523a6a066f891d1e8d52331fdaeb685864378e30",
+      "tokenizer_sha256": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+      "repo": "allenai/Olmo-3-7B-RL-Zero-Code",
+      "revision": "a961af69d75f9c52b3ae4db7b1664d890229b7ca",
+      "weights": {
+        "model-00001-of-00003.safetensors": "7714e11a8d367ebc1b9dfb687ebbe88fb7243f2f7556afc500a270238e1f5107",
+        "model-00002-of-00003.safetensors": "1a86b0add5c62209e1661460690c56532843e596d4abd85c4c1e604af710aaf6",
+        "model-00003-of-00003.safetensors": "c8b77ff7162e6f4c1458668fe9eac752e60e18c5848727c68964adb3359bd852"
+      }
+    },
+    "if": {
+      "path": "data/models/olmo-if",
+      "config_sha256": "ef558ed6af54ec61e9547b60523a6a066f891d1e8d52331fdaeb685864378e30",
+      "tokenizer_sha256": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+      "repo": "allenai/Olmo-3-7B-RL-Zero-IF",
+      "revision": "3cae007c5324a9a06ee6780f03b848bc7b8fd440",
+      "weights": {
+        "model-00001-of-00003.safetensors": "20f885ac09b455a660f2fc7373d9eb562e0bcbae8247b73c0052c579b2d5c550",
+        "model-00002-of-00003.safetensors": "963907ee03d67677929435b1d92d2013deebc86aca56fc1cf9bda92bf7228296",
+        "model-00003-of-00003.safetensors": "79008f053a9e8770a1f80a802544f2d95d05ad69cd4e47260cc788ec4d254e30"
+      }
+    }
+  },
+  "selection_rule_sha256": "236dcdc8875dce7028ee2d59a52f86c1a64f1d0ddda27ad1b6e07c513c3afb3a",
+  "branch_energy_sha256": "badaef8a9ee4f33fac475101485224a55e5c9f5cd8d0c4d913ab82ecb200991a",
+  "copied_or_interpolated_tensors": [
+    "model.layers.10.post_attention_layernorm.weight",
+    "model.layers.10.self_attn.k_norm.weight",
+    "model.layers.10.self_attn.k_proj.weight",
+    "model.layers.10.self_attn.o_proj.weight",
+    "model.layers.10.self_attn.q_norm.weight",
+    "model.layers.10.self_attn.q_proj.weight",
+    "model.layers.10.self_attn.v_proj.weight",
+    "model.layers.11.post_attention_layernorm.weight",
+    "model.layers.11.self_attn.k_norm.weight",
+    "model.layers.11.self_attn.k_proj.weight",
+    "model.layers.11.self_attn.o_proj.weight",
+    "model.layers.11.self_attn.q_norm.weight",
+    "model.layers.11.self_attn.q_proj.weight",
+    "model.layers.11.self_attn.v_proj.weight",
+    "model.layers.12.post_attention_layernorm.weight",
+    "model.layers.12.self_attn.k_norm.weight",
+    "model.layers.12.self_attn.k_proj.weight",
+    "model.layers.12.self_attn.o_proj.weight",
+    "model.layers.12.self_attn.q_norm.weight",
+    "model.layers.12.self_attn.q_proj.weight",
+    "model.layers.12.self_attn.v_proj.weight",
+    "model.layers.13.post_attention_layernorm.weight",
+    "model.layers.13.self_attn.k_norm.weight",
+    "model.layers.13.self_attn.k_proj.weight",
+    "model.layers.13.self_attn.o_proj.weight",
+    "model.layers.13.self_attn.q_norm.weight",
+    "model.layers.13.self_attn.q_proj.weight",
+    "model.layers.13.self_attn.v_proj.weight",
+    "model.layers.14.post_attention_layernorm.weight",
+    "model.layers.14.self_attn.k_norm.weight",
+    "model.layers.14.self_attn.k_proj.weight",
+    "model.layers.14.self_attn.o_proj.weight",
+    "model.layers.14.self_attn.q_norm.weight",
+    "model.layers.14.self_attn.q_proj.weight",
+    "model.layers.14.self_attn.v_proj.weight",
+    "model.layers.15.post_attention_layernorm.weight",
+    "model.layers.15.self_attn.k_norm.weight",
+    "model.layers.15.self_attn.k_proj.weight",
+    "model.layers.15.self_attn.o_proj.weight",
+    "model.layers.15.self_attn.q_norm.weight",
+    "model.layers.15.self_attn.q_proj.weight",
+    "model.layers.15.self_attn.v_proj.weight",
+    "model.layers.8.post_attention_layernorm.weight",
+    "model.layers.8.self_attn.k_norm.weight",
+    "model.layers.8.self_attn.k_proj.weight",
+    "model.layers.8.self_attn.o_proj.weight",
+    "model.layers.8.self_attn.q_norm.weight",
+    "model.layers.8.self_attn.q_proj.weight",
+    "model.layers.8.self_attn.v_proj.weight",
+    "model.layers.9.post_attention_layernorm.weight",
+    "model.layers.9.self_attn.k_norm.weight",
+    "model.layers.9.self_attn.k_proj.weight",
+    "model.layers.9.self_attn.o_proj.weight",
+    "model.layers.9.self_attn.q_norm.weight",
+    "model.layers.9.self_attn.q_proj.weight",
+    "model.layers.9.self_attn.v_proj.weight"
+  ],
+  "settings": {
+    "branch": "attention",
+    "lower_scalar": 1.0,
+    "upper_scalar": 1.0,
+    "lower_bf16_squared_displacement": 3.0896797079483793,
+    "upper_bf16_squared_displacement": 3.0896797079483793,
+    "fraction_of_boundary_energy_chosen": 0.0,
+    "full_donor_bf16_squared_displacement": 3.0896797079483793,
+    "actual_bf16_squared_displacement": 3.0896797079483793,
+    "tensors": {
+      "model.layers.8.self_attn.q_proj.weight": {
+        "changed": 11902722,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.06468739412662297
+      },
+      "model.layers.8.self_attn.k_proj.weight": {
+        "changed": 12357539,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.06309790130196935
+      },
+      "model.layers.8.self_attn.v_proj.weight": {
+        "changed": 10062795,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11095612379813878
+      },
+      "model.layers.8.self_attn.o_proj.weight": {
+        "changed": 10269725,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11036979411967565
+      },
+      "model.layers.8.self_attn.q_norm.weight": {
+        "changed": 97,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 1.854600172783819e-07
+      },
+      "model.layers.8.self_attn.k_norm.weight": {
+        "changed": 103,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 2.857493402452782e-07
+      },
+      "model.layers.8.post_attention_layernorm.weight": {
+        "changed": 272,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 1.299131895393657e-05
+      },
+      "model.layers.9.self_attn.q_proj.weight": {
+        "changed": 12618398,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.06216857039974451
+      },
+      "model.layers.9.self_attn.k_proj.weight": {
+        "changed": 12848432,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.06260722339092668
+      },
+      "model.layers.9.self_attn.v_proj.weight": {
+        "changed": 10153611,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11154832067327952
+      },
+      "model.layers.9.self_attn.o_proj.weight": {
+        "changed": 10402238,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11114180741319746
+      },
+      "model.layers.9.self_attn.q_norm.weight": {
+        "changed": 41,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 1.3167166229566263e-07
+      },
+      "model.layers.9.self_attn.k_norm.weight": {
+        "changed": 82,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 1.6138940257641542e-07
+      },
+      "model.layers.9.post_attention_layernorm.weight": {
+        "changed": 236,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 1.122226569805207e-05
+      },
+      "model.layers.10.self_attn.q_proj.weight": {
+        "changed": 10895024,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.08760456100965523
+      },
+      "model.layers.10.self_attn.k_proj.weight": {
+        "changed": 11237527,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.08658169162068159
+      },
+      "model.layers.10.self_attn.v_proj.weight": {
+        "changed": 9692127,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.1114750935255981
+      },
+      "model.layers.10.self_attn.o_proj.weight": {
+        "changed": 9784180,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11162786590390758
+      },
+      "model.layers.10.self_attn.q_norm.weight": {
+        "changed": 55,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 1.0869116609769663e-07
+      },
+      "model.layers.10.self_attn.k_norm.weight": {
+        "changed": 116,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 3.2897626382061285e-07
+      },
+      "model.layers.10.post_attention_layernorm.weight": {
+        "changed": 126,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 6.39585823591915e-06
+      },
+      "model.layers.11.self_attn.q_proj.weight": {
+        "changed": 11351118,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.09417779310138968
+      },
+      "model.layers.11.self_attn.k_proj.weight": {
+        "changed": 11865364,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.08752547844005398
+      },
+      "model.layers.11.self_attn.v_proj.weight": {
+        "changed": 9837553,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11116395721004704
+      },
+      "model.layers.11.self_attn.o_proj.weight": {
+        "changed": 9971088,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11131289427107893
+      },
+      "model.layers.11.self_attn.q_norm.weight": {
+        "changed": 92,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 4.6659525721192347e-07
+      },
+      "model.layers.11.self_attn.k_norm.weight": {
+        "changed": 165,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 6.600263899849764e-07
+      },
+      "model.layers.11.post_attention_layernorm.weight": {
+        "changed": 122,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 5.851037713000551e-06
+      },
+      "model.layers.12.self_attn.q_proj.weight": {
+        "changed": 11335086,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.08395130479367315
+      },
+      "model.layers.12.self_attn.k_proj.weight": {
+        "changed": 11550101,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.08587688275835702
+      },
+      "model.layers.12.self_attn.v_proj.weight": {
+        "changed": 9790624,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11347691506244062
+      },
+      "model.layers.12.self_attn.o_proj.weight": {
+        "changed": 9886557,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11233054971961337
+      },
+      "model.layers.12.self_attn.q_norm.weight": {
+        "changed": 83,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 2.749761138450968e-07
+      },
+      "model.layers.12.self_attn.k_norm.weight": {
+        "changed": 75,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 4.0330652917655585e-07
+      },
+      "model.layers.12.post_attention_layernorm.weight": {
+        "changed": 95,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 4.864919219471631e-06
+      },
+      "model.layers.13.self_attn.q_proj.weight": {
+        "changed": 12076954,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.07104121373163708
+      },
+      "model.layers.13.self_attn.k_proj.weight": {
+        "changed": 12336548,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.07294605424630866
+      },
+      "model.layers.13.self_attn.v_proj.weight": {
+        "changed": 9855973,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11343548651896351
+      },
+      "model.layers.13.self_attn.o_proj.weight": {
+        "changed": 9981465,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11361101104049422
+      },
+      "model.layers.13.self_attn.q_norm.weight": {
+        "changed": 43,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 2.0038412967891072e-08
+      },
+      "model.layers.13.self_attn.k_norm.weight": {
+        "changed": 77,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 2.334658797398248e-07
+      },
+      "model.layers.13.post_attention_layernorm.weight": {
+        "changed": 91,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 4.55386998510221e-06
+      },
+      "model.layers.14.self_attn.q_proj.weight": {
+        "changed": 10935995,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.09216105051260176
+      },
+      "model.layers.14.self_attn.k_proj.weight": {
+        "changed": 11176362,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.09235655376533347
+      },
+      "model.layers.14.self_attn.v_proj.weight": {
+        "changed": 9790342,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.117323408487772
+      },
+      "model.layers.14.self_attn.o_proj.weight": {
+        "changed": 9816881,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11383809978849899
+      },
+      "model.layers.14.self_attn.q_norm.weight": {
+        "changed": 60,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 1.2132034516042053e-07
+      },
+      "model.layers.14.self_attn.k_norm.weight": {
+        "changed": 91,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 3.1449991081270843e-07
+      },
+      "model.layers.14.post_attention_layernorm.weight": {
+        "changed": 8,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 2.15153704630211e-07
+      },
+      "model.layers.15.self_attn.q_proj.weight": {
+        "changed": 11485035,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.08805576845397703
+      },
+      "model.layers.15.self_attn.k_proj.weight": {
+        "changed": 11883958,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.09294280933581114
+      },
+      "model.layers.15.self_attn.v_proj.weight": {
+        "changed": 9806376,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11437780976657941
+      },
+      "model.layers.15.self_attn.o_proj.weight": {
+        "changed": 9929495,
+        "parameters": 16777216,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 0.11385794137527139
+      },
+      "model.layers.15.self_attn.q_norm.weight": {
+        "changed": 96,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 1.7069809376297983e-07
+      },
+      "model.layers.15.self_attn.k_norm.weight": {
+        "changed": 161,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 2.3576723207465454e-07
+      },
+      "model.layers.15.post_attention_layernorm.weight": {
+        "changed": 6,
+        "parameters": 4096,
+        "bf16_boundary_coordinates": 0,
+        "bf16_upper_boundary_choices": 0,
+        "bf16_squared_displacement": 1.8122955225408077e-07
+      }
+    }
+  },
+  "calibration_input_tokens": 0,
+  "shards": {
+    "model-00001-of-00003.safetensors": "b66cf32b149851b48411a765f9da9b74c3c1323fe205a756bb97ca365e7cab6b",
+    "model-00002-of-00003.safetensors": "682a4300ac439532f48271708759a4ee1e0ad55003d6612973e3fa49a943b2d6",
+    "model-00003-of-00003.safetensors": "c8b77ff7162e6f4c1458668fe9eac752e60e18c5848727c68964adb3359bd852"
+  },
+  "intermediate_size": 11008,
+  "total_size": 14596022272,
+  "total_parameters": 7298011136,
+  "extra_files": {
+    "chat_template.jinja": "6d549883b5ed12879e191845c256a30c7dfd4eced0a4f160060a3ea0199d9e3a",
+    "config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+    "generation_config.json": "911158d905ffff1c299e005751472631f9b1f04c8d04e8d2ed8233265cc8ab02",
+    "merges.txt": "b6fe424e334903f7fb84d3a106d9730455f4744b9fe3c21ee136d97a00e72502",
+    "model.safetensors.index.json": "66b75dcccdf2595b7843358eec8c8e8eb40cfe94183224ef5712343db7f0e4e8",
+    "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+    "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "tokenizer_config.json": "5b602e67ef60c878dc2c1bc626532171b4e17034a95b97fdb7c95931943921cc",
+    "vocab.json": "1ff0268113f38035e61859dad673eee8a485073d62986a30e43b2c78d918a545"
+  }
+}

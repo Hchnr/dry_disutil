@@ -1,0 +1,58 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_think_row_transport.py": "ef5f7cb7b9afb9a3ef44d21509c3d088123b265c84aa8820c72e901282d30447",
+    "reports/delta_geometry/olmo3_think_complementarity/dense_student_comparison/protocol.json": "0cf1d1a2cf197e2f64b56058b005a1544868c606c2f92a3c1fcb39f6ba9c45a7",
+    "reports/delta_geometry/olmo3_think_complementarity/protocol.json": "0f10a887dc8f9ae508b4c63eafd5f31b37350735c87a903e1b35a5041bb9cf58",
+    "reports/delta_geometry/olmo3_think_complementarity/closed_code_protocol.json": "714a1b37c4ca99257d043f09edb69cfa06c7cd2811283d876f42f5ccec7c8699",
+    "reports/delta_geometry/olmo3_think_complementarity/full_weight_geometry/verified_shards.json": "aaa05f74051a459c93556a9f2ac903d2abefc1e2d01d9f30ddfe2f7ea8eed642",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "data/models/olmo-base/config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+    "data/models/olmo-base/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "data/models/olmo-base/model.safetensors.index.json": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model/config.json": "c395e580e9e181b271048bbef57d0316ea7f2aea17761340c7cc6ccec6241119",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model/model.safetensors.index.json": "efb2efc43d18cab28f53dc1a08f261a0d9cc29d913cdec6a2be1eecbf5a3d5c0"
+  },
+  "sources": {
+    "anchor": {
+      "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked",
+      "shards": {
+        "model.safetensors": "33a0a644ffb511bdca87fbd74449644527c1d79aed9050283760bba8be8ad512"
+      },
+      "receipt": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked.json"
+    },
+    "base": {
+      "path": "data/models/olmo-base",
+      "shards": {
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      }
+    },
+    "think": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model",
+      "shards": {
+        "model-00001-of-00003.safetensors": "611c266f99a1e0575ba9f595e2f44e103aaa03a0c83b244725d6598aee934a7d",
+        "model-00002-of-00003.safetensors": "a032a27f1768184ad0d955752e3564c14b7d1c673d1630f0df7429a439da4f41",
+        "model-00003-of-00003.safetensors": "50ba91f88796c1ed04cacdb9271fa02d213722734dffe05d399eb27bcff7129b"
+      }
+    }
+  },
+  "alphas": {
+    "interpolate_25": 0.25,
+    "interpolate_50": 0.5,
+    "interpolate_75": 0.75
+  },
+  "scale_bounds": [
+    0.5,
+    2.0
+  ],
+  "parameter_count": 7298011136,
+  "definitions": {
+    "interpolate": "(1-alpha) anchor + alpha Think, for every coordinate",
+    "add_anchor_delta": "Think + (anchor - original_base) for every coordinate",
+    "rotate_anchor_rows": "For every affine weight row, take the shortest rotation taking the base row unit vector to the Think row unit vector, apply it to the anchor-minus-base weight delta, scale by the clipped Think/base row norm ratio, then add to Think. Every one-dimensional norm weight uses the clamped absolute ratio with its original sign convention. Degenerate zero rows use additive transfer; near-parallel uses identity. All arrays round once to physical BF16."
+  },
+  "scope": "No activation, teacher generation or answers enter the weight construction. Score the already exposed 16 math/16 closed-code tasks under the exact complete-teacher interface. Require strict math >=14/16 and strict closed code >=11/16 to claim full panel endpoint retention. The newly reserved independent panel is not read or used here."
+}
