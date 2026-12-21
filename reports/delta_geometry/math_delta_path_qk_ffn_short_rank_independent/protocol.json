@@ -1,0 +1,313 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/confirm_fused_qk_ffn_short_rank.py": "afd9e1f142f622de90d4dbf2465bee0738f5897f7414c6070b3cc78412f18345",
+    "reports/delta_geometry/math_delta_path_qk_ffn_short_rank/protocol.json": "61dc192bc79a93486447ea6f82a8251ef7ccfa1d695cc3e2de9d361c77bce2dc",
+    "reports/delta_geometry/math_delta_path_qk_ffn_short_rank/result.json": "b7c5f84ddd8e707cfaae629754418cc257757ab2c04a08b9b12840a2a6c8f9e8",
+    "src/drydistill/compact_olmo3_short_rank.py": "87eda6381ab34bc5c61a89d7e5ecc0d4c0f1765eb028f12c88140a7785b143e3",
+    "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "/tmp/dry_disutil_20261218/math_delta_path/directional/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+  },
+  "excluded_protocols": {
+    "reports/delta_geometry/math_delta_path_qk_ffn_compact_norm/protocol.json": "0d13ef8ea40d7cf137bdbd143f470042a7d29e337f25e21693ed4f7ca85a9aeb",
+    "reports/delta_geometry/math_delta_path_qk_ffn_energy/protocol.json": "9dea26acdc7aa121061c46c8b4015bdde8083da89f905ce2dec5525f982caba1",
+    "reports/delta_geometry/math_delta_path_qk_ffn_native_runtime/protocol.json": "b83f3affbda53bf56b5d1f5e896a9d0e0ad599e500905d35dcc49e742aab8c5d",
+    "reports/delta_geometry/math_delta_path_qk_ffn_prefill_norm/protocol.json": "5c584a93b7c8e177d21e0eee4adc03bb532ce9a7f664c4d3cb9235b3de729555",
+    "reports/delta_geometry/math_delta_path_qk_ffn_short_rank/protocol.json": "61dc192bc79a93486447ea6f82a8251ef7ccfa1d695cc3e2de9d361c77bce2dc",
+    "reports/query_compact/direct_prefill/cap20_dense_then_seed.json": "11aa5a96cd53b2d2a6fa8ae4efe80188840b16713ecb59795cb12e3432943f0b",
+    "reports/query_compact/direct_prefill/cap20_direct_to_ring.json": "608adb37f055449ebf8bf47eabdb0ebb6745deb71d6399d50b91a4e34187a064",
+    "reports/query_compact/direct_prefill/h100.json": "0f42a5cc71425915f439b954c9bfefeb961858d64cfc76b6f9210a99d42a9889",
+    "reports/query_compact/direct_prefill/h100_warm.json": "6f3129187dc0a2a41b4c3a473f5a6d60da276c67dccce6924d45195950389c2b",
+    "reports/query_compact/direct_prefill/h100_zero_calibration.json": "c80cad24308e98130f12007da46c67b287d0c57bdb1844639766547879e41620",
+    "reports/query_compact/head_major_decode/attention_h100.json": "e2c78a403f384ef57b777aebc6f42b7e697abee44c524dc498efc8812d8217d9",
+    "reports/query_compact/head_major_decode/model_fused_gpu0.json": "1afaed6e9b1a2386131c9ae6a3954b87f5db419278f67882021853b34d1b29b7",
+    "reports/query_compact/head_major_decode/model_fused_gpu1.json": "8b57db274a57f7ad66d8161996c1699dc43ee8a7add76e3a094acebafd734bc6",
+    "reports/query_compact/head_major_decode/model_separate_gpu1.json": "f829d53c6ec864af652d171c59aab6a2fa6f727d7cf3a9d99458e03dacd93cf9",
+    "reports/query_compact/olmo2_aligned_prefill/h100.json": "bed9070f44a4c55286c70a4a578507894322af3bb4670d7bc3c74987dea16640",
+    "reports/query_compact/olmo2_aligned_prefill/plan.json": "bb13234a64631697027e72ba83b9de27c1b5e10bad5965be36b4664a54795c5f",
+    "reports/query_compact/olmo2_decode_fusion/fusion.json": "b28cf7c2ea940449040f2a75eb5450783b28f6182ed39842fdb08beade127e9b",
+    "reports/query_compact/olmo2_decode_fusion/fusion_protocol.json": "bab5ea70958f894c4ad92e43769ddfa9700b642b5df58d47d9bc7ec45b9c78eb",
+    "reports/query_compact/olmo2_decode_fusion/hotspots.json": "2e2aa0041e9ae63aed44e5b7541c97a972ba96afd8381f1c07b29c2f46edfb83",
+    "reports/query_compact/olmo2_decode_fusion/profile_protocol.json": "797e8c13be2bc48a3445badfbded18bb9668f0c7e47a806cc6aded2db1fdf165",
+    "reports/query_compact/olmo2_decode_norm/protocol.json": "199f2904b836eb6df300ec087e52007491584a5664526596894cafd77e4ed627",
+    "reports/query_compact/olmo2_decode_norm/result.json": "b6a5e8754305f879fe9ab346d9c439f04052ca2ad7b45fa2ccc8b46c37422d00",
+    "reports/query_compact/olmo2_decode_norm_b2/joint_reduction_audit.json": "86fb0a69ad756a32a1103bd7fc2bef53b42237ecfdc66a2fbbb6c196adcd4a54",
+    "reports/query_compact/olmo2_decode_norm_b2/protocol.json": "95499d3fadef94d46e1fc1abdaf6ee02418dd68dca7e95eca4c15f2f76e4cb6b",
+    "reports/query_compact/olmo2_decode_norm_b2/result.json": "84b463901f99101458638d245461509589763799581a5eed999b26bfd06c528b",
+    "reports/query_compact/olmo2_decode_norm_independent/protocol.json": "307353d6b86062798e24504f30d13ff52decea0fe8cf3c036105246fe44faa3e",
+    "reports/query_compact/olmo2_decode_norm_independent/result.json": "744e7d04f806e061779a27582d19b58ccda815d3c9a32e9cade5c38f1e106d7a",
+    "reports/query_compact/olmo2_physical_qk_alignment/timing_protocol.json": "d221ad7a0cf9d3c3954f972c2c7d2eabc4647f61d382607cd4cc19b04d09b8ee",
+    "reports/query_compact/olmo2_prefill_restore/alignment.json": "94cfab615a6fbc57564c6f9cba55e3948041e7707a4b39ba5999e08fefd1dc0f",
+    "reports/query_compact/olmo2_prefill_restore/alignment_plan.json": "370191808a84a5a5bb95778eb469657bed5a39513a35df600ca3f4c8a39f2443",
+    "reports/query_compact/olmo2_prefill_restore/h100.json": "aa9b97ea93f3fa30a68ce1fc7513faf37c8da542234cb3f406efcbd5e41eff7f",
+    "reports/query_compact/olmo2_prefill_restore/plan.json": "7ff4c8e30cb5963b0affa777fe26d13c25918d3455d7f411c4a293fed77fe23d",
+    "reports/query_compact/olmo2_qk_pair_graph/plan.json": "e32b93e54f4bff0af259b28bfd6dad9f746e80cf97dd1a883cb96802b0416de4",
+    "reports/query_compact/olmo2_qk_pair_graph/teacher_plan.json": "5c75b52350662c5b11ea7a88cb1717d3871ebb1afb7d8ef9df78c87af0267c2f",
+    "reports/query_compact/olmo2_whole_graph/comparison.json": "f3055db8979c34d56b580b3bffb072a149b6a6c2b281a82614f31e34cc6df742",
+    "reports/query_compact/olmo2_whole_graph/pg19_first_divergence.json": "ff9bb7e0fb3214eb165ba2bd8156835c1b38084747505338ee49a588f121afa8",
+    "reports/query_compact/olmo2_whole_graph/protocol.json": "ea4c854575f6ef98f4fecea03edc5c8e1d78fed1496cfc102ea92ad1d8cacaba",
+    "reports/query_compact/olmo2_whole_graph/protocol_constructor_guard_v1.json": "82cb8ff62b15bd0075c805ee41a026856c62270e3acd942ba353244a1ca59a8e",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_graph/capture_order/1.json": "8e56ae4d510671ec4ff98ed6682c07919f35e75e841b56ef2b844cace19717e8",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_graph/capture_order/2.json": "9a9f1d664080164dffdc61f67fa71d30d31bdeabeeb4a2b4cfc0fad20db383e7",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_graph/capture_order/3.json": "7b766626ad6b33bb4982036a88425f9c69eb0d69080a4a45a6090fea90ccdb42",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_graph/capture_order/4.json": "f214e238e77ce6e3a0559e023f84c09e4ea0efbb4bdf01eabcc34c331df4c3ad",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_graph/deterministic_pairs.json": "69eff1082a05c0b9082c1ed12adf9f6533a878a4e9aea3bff1b8899893891ea4",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_graph/english_native_branch_probe.json": "191a4e5b7d443b53429a2ac23a3d3902d1f03aa88b4a54ca87d022d76791163e",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_graph/generate_api_smoke.json": "68a66a026a780bd897273459e09ee4b0fb8a254ea179db297a415169cd3ae900",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_graph/paired.json": "d2a13e751f0ef78bb2d91cc08fcd039470f4e1bec37d8defc44946c2ecc80eeb",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_graph/paired_qk_128.json": "c78401a735759a1d3c3841b755c264c7e82b76eb485176a2e1eb229de563c4ea",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_graph/qk_graph_long_pairs.json": "6f1dd16459285019e45502957c195004652f8171bf620c03602faed36f80cc18",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_graph/qk_graph_pairs.json": "c8c2939ebf061fdfd6c81eb130028b5aae4a0fb19dfc21aa63fc2339caf56d3d",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_prefill/combined_end_to_end.json": "ca94f3dcf0340ffd93327cc69d06def1b8a8a958bc13e758b25b99e168754d02",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_prefill/combined_end_to_end_cuda2.json": "c93f9b54b2a0d103d77ba913d182ac9929a1ecb3ea2f1056b4a5929ad3cd439a",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_prefill/default_b1_pairs.json": "c3c32d283a7b50161e2ca5fd748c36b0a3538c2557abee679ce445740720ca2d",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_prefill/full_graph_parity_probe.json": "cee509af9862ddcd3ede45a5347a41e21755a98d9f4400f5128bf7ddd4df0c91",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_prefill/full_graph_probe.json": "99000146fb7f874efd436ca0b4e5b7af2bc9ca09e827ddfdfc4ca66d3ea93858",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_prefill/full_graph_seeded_cache_probe.json": "2d3d6a25675fd869b0a85f2d5664d5a4720a538774bb48a5ecaf43e71ab5caf2",
+    "reports/query_compact/olmo3_bpe_vocab_body_channel_swaps/runtime_mask_prefill/paired.json": "47c6a1a8160b6091930f7afcab48363654126cef70a8e4ecb405a08c7424a667",
+    "reports/query_compact/qwen15b_ffn_ridge_fold/native_runtime/protocol.json": "711e612111f857120d868036985d76f44bdec6cf15fb07cfe5a65512bf641418",
+    "reports/query_compact/qwen15b_ffn_ridge_fold/native_runtime/results.json": "29bee71e279b7bf96581cf4a2cb52f499fbaadf3f2de11b1fb380006e5721ed7",
+    "reports/query_compact/qwen15b_full_vocab_dedup/native_runtime/deterministic/protocol.json": "2f926de46b6e12abd226aca345426468963d446441fe55a4ef25448fea2814d9",
+    "reports/query_compact/qwen15b_full_vocab_dedup/native_runtime/deterministic/results.json": "c24451c125e733f306a6e48c056015c8399ce630f15ddce90fde162c19007ab4",
+    "reports/query_compact/qwen15b_full_vocab_dedup/native_runtime/generation_diagnostic.json": "0874c51e97a6713398e3df57f647a95def921196b2cba16ca2065e5863f28b7b",
+    "reports/query_compact/qwen15b_full_vocab_dedup/native_runtime/protocol.json": "4db77c2f857fec2b75d88af97691a3b277df87069e5dd4d2b680248990c4c803",
+    "reports/query_compact/qwen15b_full_vocab_dedup/native_runtime/results.json": "6225f5f6fda205f1903599d42862e1ec231ed6323981ae7ea02306af7feefb40"
+  },
+  "excluded_document_ids": [
+    "c4-host-holdout-2-007495",
+    "c4-host-holdout-2-010956",
+    "c4-host-holdout-2-026026",
+    "c4-host-holdout-2-028449",
+    "c4-host-holdout-2-033814",
+    "c4-host-holdout-3-004546",
+    "c4-host-holdout-3-004730",
+    "c4-host-holdout-3-011584",
+    "c4-host-holdout-3-020143",
+    "c4-host-holdout-3-025973",
+    "c4-host-holdout-3-026611",
+    "c4-host-holdout-3-044358",
+    "c4-validation-000207",
+    "c4-validation-002596",
+    "c4-validation-027966",
+    "c4-validation-044932",
+    "pg19-test-2544",
+    "pg19-test-3247",
+    "pg19-test-37006",
+    "pg19-test-58598",
+    "pg19-validation-1022",
+    "pg19-validation-11155",
+    "pg19-validation-16959",
+    "pg19-validation-28776",
+    "pg19-validation-32629",
+    "pg19-validation-34016",
+    "pg19-validation-34100",
+    "pg19-validation-42067",
+    "pg19-validation-43423",
+    "pg19-validation-49091",
+    "pg19-validation-51859",
+    "pg19-validation-57843",
+    "pg19-validation-6404"
+  ],
+  "excluded_first_256_sha256": [
+    "06e7594295e7a24462a6b36909c9130af3dde817c0dc0bbedb6a5a3f90fe522a",
+    "0cb13570505969813a1689d4f4d5bce5f19bc448a5c5a6aae9519db39c114e24",
+    "0d372657f887438df1be79aa4c62a14d6a23c252a6408d26cac5e1aecab013f3",
+    "36e21ba40e9bcbabfa4c820bfd612f3822e96fed2759a66d4a7d47ec093ac6f4",
+    "395311d99d9d7e359f85e1c2d33cec4f6c3b44a85272117c614db2fd800b5a73",
+    "40fc441d7d211a33f2e0d0a5ff762d096a947852ba3d7e908b22896b3d034346",
+    "45cad08996de50bf390abd9973b3b9242ebeb3106b30a94afc732e64a812384c",
+    "5d23feebf555fe7a48f1ae9f8e9b3b460dcdd3a9b860bed6ddcafce938991b17",
+    "5feb61c27907d33bd333543973393ff359924511985a3b42c371419aa24512aa",
+    "6839232885d8e1cb061a44e7045bbe48c20400c4675e274cdade4bf34e76987e",
+    "6a7a4cd7dcdb319ba88e103f50f7122358883c3b4fd9c05117f98c48788c7d63",
+    "6acced8bb572f70e42c64b39c76ffb50e533dd81fad066c6bc4781b3ca55e82c",
+    "86aa1d251236db002907d8dc96b512d0164369cc520f51fba45513cee374fecd",
+    "8c0fe110fa432d6a9b6c5c450cd7837de5da793766c4e5b348f5b2515ca242ee",
+    "8cd2c4ff6a9c92cf965a029150ed5e93691abf2599722409cbeb423a47e83898",
+    "91cf0a090762e4c27317f50c94eafb6170bc1f471f03632fa7f47f84fc6aa426",
+    "a06bdbfe8b5154132e949c3fef6d239bf0c55315e6444e288b269d2578316a1b",
+    "acada1c6ad2d81162c8dd184b8e24fe33ecbc5b447637976b3f2ec7e562e4122",
+    "ad8d3ca7e8cd05c6e35991b3a78ac7ec276b105105978ca59ce18180c5c2eee6",
+    "af4e7181cc2c6677f7587ba9fcd87b8cfbb529839df25462cd96607308f24681",
+    "afc56f07deaafe692ce5bf03a8b640a5d501026d1976dad6430266a1808de362",
+    "b36c4abd18688acb00a6cf6190d703e7cd0f2804d5f5358f2c4bae20a909d1b0",
+    "b7ff9c962aab975c5a1c88de165416e5b5c619378b590333b3005db7991c2c8c",
+    "be0c038a67c4f0ecfb66afd55c506c1e3f580c4022bea656b891643c81e8fc96",
+    "cb7a6379b8c8bdfbf58451acab7a89bf481f53536ec8471bcb1755ec53960cb1",
+    "cdbd4d57ead4e70059199c556d0be0ac61e983546150399a6b39cc3e05125b01",
+    "cdd1889b820bd067b4775b45a93c5031999d49417180cf3c3a31917f95f1443a",
+    "d77dab8456d5e2cceb074e3aaf486b59ccf3fc653dc57ec20e97e6387ad78240",
+    "db5a0e4c671f8f0fc85b9ed66dc6f5a5991064eaebc268ae607f3891207d3340",
+    "dc2048d6d24d0a53bc3d579aa87b6b0dad1057db78340b7549de96975b98d0cf",
+    "e780ebdf0ea8d02bf97425f3242abfebb50f84d4402f1bef6d2656743472f85f",
+    "f2edf42735b943e009f52cf3a21b12d73b604324f7b40cc893e246deee0f1be0",
+    "f69e7802775234391833f3d11ccfc6a2961d934d84d3252d5fecbc46b5b8b939",
+    "f913df2052b1d776cf93dcb5bd63a095bc82ff84a13dd0f28776c145aca1db2a",
+    "fafb39aa36ba7ea032ef631aa9d996b7cff88ef443973bbf07eef0496ff418c3"
+  ],
+  "extra_dedup_corpus_sha256": {
+    "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+    "data/pg19/wiki_pg19_validation.jsonl": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+    "data/pg19_long/wiki_pg19_test.jsonl": "79835f81473637e08f266f1d1394dc2501985bd4a4c8884ed4a133ae05aebc79"
+  },
+  "namespace": "drydistill/olmo3-ffn128-short-rank-confirm/v1/",
+  "cases": {
+    "c4": {
+      "id": "c4-host-holdout-3-036292",
+      "data": "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl",
+      "data_sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "prefix_tokens": 640,
+      "prefix_sha256": "c66dced72a7fa7414cb276094cca2d316c48a3545d719d82064c26f947744dec",
+      "first_256_sha256": "1324b9deaab30c46aa08c5d439aa80a04b79d9a2b7d417738a043d60b5de0639",
+      "suffix_sha256": "74f3b68771cd5a7e43906e621cd54fb5b6b76ca2c759594fa4263ef1febcf36f"
+    },
+    "pg19": {
+      "id": "pg19-validation-356",
+      "data": "data/pg19_long/wiki_pg19_validation.jsonl",
+      "data_sha256": "3658731d0f69813317d161a4eac249f157ab50d790d16d78f1a861aed57aed79",
+      "prefix_tokens": 832,
+      "prefix_sha256": "bbd5663241bd74d14cee3d1b0bb6dfecff6101c68c5f7d5633e5c5ac80ea79e8",
+      "first_256_sha256": "003a9c26bdd56270709f2cc2872d6d53eefa9ee303abfe898aea4115a3d61567",
+      "suffix_sha256": "471202324dfec9cd9f3403c16977e8934c90c5dcde6375bde952d3e809bd6fc0"
+    }
+  },
+  "checkpoints": {
+    "dense": {
+      "path": "/tmp/dry_disutil_20261218/math_delta_path/directional",
+      "params": 7298011136,
+      "receipt_sha256": "b9c67cc49ac64a2fa4d6f455d12efae05f46729eec40e9f08aec257a02399851",
+      "shards": {
+        "model-00001-of-00003.safetensors": "1c5c0c02d60b8b03667db664c95b6c2021c723b221468ad1d5a99b87bef775dd",
+        "model-00002-of-00003.safetensors": "2871ba7e93a29c3244657b33db3d70d685e1356c209a6181f651a389369f9cbb",
+        "model-00003-of-00003.safetensors": "7ef282c8e6c7bcfdfe68bbfa4a369877b2afa424be6f3494748a829a2baf9447"
+      },
+      "config_sha256": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85"
+    },
+    "ffn128": {
+      "path": "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128",
+      "params": 6932262912,
+      "receipt_sha256": "bb3ee6b9b19db9d4cef941c304e70616955901b975a925922e38c91e885d9d61",
+      "shards": {
+        "model.safetensors": "ab4a9b36ec3ecd7428cdbc7e87216583148f9c21d30f212362923e63ecd11cad"
+      },
+      "config_sha256": "8388a601fd6a2f1fe80660228b5f3f87fe5328e43a44d3d2f3a60ae616383f83"
+    }
+  },
+  "batch": 1,
+  "context_cache": 896,
+  "decode_steps": 64,
+  "arms": [
+    "dense",
+    "old_combo",
+    "short_rank"
+  ],
+  "warmup": [
+    "short_rank",
+    "old_combo",
+    "dense"
+  ],
+  "orders": [
+    [
+      "dense",
+      "old_combo",
+      "short_rank"
+    ],
+    [
+      "dense",
+      "short_rank",
+      "old_combo"
+    ],
+    [
+      "old_combo",
+      "dense",
+      "short_rank"
+    ],
+    [
+      "old_combo",
+      "short_rank",
+      "dense"
+    ],
+    [
+      "short_rank",
+      "dense",
+      "old_combo"
+    ],
+    [
+      "short_rank",
+      "old_combo",
+      "dense"
+    ],
+    [
+      "dense",
+      "old_combo",
+      "short_rank"
+    ],
+    [
+      "dense",
+      "short_rank",
+      "old_combo"
+    ],
+    [
+      "old_combo",
+      "dense",
+      "short_rank"
+    ],
+    [
+      "old_combo",
+      "short_rank",
+      "dense"
+    ],
+    [
+      "short_rank",
+      "dense",
+      "old_combo"
+    ],
+    [
+      "short_rank",
+      "old_combo",
+      "dense"
+    ],
+    [
+      "dense",
+      "old_combo",
+      "short_rank"
+    ],
+    [
+      "dense",
+      "short_rank",
+      "old_combo"
+    ],
+    [
+      "old_combo",
+      "dense",
+      "short_rank"
+    ],
+    [
+      "old_combo",
+      "short_rank",
+      "dense"
+    ],
+    [
+      "short_rank",
+      "dense",
+      "old_combo"
+    ],
+    [
+      "short_rank",
+      "old_combo",
+      "dense"
+    ],
+    [
+      "dense",
+      "old_combo",
+      "short_rank"
+    ],
+    [
+      "short_rank",
+      "old_combo",
+      "dense"
+    ]
+  ],
+  "precision": "Same FFN128 model only. Bitwise FP32 hidden squares and both low-rank sums, BF16 normalized first-step Q/K, all 65 fixed full-vocabulary BF16 vectors and 64 free greedy IDs per request.",
+  "primary": "The rate of change in whole-request wall-clock medians versus dense, paired round bootstrap. Both 95% upper endpoints must be <= +5%. Fix 20 rounds before either timing. Every pair leads exactly 10 times. CUDA events, first token and incremental latency are supplemental.",
+  "near_dense_request_upper_percent": 5.0
+}

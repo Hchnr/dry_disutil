@@ -1,0 +1,29 @@
+{
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_fused_qk_ffn_balanced.py": "80d55af410549a5f0c1b07aca652ab26ca0154ac76c3f49d8800e9267a1425ff",
+    "scripts/olmo2_ffn_gauge_audit.py": "3fa148dd47ef853ef9b095f4ea11a329359fad5e403bedefbe220a411e331d5e",
+    "scripts/rebalance_fused_qk_ffn.py": "05514fe050e493c7a5737e3e14dff27429f2e809e2e35fb4debab05de7865541",
+    "scripts/query_layered_frontier.py": "6a053da0c7e7707d25318c5e4b536a15b10b277d034767d4fa0ff6caa0c12d17",
+    "reports/delta_geometry/math_delta_path_qk_ffn_budget/protocol.json": "17c4a899db715b4dc4e660f75ae8f98076d218769f2ddfe8dd3f676fa87243cc",
+    "reports/delta_geometry/math_delta_path_qk_ffn_budget/ffn128.json": "bb3ee6b9b19db9d4cef941c304e70616955901b975a925922e38c91e885d9d61",
+    "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128/mapping.json": "bb3ee6b9b19db9d4cef941c304e70616955901b975a925922e38c91e885d9d61",
+    "/tmp/dry_disutil_20261218/math_delta_path/directional/fusion.json": "b9c67cc49ac64a2fa4d6f455d12efae05f46729eec40e9f08aec257a02399851",
+    "/tmp/dry_disutil_20261218/math_delta_path/directional/config.json": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85",
+    "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128/config.json": "8388a601fd6a2f1fe80660228b5f3f87fe5328e43a44d3d2f3a60ae616383f83"
+  },
+  "source_dense_model": "/tmp/dry_disutil_20261218/math_delta_path/directional",
+  "dense_source_shards": {
+    "model-00001-of-00003.safetensors": "1c5c0c02d60b8b03667db664c95b6c2021c723b221468ad1d5a99b87bef775dd",
+    "model-00002-of-00003.safetensors": "2871ba7e93a29c3244657b33db3d70d685e1356c209a6181f651a389369f9cbb",
+    "model-00003-of-00003.safetensors": "7ef282c8e6c7bcfdfe68bbfa4a369877b2afa424be6f3494748a829a2baf9447"
+  },
+  "matched_model": "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128",
+  "matched_model_sha256": "ab4a9b36ec3ecd7428cdbc7e87216583148f9c21d30f212362923e63ecd11cad",
+  "native_config_sha256": "8388a601fd6a2f1fe80660228b5f3f87fe5328e43a44d3d2f3a60ae616383f83",
+  "shared_parameter_count": 6932262912,
+  "original_parameters": 7298011136,
+  "delete_rows_per_layer": 128,
+  "candidate": "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128-balanced-weight",
+  "selector": "Use only dense directional BF16 gate, up and down tensors. Score each channel by ||gate_row||² + 2 sqrt(||up_row||² ||down_column||²), with FP64 accumulation. Remove the smallest 128 per layer, preserving original index order on exact ties.",
+  "scope": "An exact structural and parameter control for FFN128. Reuse every non-FFN weight and config from the matched student. No calibration, forward or backward calls in construction."
+}

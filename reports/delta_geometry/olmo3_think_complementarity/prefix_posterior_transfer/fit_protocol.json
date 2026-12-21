@@ -1,0 +1,28 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/fit_olmo3_prefix_posterior_readout.py": "83c8a59de5e1640f0b8f36cf4e3e4ad9dc8b2d7326ac01bb0b4a184b4f99ee3b",
+    "reports/delta_geometry/olmo3_think_complementarity/prefix_posterior_transfer/protocol.json": "58962cf705090d03cd1ea8a29bca5128113536df3f6157b86a1d5809b41c3e95",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_prefix_posterior_transfer.py": "995d84fd52c7a2eca3e6f15980f3ad2b77cc1f77b9013eafb3c6b164ae813419",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_rope_rms_preserving_fusion.py": "b06a89f78587982f2957edae850654f61d61ce3609227d12e1e91cfda6dbadf0",
+    "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/weight_only_row_transport/interpolate_75/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+  },
+  "unsupported_alias_ids": [
+    100256,
+    100266,
+    100267,
+    100268,
+    100269,
+    100270,
+    100271,
+    100272,
+    100273,
+    100274,
+    100275
+  ],
+  "relative_row_limit": 0.025,
+  "global_relative_head_limit": 0.002,
+  "position_rule": "Use first 8 positions, every 8th after that, and the final 4. All preceding observed actions are used in teacher likelihood accumulation even when the corresponding position does not enter ridge fitting.",
+  "solver": "Common-state weighted ridge on centered clipped log-probability differences. A union of the top 48 tokens from all three models and the actual recorded next token receives the residual; other delta targets are zero. Give each question equal weight independent of length and number of distinct branches. The common BF16 readout dose is limited by either arm's unit-dose target, 0.2% globally and 2.5% per row. Fit ignores all monitor prefixes, scores and outcomes."
+}

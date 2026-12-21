@@ -1,0 +1,158 @@
+{
+  "protocol_sha256": "5c046ea21e6d4cdbfc918fde6c786cc84050385a4b80bdf5c5845a9d6a3cd9cd",
+  "kind": "independent same-device comparator of two fixed physical checkpoints",
+  "independence": "Both comparator checkpoints predate the frozen authored panel and only ran inference. The separate candidate used ADAPT for new-panel witness search and fitting, with older regression guards. The dense ADAPT-only derivative was supplied separately, and neither frozen search nor fit pins include a GPU3 comparator artifact. The GPU3 CHECK pairing was withheld until after the physical candidate was exported.",
+  "results": {
+    "adapt": {
+      "counts": {
+        "interp75": {
+          "n": 12,
+          "strict": 2,
+          "correct": 2,
+          "eos": 12
+        },
+        "joint_suffix_readout": {
+          "n": 12,
+          "strict": 2,
+          "correct": 2,
+          "eos": 12
+        }
+      },
+      "exact_tokens_and_finish": 3,
+      "dense_minus_joint_strict_pp": 0.0,
+      "paired_95ci_pp": [
+        0.0,
+        0.0
+      ],
+      "dense_wins": [],
+      "joint_wins": []
+    },
+    "check": {
+      "counts": {
+        "interp75": {
+          "n": 12,
+          "strict": 3,
+          "correct": 3,
+          "eos": 12
+        },
+        "joint_suffix_readout": {
+          "n": 12,
+          "strict": 3,
+          "correct": 3,
+          "eos": 12
+        }
+      },
+      "exact_tokens_and_finish": 4,
+      "dense_minus_joint_strict_pp": 0.0,
+      "paired_95ci_pp": [
+        -25.0,
+        25.0
+      ],
+      "dense_wins": [
+        "execution-check-thermostat_activation_indices"
+      ],
+      "joint_wins": [
+        "execution-check-connected_weight_at_events"
+      ]
+    }
+  },
+  "receipts": {
+    "interp75": {
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_execution_panel/gpu3_teacher_parent/interp75.json",
+      "raw_sha256": "2f0ebedf7e5df9aea9a769525ec09c940d9130fe0c67003b5604815360dc5a5e",
+      "device": {
+        "gpu": 3,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "eac6e049-5af6-9eb7-c6df-e33b932685a7"
+      },
+      "model_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/weight_only_row_transport/interpolate_75",
+      "model_receipt": "reports/delta_geometry/olmo3_think_complementarity/weight_only_row_transport/anchor_alias_rows/interpolate_75.json",
+      "model_receipt_sha256": "e238cf50acc68252f48019cacb719eb464acd943925768a8813d591f8afec5cb",
+      "model_files": {
+        "model-00001-of-00003.safetensors": "441287310557cbd39bc1ccd577a48421495f7bdd7b1f1f6e885a9ddac11c9c81",
+        "model-00002-of-00003.safetensors": "89d1f8d7514a33933e35951bd8462c9b3722d0422923ed3fe89b3f0a2ef7aee0",
+        "model-00003-of-00003.safetensors": "f0e3c26548797842b86b8f57e15906885670b98af6e51fc4cc89b22ba4b51b24",
+        "config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+        "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b",
+        "model.safetensors.index.json": "cbf17a153aa267947ff0504f6590ce2c0c3f3babf6c45dfaf1b2942964d548cb",
+        "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+      },
+      "parameters": 7298011136
+    },
+    "joint_suffix_readout": {
+      "raw_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_execution_panel/gpu3_teacher_parent/joint_suffix_readout.json",
+      "raw_sha256": "435477fd60af8204c0a5c756335d1daa61323c9d68f6d5df399ec1218178525d",
+      "device": {
+        "gpu": 3,
+        "name": "NVIDIA H100 80GB HBM3",
+        "uuid": "eac6e049-5af6-9eb7-c6df-e33b932685a7"
+      },
+      "model_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_execution_suffix_joint/joint_suffix_readout",
+      "model_receipt": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_execution_suffix_joint/joint_suffix_readout.json",
+      "model_receipt_sha256": "e03d1ab34ebaa839586b710b7b7946e76667531cf79abc059fe92efc58a5e7a4",
+      "model_files": {
+        "config.json": "8c707044484daab542e54d63b473de9394e5d876fb5f52c1883bbdea43f01867",
+        "mapping.json": "96f0d5c9059619558cba90d03d1c8f402b7df6b529fa5af63e74e5053bc61dc1",
+        "model.safetensors": "64168e1fe88dad260b3bd2c5be6ab38db59b1cc1f496367ec823eb77425d721e",
+        "embedding_parent.safetensors": "7b4b5472f0223583c181b899b57bb476e699581e34bd8019742e4f2ce6a125de",
+        "embedding_second_parent.safetensors": "8d7aa8e2999ca8475896b068d12778283faf69d2a33db79d56f4e7b8451a9255",
+        "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+        "tokenizer_config.json": "5b602e67ef60c878dc2c1bc626532171b4e17034a95b97fdb7c95931943921cc",
+        "merges.txt": "b6fe424e334903f7fb84d3a106d9730455f4744b9fe3c21ee136d97a00e72502",
+        "vocab.json": "1ff0268113f38035e61859dad673eee8a485073d62986a30e43b2c78d918a545",
+        "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+        "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b"
+      },
+      "parameters": 6933386752
+    }
+  },
+  "release_chronology": {
+    "panel_lock": {
+      "path": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_execution_panel/protocol.json",
+      "sha256": "8463ddd3cef81ee68a838c513c55dab383e6673ca4431b0cd5b0c65e149c2919",
+      "mtime_utc": "2026-12-20T02:26:04+00:00"
+    },
+    "sealed_comparator_completion": {
+      "path": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_execution_panel/gpu3_teacher_parent/completion.json",
+      "sha256": "0b0d498a30f41b9ea9aae196454b554062f268a76cec98dc02fe5c431ef3b7ad",
+      "mtime_utc": "2026-12-20T02:36:31+00:00"
+    },
+    "oracle_receipt": {
+      "path": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_execution_panel/native_oracles.json",
+      "sha256": "91f83f88ddcbb5054925453b0ee8423622bd01955fcd2f5c562ad1042efe33f2",
+      "mtime_utc": "2026-12-20T02:41:16+00:00"
+    },
+    "fit_lock": {
+      "path": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_execution_panel/fit_protocol.json",
+      "sha256": "b70474ebe508c405497f409d5aa2327476d0a0a60e87a85a897c92017b0d7284",
+      "mtime_utc": "2026-12-20T02:41:48+00:00"
+    },
+    "fit_summary": {
+      "path": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_execution_panel/joint_fit.json",
+      "sha256": "71d65a6bb89c759b75176d25e083e3874e240d9ee37282e5b530191f0b5a49c3",
+      "mtime_utc": "2026-12-20T02:42:45+00:00"
+    },
+    "candidate_manifest": {
+      "path": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_execution_panel/released_readout.json",
+      "sha256": "71aa4056a27a0d02d1db8b9d9d1cdca28f85fa7f5d177fae5320fad70e59d468",
+      "mtime_utc": "2026-12-20T02:43:08+00:00"
+    },
+    "witnesses": [
+      "execution-adapt-filter_sensor_patch",
+      "execution-adapt-nth_distinct_tile_arrangement"
+    ],
+    "new_panel_fit_ids": [
+      "execution-adapt-aligned_build_manifest",
+      "execution-adapt-apply_atomic_stock_moves",
+      "execution-adapt-filter_sensor_patch",
+      "execution-adapt-nth_distinct_tile_arrangement"
+    ],
+    "old_guard_ids": [
+      "think-author-code-last_valid_window_ending",
+      "think-author-code-overlap_with_residue_bound"
+    ],
+    "physical_files_verified": 11,
+    "private_original_paired_path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_execution_panel/gpu3_teacher_parent/paired.json",
+    "private_original_paired_sha256": "dd07dd5ffbab9737a9d0b980f34f57ef469df3e8592c1609219c5c143e78a310"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_orthogonal_qk_fresh_teachers.py": "74ba214f5e4014be01f13fd61c3117e72eeef17e97b8d8de99fcee3510f7a267",
+    "reports/delta_geometry/olmo3_think_complementarity/reserved_closed_panel/protocol.json": "412e86e8a5efc301b0ff199060f93e11d60bb3b7d0934a582fd13cf6a1b76765",
+    "reports/delta_geometry/olmo3_think_complementarity/coupled_ov_fusion/guarded_fresh/panel_protocol.json": "02dd1a5575ed2e5ebf37aa3aca1542018c2124d866ae5e7615a5758663fc24c5",
+    "reports/delta_geometry/olmo3_think_complementarity/coupled_ov_fusion/guarded_fresh/benign_review.json": "286e1f66508985f1959a8214872a8a48f874e16953df184d5e7294572afc168f",
+    "reports/delta_geometry/olmo3_think_complementarity/rope_rms_preserving_fusion/fresh_analysis_protocol.json": "4fb66e2baada71f760674878d70c2fecbce04878ee680c58e3bb30175097e04a",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_think_complementarity.py": "8f774a8df656d7c66587a27a3eb3491a516de6d37a27a4ecd8676a2d0346c1f8",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model/config.json": "c395e580e9e181b271048bbef57d0316ea7f2aea17761340c7cc6ccec6241119",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/official_manifest.json": "81435eb64e0e50b8c24c39bd8e2bd33e2a76bcc15c656f8cfe1cb43eef608afd",
+    "data/models/olmo-math31/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+    "data/models/olmo-math31/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "data/models/olmo-math31/source.json": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+    "data/models/olmo-code31/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+    "data/models/olmo-code31/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "data/models/olmo-code31/source.json": "ea6bf0cdb5fbe6ceb9a5c026f142240aa3713c9349d9290c6bb59364bdad675c"
+  },
+  "models": {
+    "think": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model",
+      "receipt": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/official_manifest.json",
+      "revision": "61748f8c6c5c88533dba6560f211d4d1be51b31a",
+      "shards": {
+        "model-00001-of-00003.safetensors": "611c266f99a1e0575ba9f595e2f44e103aaa03a0c83b244725d6598aee934a7d",
+        "model-00002-of-00003.safetensors": "a032a27f1768184ad0d955752e3564c14b7d1c673d1630f0df7429a439da4f41",
+        "model-00003-of-00003.safetensors": "50ba91f88796c1ed04cacdb9271fa02d213722734dffe05d399eb27bcff7129b"
+      }
+    },
+    "math31": {
+      "path": "data/models/olmo-math31",
+      "receipt": "data/models/olmo-math31/source.json",
+      "revision": "364820b002fc8e81d11a81c7fc9dd6b49c83cd05",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      }
+    },
+    "code31": {
+      "path": "data/models/olmo-code31",
+      "receipt": "data/models/olmo-code31/source.json",
+      "revision": "1ca3bb30f0e51b7ef05f7d0fefcf0e6b14eefc90",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      }
+    }
+  },
+  "params": 7298011136,
+  "scored_teacher_roles": [
+    "think",
+    "math31",
+    "code31"
+  ],
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 202612206974,
+  "scope": "All three complete teachers score identical inputs with native greedy generation. Verify prompt tokens and stop-token meanings on each tokenizer. Recompute the best complete teacher by equal-weight strict macro in each bootstrap draw."
+}

@@ -1,0 +1,93 @@
+{
+  "original_file": "math_counterfactual_replay.json",
+  "original_sha256": "e4a88f6a79cb8c5b9e5d49a8ac3467b5bf7758f208089b8eee983c24855ff28d",
+  "omitted_payload_fields": {
+    "generated": 4,
+    "text": 4
+  },
+  "public_evidence": {
+    "lock_sha256": "e9a62eec3bc4c6e715ff325ca6a959b4f722cd4bed281adfea5c66ff7a678e89",
+    "rows": [
+      {
+        "id": "nluds-2240/8/donor",
+        "task": "gsm_diag",
+        "finish": "eos",
+        "total_new": 314,
+        "correct": 1,
+        "answer": "2",
+        "has_marker": true
+      },
+      {
+        "id": "nluds-2240/8/anchor",
+        "task": "gsm_diag",
+        "finish": "length",
+        "total_new": 352,
+        "correct": 0,
+        "answer": "10",
+        "has_marker": false
+      },
+      {
+        "id": "nluds-2240/1/donor",
+        "task": "gsm_diag",
+        "finish": "length",
+        "total_new": 352,
+        "correct": 1,
+        "answer": "2",
+        "has_marker": false
+      },
+      {
+        "id": "nluds-2240/1/anchor",
+        "task": "gsm_diag",
+        "finish": "length",
+        "total_new": 352,
+        "correct": 0,
+        "answer": "10",
+        "has_marker": false
+      }
+    ],
+    "pairs": [
+      {
+        "case": "nluds-2240",
+        "width": 1,
+        "split": 15,
+        "rescue": false,
+        "verified_gold_event": true,
+        "donor_natural_completed": false,
+        "anchor_replay_correct": false,
+        "raw_ids": [
+          "nluds-2240/1/donor",
+          "nluds-2240/1/anchor"
+        ]
+      },
+      {
+        "case": "nluds-2240",
+        "width": 8,
+        "split": 15,
+        "rescue": true,
+        "verified_gold_event": true,
+        "donor_natural_completed": true,
+        "anchor_replay_correct": false,
+        "raw_ids": [
+          "nluds-2240/8/donor",
+          "nluds-2240/8/anchor"
+        ]
+      }
+    ],
+    "preflight": {
+      "relative_logits": [
+        0.002888529561460018,
+        0.003346758196130395
+      ],
+      "top1": [
+        true,
+        true
+      ]
+    },
+    "replay_input_tokens": 1754,
+    "discovery_counts": {
+      "math_correct_nonstruncated": 6,
+      "code_correct_nonstruncated": 5,
+      "natural_math_win_code_raw_failure": 1
+    }
+  }
+}

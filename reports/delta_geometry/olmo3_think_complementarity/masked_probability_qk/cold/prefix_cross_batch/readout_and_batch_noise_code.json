@@ -1,0 +1,117 @@
+{
+  "protocol_sha256": "7f3527cfbb8fe3a1470a6aa60421d68f02cf41ded96f971538e1aa2916b483b8",
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo3_prefix_readout_vs_batch_noise.py": "8122877a0858f04d39d380475d6587af0bb3faf76cda8452d566955e9fba9702",
+    "reports/delta_geometry/olmo3_think_complementarity/masked_probability_qk/cold/prefix_cross_batch/mixed_code_b1_completion.json": "3731ba8d89acd1156ad30f1523be190dae7e118c476571744b4ce508b04858e7",
+    "reports/delta_geometry/olmo3_think_complementarity/masked_probability_qk/cold/prefix_cross_batch/mixed_code_b4_completion.json": "b7504f7a6529030b3e08caebde718355985a65ecce3730bf93a7a9f9da0848aa",
+    "reports/delta_geometry/olmo3_think_complementarity/masked_probability_qk/cold/prefix_cross_batch/prefix_posterior_code_b1_completion.json": "b34d92fa53d453fc236edffc817ace601c6022fc7839288708fc81d2b09ce038",
+    "reports/delta_geometry/olmo3_think_complementarity/masked_probability_qk/cold/prefix_cross_batch/prefix_posterior_code_b4_completion.json": "7719f06717cd7f6406b2d589951b43bb9ac8aa7afbe72b68c06cd7f76eee58e7"
+  },
+  "edited_rows": 10374,
+  "edited_indices_sha256": "142e8b89903269471cc8c8b3e72c76bcb73dd708ee298ddfcd0f97c61b880d7b",
+  "methods": "At predefined offsets, retain only positions where both models at both shapes have the same prompt and preceding emitted IDs. Compare two different readouts at B1 versus shape noise in one fixed model. Headroom rows are the union of all four top-8 sets. Quantiles are p10, median, p90 and max; edited support is reread from the physical checkpoints.",
+  "domains": {
+    "code": {
+      "n_four_way_positions": 87,
+      "summary": {
+        "readout_at_b1": {
+          "full_rms": [
+            0.004878813400864601,
+            0.006816318724304438,
+            0.007521583512425423,
+            0.0076486156322062016
+          ],
+          "edited_row_rms": [
+            0.015168544463813305,
+            0.02119237557053566,
+            0.02338508665561676,
+            0.023780038580298424
+          ],
+          "headroom_rows_rms": [
+            0.04011322930455208,
+            0.16404183208942413,
+            0.2604082107543945,
+            0.2810570299625397
+          ],
+          "max_abs": [
+            0.1390625,
+            0.375,
+            0.375,
+            0.375
+          ],
+          "changed_outside_edit": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "mixed_b1_vs_b4": {
+          "full_rms": [
+            0.0,
+            0.024239253252744675,
+            0.05144613683223725,
+            0.07933133840560913
+          ],
+          "edited_row_rms": [
+            0.0,
+            0.024305159226059914,
+            0.05096037387847901,
+            0.08050992339849472
+          ],
+          "headroom_rows_rms": [
+            0.0,
+            0.01991804502904415,
+            0.06764605939388275,
+            0.0833333358168602
+          ],
+          "max_abs": [
+            0.0,
+            0.125,
+            0.1875,
+            0.25
+          ],
+          "changed_outside_edit": [
+            0.0,
+            26531.0,
+            86169.2,
+            89853.0
+          ]
+        },
+        "posterior_b1_vs_b4": {
+          "full_rms": [
+            0.0,
+            0.028024645522236824,
+            0.051441662758588795,
+            0.07932423055171967
+          ],
+          "edited_row_rms": [
+            0.0,
+            0.029449164867401123,
+            0.051016949117183685,
+            0.08044222742319107
+          ],
+          "headroom_rows_rms": [
+            0.0,
+            0.02946278266608715,
+            0.07261636853218079,
+            0.11219093203544617
+          ],
+          "max_abs": [
+            0.0,
+            0.125,
+            0.1875,
+            0.25
+          ],
+          "changed_outside_edit": [
+            0.0,
+            34888.0,
+            86612.0,
+            89853.0
+          ]
+        }
+      },
+      "readout_calls_with_difference_in_unedited_rows": 0
+    }
+  }
+}

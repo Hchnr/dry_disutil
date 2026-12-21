@@ -1,0 +1,65 @@
+{
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_fused_qk_ffn_compact_norm.py": "88a1535c955e9bd56dc3974b91849b86118b22e707ce8be95c59f5c6f43ec54d",
+    "src/drydistill/compact_olmo3_decode_norm.py": "a6979e0f4e26f3b488a2088b83901466f98667847e87fcf51ab21cc91b585f7b",
+    "src/drydistill/compact_decode_norm.py": "86251ee8a2f1dc42c998c4db8d041b85e3cdcda14fc0d5890a5551572c6dd6d4",
+    "src/drydistill/compact_decode_fusion.py": "55e57b1f398d2627c57226d447938e8bd8ac3f08e4c165560a4e6efb68194847",
+    "scripts/bench_olmo2_decode_norm.py": "b20718dfd2f71ad9498783a042ba5c0b29a10e5e12996b08c8b6d097a8c68a57",
+    "scripts/bench_olmo2_decode_fusion.py": "3f775df3c2696431063f7861169e41427f32fd256f9d067aa54bdbc314246280",
+    "reports/delta_geometry/math_delta_path_qk_ffn_native_runtime/protocol.json": "b83f3affbda53bf56b5d1f5e896a9d0e0ad599e500905d35dcc49e742aab8c5d"
+  },
+  "checkpoints": {
+    "dense": {
+      "path": "/tmp/dry_disutil_20261218/math_delta_path/directional",
+      "params": 7298011136,
+      "receipt_sha256": "b9c67cc49ac64a2fa4d6f455d12efae05f46729eec40e9f08aec257a02399851",
+      "shards": {
+        "model-00001-of-00003.safetensors": "1c5c0c02d60b8b03667db664c95b6c2021c723b221468ad1d5a99b87bef775dd",
+        "model-00002-of-00003.safetensors": "2871ba7e93a29c3244657b33db3d70d685e1356c209a6181f651a389369f9cbb",
+        "model-00003-of-00003.safetensors": "7ef282c8e6c7bcfdfe68bbfa4a369877b2afa424be6f3494748a829a2baf9447"
+      },
+      "config_sha256": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85"
+    },
+    "ffn128": {
+      "path": "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128",
+      "params": 6932262912,
+      "receipt_sha256": "bb3ee6b9b19db9d4cef941c304e70616955901b975a925922e38c91e885d9d61",
+      "shards": {
+        "model.safetensors": "ab4a9b36ec3ecd7428cdbc7e87216583148f9c21d30f212362923e63ecd11cad"
+      },
+      "config_sha256": "8388a601fd6a2f1fe80660228b5f3f87fe5328e43a44d3d2f3a60ae616383f83"
+    }
+  },
+  "cases": {
+    "c4": {
+      "id": "c4-host-holdout-3-020143",
+      "prompt_tokens": 384,
+      "dataset": "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl",
+      "data_sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "token_fingerprint": "b03e527bd332c81c0738b2a80f0ac409c034988e4780d28ede770ee45861a2b3",
+      "next64_fingerprint": "1a4c5c0822065d1c30816ee620c8716b24b91c460a9e5998c5b3a02f0e3bc3fe"
+    },
+    "pg19": {
+      "id": "pg19-validation-16959",
+      "prompt_tokens": 768,
+      "dataset": "data/pg19_long/wiki_pg19_validation.jsonl",
+      "data_sha256": "3658731d0f69813317d161a4eac249f157ab50d790d16d78f1a861aed57aed79",
+      "token_fingerprint": "5cfd8ba2389ecc9d6a44e072544e61bdf8900371390f12180d3113da015fd55f",
+      "next64_fingerprint": "ba41540c90b268e0e54bfff878d82240a81f4a67edf8bc1f30a68f1f202e46d5"
+    }
+  },
+  "context_cache": 896,
+  "batch": 1,
+  "decode_steps": 64,
+  "rounds": 9,
+  "warmup_rounds": 1,
+  "roles": [
+    "dense",
+    "ffn128",
+    "ffn128_native_reductions"
+  ],
+  "runtime": "For both students use identical physical FFN128 weights, native prefill and layered RoPE. During the candidate's whole one-token CUDA graph, keep PyTorch Q/K GEMVs, original FP32 RMS repair reductions and BF16 energy store. Fuse paired restored squares and paired gain writeback around the native per-projection FP32 mean/rsqrt into two Triton launches.",
+  "gate": "Exact BF16 at the first real continuation after Q/K RMSNorm in every layer on both inputs; all full-vocabulary BF16 logits bitwise equal at prefill and 64 forced positions; all 64 free greedy IDs per case equal. Only the same-weight student pair must match.",
+  "timing": "Nine balanced paired rounds, C4 384 and PG-19 768 source-token prefixes. Keep all three full decode graphs resident with the two models. Each request uses native prefill and feeds the same 64 real continuation IDs using the original synchronous Decoder.step API.",
+  "statistics": "Paired 95% intervals over 10,000 round resamples; +5 percent is the previously used upper bound for calling the wall-clock full request near dense."
+}

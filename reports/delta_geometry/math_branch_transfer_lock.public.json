@@ -1,0 +1,673 @@
+{
+  "original_file": "math_branch_transfer_lock.json",
+  "original_sha256": "0fd45a67bc59edc85f8af350774a5b341e9bede32be2f85ac51cd563119d33d9",
+  "omitted_payload_fields": {
+    "ids": 46,
+    "prefix": 1,
+    "prompt": 1,
+    "question": 46
+  },
+  "public_evidence": {
+    "script_sha256": "10448aabcc2c941f651365a07fae2459621941df5d9b71bca9586dd3c73dfa30",
+    "config_sha256": "e429e01b9ca21c575966d44bb1dcdf8a49b0610ee767e3218ccf9fc637912b7d",
+    "source_sha256": "70cfa2409ce4841011578d88795ba72e56164a9a882e7b7b776e1785d079c611",
+    "generation_lock_sha256": "8fdc20b129fbb61d9834bea2a53b7d644c9b8d070e24e9b26f4d05cd1344d30e",
+    "settings": {
+      "version": "olmo3-dry-v1",
+      "seed": 20261217,
+      "math": {
+        "max_new": 512,
+        "suffix": "\n\nRemember to put your answer on its own line after \"Answer:\"\n"
+      },
+      "human": {
+        "max_new": 384,
+        "prompt": "raw function completion"
+      },
+      "mbpp": {
+        "max_new": 384
+      },
+      "decoder": "greedy",
+      "bos": false,
+      "stops": [
+        100257,
+        100265
+      ],
+      "batch_size": 24,
+      "cache_length": 896,
+      "bootstrap": 10000,
+      "tokenizer": "data/models/olmo-math/tokenizer.json"
+    },
+    "fit": [
+      {
+        "row": {
+          "id": "branch-fit-00",
+          "task": "gsm_diag",
+          "answer": "219",
+          "expression": "7 * 36",
+          "wrong_expression": "7 + 36"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-01",
+          "task": "gsm_diag",
+          "answer": "261",
+          "expression": "7 * 39",
+          "wrong_expression": "39 / 7"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-02",
+          "task": "gsm_diag",
+          "answer": "103",
+          "expression": "320 * 3 / 8",
+          "wrong_expression": "320 * 5 / 8"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-03",
+          "task": "gsm_diag",
+          "answer": "34",
+          "expression": "5 * 28 + 3 * 44",
+          "wrong_expression": "5 * 44 + 3 * 28"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-04",
+          "task": "gsm_diag",
+          "answer": "176",
+          "expression": "180 * 15 / 100",
+          "wrong_expression": "180 - 15"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-05",
+          "task": "gsm_diag",
+          "answer": "60",
+          "expression": "298 + 146 - 84",
+          "wrong_expression": "298 + 146 + 84"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-06",
+          "task": "gsm_diag",
+          "answer": "65",
+          "expression": "11 * 27 + 58",
+          "wrong_expression": "11 + 27 + 58"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-07",
+          "task": "gsm_diag",
+          "answer": "308",
+          "expression": "(12 - 4) * 23",
+          "wrong_expression": "12 * 23"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-08",
+          "task": "gsm_diag",
+          "answer": "27",
+          "expression": "174 + 138 - 42",
+          "wrong_expression": "174 + 138 + 42"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-09",
+          "task": "gsm_diag",
+          "answer": "137",
+          "expression": "52 * 2",
+          "wrong_expression": "52 + 2"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-10",
+          "task": "gsm_diag",
+          "answer": "65",
+          "expression": "18 * 3",
+          "wrong_expression": "18 + 3"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-11",
+          "task": "gsm_diag",
+          "answer": "175",
+          "expression": "12 * 17",
+          "wrong_expression": "12 + 17"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-12",
+          "task": "gsm_diag",
+          "answer": "241",
+          "expression": "8 * 37",
+          "wrong_expression": "8 + 37"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-13",
+          "task": "gsm_diag",
+          "answer": "252",
+          "expression": "420 - 135",
+          "wrong_expression": "420 - 85"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-14",
+          "task": "gsm_diag",
+          "answer": "33",
+          "expression": "96 - 30",
+          "wrong_expression": "96 / 2"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-15",
+          "task": "gsm_diag",
+          "answer": "33",
+          "expression": "63 * 3",
+          "wrong_expression": "63 / 3"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-16",
+          "task": "gsm_diag",
+          "answer": "61",
+          "expression": "240 * 30 / 100",
+          "wrong_expression": "240 - 30"
+        },
+        "limit": 224
+      },
+      {
+        "row": {
+          "id": "branch-fit-17",
+          "task": "gsm_diag",
+          "answer": "77",
+          "expression": "4 * 9",
+          "wrong_expression": "4 + 9"
+        },
+        "limit": 224
+      }
+    ],
+    "assess": [
+      {
+        "row": {
+          "id": "branch-math-00",
+          "task": "gsm_diag",
+          "answer": "143"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-01",
+          "task": "gsm_diag",
+          "answer": "291"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-02",
+          "task": "gsm_diag",
+          "answer": "354"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-03",
+          "task": "gsm_diag",
+          "answer": "48"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-04",
+          "task": "gsm_diag",
+          "answer": "162"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-05",
+          "task": "gsm_diag",
+          "answer": "94"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-06",
+          "task": "gsm_diag",
+          "answer": "29"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-07",
+          "task": "gsm_diag",
+          "answer": "444"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-08",
+          "task": "gsm_diag",
+          "answer": "25"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-09",
+          "task": "gsm_diag",
+          "answer": "85"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-10",
+          "task": "gsm_diag",
+          "answer": "31"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-11",
+          "task": "gsm_diag",
+          "answer": "256"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-12",
+          "task": "gsm_diag",
+          "answer": "388"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-13",
+          "task": "gsm_diag",
+          "answer": "175"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-14",
+          "task": "gsm_diag",
+          "answer": "60"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-15",
+          "task": "gsm_diag",
+          "answer": "24"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-16",
+          "task": "gsm_diag",
+          "answer": "53"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-17",
+          "task": "gsm_diag",
+          "answer": "79"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-18",
+          "task": "gsm_diag",
+          "answer": "13"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-math-19",
+          "task": "gsm_diag",
+          "answer": "294"
+        },
+        "limit": 512
+      },
+      {
+        "row": {
+          "id": "branch-code-00",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert rotor_sum([9, 2, 5, 1, 7]) == 3",
+            "assert rotor_sum([7, 2, 2, 6]) == 0",
+            "assert rotor_sum([]) == 0"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "branch-code-01",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert strip_tail_runs([3, 3, 4, 2, 2, 2]) == [3, 3, 4, 2]",
+            "assert strip_tail_runs([8]) == [8]",
+            "assert strip_tail_runs([]) == []"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "branch-code-02",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert second_smallest_key({'d': -3, 'a': -1, 'c': 2, 'b': -2}) == 'b'",
+            "assert second_smallest_key({'j': -5}) is None",
+            "assert second_smallest_key({'z': -1, 'd': -2}) == 'z'"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "branch-code-03",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert braced_count('xx[a.4Bc]yz') == 3",
+            "assert braced_count('[]abc') == 0",
+            "assert braced_count('p[abc xyz]q') == 6"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "branch-code-04",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert lead_duplicates([3, 4, 3, 1, 1, 4]) == [3, 4]",
+            "assert lead_duplicates([2, 2, 6, 2]) == []",
+            "assert lead_duplicates([5, 9, 1, 5, 5, 9]) == [5, 9]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "branch-code-05",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert alternating_extremes([3, 8, 2, 5]) == [8, 2, 5, 3]",
+            "assert alternating_extremes([2, 2, 1]) == [2, 1, 2]",
+            "assert alternating_extremes([]) == []"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "branch-code-06",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert gap_ones('XaXXxyzX') == 3",
+            "assert gap_ones('oneX') == 0",
+            "assert gap_ones('XXYXX') == 1"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "branch-code-07",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert prefix_balanced([4, -4, 2, -2, 5]) == 2",
+            "assert prefix_balanced([0, 0]) == 2",
+            "assert prefix_balanced([]) == 0"
+          ]
+        },
+        "limit": 384
+      }
+    ],
+    "guard": [
+      [
+        2,
+        3494,
+        24894,
+        6273,
+        2320,
+        1334,
+        10093,
+        369,
+        264,
+        8668,
+        315,
+        5144,
+        627,
+        755,
+        2663,
+        55278,
+        560,
+        41501,
+        997,
+        262,
+        471,
+        510,
+        72,
+        369,
+        602,
+        304,
+        2134,
+        7046,
+        41501,
+        8,
+        482,
+        220,
+        16,
+        8,
+        422,
+        5144,
+        1004,
+        60,
+        624,
+        5144,
+        1004,
+        489,
+        220,
+        16,
+        14623
+      ],
+      [
+        2,
+        7531,
+        279,
+        1176,
+        1963,
+        1405,
+        264,
+        53395,
+        36375,
+        1202,
+        12447,
+        627,
+        755,
+        1176,
+        530,
+        750,
+        48307,
+        11,
+        12447,
+        997,
+        262,
+        2860,
+        284,
+        220,
+        15,
+        198,
+        262,
+        369,
+        602,
+        11,
+        1396,
+        304,
+        13555,
+        48307,
+        997,
+        286,
+        2860,
+        1447,
+        1396,
+        198,
+        286,
+        422,
+        2860,
+        871,
+        12447,
+        512,
+        310,
+        471,
+        602,
+        198,
+        262,
+        471,
+        482,
+        16,
+        198
+      ],
+      [
+        2,
+        7316,
+        1855,
+        11240,
+        907,
+        311,
+        1202,
+        10973,
+        26703,
+        627,
+        755,
+        8622,
+        21237,
+        24728,
+        997,
+        262,
+        471,
+        314,
+        798,
+        25,
+        3731,
+        3764,
+        8,
+        369,
+        1401,
+        11,
+        907,
+        304,
+        3335,
+        9812,
+        24413
+      ],
+      [
+        2,
+        13969,
+        7041,
+        279,
+        4827,
+        39585,
+        4339,
+        1418,
+        47995,
+        1988,
+        2015,
+        627,
+        755,
+        4827,
+        19518,
+        37389,
+        997,
+        262,
+        471,
+        510,
+        1178,
+        369,
+        3492,
+        304,
+        4339,
+        422,
+        3492,
+        2124,
+        15115,
+        28866
+      ]
+    ],
+    "overlap": {
+      "fit_assessment": {
+        "pairs": 504,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "math_previous": {
+        "pairs": 89338,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "code_previous": {
+        "pairs": 1568,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      }
+    },
+    "screen": "Both donor math endpoints improve on Code, neither code pass count nor paired macro declines."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/report_olmo3_orthogonal_qk_fresh.py": "f68955010225e1b098ea1de92e4afe8d83b6ba7f0cf80116ca31dcef428c02ef",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_guarded_coupled_ov_fresh.py": "143b5bf501a18ebb9ce4fa6d1174d2b3692fe75268a5b2611cf56a4b354720d5",
+    "reports/delta_geometry/olmo3_think_complementarity/coupled_ov_fusion/guarded_fresh/panel_protocol.json": "02dd1a5575ed2e5ebf37aa3aca1542018c2124d866ae5e7615a5758663fc24c5",
+    "reports/delta_geometry/olmo3_think_complementarity/coupled_ov_fusion/guarded_fresh/benign_review.json": "286e1f66508985f1959a8214872a8a48f874e16953df184d5e7294572afc168f",
+    "reports/delta_geometry/olmo3_think_complementarity/rope_rms_preserving_fusion/head_orthogonal/protocol.json": "95b6e1a7f615aef362bec5842ddfabcb9663b5b83ed170a99b6d2862e75da58e",
+    "reports/delta_geometry/olmo3_think_complementarity/rope_rms_preserving_fusion/head_orthogonal/head_aligned_model_receipt.json": "91867720981a58d264e3a2dc765101a954533fa7202955239984b6f2f6906353",
+    "reports/delta_geometry/olmo3_think_complementarity/rope_rms_preserving_fusion/head_orthogonal/head_reversed_model_receipt.json": "7aadd795a6266fe8802bbee9a9ebdcec7f13f106bb2ddf6937d39465ecef1dd0",
+    "reports/delta_geometry/olmo3_think_complementarity/rope_rms_preserving_fusion/aligned_model_receipt.json": "6efe9f4e55d1af106b95a31d60edb3ceca60154f12c1bebfa389bcc47cabb6b3",
+    "reports/delta_geometry/olmo3_think_complementarity/rope_rms_preserving_fusion/joint/protocol.json": "7d739f2fbff34f503fa5023e9f74dfce778ebc08f5cf2f075d97d0afdf015126",
+    "reports/delta_geometry/olmo3_think_complementarity/coupled_ov_fusion/guarded_fresh/guarded.json": "3a77d5d898ae937ca003c73299e3d53d79bb5c4b230949c0d75367eb88be0ac4"
+  },
+  "aliases": {
+    "joint": "head_plus_guarded_ov",
+    "qk": "head_aligned",
+    "qk_reverse": "head_reversed",
+    "qk_plane": "plane_aligned",
+    "vo": "guarded",
+    "plain": "plain"
+  },
+  "bootstrap_seed": 202612206974,
+  "bootstrap_draws": 20000,
+  "domain_sizes": {
+    "math": 48,
+    "code": 32
+  },
+  "primary": [
+    "qk_vs_plain",
+    "joint_vs_plain"
+  ],
+  "contrasts": {
+    "qk_vs_plain": {
+      "qk": 1,
+      "plain": -1
+    },
+    "qk_vs_reverse": {
+      "qk": 1,
+      "qk_reverse": -1
+    },
+    "plane_vs_plain": {
+      "qk_plane": 1,
+      "plain": -1
+    },
+    "plane_vs_head": {
+      "qk_plane": 1,
+      "qk": -1
+    },
+    "vo_vs_plain": {
+      "vo": 1,
+      "plain": -1
+    },
+    "joint_vs_plain": {
+      "joint": 1,
+      "plain": -1
+    },
+    "joint_vs_qk": {
+      "joint": 1,
+      "qk": -1
+    },
+    "joint_vs_vo": {
+      "joint": 1,
+      "vo": -1
+    },
+    "joint_interaction": {
+      "joint": 1,
+      "qk": -1,
+      "vo": -1,
+      "plain": 1
+    }
+  },
+  "scope": "Same frozen prompts and native greedy strict scorer. Paired resampling within domains, weighted equally. The joint artifact's components had been fixed independently; the shared V/O code margin was reported during setup, before this analysis was registered. No Q/K or joint fresh outcomes were read before this registration. The smaller plane arm is a sensitivity test prompted by the exposed same-input attention diagnostic."
+}

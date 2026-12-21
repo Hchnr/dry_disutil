@@ -1,0 +1,2449 @@
+{
+  "lock_sha256": "9ea7fe068c7c456a136c7f560d82be31a34a4d4a6f6d770764175ea2728ec8d4",
+  "models": {
+    "math31-native-rollout-phase-on-code": {
+      "output_sha256": "87133da41deae6ed81c26e4bea5c66ca77580b5c8d60837db26ee413db05d2dc",
+      "verification": {
+        "relative_logits": [
+          0.0028947163373231888,
+          0.0033122145105153322
+        ],
+        "top1": [
+          true,
+          true
+        ]
+      },
+      "receipt_sha256": "fe010a1a7aa448885f7924aab194c7f2867a61d7d5bbc7a58ffba474f4e0d40e"
+    },
+    "olmo-code": {
+      "output_sha256": "8550bc8a19a69728a9cfd5e9f0d2107e750831b590cfef5137607a180cf8e642",
+      "verification": {
+        "relative_logits": [
+          0.002888529561460018,
+          0.003346758196130395
+        ],
+        "top1": [
+          true,
+          true
+        ]
+      },
+      "receipt_sha256": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c"
+    },
+    "math31-the-let-phase-on-code": {
+      "output_sha256": "f185c20ba22424659597308947a92a6319861a6d6faa07930de7b361630f1200",
+      "verification": {
+        "relative_logits": [
+          0.00292514031752944,
+          0.003270750632509589
+        ],
+        "top1": [
+          true,
+          true
+        ]
+      },
+      "receipt_sha256": "bdde0974344a3a89810f539375989c2b5d48099202b42a2b72217a48f35d4b25"
+    }
+  },
+  "n": 96,
+  "metrics": {
+    "completed_numeric": {
+      "correct": {
+        "math31-native-rollout-phase-on-code": 4,
+        "olmo-code": 6,
+        "math31-the-let-phase-on-code": 6
+      },
+      "vs_controls": {
+        "olmo-code": {
+          "math31": 4,
+          "code": 6,
+          "oracle_union": 7,
+          "delta_pp": -2.083333333333333,
+          "paired_percentile_95_pp": [
+            -6.25,
+            2.083333333333333
+          ]
+        },
+        "math31-the-let-phase-on-code": {
+          "math31": 4,
+          "code": 6,
+          "oracle_union": 7,
+          "delta_pp": -2.083333333333333,
+          "paired_percentile_95_pp": [
+            -6.25,
+            2.083333333333333
+          ]
+        }
+      }
+    },
+    "numeric_fallback": {
+      "correct": {
+        "math31-native-rollout-phase-on-code": 12,
+        "olmo-code": 16,
+        "math31-the-let-phase-on-code": 14
+      },
+      "vs_controls": {
+        "olmo-code": {
+          "math31": 12,
+          "code": 16,
+          "oracle_union": 18,
+          "delta_pp": -4.166666666666666,
+          "paired_percentile_95_pp": [
+            -10.416666666666668,
+            1.0416666666666665
+          ]
+        },
+        "math31-the-let-phase-on-code": {
+          "math31": 12,
+          "code": 14,
+          "oracle_union": 17,
+          "delta_pp": -2.083333333333333,
+          "paired_percentile_95_pp": [
+            -8.333333333333332,
+            3.125
+          ]
+        }
+      }
+    },
+    "completion_rate": {
+      "correct": {
+        "math31-native-rollout-phase-on-code": 4,
+        "olmo-code": 6,
+        "math31-the-let-phase-on-code": 6
+      },
+      "vs_controls": {
+        "olmo-code": {
+          "math31": 4,
+          "code": 6,
+          "oracle_union": 7,
+          "delta_pp": -2.083333333333333,
+          "paired_percentile_95_pp": [
+            -6.25,
+            2.083333333333333
+          ]
+        },
+        "math31-the-let-phase-on-code": {
+          "math31": 4,
+          "code": 6,
+          "oracle_union": 7,
+          "delta_pp": -2.083333333333333,
+          "paired_percentile_95_pp": [
+            -6.25,
+            2.083333333333333
+          ]
+        }
+      }
+    }
+  },
+  "rows": {
+    "math31-native-rollout-phase-on-code": {
+      "gsmhard-0431": {
+        "id": "gsmhard-0431",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "10",
+        "has_marker": false
+      },
+      "gsmhard-1018": {
+        "id": "gsmhard-1018",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "623",
+        "has_marker": false
+      },
+      "gsmhard-0096": {
+        "id": "gsmhard-0096",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "79",
+        "has_marker": false
+      },
+      "gsmhard-0285": {
+        "id": "gsmhard-0285",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "32",
+        "has_marker": false
+      },
+      "gsmhard-0135": {
+        "id": "gsmhard-0135",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "80",
+        "has_marker": false
+      },
+      "gsmhard-0433": {
+        "id": "gsmhard-0433",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "10",
+        "has_marker": false
+      },
+      "gsmhard-0772": {
+        "id": "gsmhard-0772",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "8123598",
+        "has_marker": false
+      },
+      "gsmhard-0848": {
+        "id": "gsmhard-0848",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "0.000145",
+        "has_marker": false
+      },
+      "gsmhard-0493": {
+        "id": "gsmhard-0493",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3000000",
+        "has_marker": false
+      },
+      "gsmhard-0049": {
+        "id": "gsmhard-0049",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7",
+        "has_marker": false
+      },
+      "gsmhard-0717": {
+        "id": "gsmhard-0717",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0677": {
+        "id": "gsmhard-0677",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-1317": {
+        "id": "gsmhard-1317",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "4",
+        "has_marker": false
+      },
+      "gsmhard-0175": {
+        "id": "gsmhard-0175",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "23",
+        "has_marker": false
+      },
+      "gsmhard-0628": {
+        "id": "gsmhard-0628",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "19866270",
+        "has_marker": false
+      },
+      "gsmhard-0102": {
+        "id": "gsmhard-0102",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7",
+        "has_marker": false
+      },
+      "gsmhard-0646": {
+        "id": "gsmhard-0646",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1025163",
+        "has_marker": false
+      },
+      "gsmhard-0197": {
+        "id": "gsmhard-0197",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2028842",
+        "has_marker": false
+      },
+      "gsmhard-0409": {
+        "id": "gsmhard-0409",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0779": {
+        "id": "gsmhard-0779",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7000000",
+        "has_marker": false
+      },
+      "gsmhard-0603": {
+        "id": "gsmhard-0603",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "12054614",
+        "has_marker": false
+      },
+      "gsmhard-0765": {
+        "id": "gsmhard-0765",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3658662",
+        "has_marker": false
+      },
+      "gsmhard-0830": {
+        "id": "gsmhard-0830",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "0.6",
+        "has_marker": false
+      },
+      "gsmhard-0636": {
+        "id": "gsmhard-0636",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "6106558",
+        "has_marker": false
+      },
+      "gsmhard-0146": {
+        "id": "gsmhard-0146",
+        "tokens": 329,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "100",
+        "has_marker": true
+      },
+      "gsmhard-1239": {
+        "id": "gsmhard-1239",
+        "tokens": 483,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "6",
+        "has_marker": true
+      },
+      "gsmhard-0188": {
+        "id": "gsmhard-0188",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "5600",
+        "has_marker": false
+      },
+      "gsmhard-0073": {
+        "id": "gsmhard-0073",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1865676",
+        "has_marker": false
+      },
+      "gsmhard-0347": {
+        "id": "gsmhard-0347",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "6133578",
+        "has_marker": false
+      },
+      "gsmhard-0657": {
+        "id": "gsmhard-0657",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "288934290",
+        "has_marker": false
+      },
+      "gsmhard-0637": {
+        "id": "gsmhard-0637",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1",
+        "has_marker": false
+      },
+      "gsmhard-0405": {
+        "id": "gsmhard-0405",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7754594",
+        "has_marker": false
+      },
+      "gsmhard-0289": {
+        "id": "gsmhard-0289",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "142866",
+        "has_marker": false
+      },
+      "gsmhard-0955": {
+        "id": "gsmhard-0955",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "43685.75",
+        "has_marker": false
+      },
+      "gsmhard-0333": {
+        "id": "gsmhard-0333",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1200000",
+        "has_marker": false
+      },
+      "gsmhard-0423": {
+        "id": "gsmhard-0423",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "53200",
+        "has_marker": false
+      },
+      "gsmhard-0225": {
+        "id": "gsmhard-0225",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "5",
+        "has_marker": false
+      },
+      "gsmhard-0199": {
+        "id": "gsmhard-0199",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "8107792",
+        "has_marker": false
+      },
+      "gsmhard-0081": {
+        "id": "gsmhard-0081",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "144943.75",
+        "has_marker": false
+      },
+      "gsmhard-0914": {
+        "id": "gsmhard-0914",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "5554230",
+        "has_marker": false
+      },
+      "gsmhard-0066": {
+        "id": "gsmhard-0066",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "96",
+        "has_marker": false
+      },
+      "gsmhard-0359": {
+        "id": "gsmhard-0359",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "8",
+        "has_marker": false
+      },
+      "gsmhard-0365": {
+        "id": "gsmhard-0365",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "5",
+        "has_marker": false
+      },
+      "gsmhard-1056": {
+        "id": "gsmhard-1056",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "12",
+        "has_marker": false
+      },
+      "gsmhard-0150": {
+        "id": "gsmhard-0150",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "353221240",
+        "has_marker": false
+      },
+      "gsmhard-1149": {
+        "id": "gsmhard-1149",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "170",
+        "has_marker": false
+      },
+      "gsmhard-0576": {
+        "id": "gsmhard-0576",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7525025",
+        "has_marker": false
+      },
+      "gsmhard-0656": {
+        "id": "gsmhard-0656",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "55",
+        "has_marker": false
+      },
+      "gsmhard-0261": {
+        "id": "gsmhard-0261",
+        "tokens": 395,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "34",
+        "has_marker": false
+      },
+      "gsmhard-0486": {
+        "id": "gsmhard-0486",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1.7038791",
+        "has_marker": false
+      },
+      "gsmhard-0547": {
+        "id": "gsmhard-0547",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "42",
+        "has_marker": false
+      },
+      "gsmhard-0189": {
+        "id": "gsmhard-0189",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "6240740",
+        "has_marker": false
+      },
+      "gsmhard-0018": {
+        "id": "gsmhard-0018",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "280000",
+        "has_marker": false
+      },
+      "gsmhard-1286": {
+        "id": "gsmhard-1286",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "10",
+        "has_marker": false
+      },
+      "gsmhard-0711": {
+        "id": "gsmhard-0711",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "4",
+        "has_marker": false
+      },
+      "gsmhard-0653": {
+        "id": "gsmhard-0653",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "55",
+        "has_marker": false
+      },
+      "gsmhard-0173": {
+        "id": "gsmhard-0173",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "8",
+        "has_marker": false
+      },
+      "gsmhard-0206": {
+        "id": "gsmhard-0206",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2368962",
+        "has_marker": false
+      },
+      "gsmhard-0170": {
+        "id": "gsmhard-0170",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0979": {
+        "id": "gsmhard-0979",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1.0",
+        "has_marker": false
+      },
+      "gsmhard-0482": {
+        "id": "gsmhard-0482",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3845984.4",
+        "has_marker": false
+      },
+      "gsmhard-0296": {
+        "id": "gsmhard-0296",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "12",
+        "has_marker": false
+      },
+      "gsmhard-1084": {
+        "id": "gsmhard-1084",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "9",
+        "has_marker": false
+      },
+      "gsmhard-0047": {
+        "id": "gsmhard-0047",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0035": {
+        "id": "gsmhard-0035",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2179498",
+        "has_marker": false
+      },
+      "gsmhard-0381": {
+        "id": "gsmhard-0381",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3",
+        "has_marker": false
+      },
+      "gsmhard-0013": {
+        "id": "gsmhard-0013",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1010497",
+        "has_marker": false
+      },
+      "gsmhard-0077": {
+        "id": "gsmhard-0077",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "38",
+        "has_marker": false
+      },
+      "gsmhard-0746": {
+        "id": "gsmhard-0746",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "75",
+        "has_marker": false
+      },
+      "gsmhard-0608": {
+        "id": "gsmhard-0608",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7",
+        "has_marker": false
+      },
+      "gsmhard-0771": {
+        "id": "gsmhard-0771",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "11",
+        "has_marker": false
+      },
+      "gsmhard-0165": {
+        "id": "gsmhard-0165",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "256139",
+        "has_marker": false
+      },
+      "gsmhard-1109": {
+        "id": "gsmhard-1109",
+        "tokens": 398,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "80",
+        "has_marker": false
+      },
+      "gsmhard-0687": {
+        "id": "gsmhard-0687",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "6",
+        "has_marker": false
+      },
+      "gsmhard-0822": {
+        "id": "gsmhard-0822",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "8100000",
+        "has_marker": false
+      },
+      "gsmhard-0915": {
+        "id": "gsmhard-0915",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "16",
+        "has_marker": false
+      },
+      "gsmhard-0457": {
+        "id": "gsmhard-0457",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1",
+        "has_marker": false
+      },
+      "gsmhard-0922": {
+        "id": "gsmhard-0922",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1451913",
+        "has_marker": false
+      },
+      "gsmhard-0255": {
+        "id": "gsmhard-0255",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1",
+        "has_marker": false
+      },
+      "gsmhard-0439": {
+        "id": "gsmhard-0439",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "19470.50",
+        "has_marker": false
+      },
+      "gsmhard-0601": {
+        "id": "gsmhard-0601",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "11",
+        "has_marker": false
+      },
+      "gsmhard-0122": {
+        "id": "gsmhard-0122",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "12",
+        "has_marker": false
+      },
+      "gsmhard-0030": {
+        "id": "gsmhard-0030",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2160758",
+        "has_marker": false
+      },
+      "gsmhard-0201": {
+        "id": "gsmhard-0201",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "280250",
+        "has_marker": false
+      },
+      "gsmhard-0280": {
+        "id": "gsmhard-0280",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "23.46",
+        "has_marker": false
+      },
+      "gsmhard-1307": {
+        "id": "gsmhard-1307",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "300",
+        "has_marker": false
+      },
+      "gsmhard-0536": {
+        "id": "gsmhard-0536",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0441": {
+        "id": "gsmhard-0441",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "8",
+        "has_marker": false
+      },
+      "gsmhard-1270": {
+        "id": "gsmhard-1270",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "33",
+        "has_marker": false
+      },
+      "gsmhard-0723": {
+        "id": "gsmhard-0723",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "4",
+        "has_marker": false
+      },
+      "gsmhard-0010": {
+        "id": "gsmhard-0010",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "96",
+        "has_marker": false
+      },
+      "gsmhard-0683": {
+        "id": "gsmhard-0683",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "848302",
+        "has_marker": false
+      },
+      "gsmhard-1198": {
+        "id": "gsmhard-1198",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "10",
+        "has_marker": false
+      },
+      "gsmhard-0366": {
+        "id": "gsmhard-0366",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "80109898",
+        "has_marker": false
+      },
+      "gsmhard-1050": {
+        "id": "gsmhard-1050",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "40",
+        "has_marker": false
+      },
+      "gsmhard-0950": {
+        "id": "gsmhard-0950",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      }
+    },
+    "olmo-code": {
+      "gsmhard-0175": {
+        "id": "gsmhard-0175",
+        "tokens": 494,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "68",
+        "has_marker": false
+      },
+      "gsmhard-1018": {
+        "id": "gsmhard-1018",
+        "tokens": 502,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "623",
+        "has_marker": true
+      },
+      "gsmhard-0431": {
+        "id": "gsmhard-0431",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "10",
+        "has_marker": false
+      },
+      "gsmhard-0096": {
+        "id": "gsmhard-0096",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "48",
+        "has_marker": false
+      },
+      "gsmhard-0285": {
+        "id": "gsmhard-0285",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "5",
+        "has_marker": false
+      },
+      "gsmhard-0135": {
+        "id": "gsmhard-0135",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1",
+        "has_marker": false
+      },
+      "gsmhard-0433": {
+        "id": "gsmhard-0433",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "10",
+        "has_marker": false
+      },
+      "gsmhard-0772": {
+        "id": "gsmhard-0772",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3",
+        "has_marker": false
+      },
+      "gsmhard-0848": {
+        "id": "gsmhard-0848",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "0.01456",
+        "has_marker": false
+      },
+      "gsmhard-0493": {
+        "id": "gsmhard-0493",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3089052",
+        "has_marker": false
+      },
+      "gsmhard-0049": {
+        "id": "gsmhard-0049",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "18024876",
+        "has_marker": false
+      },
+      "gsmhard-0717": {
+        "id": "gsmhard-0717",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1865366",
+        "has_marker": false
+      },
+      "gsmhard-0677": {
+        "id": "gsmhard-0677",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7364990",
+        "has_marker": false
+      },
+      "gsmhard-1317": {
+        "id": "gsmhard-1317",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "32",
+        "has_marker": false
+      },
+      "gsmhard-0628": {
+        "id": "gsmhard-0628",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "19866270",
+        "has_marker": false
+      },
+      "gsmhard-0102": {
+        "id": "gsmhard-0102",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "20",
+        "has_marker": false
+      },
+      "gsmhard-0646": {
+        "id": "gsmhard-0646",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1025163",
+        "has_marker": false
+      },
+      "gsmhard-0197": {
+        "id": "gsmhard-0197",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1014421",
+        "has_marker": false
+      },
+      "gsmhard-0409": {
+        "id": "gsmhard-0409",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "540",
+        "has_marker": false
+      },
+      "gsmhard-0779": {
+        "id": "gsmhard-0779",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7733796",
+        "has_marker": false
+      },
+      "gsmhard-0603": {
+        "id": "gsmhard-0603",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "60.27",
+        "has_marker": false
+      },
+      "gsmhard-0765": {
+        "id": "gsmhard-0765",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3658662",
+        "has_marker": false
+      },
+      "gsmhard-0830": {
+        "id": "gsmhard-0830",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "60",
+        "has_marker": false
+      },
+      "gsmhard-0636": {
+        "id": "gsmhard-0636",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "6.11",
+        "has_marker": false
+      },
+      "gsmhard-0146": {
+        "id": "gsmhard-0146",
+        "tokens": 329,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "100",
+        "has_marker": true
+      },
+      "gsmhard-1239": {
+        "id": "gsmhard-1239",
+        "tokens": 483,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "6",
+        "has_marker": true
+      },
+      "gsmhard-0188": {
+        "id": "gsmhard-0188",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "5600",
+        "has_marker": false
+      },
+      "gsmhard-0073": {
+        "id": "gsmhard-0073",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1865676",
+        "has_marker": false
+      },
+      "gsmhard-0347": {
+        "id": "gsmhard-0347",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "8",
+        "has_marker": false
+      },
+      "gsmhard-0657": {
+        "id": "gsmhard-0657",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "500",
+        "has_marker": false
+      },
+      "gsmhard-0637": {
+        "id": "gsmhard-0637",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "5.333333333333333",
+        "has_marker": false
+      },
+      "gsmhard-0405": {
+        "id": "gsmhard-0405",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "20",
+        "has_marker": false
+      },
+      "gsmhard-0289": {
+        "id": "gsmhard-0289",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2400",
+        "has_marker": false
+      },
+      "gsmhard-0955": {
+        "id": "gsmhard-0955",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "15",
+        "has_marker": false
+      },
+      "gsmhard-0333": {
+        "id": "gsmhard-0333",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2800655",
+        "has_marker": false
+      },
+      "gsmhard-0423": {
+        "id": "gsmhard-0423",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "53200",
+        "has_marker": false
+      },
+      "gsmhard-0225": {
+        "id": "gsmhard-0225",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "5",
+        "has_marker": false
+      },
+      "gsmhard-0199": {
+        "id": "gsmhard-0199",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3",
+        "has_marker": false
+      },
+      "gsmhard-0081": {
+        "id": "gsmhard-0081",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "2944943.75",
+        "has_marker": false
+      },
+      "gsmhard-0914": {
+        "id": "gsmhard-0914",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "4",
+        "has_marker": false
+      },
+      "gsmhard-0066": {
+        "id": "gsmhard-0066",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1",
+        "has_marker": false
+      },
+      "gsmhard-0359": {
+        "id": "gsmhard-0359",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1899742",
+        "has_marker": false
+      },
+      "gsmhard-0365": {
+        "id": "gsmhard-0365",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "22",
+        "has_marker": false
+      },
+      "gsmhard-1056": {
+        "id": "gsmhard-1056",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "12",
+        "has_marker": false
+      },
+      "gsmhard-0150": {
+        "id": "gsmhard-0150",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "353221240",
+        "has_marker": false
+      },
+      "gsmhard-1149": {
+        "id": "gsmhard-1149",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3.00",
+        "has_marker": false
+      },
+      "gsmhard-0576": {
+        "id": "gsmhard-0576",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0656": {
+        "id": "gsmhard-0656",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "74",
+        "has_marker": false
+      },
+      "gsmhard-0486": {
+        "id": "gsmhard-0486",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "6",
+        "has_marker": false
+      },
+      "gsmhard-0547": {
+        "id": "gsmhard-0547",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "128",
+        "has_marker": false
+      },
+      "gsmhard-0189": {
+        "id": "gsmhard-0189",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2.00",
+        "has_marker": false
+      },
+      "gsmhard-0018": {
+        "id": "gsmhard-0018",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "286416",
+        "has_marker": false
+      },
+      "gsmhard-1286": {
+        "id": "gsmhard-1286",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "160",
+        "has_marker": false
+      },
+      "gsmhard-0711": {
+        "id": "gsmhard-0711",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "4",
+        "has_marker": false
+      },
+      "gsmhard-0653": {
+        "id": "gsmhard-0653",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "11",
+        "has_marker": false
+      },
+      "gsmhard-0173": {
+        "id": "gsmhard-0173",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "72",
+        "has_marker": false
+      },
+      "gsmhard-0206": {
+        "id": "gsmhard-0206",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0170": {
+        "id": "gsmhard-0170",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "400",
+        "has_marker": false
+      },
+      "gsmhard-0979": {
+        "id": "gsmhard-0979",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "0.5",
+        "has_marker": false
+      },
+      "gsmhard-0482": {
+        "id": "gsmhard-0482",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "38459",
+        "has_marker": false
+      },
+      "gsmhard-0296": {
+        "id": "gsmhard-0296",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3",
+        "has_marker": false
+      },
+      "gsmhard-1084": {
+        "id": "gsmhard-1084",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3",
+        "has_marker": false
+      },
+      "gsmhard-0047": {
+        "id": "gsmhard-0047",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0261": {
+        "id": "gsmhard-0261",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "34",
+        "has_marker": false
+      },
+      "gsmhard-0035": {
+        "id": "gsmhard-0035",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "317",
+        "has_marker": false
+      },
+      "gsmhard-0381": {
+        "id": "gsmhard-0381",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "32",
+        "has_marker": false
+      },
+      "gsmhard-0013": {
+        "id": "gsmhard-0013",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "24",
+        "has_marker": false
+      },
+      "gsmhard-0077": {
+        "id": "gsmhard-0077",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3",
+        "has_marker": false
+      },
+      "gsmhard-0746": {
+        "id": "gsmhard-0746",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "764840",
+        "has_marker": false
+      },
+      "gsmhard-0608": {
+        "id": "gsmhard-0608",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7",
+        "has_marker": false
+      },
+      "gsmhard-0771": {
+        "id": "gsmhard-0771",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "11",
+        "has_marker": false
+      },
+      "gsmhard-0165": {
+        "id": "gsmhard-0165",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "14",
+        "has_marker": false
+      },
+      "gsmhard-1109": {
+        "id": "gsmhard-1109",
+        "tokens": 398,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "80",
+        "has_marker": false
+      },
+      "gsmhard-0915": {
+        "id": "gsmhard-0915",
+        "tokens": 482,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "16",
+        "has_marker": false
+      },
+      "gsmhard-0687": {
+        "id": "gsmhard-0687",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1366",
+        "has_marker": false
+      },
+      "gsmhard-0822": {
+        "id": "gsmhard-0822",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "6",
+        "has_marker": false
+      },
+      "gsmhard-0457": {
+        "id": "gsmhard-0457",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "0",
+        "has_marker": false
+      },
+      "gsmhard-0922": {
+        "id": "gsmhard-0922",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1451913",
+        "has_marker": false
+      },
+      "gsmhard-0255": {
+        "id": "gsmhard-0255",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1",
+        "has_marker": false
+      },
+      "gsmhard-0439": {
+        "id": "gsmhard-0439",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "19470",
+        "has_marker": false
+      },
+      "gsmhard-0601": {
+        "id": "gsmhard-0601",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0122": {
+        "id": "gsmhard-0122",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "12",
+        "has_marker": false
+      },
+      "gsmhard-0030": {
+        "id": "gsmhard-0030",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1160",
+        "has_marker": false
+      },
+      "gsmhard-0201": {
+        "id": "gsmhard-0201",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "28025",
+        "has_marker": false
+      },
+      "gsmhard-0280": {
+        "id": "gsmhard-0280",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "56",
+        "has_marker": false
+      },
+      "gsmhard-1307": {
+        "id": "gsmhard-1307",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "300",
+        "has_marker": false
+      },
+      "gsmhard-0536": {
+        "id": "gsmhard-0536",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0441": {
+        "id": "gsmhard-0441",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "8",
+        "has_marker": false
+      },
+      "gsmhard-1270": {
+        "id": "gsmhard-1270",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "40",
+        "has_marker": false
+      },
+      "gsmhard-0723": {
+        "id": "gsmhard-0723",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "4",
+        "has_marker": false
+      },
+      "gsmhard-0010": {
+        "id": "gsmhard-0010",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "96",
+        "has_marker": false
+      },
+      "gsmhard-0683": {
+        "id": "gsmhard-0683",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "848302",
+        "has_marker": false
+      },
+      "gsmhard-1198": {
+        "id": "gsmhard-1198",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "380",
+        "has_marker": false
+      },
+      "gsmhard-0366": {
+        "id": "gsmhard-0366",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "200",
+        "has_marker": false
+      },
+      "gsmhard-1050": {
+        "id": "gsmhard-1050",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "20",
+        "has_marker": false
+      },
+      "gsmhard-0950": {
+        "id": "gsmhard-0950",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      }
+    },
+    "math31-the-let-phase-on-code": {
+      "gsmhard-0175": {
+        "id": "gsmhard-0175",
+        "tokens": 494,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "68",
+        "has_marker": false
+      },
+      "gsmhard-1018": {
+        "id": "gsmhard-1018",
+        "tokens": 502,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "623",
+        "has_marker": true
+      },
+      "gsmhard-0431": {
+        "id": "gsmhard-0431",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "10",
+        "has_marker": false
+      },
+      "gsmhard-0096": {
+        "id": "gsmhard-0096",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "8",
+        "has_marker": false
+      },
+      "gsmhard-0285": {
+        "id": "gsmhard-0285",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "5",
+        "has_marker": false
+      },
+      "gsmhard-0135": {
+        "id": "gsmhard-0135",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "80",
+        "has_marker": false
+      },
+      "gsmhard-0433": {
+        "id": "gsmhard-0433",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "10",
+        "has_marker": false
+      },
+      "gsmhard-0772": {
+        "id": "gsmhard-0772",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "4",
+        "has_marker": false
+      },
+      "gsmhard-0848": {
+        "id": "gsmhard-0848",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "0.01456",
+        "has_marker": false
+      },
+      "gsmhard-0493": {
+        "id": "gsmhard-0493",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3089052",
+        "has_marker": false
+      },
+      "gsmhard-0049": {
+        "id": "gsmhard-0049",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "18024876",
+        "has_marker": false
+      },
+      "gsmhard-0717": {
+        "id": "gsmhard-0717",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1865366",
+        "has_marker": false
+      },
+      "gsmhard-0677": {
+        "id": "gsmhard-0677",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7364990",
+        "has_marker": false
+      },
+      "gsmhard-1317": {
+        "id": "gsmhard-1317",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "4",
+        "has_marker": false
+      },
+      "gsmhard-0628": {
+        "id": "gsmhard-0628",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "19866270",
+        "has_marker": false
+      },
+      "gsmhard-0102": {
+        "id": "gsmhard-0102",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7",
+        "has_marker": false
+      },
+      "gsmhard-0646": {
+        "id": "gsmhard-0646",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1025163",
+        "has_marker": false
+      },
+      "gsmhard-0197": {
+        "id": "gsmhard-0197",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1014421",
+        "has_marker": false
+      },
+      "gsmhard-0409": {
+        "id": "gsmhard-0409",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "540",
+        "has_marker": false
+      },
+      "gsmhard-0779": {
+        "id": "gsmhard-0779",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7733796",
+        "has_marker": false
+      },
+      "gsmhard-0603": {
+        "id": "gsmhard-0603",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "60.27",
+        "has_marker": false
+      },
+      "gsmhard-0765": {
+        "id": "gsmhard-0765",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3658662",
+        "has_marker": false
+      },
+      "gsmhard-0830": {
+        "id": "gsmhard-0830",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3",
+        "has_marker": false
+      },
+      "gsmhard-0636": {
+        "id": "gsmhard-0636",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "6.11",
+        "has_marker": false
+      },
+      "gsmhard-0146": {
+        "id": "gsmhard-0146",
+        "tokens": 329,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "100",
+        "has_marker": true
+      },
+      "gsmhard-1239": {
+        "id": "gsmhard-1239",
+        "tokens": 483,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "6",
+        "has_marker": true
+      },
+      "gsmhard-0188": {
+        "id": "gsmhard-0188",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "5600",
+        "has_marker": false
+      },
+      "gsmhard-0073": {
+        "id": "gsmhard-0073",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1865676",
+        "has_marker": false
+      },
+      "gsmhard-0347": {
+        "id": "gsmhard-0347",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "8",
+        "has_marker": false
+      },
+      "gsmhard-0657": {
+        "id": "gsmhard-0657",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "500",
+        "has_marker": false
+      },
+      "gsmhard-0637": {
+        "id": "gsmhard-0637",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "5.333333333333333",
+        "has_marker": false
+      },
+      "gsmhard-0405": {
+        "id": "gsmhard-0405",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "20",
+        "has_marker": false
+      },
+      "gsmhard-0289": {
+        "id": "gsmhard-0289",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0955": {
+        "id": "gsmhard-0955",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "15",
+        "has_marker": false
+      },
+      "gsmhard-0333": {
+        "id": "gsmhard-0333",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2800655",
+        "has_marker": false
+      },
+      "gsmhard-0423": {
+        "id": "gsmhard-0423",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "129200",
+        "has_marker": false
+      },
+      "gsmhard-0225": {
+        "id": "gsmhard-0225",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "5",
+        "has_marker": false
+      },
+      "gsmhard-0199": {
+        "id": "gsmhard-0199",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3",
+        "has_marker": false
+      },
+      "gsmhard-0081": {
+        "id": "gsmhard-0081",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "2944943.75",
+        "has_marker": false
+      },
+      "gsmhard-0914": {
+        "id": "gsmhard-0914",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "4",
+        "has_marker": false
+      },
+      "gsmhard-0066": {
+        "id": "gsmhard-0066",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "5",
+        "has_marker": false
+      },
+      "gsmhard-0359": {
+        "id": "gsmhard-0359",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1",
+        "has_marker": false
+      },
+      "gsmhard-0365": {
+        "id": "gsmhard-0365",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "22",
+        "has_marker": false
+      },
+      "gsmhard-1056": {
+        "id": "gsmhard-1056",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "12",
+        "has_marker": false
+      },
+      "gsmhard-0150": {
+        "id": "gsmhard-0150",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "353221240",
+        "has_marker": false
+      },
+      "gsmhard-1149": {
+        "id": "gsmhard-1149",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3.00",
+        "has_marker": false
+      },
+      "gsmhard-0576": {
+        "id": "gsmhard-0576",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "4",
+        "has_marker": false
+      },
+      "gsmhard-0656": {
+        "id": "gsmhard-0656",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "55",
+        "has_marker": false
+      },
+      "gsmhard-0486": {
+        "id": "gsmhard-0486",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1.7038791",
+        "has_marker": false
+      },
+      "gsmhard-0547": {
+        "id": "gsmhard-0547",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "128",
+        "has_marker": false
+      },
+      "gsmhard-0189": {
+        "id": "gsmhard-0189",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2.00",
+        "has_marker": false
+      },
+      "gsmhard-0018": {
+        "id": "gsmhard-0018",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "286416",
+        "has_marker": false
+      },
+      "gsmhard-1286": {
+        "id": "gsmhard-1286",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0711": {
+        "id": "gsmhard-0711",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "4",
+        "has_marker": false
+      },
+      "gsmhard-0653": {
+        "id": "gsmhard-0653",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "11",
+        "has_marker": false
+      },
+      "gsmhard-0173": {
+        "id": "gsmhard-0173",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "85",
+        "has_marker": false
+      },
+      "gsmhard-0206": {
+        "id": "gsmhard-0206",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2368962",
+        "has_marker": false
+      },
+      "gsmhard-0170": {
+        "id": "gsmhard-0170",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "400",
+        "has_marker": false
+      },
+      "gsmhard-0979": {
+        "id": "gsmhard-0979",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "0.5",
+        "has_marker": false
+      },
+      "gsmhard-0482": {
+        "id": "gsmhard-0482",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "6409974",
+        "has_marker": false
+      },
+      "gsmhard-0296": {
+        "id": "gsmhard-0296",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "12",
+        "has_marker": false
+      },
+      "gsmhard-1084": {
+        "id": "gsmhard-1084",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3",
+        "has_marker": false
+      },
+      "gsmhard-0047": {
+        "id": "gsmhard-0047",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "19971578",
+        "has_marker": false
+      },
+      "gsmhard-0261": {
+        "id": "gsmhard-0261",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "11",
+        "has_marker": false
+      },
+      "gsmhard-0035": {
+        "id": "gsmhard-0035",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "317",
+        "has_marker": false
+      },
+      "gsmhard-0381": {
+        "id": "gsmhard-0381",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 1,
+        "answer": "32",
+        "has_marker": false
+      },
+      "gsmhard-0013": {
+        "id": "gsmhard-0013",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "25",
+        "has_marker": false
+      },
+      "gsmhard-0077": {
+        "id": "gsmhard-0077",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "3",
+        "has_marker": false
+      },
+      "gsmhard-0746": {
+        "id": "gsmhard-0746",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "574455",
+        "has_marker": false
+      },
+      "gsmhard-0608": {
+        "id": "gsmhard-0608",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1",
+        "has_marker": false
+      },
+      "gsmhard-0771": {
+        "id": "gsmhard-0771",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "6",
+        "has_marker": false
+      },
+      "gsmhard-0165": {
+        "id": "gsmhard-0165",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "256",
+        "has_marker": false
+      },
+      "gsmhard-1109": {
+        "id": "gsmhard-1109",
+        "tokens": 398,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "80",
+        "has_marker": false
+      },
+      "gsmhard-0915": {
+        "id": "gsmhard-0915",
+        "tokens": 482,
+        "finish": "eos",
+        "correct": 1,
+        "answer": "16",
+        "has_marker": false
+      },
+      "gsmhard-0687": {
+        "id": "gsmhard-0687",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "100",
+        "has_marker": false
+      },
+      "gsmhard-0822": {
+        "id": "gsmhard-0822",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "-99466",
+        "has_marker": false
+      },
+      "gsmhard-0457": {
+        "id": "gsmhard-0457",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1",
+        "has_marker": false
+      },
+      "gsmhard-0922": {
+        "id": "gsmhard-0922",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "14",
+        "has_marker": false
+      },
+      "gsmhard-0255": {
+        "id": "gsmhard-0255",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "7",
+        "has_marker": false
+      },
+      "gsmhard-0439": {
+        "id": "gsmhard-0439",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "344.50",
+        "has_marker": false
+      },
+      "gsmhard-0601": {
+        "id": "gsmhard-0601",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0122": {
+        "id": "gsmhard-0122",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "12",
+        "has_marker": false
+      },
+      "gsmhard-0030": {
+        "id": "gsmhard-0030",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "1000000",
+        "has_marker": false
+      },
+      "gsmhard-0201": {
+        "id": "gsmhard-0201",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "30",
+        "has_marker": false
+      },
+      "gsmhard-0280": {
+        "id": "gsmhard-0280",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "5.489309",
+        "has_marker": false
+      },
+      "gsmhard-1307": {
+        "id": "gsmhard-1307",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "300",
+        "has_marker": false
+      },
+      "gsmhard-0536": {
+        "id": "gsmhard-0536",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "25347320",
+        "has_marker": false
+      },
+      "gsmhard-0441": {
+        "id": "gsmhard-0441",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "8286",
+        "has_marker": false
+      },
+      "gsmhard-1270": {
+        "id": "gsmhard-1270",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "40",
+        "has_marker": false
+      },
+      "gsmhard-0723": {
+        "id": "gsmhard-0723",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      },
+      "gsmhard-0010": {
+        "id": "gsmhard-0010",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "96",
+        "has_marker": false
+      },
+      "gsmhard-0683": {
+        "id": "gsmhard-0683",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "848302",
+        "has_marker": false
+      },
+      "gsmhard-1198": {
+        "id": "gsmhard-1198",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "380",
+        "has_marker": false
+      },
+      "gsmhard-0366": {
+        "id": "gsmhard-0366",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "200",
+        "has_marker": false
+      },
+      "gsmhard-1050": {
+        "id": "gsmhard-1050",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "20",
+        "has_marker": false
+      },
+      "gsmhard-0950": {
+        "id": "gsmhard-0950",
+        "tokens": 512,
+        "finish": "length",
+        "correct": 0,
+        "answer": "2",
+        "has_marker": false
+      }
+    }
+  }
+}

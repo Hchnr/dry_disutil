@@ -1,0 +1,2527 @@
+{
+  "lock_sha256": "93fef03c81cd6a80f628030c6d8c61a29e2cdbdcc1dcecbb1e92b5eaf0611d01",
+  "candidate_manifests": {
+    "math31-code-task-half": "9fd13cc6ad9ce8c9bd20fa36f7b61012effe52fcfe0b27d9af8ed70d3dccf083",
+    "math31-code-axis-half": "2fc7332099891ea3933bb2f57299a8ab45a07aef933fa269241105a6a0d728ba"
+  },
+  "raw_output_sha256": {
+    "math31-code-task-half": "00bdaf6ad3e0dceef1cdaab62b066d54ac4e35fc0e0a45f1f544bc32bfa4f7e0",
+    "math31-code-axis-half": "f8cdfaad5d0637a1a4b9cc186c8643497d65497c7096fb1334d14fb1ad8fab0a"
+  },
+  "weight_update": {
+    "math31-code-task-half": {
+      "axes": 1581056,
+      "reliable_anchor_axes": 1579274,
+      "changed_bf16_coordinates": 2214571940,
+      "raw_donor_energy": 16.40131005179137,
+      "fp32_update_energy": 4.1003275129478425,
+      "bf16_update_energy": 6.309893200406805,
+      "bf16_rounding_error_energy": 2.212072180584073,
+      "raw_donor_parallel_energy": 0.01237134314760624,
+      "fp32_update_parallel_energy": 0.01237134314760624,
+      "bf16_update_parallel_energy": 0.01299384537833248
+    },
+    "math31-code-axis-half": {
+      "axes": 1581056,
+      "reliable_anchor_axes": 1579274,
+      "changed_bf16_coordinates": 2193102086,
+      "raw_donor_energy": 16.40131005179137,
+      "fp32_update_energy": 4.087956201750785,
+      "bf16_update_energy": 6.151147644268349,
+      "bf16_rounding_error_energy": 2.155685496982187,
+      "raw_donor_parallel_energy": 0.01237134314760624,
+      "fp32_update_parallel_energy": 2.2715732665883487e-16,
+      "bf16_update_parallel_energy": 0.15892155955225462
+    }
+  },
+  "tasks": {
+    "gsm_diag": {
+      "metrics": {
+        "strict_marked": {
+          "totals": {
+            "olmo-code": 9,
+            "olmo-math31": 0,
+            "math31-code-task-half": 1,
+            "math31-code-axis-half": 0
+          },
+          "orthogonal_vs_task": {
+            "math31": 0,
+            "code": 1,
+            "oracle_union": 1,
+            "delta_pp": -3.125,
+            "paired_percentile_95_pp": [
+              -9.375,
+              0.0
+            ]
+          },
+          "vs_code": {
+            "math31-code-task-half": {
+              "math31": 1,
+              "code": 9,
+              "oracle_union": 10,
+              "delta_pp": -25.0,
+              "paired_percentile_95_pp": [
+                -43.75,
+                -9.375
+              ]
+            },
+            "math31-code-axis-half": {
+              "math31": 0,
+              "code": 9,
+              "oracle_union": 9,
+              "delta_pp": -28.125,
+              "paired_percentile_95_pp": [
+                -43.75,
+                -12.5
+              ]
+            }
+          }
+        },
+        "numeric_fallback": {
+          "totals": {
+            "olmo-code": 18,
+            "olmo-math31": 17,
+            "math31-code-task-half": 12,
+            "math31-code-axis-half": 12
+          },
+          "orthogonal_vs_task": {
+            "math31": 12,
+            "code": 12,
+            "oracle_union": 13,
+            "delta_pp": 0.0,
+            "paired_percentile_95_pp": [
+              -9.375,
+              9.375
+            ]
+          },
+          "vs_code": {
+            "math31-code-task-half": {
+              "math31": 12,
+              "code": 18,
+              "oracle_union": 20,
+              "delta_pp": -18.75,
+              "paired_percentile_95_pp": [
+                -37.5,
+                0.0
+              ]
+            },
+            "math31-code-axis-half": {
+              "math31": 12,
+              "code": 18,
+              "oracle_union": 20,
+              "delta_pp": -18.75,
+              "paired_percentile_95_pp": [
+                -37.5,
+                0.0
+              ]
+            }
+          }
+        },
+        "completed_numeric": {
+          "totals": {
+            "olmo-code": 12,
+            "olmo-math31": 16,
+            "math31-code-task-half": 9,
+            "math31-code-axis-half": 10
+          },
+          "orthogonal_vs_task": {
+            "math31": 10,
+            "code": 9,
+            "oracle_union": 10,
+            "delta_pp": 3.125,
+            "paired_percentile_95_pp": [
+              0.0,
+              9.375
+            ]
+          },
+          "vs_code": {
+            "math31-code-task-half": {
+              "math31": 9,
+              "code": 12,
+              "oracle_union": 13,
+              "delta_pp": -9.375,
+              "paired_percentile_95_pp": [
+                -21.875,
+                3.125
+              ]
+            },
+            "math31-code-axis-half": {
+              "math31": 10,
+              "code": 12,
+              "oracle_union": 13,
+              "delta_pp": -6.25,
+              "paired_percentile_95_pp": [
+                -18.75,
+                6.25
+              ]
+            }
+          }
+        }
+      },
+      "length_limited": {
+        "olmo-code": 20,
+        "olmo-math31": 16,
+        "math31-code-task-half": 23,
+        "math31-code-axis-half": 22
+      },
+      "rows": [
+        {
+          "olmo-code": {
+            "id": "gsm_diag-2078",
+            "task": "gsm_diag",
+            "tokens": 374,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "6",
+            "has_marker": true
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-2078",
+            "task": "gsm_diag",
+            "tokens": 354,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "6",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-2078",
+            "task": "gsm_diag",
+            "tokens": 413,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "6",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-2078",
+            "task": "gsm_diag",
+            "tokens": 413,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "6",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-7433",
+            "task": "gsm_diag",
+            "tokens": 415,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "10",
+            "has_marker": true
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-7433",
+            "task": "gsm_diag",
+            "tokens": 379,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "10",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-7433",
+            "task": "gsm_diag",
+            "tokens": 325,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "10",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-7433",
+            "task": "gsm_diag",
+            "tokens": 375,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "10",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-6117",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "8",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-6117",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "-8",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-6117",
+            "task": "gsm_diag",
+            "tokens": 442,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "24",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-6117",
+            "task": "gsm_diag",
+            "tokens": 444,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "24",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-6745",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "39",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-6745",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "250",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-6745",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "5",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-6745",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "11",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-171",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "24",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-171",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "1",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-171",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "24",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-171",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "20",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-4926",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "20",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-4926",
+            "task": "gsm_diag",
+            "tokens": 496,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "6000",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-4926",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "120000",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-4926",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "120000",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-875",
+            "task": "gsm_diag",
+            "tokens": 457,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "123",
+            "has_marker": true
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-875",
+            "task": "gsm_diag",
+            "tokens": 470,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "123",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-875",
+            "task": "gsm_diag",
+            "tokens": 445,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "123",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-875",
+            "task": "gsm_diag",
+            "tokens": 419,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "123",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-969",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "45",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-969",
+            "task": "gsm_diag",
+            "tokens": 388,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "81",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-969",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "36",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-969",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "36",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-2563",
+            "task": "gsm_diag",
+            "tokens": 322,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "4",
+            "has_marker": true
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-2563",
+            "task": "gsm_diag",
+            "tokens": 315,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "4",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-2563",
+            "task": "gsm_diag",
+            "tokens": 374,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "4",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-2563",
+            "task": "gsm_diag",
+            "tokens": 360,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "4",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-985",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "7",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-985",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "3691215182124273033",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-985",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "21",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-985",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "21",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-7401",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "1500",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-7401",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "700",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-7401",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "1500",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-7401",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "1750",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-7285",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "88",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-7285",
+            "task": "gsm_diag",
+            "tokens": 419,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "88",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-7285",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "16",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-7285",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "28",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-6452",
+            "task": "gsm_diag",
+            "tokens": 316,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "21",
+            "has_marker": true
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-6452",
+            "task": "gsm_diag",
+            "tokens": 384,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "21",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-6452",
+            "task": "gsm_diag",
+            "tokens": 339,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "21",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-6452",
+            "task": "gsm_diag",
+            "tokens": 339,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "21",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-5699",
+            "task": "gsm_diag",
+            "tokens": 385,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "36",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-5699",
+            "task": "gsm_diag",
+            "tokens": 278,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "36",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-5699",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "6",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-5699",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "6",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-2708",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "8",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-2708",
+            "task": "gsm_diag",
+            "tokens": 497,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "160",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-2708",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "160",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-2708",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "160",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-4443",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "2",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-4443",
+            "task": "gsm_diag",
+            "tokens": 449,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "33",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-4443",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "3",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-4443",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "3",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-6115",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "0",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-6115",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "56",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-6115",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "32",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-6115",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "32",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-7199",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "144",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-7199",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "8",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-7199",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "8",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-7199",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "5",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-904",
+            "task": "gsm_diag",
+            "tokens": 487,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "8",
+            "has_marker": true
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-904",
+            "task": "gsm_diag",
+            "tokens": 372,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "8",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-904",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "8",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-904",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "8",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-5495",
+            "task": "gsm_diag",
+            "tokens": 510,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "14",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-5495",
+            "task": "gsm_diag",
+            "tokens": 415,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "14",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-5495",
+            "task": "gsm_diag",
+            "tokens": 415,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "14",
+            "has_marker": true
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-5495",
+            "task": "gsm_diag",
+            "tokens": 413,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "14",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-60",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "2",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-60",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "2",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-60",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "4",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-60",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "16",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-279",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "6",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-279",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "8",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-279",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "64",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-279",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "64",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-959",
+            "task": "gsm_diag",
+            "tokens": 365,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "25",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-959",
+            "task": "gsm_diag",
+            "tokens": 215,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "25",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-959",
+            "task": "gsm_diag",
+            "tokens": 393,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "25",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-959",
+            "task": "gsm_diag",
+            "tokens": 346,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "25",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-4550",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "15",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-4550",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "15",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-4550",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "47",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-4550",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "2",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-4130",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "3",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-4130",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "100",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-4130",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "3",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-4130",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "3",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-3283",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "1040",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-3283",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "1300",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-3283",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "4",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-3283",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "1300",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-3631",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "6",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-3631",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "3",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-3631",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "2",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-3631",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "12",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-7447",
+            "task": "gsm_diag",
+            "tokens": 461,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "60",
+            "has_marker": true
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-7447",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "5",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-7447",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "5",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-7447",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "2",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-80",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "6",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-80",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "5",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-80",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "10",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-80",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "50",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-7002",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "0",
+            "has_marker": false
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-7002",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "0",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-7002",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "240",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-7002",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "240",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-6301",
+            "task": "gsm_diag",
+            "tokens": 477,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "55",
+            "has_marker": true
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-6301",
+            "task": "gsm_diag",
+            "tokens": 273,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "55",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-6301",
+            "task": "gsm_diag",
+            "tokens": 480,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "55",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-6301",
+            "task": "gsm_diag",
+            "tokens": 481,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "55",
+            "has_marker": false
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "gsm_diag-941",
+            "task": "gsm_diag",
+            "tokens": 303,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "480",
+            "has_marker": true
+          },
+          "olmo-math31": {
+            "id": "gsm_diag-941",
+            "task": "gsm_diag",
+            "tokens": 430,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "480",
+            "has_marker": false
+          },
+          "math31-code-task-half": {
+            "id": "gsm_diag-941",
+            "task": "gsm_diag",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "160",
+            "has_marker": false
+          },
+          "math31-code-axis-half": {
+            "id": "gsm_diag-941",
+            "task": "gsm_diag",
+            "tokens": 311,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "480",
+            "has_marker": false
+          }
+        }
+      ]
+    },
+    "mbpp_diag": {
+      "metrics": {
+        "executed": {
+          "totals": {
+            "olmo-code": 13,
+            "olmo-math31": 12,
+            "math31-code-task-half": 13,
+            "math31-code-axis-half": 13
+          },
+          "orthogonal_vs_task": {
+            "math31": 13,
+            "code": 13,
+            "oracle_union": 13,
+            "delta_pp": 0.0,
+            "paired_percentile_95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "vs_code": {
+            "math31-code-task-half": {
+              "math31": 13,
+              "code": 13,
+              "oracle_union": 13,
+              "delta_pp": 0.0,
+              "paired_percentile_95_pp": [
+                0.0,
+                0.0
+              ]
+            },
+            "math31-code-axis-half": {
+              "math31": 13,
+              "code": 13,
+              "oracle_union": 13,
+              "delta_pp": 0.0,
+              "paired_percentile_95_pp": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "length_limited": {
+        "olmo-code": 3,
+        "olmo-math31": 7,
+        "math31-code-task-half": 3,
+        "math31-code-axis-half": 2
+      },
+      "rows": [
+        {
+          "olmo-code": {
+            "id": "mbpp-val-531",
+            "task": "mbpp_diag",
+            "tokens": 144,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-531",
+            "task": "mbpp_diag",
+            "tokens": 128,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-531",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-531",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-534",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-534",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-534",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-534",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-520",
+            "task": "mbpp_diag",
+            "tokens": 112,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-520",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-520",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-520",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-537",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-537",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-537",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-537",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-600",
+            "task": "mbpp_diag",
+            "tokens": 48,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-600",
+            "task": "mbpp_diag",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-600",
+            "task": "mbpp_diag",
+            "tokens": 48,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-600",
+            "task": "mbpp_diag",
+            "tokens": 48,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-549",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-549",
+            "task": "mbpp_diag",
+            "tokens": 90,
+            "finish": "eos",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-549",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-549",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-580",
+            "task": "mbpp_diag",
+            "tokens": 112,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-580",
+            "task": "mbpp_diag",
+            "tokens": 112,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-580",
+            "task": "mbpp_diag",
+            "tokens": 112,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-580",
+            "task": "mbpp_diag",
+            "tokens": 112,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-592",
+            "task": "mbpp_diag",
+            "tokens": 157,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-592",
+            "task": "mbpp_diag",
+            "tokens": 176,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-592",
+            "task": "mbpp_diag",
+            "tokens": 157,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-592",
+            "task": "mbpp_diag",
+            "tokens": 157,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-540",
+            "task": "mbpp_diag",
+            "tokens": 128,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-540",
+            "task": "mbpp_diag",
+            "tokens": 144,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-540",
+            "task": "mbpp_diag",
+            "tokens": 128,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-540",
+            "task": "mbpp_diag",
+            "tokens": 128,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-565",
+            "task": "mbpp_diag",
+            "tokens": 14,
+            "finish": "eos",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-565",
+            "task": "mbpp_diag",
+            "tokens": 36,
+            "finish": "eos",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-565",
+            "task": "mbpp_diag",
+            "tokens": 14,
+            "finish": "eos",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-565",
+            "task": "mbpp_diag",
+            "tokens": 14,
+            "finish": "eos",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-591",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-591",
+            "task": "mbpp_diag",
+            "tokens": 147,
+            "finish": "eos",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-591",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-591",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-563",
+            "task": "mbpp_diag",
+            "tokens": 16,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-563",
+            "task": "mbpp_diag",
+            "tokens": 16,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-563",
+            "task": "mbpp_diag",
+            "tokens": 16,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-563",
+            "task": "mbpp_diag",
+            "tokens": 16,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-544",
+            "task": "mbpp_diag",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-544",
+            "task": "mbpp_diag",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-544",
+            "task": "mbpp_diag",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-544",
+            "task": "mbpp_diag",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-518",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-518",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-518",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-518",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-550",
+            "task": "mbpp_diag",
+            "tokens": 224,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-550",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-550",
+            "task": "mbpp_diag",
+            "tokens": 224,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-550",
+            "task": "mbpp_diag",
+            "tokens": 224,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-572",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-572",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-572",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-572",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-528",
+            "task": "mbpp_diag",
+            "tokens": 48,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-528",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-528",
+            "task": "mbpp_diag",
+            "tokens": 48,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-528",
+            "task": "mbpp_diag",
+            "tokens": 48,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-589",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-589",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-589",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-589",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-527",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-527",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-527",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-527",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-573",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-573",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-573",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-573",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-523",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-523",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-523",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "syntax"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-523",
+            "task": "mbpp_diag",
+            "tokens": 235,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-564",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-564",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-564",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-564",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-581",
+            "task": "mbpp_diag",
+            "tokens": 56,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-581",
+            "task": "mbpp_diag",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-581",
+            "task": "mbpp_diag",
+            "tokens": 56,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-581",
+            "task": "mbpp_diag",
+            "tokens": 56,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-512",
+            "task": "mbpp_diag",
+            "tokens": 176,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-512",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-512",
+            "task": "mbpp_diag",
+            "tokens": 176,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-512",
+            "task": "mbpp_diag",
+            "tokens": 176,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-529",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-529",
+            "task": "mbpp_diag",
+            "tokens": 93,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-529",
+            "task": "mbpp_diag",
+            "tokens": 93,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-529",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-562",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-562",
+            "task": "mbpp_diag",
+            "tokens": 48,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-562",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-562",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-557",
+            "task": "mbpp_diag",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-557",
+            "task": "mbpp_diag",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-557",
+            "task": "mbpp_diag",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-557",
+            "task": "mbpp_diag",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-584",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-584",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-584",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-584",
+            "task": "mbpp_diag",
+            "tokens": 384,
+            "finish": "length",
+            "correct": 0,
+            "verdict": "exception"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-548",
+            "task": "mbpp_diag",
+            "tokens": 128,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-548",
+            "task": "mbpp_diag",
+            "tokens": 128,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-548",
+            "task": "mbpp_diag",
+            "tokens": 128,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-548",
+            "task": "mbpp_diag",
+            "tokens": 128,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-524",
+            "task": "mbpp_diag",
+            "tokens": 128,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-524",
+            "task": "mbpp_diag",
+            "tokens": 144,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-524",
+            "task": "mbpp_diag",
+            "tokens": 128,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-524",
+            "task": "mbpp_diag",
+            "tokens": 128,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-586",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-586",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-586",
+            "task": "mbpp_diag",
+            "tokens": 96,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-586",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          }
+        },
+        {
+          "olmo-code": {
+            "id": "mbpp-val-570",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "olmo-math31": {
+            "id": "mbpp-val-570",
+            "task": "mbpp_diag",
+            "tokens": 42,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-task-half": {
+            "id": "mbpp-val-570",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "math31-code-axis-half": {
+            "id": "mbpp-val-570",
+            "task": "mbpp_diag",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        }
+      ]
+    }
+  }
+}

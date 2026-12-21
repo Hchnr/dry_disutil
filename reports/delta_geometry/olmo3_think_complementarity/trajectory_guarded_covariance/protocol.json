@@ -1,0 +1,23 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_trajectory_guarded_covariance.py": "7fc762a3ff738024600fec42fe9d4d9de3be197826b453c561fe044a6292dbd9",
+    "reports/delta_geometry/olmo3_think_complementarity/trajectory_nullspace/oracle_protocol.json": "f626cc961b08720abb759ce9c005aad888e90659bc1e115c3e0fd0b325c440aa",
+    "reports/delta_geometry/olmo3_think_complementarity/trajectory_nullspace/fit_protocol.json": "4d4f52ed9bc73029cc8b86351319d5552e83e275f6f2873b22f4f77a0dfe288d",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_trajectory_nullspace_fit.py": "849315d4c70bcf52f4d732d2dedd80e59b0d7526b1b9c0f7db7607f66aea49df",
+    "reports/delta_geometry/olmo3_think_complementarity/trajectory_nullspace/construction.json": "cdfde5f301152d3f8ae7eae4b9c853d57b64b412504188189882dfdd611973a4"
+  },
+  "scales": [
+    0.65,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "soft_covariance_ridge": 0.2,
+  "hard_native_margin": 0.125,
+  "relative_dose_cap": 0.002,
+  "maximum_dose_match_error": 0.005,
+  "minimum_exact_witnesses": 2,
+  "minimum_old_guards": 22,
+  "objective": "After the old dev-only full activation span consumed most fork directions, preserve all baseline top-two gaps <=0.125, every actual EOS state, and all 24 old guards as exact input nullspace constraints. Penalize edits in the full remaining oracle's unit-row activation span with ridge 0.2, then fit the five fork margins in this metric.",
+  "admission": "First frozen scale with at least two complete exact B1 teacher-action oracle paths, 22 old guard survivors, and a within-dose reverse with fewer surviving paths. The 0.20 percent cap and replay gate are identical to the preceding exact-nullspace trial. No holdout generation before two complete cold, native free exact replays."
+}

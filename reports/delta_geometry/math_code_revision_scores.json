@@ -1,0 +1,662 @@
+{
+  "lock_sha256": "9d52f219631533956be727afcb4a5f42174c99c5361255441c5d76ed11191ad3",
+  "compatibility": {
+    "source_sha256": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+    "base_source_sha256": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+    "weight_shards": {
+      "model-00001-of-00003.safetensors": [
+        4969984976,
+        "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf"
+      ],
+      "model-00002-of-00003.safetensors": [
+        4981161496,
+        "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9"
+      ],
+      "model-00003-of-00003.safetensors": [
+        4644917240,
+        "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      ]
+    },
+    "tensor_keys_shapes_dtypes_equal": 355,
+    "config_differences": {
+      "olmo-base": {
+        "transformers_version": [
+          "4.57.0",
+          "4.57.1"
+        ],
+        "use_cache": [
+          true,
+          false
+        ]
+      },
+      "olmo-code": {
+        "transformers_version": [
+          "4.57.0",
+          "4.57.1"
+        ],
+        "use_cache": [
+          true,
+          false
+        ]
+      }
+    },
+    "vocabulary_size": 100278,
+    "protocol_tokenizer_redefined_ids": {
+      "100256": [
+        "<|system|>",
+        "<|extra_id_0|>"
+      ],
+      "100266": [
+        "<|user|>",
+        "<|extra_id_1|>"
+      ],
+      "100267": [
+        "<|assistant|>",
+        "<|extra_id_2|>"
+      ],
+      "100268": [
+        "<think>",
+        "<|extra_id_3|>"
+      ],
+      "100269": [
+        "</think>",
+        "<|extra_id_4|>"
+      ],
+      "100270": [
+        "<functions>",
+        "<|extra_id_5|>"
+      ],
+      "100271": [
+        "</functions>",
+        "<|extra_id_6|>"
+      ],
+      "100272": [
+        "<function_calls>",
+        "<|extra_id_7|>"
+      ],
+      "100273": [
+        "</function_calls>",
+        "<|extra_id_8|>"
+      ],
+      "100274": [
+        "<answer>",
+        "<|extra_id_9|>"
+      ],
+      "100275": [
+        "</answer>",
+        "<|extra_id_10|>"
+      ]
+    },
+    "identical_prompt_token_ids": {
+      "math": 6,
+      "code": 6
+    },
+    "identical_stop_ids": [
+      100257,
+      100265
+    ]
+  },
+  "arms": {
+    "math512": {
+      "metrics": {
+        "strict_marked": {
+          "totals": {
+            "olmo-math31": 0,
+            "olmo-code": 1,
+            "olmo-math": 0
+          },
+          "math31_only_vs_code": [],
+          "code_only_vs_math31": [
+            "gsm-train-05429"
+          ],
+          "oracle_union_vs_code": 1
+        },
+        "numeric_fallback": {
+          "totals": {
+            "olmo-math31": 5,
+            "olmo-code": 4,
+            "olmo-math": 0
+          },
+          "math31_only_vs_code": [
+            "gsm-train-05937"
+          ],
+          "code_only_vs_math31": [],
+          "oracle_union_vs_code": 5
+        },
+        "completed_numeric": {
+          "totals": {
+            "olmo-math31": 3,
+            "olmo-code": 3,
+            "olmo-math": 0
+          },
+          "math31_only_vs_code": [],
+          "code_only_vs_math31": [],
+          "oracle_union_vs_code": 3
+        }
+      },
+      "length_limited": {
+        "olmo-math31": 3,
+        "olmo-code": 3,
+        "olmo-math": 6
+      },
+      "raw_output_sha256": {
+        "olmo-math31": "09b31ccea5a3d785ca8900e3089834e1cc1f4b14ace5aa833ff29b4ea5ab638d",
+        "olmo-code": "1f195365271b2764f130c66e2b38abcc5ccab2b5ed2d15b6ece43acd577e120c",
+        "olmo-math": "f8db4d5f6060e74ceb30c786281540be1fdae156581ddabd0bfaa3ef615807b9"
+      },
+      "rows": {
+        "olmo-math31": {
+          "gsm-train-05429": {
+            "id": "gsm-train-05429",
+            "tokens": 296,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "20",
+            "has_marker": false
+          },
+          "gsm-train-04938": {
+            "id": "gsm-train-04938",
+            "tokens": 380,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "160",
+            "has_marker": false
+          },
+          "gsm-train-01605": {
+            "id": "gsm-train-01605",
+            "tokens": 506,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "27",
+            "has_marker": false
+          },
+          "gsm-train-05937": {
+            "id": "gsm-train-05937",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "42",
+            "has_marker": false
+          },
+          "gsm-train-04880": {
+            "id": "gsm-train-04880",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "10",
+            "has_marker": false
+          },
+          "gsm-train-00567": {
+            "id": "gsm-train-00567",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "120",
+            "has_marker": false
+          }
+        },
+        "olmo-code": {
+          "gsm-train-05429": {
+            "id": "gsm-train-05429",
+            "tokens": 352,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "20",
+            "has_marker": true
+          },
+          "gsm-train-04938": {
+            "id": "gsm-train-04938",
+            "tokens": 420,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "160",
+            "has_marker": false
+          },
+          "gsm-train-01605": {
+            "id": "gsm-train-01605",
+            "tokens": 429,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "27",
+            "has_marker": false
+          },
+          "gsm-train-05937": {
+            "id": "gsm-train-05937",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "24",
+            "has_marker": false
+          },
+          "gsm-train-04880": {
+            "id": "gsm-train-04880",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 1,
+            "answer": "10",
+            "has_marker": false
+          },
+          "gsm-train-00567": {
+            "id": "gsm-train-00567",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "1.85",
+            "has_marker": false
+          }
+        },
+        "olmo-math": {
+          "gsm-train-05429": {
+            "id": "gsm-train-05429",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "170",
+            "has_marker": false
+          },
+          "gsm-train-01605": {
+            "id": "gsm-train-01605",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "45",
+            "has_marker": false
+          },
+          "gsm-train-05937": {
+            "id": "gsm-train-05937",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "24",
+            "has_marker": false
+          },
+          "gsm-train-04938": {
+            "id": "gsm-train-04938",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "400",
+            "has_marker": false
+          },
+          "gsm-train-04880": {
+            "id": "gsm-train-04880",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "8",
+            "has_marker": false
+          },
+          "gsm-train-00567": {
+            "id": "gsm-train-00567",
+            "tokens": 512,
+            "finish": "length",
+            "correct": 0,
+            "answer": "2",
+            "has_marker": false
+          }
+        }
+      }
+    },
+    "math2048": {
+      "metrics": {
+        "strict_marked": {
+          "totals": {
+            "olmo-math31": 0,
+            "olmo-code": 2,
+            "olmo-math": 0
+          },
+          "math31_only_vs_code": [],
+          "code_only_vs_math31": [
+            "gsm-train-04880",
+            "gsm-train-05429"
+          ],
+          "oracle_union_vs_code": 2
+        },
+        "numeric_fallback": {
+          "totals": {
+            "olmo-math31": 5,
+            "olmo-code": 4,
+            "olmo-math": 3
+          },
+          "math31_only_vs_code": [
+            "gsm-train-05937"
+          ],
+          "code_only_vs_math31": [],
+          "oracle_union_vs_code": 5
+        },
+        "completed_numeric": {
+          "totals": {
+            "olmo-math31": 5,
+            "olmo-code": 4,
+            "olmo-math": 1
+          },
+          "math31_only_vs_code": [
+            "gsm-train-05937"
+          ],
+          "code_only_vs_math31": [],
+          "oracle_union_vs_code": 5
+        }
+      },
+      "length_limited": {
+        "olmo-math31": 1,
+        "olmo-code": 2,
+        "olmo-math": 5
+      },
+      "raw_output_sha256": {
+        "olmo-math31": "65fab65d17788f6a5e1f56f7d7f6e9abf26e440b122bb59e70b0bfc040a3e4d4",
+        "olmo-code": "d4858bced1ff209569d43c603b32550fc15c91a57e30a9b4b4d25b3f39e17b93",
+        "olmo-math": "9a7b7a8cdfcba741b341fedd8b8e910ba120eb10d815486773e329d948531ce1"
+      },
+      "rows": {
+        "olmo-math31": {
+          "gsm-train-05429": {
+            "id": "gsm-train-05429",
+            "tokens": 296,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "20",
+            "has_marker": false
+          },
+          "gsm-train-04938": {
+            "id": "gsm-train-04938",
+            "tokens": 382,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "160",
+            "has_marker": false
+          },
+          "gsm-train-01605": {
+            "id": "gsm-train-01605",
+            "tokens": 506,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "27",
+            "has_marker": false
+          },
+          "gsm-train-05937": {
+            "id": "gsm-train-05937",
+            "tokens": 597,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "42",
+            "has_marker": false
+          },
+          "gsm-train-04880": {
+            "id": "gsm-train-04880",
+            "tokens": 968,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "10",
+            "has_marker": false
+          },
+          "gsm-train-00567": {
+            "id": "gsm-train-00567",
+            "tokens": 2048,
+            "finish": "length",
+            "correct": 0,
+            "answer": "1.85",
+            "has_marker": false
+          }
+        },
+        "olmo-code": {
+          "gsm-train-05429": {
+            "id": "gsm-train-05429",
+            "tokens": 352,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "20",
+            "has_marker": true
+          },
+          "gsm-train-04938": {
+            "id": "gsm-train-04938",
+            "tokens": 415,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "160",
+            "has_marker": false
+          },
+          "gsm-train-01605": {
+            "id": "gsm-train-01605",
+            "tokens": 429,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "27",
+            "has_marker": false
+          },
+          "gsm-train-04880": {
+            "id": "gsm-train-04880",
+            "tokens": 609,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "10",
+            "has_marker": true
+          },
+          "gsm-train-05937": {
+            "id": "gsm-train-05937",
+            "tokens": 2048,
+            "finish": "length",
+            "correct": 0,
+            "answer": "24",
+            "has_marker": false
+          },
+          "gsm-train-00567": {
+            "id": "gsm-train-00567",
+            "tokens": 2048,
+            "finish": "length",
+            "correct": 0,
+            "answer": "111",
+            "has_marker": false
+          }
+        },
+        "olmo-math": {
+          "gsm-train-01605": {
+            "id": "gsm-train-01605",
+            "tokens": 1121,
+            "finish": "eos",
+            "correct": 1,
+            "answer": "27",
+            "has_marker": false
+          },
+          "gsm-train-05429": {
+            "id": "gsm-train-05429",
+            "tokens": 2048,
+            "finish": "length",
+            "correct": 1,
+            "answer": "20",
+            "has_marker": false
+          },
+          "gsm-train-05937": {
+            "id": "gsm-train-05937",
+            "tokens": 2048,
+            "finish": "length",
+            "correct": 0,
+            "answer": "24",
+            "has_marker": false
+          },
+          "gsm-train-04938": {
+            "id": "gsm-train-04938",
+            "tokens": 2048,
+            "finish": "length",
+            "correct": 1,
+            "answer": "160",
+            "has_marker": false
+          },
+          "gsm-train-04880": {
+            "id": "gsm-train-04880",
+            "tokens": 2048,
+            "finish": "length",
+            "correct": 0,
+            "answer": "8",
+            "has_marker": false
+          },
+          "gsm-train-00567": {
+            "id": "gsm-train-00567",
+            "tokens": 2048,
+            "finish": "length",
+            "correct": 0,
+            "answer": "1.85",
+            "has_marker": false
+          }
+        }
+      }
+    },
+    "code384": {
+      "metrics": {
+        "executed": {
+          "totals": {
+            "olmo-math31": 3,
+            "olmo-code": 3,
+            "olmo-math": 3
+          },
+          "math31_only_vs_code": [],
+          "code_only_vs_math31": [],
+          "oracle_union_vs_code": 3
+        }
+      },
+      "length_limited": {
+        "olmo-math31": 0,
+        "olmo-code": 0,
+        "olmo-math": 0
+      },
+      "raw_output_sha256": {
+        "olmo-math31": "6bb8f137a2ce3408f53b35b91530a529f9d75a3f2e331cb61d0c1f7cab72d17d",
+        "olmo-code": "0dfe51e241ccc19f55b74ae68a4c95278aa58c4723bb3c38e0b519e0ac85d59f",
+        "olmo-math": "6bb79d9b9c221d0c009fa1f9c2b29be34bfe0a52d5b50b077ebb504bd0605c05"
+      },
+      "rows": {
+        "olmo-math31": {
+          "mbpp-val-530": {
+            "id": "mbpp-val-530",
+            "tokens": 24,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "mbpp-val-536": {
+            "id": "mbpp-val-536",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "mbpp-val-551": {
+            "id": "mbpp-val-551",
+            "tokens": 48,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "mbpp-val-583": {
+            "id": "mbpp-val-583",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "mbpp-val-514": {
+            "id": "mbpp-val-514",
+            "tokens": 80,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "mbpp-val-571": {
+            "id": "mbpp-val-571",
+            "tokens": 128,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        "olmo-code": {
+          "mbpp-val-514": {
+            "id": "mbpp-val-514",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "mbpp-val-536": {
+            "id": "mbpp-val-536",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "mbpp-val-530": {
+            "id": "mbpp-val-530",
+            "tokens": 45,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "mbpp-val-551": {
+            "id": "mbpp-val-551",
+            "tokens": 48,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "mbpp-val-583": {
+            "id": "mbpp-val-583",
+            "tokens": 63,
+            "finish": "eos",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "mbpp-val-571": {
+            "id": "mbpp-val-571",
+            "tokens": 112,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        },
+        "olmo-math": {
+          "mbpp-val-514": {
+            "id": "mbpp-val-514",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "mbpp-val-536": {
+            "id": "mbpp-val-536",
+            "tokens": 32,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "mbpp-val-530": {
+            "id": "mbpp-val-530",
+            "tokens": 45,
+            "finish": "eos",
+            "correct": 0,
+            "verdict": "wrong"
+          },
+          "mbpp-val-551": {
+            "id": "mbpp-val-551",
+            "tokens": 48,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "exception"
+          },
+          "mbpp-val-583": {
+            "id": "mbpp-val-583",
+            "tokens": 64,
+            "finish": "stop",
+            "correct": 1,
+            "verdict": "pass"
+          },
+          "mbpp-val-571": {
+            "id": "mbpp-val-571",
+            "tokens": 112,
+            "finish": "stop",
+            "correct": 0,
+            "verdict": "wrong"
+          }
+        }
+      }
+    }
+  }
+}

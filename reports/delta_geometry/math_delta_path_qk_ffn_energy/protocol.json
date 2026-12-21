@@ -1,0 +1,65 @@
+{
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_fused_qk_ffn_energy.py": "89f97ab89303525d91fd0b860b5da52c669bdccc9feafc639fb96163402cfeec",
+    "reports/delta_geometry/math_delta_path_qk_ffn_prefill_norm/protocol.json": "5c584a93b7c8e177d21e0eee4adc03bb532ce9a7f664c4d3cb9235b3de729555",
+    "reports/delta_geometry/math_delta_path_qk_ffn_prefill_norm/result.json": "bb255b366a621f3346ba8bdb3b0a750793b165e1505eb3207c792e4ff34155a6",
+    "src/drydistill/compact_olmo3_energy.py": "bf44c7725f8e4416cbf0288d0e035faed68af29d3edc4b8b45b35dd9f84e1154",
+    "src/drydistill/compact_decode_norm.py": "86251ee8a2f1dc42c998c4db8d041b85e3cdcda14fc0d5890a5551572c6dd6d4",
+    "src/drydistill/compact_olmo3_decode_norm.py": "a6979e0f4e26f3b488a2088b83901466f98667847e87fcf51ab21cc91b585f7b"
+  },
+  "cases": {
+    "c4": {
+      "id": "c4-host-holdout-3-004730",
+      "dataset": "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl",
+      "data_sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "prompt_tokens": 512,
+      "prefix_sha256": "6ca66077c2d0b23cdc46187505cbb3f4c112ef46c04757289a9d049e08d5e2a3",
+      "first_256_sha256": "36e21ba40e9bcbabfa4c820bfd612f3822e96fed2759a66d4a7d47ec093ac6f4",
+      "suffix_sha256": "df7f8673d943ec6b7702082b6395ff80165b907c3a5334fd7e0ea6d4a4bbc749"
+    },
+    "pg19": {
+      "id": "pg19-validation-49091",
+      "dataset": "data/pg19_long/wiki_pg19_validation.jsonl",
+      "data_sha256": "3658731d0f69813317d161a4eac249f157ab50d790d16d78f1a861aed57aed79",
+      "prompt_tokens": 800,
+      "prefix_sha256": "3b16bfd9b8c6f320efb2927c444f049e1bf38e4a1211862b0973a421a9806f4b",
+      "first_256_sha256": "91cf0a090762e4c27317f50c94eafb6170bc1f471f03632fa7f47f84fc6aa426",
+      "suffix_sha256": "6536c6151cbf04d9ccd932528525e26f567e9a67a73ae1cb4a7ce2ea8267b232"
+    }
+  },
+  "checkpoints": {
+    "dense": {
+      "path": "/tmp/dry_disutil_20261218/math_delta_path/directional",
+      "params": 7298011136,
+      "receipt_sha256": "b9c67cc49ac64a2fa4d6f455d12efae05f46729eec40e9f08aec257a02399851",
+      "shards": {
+        "model-00001-of-00003.safetensors": "1c5c0c02d60b8b03667db664c95b6c2021c723b221468ad1d5a99b87bef775dd",
+        "model-00002-of-00003.safetensors": "2871ba7e93a29c3244657b33db3d70d685e1356c209a6181f651a389369f9cbb",
+        "model-00003-of-00003.safetensors": "7ef282c8e6c7bcfdfe68bbfa4a369877b2afa424be6f3494748a829a2baf9447"
+      },
+      "config_sha256": "277d7ea5c6159d4c2d6986a8a23757d1ef06acaa7abc2c40e0513446f7db0f85"
+    },
+    "ffn128": {
+      "path": "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128",
+      "params": 6932262912,
+      "receipt_sha256": "bb3ee6b9b19db9d4cef941c304e70616955901b975a925922e38c91e885d9d61",
+      "shards": {
+        "model.safetensors": "ab4a9b36ec3ecd7428cdbc7e87216583148f9c21d30f212362923e63ecd11cad"
+      },
+      "config_sha256": "8388a601fd6a2f1fe80660228b5f3f87fe5328e43a44d3d2f3a60ae616383f83"
+    }
+  },
+  "context_cache": 896,
+  "batch": 1,
+  "decode_steps": 64,
+  "rounds": 9,
+  "roles": [
+    "dense",
+    "prefill_decode",
+    "fused_energy"
+  ],
+  "change": "Move only each scalar FP32 sqrt and round-to-nearest-even BF16 materialization into the first paired restored-squares kernel. BF16 GEMVs, rank and diagonal FP32 reductions and their addition, FP32 RMS reductions, gain and final BF16 writeback retain the validated operators.",
+  "precision": "Both independent real prefixes, compare same-weight two graphs: all 64 first-real-step Q/K norm projections, all 65 forced full-vocabulary BF16 vectors, and all 64 free IDs must match. Also match the archived combined-graph logits SHA and the free IDs on both prefixes.",
+  "timing": "Dense, exact previous combined FFN128, and new FFN128 scalar fusion use B1 whole-step graphs, same cache and 64 original continuation tokens. Both students use the same optimized prefill. Perform one warm round and nine rotated paired time rounds.",
+  "near_dense_request_upper_percent": 5.0
+}

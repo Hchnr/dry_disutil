@@ -1,0 +1,95 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_fixed_shape_teachers.py": "476aeab984d0d1cfe36f3252500f9353abfccaf1aa8d74886a5b4966d0cee316",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_fixed_shape_decode.py": "d467fb60faf47071deebc18d870f62ed11a87d695549efb18a34f7ba5b14c246",
+    "reports/delta_geometry/olmo3_think_complementarity/masked_probability_qk/cold/fixed_shape_decode/protocol.json": "0964de28802c1be0c002a7949799dcb11ace7535ad0246334aceb8c597bea750",
+    "reports/delta_geometry/olmo3_think_complementarity/masked_probability_qk/cold/fixed_shape_decode/result.json": "2b7c3dac83004f94f02924a50d42483c159eb7eddfb066638056769b4561d671",
+    "reports/delta_geometry/olmo3_think_complementarity/prefix_posterior_transfer/protocol.json": "58962cf705090d03cd1ea8a29bca5128113536df3f6157b86a1d5809b41c3e95",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/masked_probability_qk/cold/cases.json": "2ccb663b31c7c6e9c6e12c6291cd5af6f9a9232dee05b1567b5b820bbe31a446"
+  },
+  "models": {
+    "anchor": {
+      "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked",
+      "shards": {
+        "model.safetensors": "33a0a644ffb511bdca87fbd74449644527c1d79aed9050283760bba8be8ad512"
+      },
+      "receipt": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked.json"
+    },
+    "think": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model",
+      "shards": {
+        "model-00001-of-00003.safetensors": "611c266f99a1e0575ba9f595e2f44e103aaa03a0c83b244725d6598aee934a7d",
+        "model-00002-of-00003.safetensors": "a032a27f1768184ad0d955752e3564c14b7d1c673d1630f0df7429a439da4f41",
+        "model-00003-of-00003.safetensors": "50ba91f88796c1ed04cacdb9271fa02d213722734dffe05d399eb27bcff7129b"
+      }
+    }
+  },
+  "parameters": 7298011136,
+  "decoder": {
+    "physical_batch": 8,
+    "prompt_bucket": 64,
+    "max_prompt": 192
+  },
+  "caps": {
+    "math": 2048,
+    "code": 1536
+  },
+  "stops": [
+    100257,
+    100265
+  ],
+  "controls": [
+    "native",
+    "fixed"
+  ],
+  "proof_batch_sizes": [
+    1,
+    4,
+    8
+  ],
+  "proof_histories": [
+    {
+      "path": "path_0030",
+      "actions": 20
+    },
+    {
+      "path": "path_0033",
+      "actions": 27
+    },
+    {
+      "path": "path_0048",
+      "actions": 34
+    },
+    {
+      "path": "path_0051",
+      "actions": 26
+    },
+    {
+      "path": "path_0000",
+      "actions": 33
+    },
+    {
+      "path": "path_0003",
+      "actions": 25
+    },
+    {
+      "path": "path_0018",
+      "actions": 32
+    },
+    {
+      "path": "path_0021",
+      "actions": 24
+    }
+  ],
+  "score_batch_sizes": [
+    4,
+    8
+  ],
+  "score_order": {
+    "4": "reverse input order",
+    "8": "original input order"
+  },
+  "seed": 20261220240,
+  "draws": 20000,
+  "scope": "Secondary comparison against both frozen complete teachers using the same 64 already exposed cases, fixed physical B8, run order, BF16 route, prompts, and stop rules. Compare the two fixed-geometry test students to the strongest actual teacher, reselecting that endpoint per paired bootstrap draw. No selected or modified weights."
+}

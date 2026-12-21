@@ -1,0 +1,1762 @@
+{
+  "original_file": "math_code_channel_mbpp_lock.json",
+  "original_sha256": "36416cc281361c7de57fd70b7b6f4443e0928206bdc091abc2b2182281bcff1d",
+  "omitted_payload_fields": {
+    "input": 128,
+    "prefix": 1,
+    "prompt": 1,
+    "question": 71
+  },
+  "public_evidence": {
+    "source_revision": "f82046ba5aabbbb427dbfd38a254d26bff08b533",
+    "source_sha256": "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f",
+    "script_sha256": "e8290509942791c938a8b8231a87721b70b872a1b4cba7354a4e9a3fc9a8c7b8",
+    "channel_lock_sha256": "7b56483e7558b7b5ed0ee6f996b226d5152b5a780c090f150c7e9e27273db784",
+    "diagnostic_sha256": "8fdc20b129fbb61d9834bea2a53b7d644c9b8d070e24e9b26f4d05cd1344d30e",
+    "checkpoints": {
+      "olmo-code": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c",
+      "math31-the-let-phase-on-code": "bdde0974344a3a89810f539375989c2b5d48099202b42a2b72217a48f35d4b25",
+      "math31-code-gated-channels": "23714b801553cc2402525c39231765e62851fd119bbf606169aea2644bea6137"
+    },
+    "settings": {
+      "version": "olmo3-dry-v1",
+      "seed": 20261217,
+      "math": {
+        "max_new": 512,
+        "suffix": "\n\nRemember to put your answer on its own line after \"Answer:\"\n"
+      },
+      "human": {
+        "max_new": 384,
+        "prompt": "raw function completion"
+      },
+      "mbpp": {
+        "max_new": 384
+      },
+      "decoder": "greedy",
+      "bos": false,
+      "stops": [
+        100257,
+        100265
+      ],
+      "batch_size": 24,
+      "cache_length": 896,
+      "bootstrap": 10000,
+      "tokenizer": "data/models/olmo-math/tokenizer.json"
+    },
+    "calibration_tokens": 0,
+    "formal_gate": false,
+    "cohort": [
+      {
+        "row": {
+          "id": "mbpp-test-354",
+          "task": "mbpp_diag",
+          "question": "Write a function to find t-nth term of arithemetic progression.",
+          "tests": [
+            "assert tn_ap(1,5,2)==9",
+            "assert tn_ap(2,6,4)==22",
+            "assert tn_ap(1,4,5)==16"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-298",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert intersection_nested_lists( [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],[[12, 18, 23, 25, 45], [7, 11, 19, 24, 28], [1, 5, 8, 18, 15, 16]])==[[12], [7, 11], [1, 5, 8]]",
+            "assert intersection_nested_lists([[2, 3, 1], [4, 5], [6, 8]], [[4, 5], [6, 8]])==[[], []]",
+            "assert intersection_nested_lists(['john','amal','joel','george'],[['john'],['jack','john','mary'],['howard','john'],['jude']])==[['john'], ['john'], ['john'], []]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-27",
+          "task": "mbpp_diag",
+          "question": "Write a python function to remove all digits from a list of strings.",
+          "tests": [
+            "assert remove(['4words', '3letters', '4digits']) == ['words', 'letters', 'digits']",
+            "assert remove(['28Jan','12Jan','11Jan']) == ['Jan','Jan','Jan']",
+            "assert remove(['wonder1','wonder2','wonder3']) == ['wonder','wonder','wonder']"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-433",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert check_greater([1, 2, 3, 4, 5], 4) == 'No, entered number is less than those in the array'",
+            "assert check_greater([2, 3, 4, 5, 6], 8) == 'Yes, the entered number is greater than those in the array'",
+            "assert check_greater([9, 7, 4, 8, 6, 1], 11) == 'Yes, the entered number is greater than those in the array'"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-206",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert concatenate_elements((\"DSP \", \"IS \", \"BEST \", \"FOR \", \"ALL \", \"UTS\")) == ('DSP IS ', 'IS BEST ', 'BEST FOR ', 'FOR ALL ', 'ALL UTS')",
+            "assert concatenate_elements((\"RES \", \"IS \", \"BEST \", \"FOR \", \"ALL \", \"QESR\")) == ('RES IS ', 'IS BEST ', 'BEST FOR ', 'FOR ALL ', 'ALL QESR')",
+            "assert concatenate_elements((\"MSAM\", \"IS \", \"BEST \", \"FOR \", \"ALL \", \"SKD\")) == ('MSAMIS ', 'IS BEST ', 'BEST FOR ', 'FOR ALL ', 'ALL SKD')"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-228",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert all_Bits_Set_In_The_Given_Range(4,1,2) == True",
+            "assert all_Bits_Set_In_The_Given_Range(17,2,4) == True",
+            "assert all_Bits_Set_In_The_Given_Range(39,4,6) == False"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-505",
+          "task": "mbpp_diag",
+          "question": "Write a function to move all zeroes to the end of the given array.",
+          "tests": [
+            "assert re_order([6, 0, 8, 2, 3, 0, 4, 0, 1]) == [6, 8, 2, 3, 4, 1, 0, 0, 0]",
+            "assert re_order([4, 0, 2, 7, 0, 9, 0, 12, 0]) == [4, 2, 7, 9, 12, 0, 0, 0, 0]",
+            "assert re_order([3, 11, 0, 74, 14, 0, 1, 0, 2]) == [3, 11, 74, 14, 1, 2, 0, 0, 0]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-49",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert specified_element([[1, 2, 3, 2], [4, 5, 6, 2], [7, 1, 9, 5]],0)==[1, 4, 7]",
+            "assert specified_element([[1, 2, 3, 2], [4, 5, 6, 2], [7, 1, 9, 5]],2)==[3, 6, 9]",
+            "assert specified_element([[1, 2, 3, 2], [4, 5, 6, 2], [7, 1, 9, 5]],1)==[2,5,1]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-357",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert find_max([(2, 4), (6, 7), (5, 1), (6, 10), (8, 7)]) == 10",
+            "assert find_max([(3, 5), (7, 8), (6, 2), (7, 11), (9, 8)]) == 11",
+            "assert find_max([(4, 6), (8, 9), (7, 3), (8, 12), (10, 9)]) == 12"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-362",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert max_occurrences([1,2,3,1,2,3,12,4,2]) ==  2",
+            "assert max_occurrences([1,2,6,7,0,1,0,1,0]) == 1,0",
+            "assert max_occurrences([1,2,3,1,2,4,1]) == 1"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-313",
+          "task": "mbpp_diag",
+          "question": "Write a python function to print positive numbers in a list.",
+          "tests": [
+            "assert pos_nos([-1,-2,1,2]) == 1,2",
+            "assert pos_nos([3,4,-5]) == 3,4",
+            "assert pos_nos([-2,-3,1]) == 1"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-499",
+          "task": "mbpp_diag",
+          "question": "Write a function to find the diameter of a circle.",
+          "tests": [
+            "assert diameter_circle(10)==20",
+            "assert diameter_circle(40)==80",
+            "assert diameter_circle(15)==30"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-469",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert max_profit([1, 5, 2, 3, 7, 6, 4, 5], 3) == 10",
+            "assert max_profit([2, 4, 7, 5, 4, 3, 5], 2) == 7",
+            "assert max_profit([10, 6, 8, 4, 2], 2) == 2"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-432",
+          "task": "mbpp_diag",
+          "question": "Write a function to find the median of a trapezium.",
+          "tests": [
+            "assert median_trapezium(15,25,35)==20",
+            "assert median_trapezium(10,20,30)==15",
+            "assert median_trapezium(6,9,4)==7.5"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-75",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert find_tuples([(6, 24, 12), (7, 9, 6), (12, 18, 21)], 6) == '[(6, 24, 12)]'",
+            "assert find_tuples([(5, 25, 30), (4, 2, 3), (7, 8, 9)], 5) == '[(5, 25, 30)]'",
+            "assert find_tuples([(7, 9, 16), (8, 16, 4), (19, 17, 18)], 4) == '[(8, 16, 4)]'"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-497",
+          "task": "mbpp_diag",
+          "question": "Write a function to find the surface area of a cone.",
+          "tests": [
+            "assert surfacearea_cone(5,12)==282.7433388230814",
+            "assert surfacearea_cone(10,15)==880.5179353159282",
+            "assert surfacearea_cone(19,17)==2655.923961165254"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-457",
+          "task": "mbpp_diag",
+          "question": "Write a python function to find the sublist having minimum length.",
+          "tests": [
+            "assert Find_Min([[1],[1,2],[1,2,3]]) == [1]",
+            "assert Find_Min([[1,1],[1,1,1],[1,2,7,8]]) == [1,1]",
+            "assert Find_Min([['x'],['x','y'],['x','y','z']]) == ['x']"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-240",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert replace_list([1, 3, 5, 7, 9, 10],[2, 4, 6, 8])==[1, 3, 5, 7, 9, 2, 4, 6, 8]",
+            "assert replace_list([1,2,3,4,5],[5,6,7,8])==[1,2,3,4,5,6,7,8]",
+            "assert replace_list([\"red\",\"blue\",\"green\"],[\"yellow\"])==[\"red\",\"blue\",\"yellow\"]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-61",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert count_Substrings('112112',6) == 6",
+            "assert count_Substrings('111',3) == 6",
+            "assert count_Substrings('1101112',7) == 12"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-29",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert get_Odd_Occurrence([1,2,3,1,2,3,1],7) == 1",
+            "assert get_Odd_Occurrence([1,2,3,2,3,1,3],7) == 3",
+            "assert get_Odd_Occurrence([2,3,5,4,5,2,4,3,5,2,4,4,2],13) == 5"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-393",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert max_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(3, [13, 15, 17])",
+            "assert max_length_list([[1,2,3,4,5],[1,2,3,4],[1,2,3],[1,2],[1]])==(5,[1,2,3,4,5])",
+            "assert max_length_list([[3,4,5],[6,7,8,9],[10,11,12]])==(4,[6,7,8,9])"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-406",
+          "task": "mbpp_diag",
+          "question": "Write a python function to find the parity of a given number.",
+          "tests": [
+            "assert find_Parity(12) == \"Even Parity\"",
+            "assert find_Parity(7) == \"Odd Parity\"",
+            "assert find_Parity(10) == \"Even Parity\""
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-292",
+          "task": "mbpp_diag",
+          "question": "Write a python function to find quotient of two numbers.",
+          "tests": [
+            "assert find(10,3) == 3",
+            "assert find(4,2) == 2",
+            "assert find(20,5) == 4"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-17",
+          "task": "mbpp_diag",
+          "question": "Write a function to find the perimeter of a square.",
+          "tests": [
+            "assert square_perimeter(10)==40",
+            "assert square_perimeter(5)==20",
+            "assert square_perimeter(4)==16"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-21",
+          "task": "mbpp_diag",
+          "question": "Write a function to find m number of multiples of n.",
+          "tests": [
+            "assert multiples_of_num(4,3)== [3,6,9,12]",
+            "assert multiples_of_num(2,5)== [5,10]",
+            "assert multiples_of_num(9,2)== [2,4,6,8,10,12,14,16,18]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-344",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert count_Odd_Squares(5,100) == 8",
+            "assert count_Odd_Squares(8,65) == 6",
+            "assert count_Odd_Squares(2,5) == 1"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-74",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert is_samepatterns([\"red\",\"green\",\"green\"], [\"a\", \"b\", \"b\"])==True ",
+            "assert is_samepatterns([\"red\",\"green\",\"greenn\"], [\"a\",\"b\",\"b\"])==False ",
+            "assert is_samepatterns([\"red\",\"green\",\"greenn\"], [\"a\",\"b\"])==False "
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-413",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert extract_nth_element([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)] ,0)==['Greyson Fulton', 'Brady Kent', 'Wyatt Knott', 'Beau Turnbull']",
+            "assert extract_nth_element([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)] ,2)==[99, 96, 94, 98]",
+            "assert extract_nth_element([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)],1)==[98, 97, 91, 94]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-147",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert max_path_sum([[1, 0, 0], [4, 8, 0], [1, 5, 3]], 2, 2) == 14",
+            "assert max_path_sum([[13, 0, 0], [7, 4, 0], [2, 4, 6]], 2, 2) == 24 ",
+            "assert max_path_sum([[2, 0, 0], [11, 18, 0], [21, 25, 33]], 2, 2) == 53"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-460",
+          "task": "mbpp_diag",
+          "question": "Write a python function to get the first element of each sublist.",
+          "tests": [
+            "assert Extract([[1, 2], [3, 4, 5], [6, 7, 8, 9]]) == [1, 3, 6]",
+            "assert Extract([[1,2,3],[4, 5]]) == [1,4]",
+            "assert Extract([[9,8,1],[1,2]]) == [9,1]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-229",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "assert re_arrange_array([12, -14, -26, 13, 15], 5) == [-14, -26, 12, 13, 15]",
+            "assert re_arrange_array([10, 24, 36, -42, -39, -78, 85], 7) == [-42, -39, -78, 10, 24, 36, 85]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-247",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert lps(\"TENS FOR TENS\") == 5 ",
+            "assert lps(\"CARDIO FOR CARDS\") == 7",
+            "assert lps(\"PART OF THE JOURNEY IS PART\") == 9 "
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-84",
+          "task": "mbpp_diag",
+          "question": "Write a function to find the n-th number in newman conway sequence.",
+          "tests": [
+            "assert sequence(10) == 6",
+            "assert sequence(2) == 1",
+            "assert sequence(3) == 2"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-93",
+          "task": "mbpp_diag",
+          "question": "Write a function to calculate the value of 'a' to the power 'b'.",
+          "tests": [
+            "assert power(3,4) == 81",
+            "assert power(2,3) == 8",
+            "assert power(5,5) == 3125"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-328",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert rotate_left([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],3,4)==[4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4]",
+            "assert rotate_left([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],2,2)==[3, 4, 5, 6, 7, 8, 9, 10, 1, 2]",
+            "assert rotate_left([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],5,2)==[6, 7, 8, 9, 10, 1, 2]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-487",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert sort_tuple([(1, 3), (3, 2), (2, 1)] ) == [(2, 1), (3, 2), (1, 3)]",
+            "assert sort_tuple([(2, 4), (3, 3), (1, 1)] ) == [(1, 1), (3, 3), (2, 4)]",
+            "assert sort_tuple([(3, 9), (6, 7), (4, 3)] ) == [(4, 3), (6, 7), (3, 9)]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-184",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert greater_specificnum([220, 330, 500],200)==True",
+            "assert greater_specificnum([12, 17, 21],20)==False",
+            "assert greater_specificnum([1,2,3,4],10)==False"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-116",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert tuple_to_int((1,2,3))==123",
+            "assert tuple_to_int((4,5,6))==456",
+            "assert tuple_to_int((5,6,7))==567"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-178",
+          "task": "mbpp_diag",
+          "question": "Write a function to search some literals strings in a string.",
+          "tests": [
+            "assert string_literals(['language'],'python language')==('Matched!')",
+            "assert string_literals(['program'],'python language')==('Not Matched!')",
+            "assert string_literals(['python'],'programming language')==('Not Matched!')"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-136",
+          "task": "mbpp_diag",
+          "question": "Write a function to calculate electricity bill.",
+          "tests": [
+            "assert cal_electbill(75)==246.25",
+            "assert cal_electbill(265)==1442.75",
+            "assert cal_electbill(100)==327.5"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-496",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert heap_queue_smallest( [25, 35, 22, 85, 14, 65, 75, 25, 58],3)==[14, 22, 25] ",
+            "assert heap_queue_smallest( [25, 35, 22, 85, 14, 65, 75, 25, 58],2)==[14, 22]",
+            "assert heap_queue_smallest( [25, 35, 22, 85, 14, 65, 75, 22, 58],5)==[14, 22, 22, 25, 35]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-180",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429",
+            "assert distance_lat_long(10.5,20.5,30.5,40.5)==6069.397933300514",
+            "assert distance_lat_long(10,20,30,40)==6783.751974994595"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-458",
+          "task": "mbpp_diag",
+          "question": "Write a function to find the area of a rectangle.",
+          "tests": [
+            "assert rectangle_area(10,20)==200",
+            "assert rectangle_area(10,5)==50",
+            "assert rectangle_area(4,2)==8"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-69",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert is_sublist([2,4,3,5,7],[3,7])==False",
+            "assert is_sublist([2,4,3,5,7],[4,3])==True",
+            "assert is_sublist([2,4,3,5,7],[1,6])==False"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-242",
+          "task": "mbpp_diag",
+          "question": "Write a function to count total characters in a string.",
+          "tests": [
+            "assert count_charac(\"python programming\")==18",
+            "assert count_charac(\"language\")==8",
+            "assert count_charac(\"words\")==5"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-490",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert extract_symmetric([(6, 7), (2, 3), (7, 6), (9, 8), (10, 2), (8, 9)] ) == {(8, 9), (6, 7)}",
+            "assert extract_symmetric([(7, 8), (3, 4), (8, 7), (10, 9), (11, 3), (9, 10)] ) == {(9, 10), (7, 8)}",
+            "assert extract_symmetric([(8, 9), (4, 5), (9, 8), (11, 10), (12, 4), (10, 11)] ) == {(8, 9), (10, 11)}"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-285",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert text_match_two_three(\"ac\")==('Not matched!')",
+            "assert text_match_two_three(\"dc\")==('Not matched!')",
+            "assert text_match_two_three(\"abbbba\")==('Found a match!')"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-163",
+          "task": "mbpp_diag",
+          "question": "Write a function to calculate the area of a regular polygon.",
+          "tests": [
+            "assert area_polygon(4,20)==400.00000000000006",
+            "assert area_polygon(10,15)==1731.1969896610804",
+            "assert area_polygon(9,7)==302.90938549487214"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-203",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert hamming_Distance(4,8) == 2",
+            "assert hamming_Distance(2,4) == 2",
+            "assert hamming_Distance(1,2) == 2"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-59",
+          "task": "mbpp_diag",
+          "question": "Write a function to find the nth octagonal number.",
+          "tests": [
+            "assert is_octagonal(5) == 65",
+            "assert is_octagonal(10) == 280",
+            "assert is_octagonal(15) == 645"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-403",
+          "task": "mbpp_diag",
+          "question": "Write a function to check if a url is valid or not using regex.",
+          "tests": [
+            "assert is_valid_URL(\"https://www.google.com\") == True",
+            "assert is_valid_URL(\"https:/www.gmail.com\") == False",
+            "assert is_valid_URL(\"https:// www.redit.com\") == False"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-410",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert min_val(['Python', 3, 2, 4, 5, 'version'])==2",
+            "assert min_val(['Python', 15, 20, 25])==15",
+            "assert min_val(['Python', 30, 20, 40, 50, 'version'])==20"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-122",
+          "task": "mbpp_diag",
+          "question": "Write a function to find n’th smart number.",
+          "tests": [
+            "assert smartNumber(1) == 30",
+            "assert smartNumber(50) == 273",
+            "assert smartNumber(1000) == 2664"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-445",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert index_multiplication(((1, 3), (4, 5), (2, 9), (1, 10)),((6, 7), (3, 9), (1, 1), (7, 3)) ) == ((6, 21), (12, 45), (2, 9), (7, 30))",
+            "assert index_multiplication(((2, 4), (5, 6), (3, 10), (2, 11)),((7, 8), (4, 10), (2, 2), (8, 4)) ) == ((14, 32), (20, 60), (6, 20), (16, 44))",
+            "assert index_multiplication(((3, 5), (6, 7), (4, 11), (3, 12)),((8, 9), (5, 11), (3, 3), (9, 5)) ) == ((24, 45), (30, 77), (12, 33), (27, 60))"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-227",
+          "task": "mbpp_diag",
+          "question": "Write a function to find minimum of three numbers.",
+          "tests": [
+            "assert min_of_three(10,20,0)==0",
+            "assert min_of_three(19,15,18)==15",
+            "assert min_of_three(-10,-20,-30)==-30"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-329",
+          "task": "mbpp_diag",
+          "question": "Write a python function to count negative numbers in a list.",
+          "tests": [
+            "assert neg_count([-1,-2,3,-4,-5]) == 4",
+            "assert neg_count([1,2,3]) == 0",
+            "assert neg_count([1,2,-3,-10,20]) == 2"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-504",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert sum_Of_Series(5) == 225",
+            "assert sum_Of_Series(2) == 9",
+            "assert sum_Of_Series(3) == 36"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-370",
+          "task": "mbpp_diag",
+          "question": "Write a function to sort a tuple by its float element.",
+          "tests": [
+            "assert float_sort([('item1', '12.20'), ('item2', '15.10'), ('item3', '24.5')])==[('item3', '24.5'), ('item2', '15.10'), ('item1', '12.20')] ",
+            "assert float_sort([('item1', '15'), ('item2', '10'), ('item3', '20')])==[('item3', '20'), ('item1', '15'), ('item2', '10')] ",
+            "assert float_sort([('item1', '5'), ('item2', '10'), ('item3', '14')])==[('item3', '14'), ('item2', '10'), ('item1', '5')] "
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-401",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert add_nested_tuples(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1, 1), (7, 3))) == ((7, 10), (7, 14), (3, 10), (8, 13))",
+            "assert add_nested_tuples(((2, 4), (5, 6), (3, 10), (2, 11)), ((7, 8), (4, 10), (2, 2), (8, 4))) == ((9, 12), (9, 16), (5, 12), (10, 15))",
+            "assert add_nested_tuples(((3, 5), (6, 7), (4, 11), (3, 12)), ((8, 9), (5, 11), (3, 3), (9, 5))) == ((11, 14), (11, 18), (7, 14), (12, 17))"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-468",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert max_product([3, 100, 4, 5, 150, 6], 6) == 45000 ",
+            "assert max_product([4, 42, 55, 68, 80], 5) == 50265600",
+            "assert max_product([10, 22, 9, 33, 21, 50, 41, 60], 8) == 21780000 "
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-408",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert k_smallest_pairs([1,3,7],[2,4,6],2)==[[1, 2], [1, 4]]",
+            "assert k_smallest_pairs([1,3,7],[2,4,6],1)==[[1, 2]]",
+            "assert k_smallest_pairs([1,3,7],[2,4,6],7)==[[1, 2], [1, 4], [3, 2], [1, 6], [3, 4], [3, 6], [7, 2]]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-207",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert find_longest_repeating_subseq(\"AABEBCDD\") == 3",
+            "assert find_longest_repeating_subseq(\"aabb\") == 2",
+            "assert find_longest_repeating_subseq(\"aab\") == 1"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-277",
+          "task": "mbpp_diag",
+          "question": "Write a function to filter a dictionary based on values.",
+          "tests": [
+            "assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},170)=={'Cierra Vega': 175, 'Alden Cantrell': 180, 'Pierre Cox': 190}",
+            "assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},180)=={ 'Alden Cantrell': 180, 'Pierre Cox': 190}",
+            "assert dict_filter({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190},190)=={ 'Pierre Cox': 190}"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-442",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert positive_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8])==0.54",
+            "assert positive_count([2, 1, 2, -1, -5, 6, 4, -3, -2, 3, 4, 6, 8])==0.69",
+            "assert positive_count([2, 4, -6, -9, 11, -12, 14, -5, 17])==0.56"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-474",
+          "task": "mbpp_diag",
+          "question": "Write a function to replace characters in a string.",
+          "tests": [
+            "assert replace_char(\"polygon\",'y','l')==(\"pollgon\")",
+            "assert replace_char(\"character\",'c','a')==(\"aharaater\")",
+            "assert replace_char(\"python\",'l','a')==(\"python\")"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-482",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert match(\"Geeks\") == 'Yes'",
+            "assert match(\"geeksforGeeks\") == 'Yes'",
+            "assert match(\"geeks\") == 'No'"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-500",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert concatenate_elements(['hello','there','have','a','rocky','day'] ) == '  hello there have a rocky day'",
+            "assert concatenate_elements([ 'Hi', 'there', 'How','are', 'you'] ) == '  Hi there How are you'",
+            "assert concatenate_elements([ 'Part', 'of', 'the','journey', 'is', 'end'] ) == '  Part of the journey is end'"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-57",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert find_Max_Num([1,2,3],3) == 321",
+            "assert find_Max_Num([4,5,6,1],4) == 6541",
+            "assert find_Max_Num([1,2,3,9],4) == 9321"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-177",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert answer(3,8) == (3,6)",
+            "assert answer(2,6) == (2,4)",
+            "assert answer(1,3) == (1,2)"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-291",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert count_no_of_ways(2, 4) == 16",
+            "assert count_no_of_ways(3, 2) == 6",
+            "assert count_no_of_ways(4, 4) == 228"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-269",
+          "task": "mbpp_diag",
+          "question": "Write a function to find the ascii value of a character.",
+          "tests": [
+            "assert ascii_value('A')==65",
+            "assert ascii_value('R')==82",
+            "assert ascii_value('S')==83"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-294",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert max_val(['Python', 3, 2, 4, 5, 'version'])==5",
+            "assert max_val(['Python', 15, 20, 25])==25",
+            "assert max_val(['Python', 30, 20, 40, 50, 'version'])==50"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-391",
+          "task": "mbpp_diag",
+          "question": "Write a function to convert more than one list to nested dictionary.",
+          "tests": [
+            "assert convert_list_dictionary([\"S001\", \"S002\", \"S003\", \"S004\"],[\"Adina Park\", \"Leyton Marsh\", \"Duncan Boyle\", \"Saim Richards\"] ,[85, 98, 89, 92])==[{'S001': {'Adina Park': 85}}, {'S002': {'Leyton Marsh': 98}}, {'S003': {'Duncan Boyle': 89}}, {'S004': {'Saim Richards': 92}}]",
+            "assert convert_list_dictionary([\"abc\",\"def\",\"ghi\",\"jkl\"],[\"python\",\"program\",\"language\",\"programs\"],[100,200,300,400])==[{'abc':{'python':100}},{'def':{'program':200}},{'ghi':{'language':300}},{'jkl':{'programs':400}}]",
+            "assert convert_list_dictionary([\"A1\",\"A2\",\"A3\",\"A4\"],[\"java\",\"C\",\"C++\",\"DBMS\"],[10,20,30,40])==[{'A1':{'java':10}},{'A2':{'C':20}},{'A3':{'C++':30}},{'A4':{'DBMS':40}}]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-364",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert min_flip_to_make_string_alternate(\"0001010111\") == 2",
+            "assert min_flip_to_make_string_alternate(\"001\") == 1",
+            "assert min_flip_to_make_string_alternate(\"010111011\") == 2 "
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-158",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert min_Ops([2,2,2,2],4,3) == 0",
+            "assert min_Ops([4,2,6,8],4,3) == -1",
+            "assert min_Ops([21,33,9,45,63],5,6) == 24"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-478",
+          "task": "mbpp_diag",
+          "question": "Write a function to remove lowercase substrings from a given string.",
+          "tests": [
+            "assert remove_lowercase(\"PYTHon\")==('PYTH')",
+            "assert remove_lowercase(\"FInD\")==('FID')",
+            "assert remove_lowercase(\"STRinG\")==('STRG')"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-338",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert count_Substring_With_Equal_Ends('aba') == 4",
+            "assert count_Substring_With_Equal_Ends('abcab') == 7",
+            "assert count_Substring_With_Equal_Ends('abc') == 3"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-399",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert bitwise_xor((10, 4, 6, 9), (5, 2, 3, 3)) == (15, 6, 5, 10)",
+            "assert bitwise_xor((11, 5, 7, 10), (6, 3, 4, 4)) == (13, 6, 3, 14)",
+            "assert bitwise_xor((12, 6, 8, 11), (7, 4, 5, 6)) == (11, 2, 13, 13)"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-253",
+          "task": "mbpp_diag",
+          "question": "Write a python function to count integers from a given list.",
+          "tests": [
+            "assert count_integer([1,2,'abc',1.2]) == 2",
+            "assert count_integer([1,2,3]) == 3",
+            "assert count_integer([1,1.2,4,5.1]) == 2"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-132",
+          "task": "mbpp_diag",
+          "question": "Write a function to convert tuple to a string.",
+          "tests": [
+            "assert tup_string(('e', 'x', 'e', 'r', 'c', 'i', 's', 'e', 's'))==(\"exercises\")",
+            "assert tup_string(('p','y','t','h','o','n'))==(\"python\")",
+            "assert tup_string(('p','r','o','g','r','a','m'))==(\"program\")"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-208",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert is_decimal('123.11') == True",
+            "assert is_decimal('0.21') == True",
+            "assert is_decimal('123.1214') == False"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-182",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert find_character(\"ThisIsGeeksforGeeks\") == (['T', 'I', 'G', 'G'], ['h', 'i', 's', 's', 'e', 'e', 'k', 's', 'f', 'o', 'r', 'e', 'e', 'k', 's'], [], [])",
+            "assert find_character(\"Hithere2\") == (['H'], ['i', 't', 'h', 'e', 'r', 'e'], ['2'], [])",
+            "assert find_character(\"HeyFolks32\") == (['H', 'F'], ['e', 'y', 'o', 'l', 'k', 's'], ['3', '2'], [])"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-135",
+          "task": "mbpp_diag",
+          "question": "Write a function to find the nth hexagonal number.",
+          "tests": [
+            "assert hexagonal_num(10) == 190",
+            "assert hexagonal_num(5) == 45",
+            "assert hexagonal_num(7) == 91"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-43",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert text_match(\"aab_cbbbc\") == 'Found a match!'",
+            "assert text_match(\"aab_Abbbc\") == 'Not matched!'",
+            "assert text_match(\"Aaab_abbbc\") == 'Not matched!'"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-86",
+          "task": "mbpp_diag",
+          "question": "Write a function to find nth centered hexagonal number.",
+          "tests": [
+            "assert centered_hexagonal_number(10) == 271",
+            "assert centered_hexagonal_number(2) == 7",
+            "assert centered_hexagonal_number(9) == 217"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-198",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert largest_triangle(4,2)==10.392304845413264",
+            "assert largest_triangle(5,7)==4.639421805988064",
+            "assert largest_triangle(9,1)==105.2220865598093"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-484",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert remove_matching_tuple([('Hello', 'dude'), ('How', 'are'), ('you', '?')], [('Hello', 'dude'), ('How', 'are')]) == [('you', '?')]",
+            "assert remove_matching_tuple([('Part', 'of'), ('the', 'journey'), ('is ', 'end')], [('Journey', 'the'), ('is', 'end')]) == [('Part', 'of'), ('the', 'journey'), ('is ', 'end')]",
+            "assert remove_matching_tuple([('Its', 'been'), ('a', 'long'), ('day', 'without')], [('a', 'long'), ('my', 'friend')]) == [('Its', 'been'), ('day', 'without')]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-260",
+          "task": "mbpp_diag",
+          "question": "Write a function to find the nth newman–shanks–williams prime number.",
+          "tests": [
+            "assert newman_prime(3) == 7 ",
+            "assert newman_prime(4) == 17",
+            "assert newman_prime(5) == 41"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-161",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert remove_elements([1,2,3,4,5,6,7,8,9,10],[2,4,6,8])==[1, 3, 5, 7, 9, 10]",
+            "assert remove_elements([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],[1, 3, 5, 7])==[2, 4, 6, 8, 9, 10]",
+            "assert remove_elements([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],[5,7])==[1, 2, 3, 4, 6, 8, 9, 10]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-353",
+          "task": "mbpp_diag",
+          "question": "Write a function to remove a specified column from a given nested list.",
+          "tests": [
+            "assert remove_column([[1, 2, 3], [2, 4, 5], [1, 1, 1]],0)==[[2, 3], [4, 5], [1, 1]]",
+            "assert remove_column([[1, 2, 3], [-2, 4, -5], [1, -1, 1]],2)==[[1, 2], [-2, 4], [1, -1]]",
+            "assert remove_column([[1, 3], [5, 7], [1, 3], [13, 15, 17], [5, 7], [9, 11]],0)==[[3], [7], [3], [15, 17], [7], [11]]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-262",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert split_two_parts([1,1,2,3,4,4,5,1],3)==([1, 1, 2], [3, 4, 4, 5, 1])",
+            "assert split_two_parts(['a', 'b', 'c', 'd'],2)==(['a', 'b'], ['c', 'd'])",
+            "assert split_two_parts(['p', 'y', 't', 'h', 'o', 'n'],4)==(['p', 'y', 't', 'h'], ['o', 'n'])"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-103",
+          "task": "mbpp_diag",
+          "question": "Write a function to find eulerian number a(n, m).",
+          "tests": [
+            "assert eulerian_num(3, 1) == 4",
+            "assert eulerian_num(4, 1) == 11",
+            "assert eulerian_num(5, 3) == 26"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-501",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert num_comm_div(2,4) == 2",
+            "assert num_comm_div(2,8) == 2",
+            "assert num_comm_div(12,24) == 6"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-447",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert cube_nums([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])==[1, 8, 27, 64, 125, 216, 343, 512, 729, 1000]",
+            "assert cube_nums([10,20,30])==([1000, 8000, 27000])",
+            "assert cube_nums([12,15])==([1728, 3375])"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-30",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert count_Substring_With_Equal_Ends(\"abc\") == 3",
+            "assert count_Substring_With_Equal_Ends(\"abcda\") == 6",
+            "assert count_Substring_With_Equal_Ends(\"ab\") == 2"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-47",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert compute_Last_Digit(2,4) == 2",
+            "assert compute_Last_Digit(6,8) == 6",
+            "assert compute_Last_Digit(1,2) == 2"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-117",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert list_to_float( [(\"3\", \"4\"), (\"1\", \"26.45\"), (\"7.32\", \"8\"), (\"4\", \"8\")] ) == '[(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]'",
+            "assert list_to_float( [(\"4\", \"4\"), (\"2\", \"27\"), (\"4.12\", \"9\"), (\"7\", \"11\")] ) == '[(4.0, 4.0), (2.0, 27.0), (4.12, 9.0), (7.0, 11.0)]'",
+            "assert list_to_float( [(\"6\", \"78\"), (\"5\", \"26.45\"), (\"1.33\", \"4\"), (\"82\", \"13\")] ) == '[(6.0, 78.0), (5.0, 26.45), (1.33, 4.0), (82.0, 13.0)]'"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-509",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert average_Odd(9) == 5",
+            "assert average_Odd(5) == 3",
+            "assert average_Odd(11) == 6"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-481",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert is_subset_sum([3, 34, 4, 12, 5, 2], 6, 9) == True",
+            "assert is_subset_sum([3, 34, 4, 12, 5, 2], 6, 30) == False",
+            "assert is_subset_sum([3, 34, 4, 12, 5, 2], 6, 15) == True"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-404",
+          "task": "mbpp_diag",
+          "question": "Write a python function to find the minimum of two numbers.",
+          "tests": [
+            "assert minimum(1,2) == 1",
+            "assert minimum(-5,-4) == -5",
+            "assert minimum(0,0) == 0"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-115",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert empty_dit([{},{},{}])==True",
+            "assert empty_dit([{1,2},{},{}])==False",
+            "assert empty_dit({})==True"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-297",
+          "task": "mbpp_diag",
+          "question": "Write a function to flatten a given nested list structure.",
+          "tests": [
+            "assert flatten_list([0, 10, [20, 30], 40, 50, [60, 70, 80], [90, 100, 110, 120]])==[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120]",
+            "assert flatten_list([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[10, 20, 40, 30, 56, 25, 10, 20, 33, 40]",
+            "assert flatten_list([[1,2,3], [4,5,6], [10,11,12], [7,8,9]])==[1, 2, 3, 4, 5, 6, 10, 11, 12, 7, 8, 9]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-52",
+          "task": "mbpp_diag",
+          "question": "Write a function to caluclate area of a parallelogram.",
+          "tests": [
+            "assert parallelogram_area(10,20)==200",
+            "assert parallelogram_area(15,20)==300",
+            "assert parallelogram_area(8,9)==72"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-437",
+          "task": "mbpp_diag",
+          "question": "Write a function to remove odd characters in a string.",
+          "tests": [
+            "assert remove_odd(\"python\")==(\"yhn\")",
+            "assert remove_odd(\"program\")==(\"rga\")",
+            "assert remove_odd(\"language\")==(\"agae\")"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-157",
+          "task": "mbpp_diag",
+          "question": "Write a function to reflect the run-length encoding from a list.",
+          "tests": [
+            "assert encode_list([1,1,2,3,4,4.3,5,1])==[[2, 1], [1, 2], [1, 3], [1, 4], [1, 4.3], [1, 5], [1, 1]]",
+            "assert encode_list('automatically')==[[1, 'a'], [1, 'u'], [1, 't'], [1, 'o'], [1, 'm'], [1, 'a'], [1, 't'], [1, 'i'], [1, 'c'], [1, 'a'], [2, 'l'], [1, 'y']]",
+            "assert encode_list('python')==[[1, 'p'], [1, 'y'], [1, 't'], [1, 'h'], [1, 'o'], [1, 'n']]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-322",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert position_min([12,33,23,10,67,89,45,667,23,12,11,10,54])==[3,11]",
+            "assert position_min([1,2,2,2,4,4,4,5,5,5,5])==[0]",
+            "assert position_min([2,1,5,6,8,3,4,9,10,11,8,12])==[1]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-183",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert count_pairs([1, 5, 3, 4, 2], 5, 3) == 2",
+            "assert count_pairs([8, 12, 16, 4, 0, 20], 6, 4) == 5",
+            "assert count_pairs([2, 4, 1, 3, 4], 5, 2) == 3"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-265",
+          "task": "mbpp_diag",
+          "question": "Write a function to split a list for every nth element.",
+          "tests": [
+            "assert list_split(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n'],3)==[['a', 'd', 'g', 'j', 'm'], ['b', 'e', 'h', 'k', 'n'], ['c', 'f', 'i', 'l']] ",
+            "assert list_split([1,2,3,4,5,6,7,8,9,10,11,12,13,14],3)==[[1,4,7,10,13], [2,5,8,11,14], [3,6,9,12]] ",
+            "assert list_split(['python','java','C','C++','DBMS','SQL'],2)==[['python', 'C', 'DBMS'], ['java', 'C++', 'SQL']] "
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-39",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert rearange_string(\"aab\")==('aba')",
+            "assert rearange_string(\"aabb\")==('abab')",
+            "assert rearange_string(\"abccdd\")==('cdabcd')"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-321",
+          "task": "mbpp_diag",
+          "question": "Write a function to find the demlo number for the given number.",
+          "tests": [
+            "assert find_demlo(\"111111\") == '12345654321'",
+            "assert find_demlo(\"1111\") == '1234321'",
+            "assert find_demlo(\"13333122222\") == '123456789101110987654321'"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-402",
+          "task": "mbpp_diag",
+          "question": "Write a function to compute the value of ncr%p.",
+          "tests": [
+            "assert ncr_modp(10,2,13)==6",
+            "assert ncr_modp(15,12,43)==25",
+            "assert ncr_modp(17,9,18)==10"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-56",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert check(70) == False",
+            "assert check(23) == False",
+            "assert check(73) == True"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-143",
+          "task": "mbpp_diag",
+          "question": "Write a function to find number of lists present in the given tuple.",
+          "tests": [
+            "assert find_lists(([1, 2, 3, 4], [5, 6, 7, 8])) == 2",
+            "assert find_lists(([1, 2], [3, 4], [5, 6]))  == 3",
+            "assert find_lists(([9, 8, 7, 6, 5, 4, 3, 2, 1])) == 1"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-169",
+          "task": "mbpp_diag",
+          "question": "Write a function to calculate the nth pell number.",
+          "tests": [
+            "assert get_pell(4) == 12",
+            "assert get_pell(7) == 169",
+            "assert get_pell(8) == 408"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-314",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert max_sum_rectangular_grid([ [1, 4, 5], [2, 0, 0 ] ], 3) == 7",
+            "assert max_sum_rectangular_grid([ [ 1, 2, 3, 4, 5], [ 6, 7, 8, 9, 10] ], 5) == 24",
+            "assert max_sum_rectangular_grid([ [7, 9, 11, 15, 19], [21, 25, 28, 31, 32] ], 5) == 81"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-160",
+          "task": "mbpp_diag",
+          "question": "Write a function to find x and y that satisfies ax + by = n.",
+          "tests": [
+            "assert solution(2, 3, 7) == ('x = ', 2, ', y = ', 1)",
+            "assert solution(4, 2, 7) == 'No solution'",
+            "assert solution(1, 13, 17) == ('x = ', 4, ', y = ', 1)"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-276",
+          "task": "mbpp_diag",
+          "question": "Write a function to find the volume of a cylinder.",
+          "tests": [
+            "assert volume_cylinder(10,5)==1570.7500000000002",
+            "assert volume_cylinder(4,5)==251.32000000000002",
+            "assert volume_cylinder(4,10)==502.64000000000004"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-149",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert longest_subseq_with_diff_one([1, 2, 3, 4, 5, 3, 2], 7) == 6",
+            "assert longest_subseq_with_diff_one([10, 9, 4, 5, 4, 8, 6], 7) == 3",
+            "assert longest_subseq_with_diff_one([1, 2, 3, 2, 3, 7, 2, 1], 8) == 7"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-224",
+          "task": "mbpp_diag",
+          "question": "Write a python function to count set bits of a given number.",
+          "tests": [
+            "assert count_Set_Bits(2) == 1",
+            "assert count_Set_Bits(4) == 1",
+            "assert count_Set_Bits(6) == 2"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-26",
+          "task": "mbpp_diag",
+          "question": "Write a function to check if the given tuple list has all k elements.",
+          "tests": [
+            "assert check_k_elements([(4, 4), (4, 4, 4), (4, 4), (4, 4, 4, 4), (4, )], 4) == True",
+            "assert check_k_elements([(7, 7, 7), (7, 7)], 7) == True",
+            "assert check_k_elements([(9, 9), (9, 9, 9, 9)], 7) == False"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-417",
+          "task": "mbpp_diag",
+          "question": "Write a function to find common first element in given list of tuple.",
+          "tests": [
+            "assert group_tuples([('x', 'y'), ('x', 'z'), ('w', 't')]) == [('x', 'y', 'z'), ('w', 't')]",
+            "assert group_tuples([('a', 'b'), ('a', 'c'), ('d', 'e')]) == [('a', 'b', 'c'), ('d', 'e')]",
+            "assert group_tuples([('f', 'g'), ('f', 'g'), ('h', 'i')]) == [('f', 'g', 'g'), ('h', 'i')]"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-38",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert div_even_odd([1,3,5,7,4,1,6,8])==4",
+            "assert div_even_odd([1,2,3,4,5,6,7,8,9,10])==2",
+            "assert div_even_odd([1,5,7,9,10])==10"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-34",
+          "task": "mbpp_diag",
+          "question": "Write a python function to find the missing number in a sorted array.",
+          "tests": [
+            "assert find_missing([1,2,3,5],4) == 4",
+            "assert find_missing([1,3,4,5],4) == 2",
+            "assert find_missing([1,2,3,5,6,7],5) == 4"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-175",
+          "task": "mbpp_diag",
+          "question": "Write a function to verify validity of a string of parentheses.",
+          "tests": [
+            "assert is_valid_parenthese(\"(){}[]\")==True",
+            "assert is_valid_parenthese(\"()[{)}\")==False",
+            "assert is_valid_parenthese(\"()\")==True"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-105",
+          "task": "mbpp_diag",
+          "question": "Write a python function to count true booleans in the given list.",
+          "tests": [
+            "assert count([True,False,True]) == 2",
+            "assert count([False,False]) == 0",
+            "assert count([True,True,True]) == 3"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-280",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert sequential_search([11,23,58,31,56,77,43,12,65,19],31) == (True, 3)",
+            "assert sequential_search([12, 32, 45, 62, 35, 47, 44, 61],61) == (True, 7)",
+            "assert sequential_search([9, 10, 17, 19, 22, 39, 48, 56],48) == (True, 6)"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-25",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert find_Product([1,1,2,3],4) == 6",
+            "assert find_Product([1,2,3,1,1],5) == 6",
+            "assert find_Product([1,1,4,5,6],5) == 120"
+          ]
+        },
+        "limit": 384
+      },
+      {
+        "row": {
+          "id": "mbpp-test-257",
+          "task": "mbpp_diag",
+          "question": "Write a function to swap two numbers.",
+          "tests": [
+            "assert swap_numbers(10,20)==(20,10)",
+            "assert swap_numbers(15,17)==(17,15)",
+            "assert swap_numbers(100,200)==(200,100)"
+          ]
+        },
+        "limit": 384
+      }
+    ],
+    "excluded_before_selection": [
+      [
+        315,
+        "same text or shared 8gram"
+      ],
+      [
+        55,
+        "same text or shared 8gram"
+      ],
+      [
+        79,
+        "same text or shared 8gram"
+      ],
+      [
+        303,
+        "same text or shared 8gram"
+      ],
+      [
+        71,
+        "same text or shared 8gram"
+      ],
+      [
+        325,
+        "same text or shared 8gram"
+      ],
+      [
+        268,
+        "same text or shared 8gram"
+      ],
+      [
+        23,
+        "same text or shared 8gram"
+      ],
+      [
+        476,
+        "same text or shared 8gram"
+      ],
+      [
+        440,
+        "same text or shared 8gram"
+      ],
+      [
+        351,
+        "same text or shared 8gram"
+      ],
+      [
+        164,
+        "same text or shared 8gram"
+      ],
+      [
+        92,
+        "same text or shared 8gram"
+      ],
+      [
+        217,
+        "same text or shared 8gram"
+      ],
+      [
+        418,
+        "same text or shared 8gram"
+      ],
+      [
+        420,
+        "same text or shared 8gram"
+      ],
+      [
+        352,
+        "same text or shared 8gram"
+      ],
+      [
+        443,
+        "same text or shared 8gram"
+      ],
+      [
+        340,
+        "same text or shared 8gram"
+      ],
+      [
+        290,
+        "same text or shared 8gram"
+      ],
+      [
+        318,
+        "same text or shared 8gram"
+      ],
+      [
+        287,
+        "same text or shared 8gram"
+      ],
+      [
+        349,
+        "same text or shared 8gram"
+      ],
+      [
+        510,
+        "same text or shared 8gram"
+      ],
+      [
+        123,
+        "author reference verdict: timeout"
+      ],
+      [
+        72,
+        "same text or shared 8gram"
+      ],
+      [
+        154,
+        "same text or shared 8gram"
+      ],
+      [
+        309,
+        "same text or shared 8gram"
+      ],
+      [
+        283,
+        "same text or shared 8gram"
+      ]
+    ]
+  }
+}

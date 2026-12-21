@@ -1,0 +1,67 @@
+{
+  "original_file": "math_full_sequence_dpo_external_lock.json",
+  "original_sha256": "bd48c46729200299784e95a41aceca1dbc04fb049cf49fa93e5d0a7e28225673",
+  "omitted_payload_fields": {
+    "prefix": 1,
+    "prompt": 1
+  },
+  "public_evidence": {
+    "main_lock_sha256": "27cb5047dfd8701d71fb9daeb02373f6c5689983f704f03227f85e6b78570811",
+    "preexisting_external_lock_sha256": "08ded908ebf5e82d563f596efacef618861f77f4e69f39e3405facf4ed916a2d",
+    "models_sha256": {
+      "olmo-math31": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+      "olmo-code": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c",
+      "math31-code-dpo": "f37f4e24471cb973b1b4d3bea1fd720ec9ffd0056e2f4023587d97c763ac6bd5",
+      "math31-code-dpo-sft": "acaef1c9fe04d3116537d136f47a2a8b56c14ef854ef74a8e7a7bdd09f707847"
+    },
+    "sources_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_math_full_sequence_dpo_holdout.py": "f4ed0a716a255bf3f4e98fdb6bb5f7d3d9c74063cccc344e07aaf559fc53243b",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/math_delta_path_protocol.py": "578198e0b69d3ce971833abb8295bd16389ee56f559edb0f660e78394a42b101",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/math_counterfactual_protocol.py": "413a02e590bbb661be075ba1254cb195f6c122edae0d729739403c5d7046e1e6",
+      "reports/delta_geometry/math_full_sequence_dpo_lock.json": "27cb5047dfd8701d71fb9daeb02373f6c5689983f704f03227f85e6b78570811",
+      "src/drydistill/generation.py": "4ab9dfafeee3ed7c777e0b8030d4aa711743d752f42932640f7991963cbbd273",
+      "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+      "data/models/olmo-math/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+    },
+    "distinct_from_fit": {
+      "pairs": 792,
+      "exact": 0,
+      "whole_prompt_embedding": 0,
+      "shared_8gram": 0
+    },
+    "distinct_from_small_evaluation": {
+      "pairs": 3872,
+      "exact": 0,
+      "whole_prompt_embedding": 0,
+      "shared_8gram": 0
+    },
+    "generation_settings": {
+      "version": "olmo3-dry-v1",
+      "seed": 20261217,
+      "math": {
+        "max_new": 512,
+        "suffix": "\n\nRemember to put your answer on its own line after \"Answer:\"\n"
+      },
+      "human": {
+        "max_new": 384,
+        "prompt": "raw function completion"
+      },
+      "mbpp": {
+        "max_new": 384
+      },
+      "decoder": "greedy",
+      "bos": false,
+      "stops": [
+        100257,
+        100265
+      ],
+      "batch_size": 24,
+      "cache_length": 896,
+      "bootstrap": 10000,
+      "tokenizer": "data/models/olmo-math/tokenizer.json"
+    },
+    "bootstrap_seed": 20270104,
+    "bootstrap_reps": 10000,
+    "qualification": "DPO strictly above both fixed teachers on numeric and nontruncated math, at least both on executed code; the paired 95 percent lower bound of numeric-math/execution macro above the per-resample max complete teacher must be positive. The old original development decision stands."
+  }
+}

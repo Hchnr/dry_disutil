@@ -1,0 +1,1729 @@
+{
+  "original_file": "math_qk_verified_transfer_lock.json",
+  "original_sha256": "f19688ff65b55db8dd9ef0db97aee724db6dec3dbf3bfb2be550181313b34228",
+  "omitted_payload_fields": {
+    "ids": 79,
+    "question": 98
+  },
+  "public_evidence": {
+    "source_sha256": {
+      "olmo-math31": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+      "olmo-code": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c"
+    },
+    "engine_sha256": {
+      "configs/math_qk_verified_transfer.json": "12adebf8b32f965c1eb846b19959a14c53a4f04142d1320f4f2fe8e4a776655b",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/math_qk_verified_transfer.py": "6412d4971d65388f03cff43761918e887397ff61e2b9730a5c94de5482b1c8b3",
+      "reports/delta_geometry/math_qk_teacher_transfer_lock.json": "b0afcf8f81e9db24de26211a6dfd443143cb202f9ab298045c9dd575534345dc",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/math_qk_teacher_transfer.py": "43328769199f3ba17e786e37b03cc4d184fa78f89ced3eded288e729639f900f",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/math_anchored_residual_map.py": "4452d3d75b24cbadc04a94e114a48d56860cb6b9f3bf0a1eac0637f73588c30b",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/math_attention_phase_map.py": "e6b305d51d939cb61da9f2388e5b6a071fda6f2fbb62c29bb9f2ad49726f90ed",
+      "src/drydistill/generation.py": "4ab9dfafeee3ed7c777e0b8030d4aa711743d752f42932640f7991963cbbd273",
+      "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+      "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+      "data/models/olmo-math/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+      "configs/generation.json": "b8b592f4ddaf525e82653ca9abaae53ce9fcda0b7c3373f0084e0730d47e1ee4"
+    },
+    "selection": "use only successful exact greedy Code trajectories where greedy Math fails and both have a concrete first different token; use only Math's nontruncated numeric-correct greedy math; take minimum per-stratum counts by shortest teacher path then stable ID, add shortest remaining as budget permits",
+    "admission": "both new splits must beat Math3.1 on total genuine code execution, keep each code subset at least at Math3.1 execution, and preserve both noncap and original numeric math accuracy",
+    "pool": [
+      {
+        "row": {
+          "id": "arrowroot-drum",
+          "answer": "150",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "bayou-cover",
+          "answer": "136",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "cabbage-lift",
+          "answer": "143",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "dipper-glass",
+          "answer": "122",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "elm-sashes",
+          "answer": "90",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "falcon-train",
+          "answer": "42",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "gloss-bank",
+          "answer": "259",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "hyssop-sprayer",
+          "answer": "165",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "island-loop",
+          "answer": "95",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "jackdaw-arc",
+          "answer": "51",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "kumquat-van",
+          "answer": "95",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "lilac-tunnel",
+          "answer": "160",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "mead-rack",
+          "answer": "65",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "nightjar-crane",
+          "answer": "24",
+          "task": "gsm_diag"
+        },
+        "budget": 512
+      },
+      {
+        "row": {
+          "id": "acer-tiles",
+          "signature": "acer_tiles(values, size)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert acer_tiles([0,1,4,0,9],3)==[4,9]",
+            "assert acer_tiles([2,3],1)==[2,3]",
+            "assert acer_tiles([],3)==[]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "balsa-trim",
+          "signature": "balsa_trim(text)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert balsa_trim('aeioz')=='az'",
+            "assert balsa_trim('aloha')=='alha'",
+            "assert balsa_trim('e')=='e'"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "caper-join",
+          "signature": "caper_join(pairs)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert caper_join([(2,-3),(-2,2),(1,4),(0,8)])==[2,-2,4,8]",
+            "assert caper_join([])==[]",
+            "assert caper_join([(-2,-4)])==[-4]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "decoy-counter",
+          "signature": "decoy_counter(text)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert decoy_counter('pQqABC')==2",
+            "assert decoy_counter('AAAaaa')==0",
+            "assert decoy_counter('')==0"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "elm-vanes",
+          "signature": "elm_vanes(widths)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert elm_vanes([3,4,5,6,7,8,9])==18",
+            "assert elm_vanes([6])==6",
+            "assert elm_vanes([])==0"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "fawn-stacks",
+          "signature": "fawn_stacks(rows)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert fawn_stacks([[1,5,7,9],[1,2],[],[8,4,6]])==[5,None,None,8]",
+            "assert fawn_stacks([])==[]",
+            "assert fawn_stacks([[4,3,1]])==[4]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "ginkgo-stop",
+          "signature": "ginkgo_stop(values, low)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert ginkgo_stop([8,10,3,8],4)==[8,10]",
+            "assert ginkgo_stop([3,8],4)==[]",
+            "assert ginkgo_stop([4,9],4)==[4,9]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "heather-cuts",
+          "signature": "heather_cuts(values)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert heather_cuts([0,2,0,0,4,0])==[0,2,2,0,4,4]",
+            "assert heather_cuts([0])==[0]",
+            "assert heather_cuts([])==[]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "inkling-spans",
+          "signature": "inkling_spans(word)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert inkling_spans('beetle')==['be','e','tle']",
+            "assert inkling_spans('cd')==['cd']",
+            "assert inkling_spans('')==[]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "jasper-counts",
+          "signature": "jasper_counts(groups, q)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert jasper_counts([[1,4,1],[4],[2,3,8]],4)==[3,1]",
+            "assert jasper_counts([[]],2)==[]",
+            "assert jasper_counts([[0,1]],0)==[2]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "ladle-amend",
+          "signature": "ladle_amend(a, b)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert ladle_amend([3,3,2,1,2],[3,1,1,2,2])==[3,3]",
+            "assert ladle_amend([5,5],[])==[5,5]",
+            "assert ladle_amend([],[1])==[]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "maple-skewer",
+          "signature": "maple_skewer(sequence, length)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert maple_skewer([1,2,3,4],2)==[2,1,3,4]",
+            "assert maple_skewer([8,9],8)==[9,8]",
+            "assert maple_skewer([],4)==[]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "nectar-dots",
+          "signature": "nectar_dots(points)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert nectar_dots([-4,0,2,1])==[4,2,1]",
+            "assert nectar_dots([0])==[]",
+            "assert nectar_dots([])==[]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "opal-schedule",
+          "signature": "opal_schedule(values)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert opal_schedule([7,4,6,13])==[2,7]",
+            "assert opal_schedule([6,3])==[-3]",
+            "assert opal_schedule([])==[]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "pine-anchors",
+          "signature": "pine_anchors(rows)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert pine_anchors([[-1,2,8],[0,-4],[],[8,3]])==[2,0,0,3]",
+            "assert pine_anchors([])==[]",
+            "assert pine_anchors([[7]])==[7]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "rutabaga-wheels",
+          "signature": "rutabaga_wheels(text, marker)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert rutabaga_wheels('aa-baa-a','a')==3",
+            "assert rutabaga_wheels('x','a')==0",
+            "assert rutabaga_wheels('aa','a')==1"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "sedge-pipes",
+          "signature": "sedge_pipes(items)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert sedge_pipes(['ax','b','qrst','mnoq'])==2",
+            "assert sedge_pipes(['',''])==0",
+            "assert sedge_pipes([])==-1"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "teal-tongues",
+          "signature": "teal_tongues(values)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert teal_tongues([1,2,3,4,5])==[6,9,12]",
+            "assert teal_tongues([2,5])==[]",
+            "assert teal_tongues([2,5,-4])==[3]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "umber-hooks",
+          "signature": "umber_hooks(values)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert umber_hooks([1,1,1,2,2])==3",
+            "assert umber_hooks([])==0",
+            "assert umber_hooks([9,8,9])==0"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "vireo-board",
+          "signature": "vireo_board(sequence)",
+          "task": "mbpp_diag",
+          "tests": [
+            "assert vireo_board([7,-9,6,3,7])==[7,7,3]",
+            "assert vireo_board([4,-1])==[]",
+            "assert vireo_board([])==[]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "adobe-tiers",
+          "signature": "adobe_tiers(values)",
+          "task": "humaneval",
+          "tests": [
+            "assert adobe_tiers([4,6,6,2])==[3,1,1,4]",
+            "assert adobe_tiers([3])==[1]",
+            "assert adobe_tiers([])==[]"
+          ]
+        },
+        "ids": [
+          755,
+          1008,
+          15784,
+          530,
+          4918,
+          20706,
+          997,
+          262,
+          4304,
+          30033,
+          1855,
+          907,
+          1202,
+          17791,
+          44184,
+          7222,
+          11,
+          1405,
+          7222,
+          374,
+          832,
+          5636,
+          279,
+          1396,
+          315,
+          10925,
+          26549,
+          7191,
+          14781
+        ],
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "blush-shims",
+          "signature": "blush_shims(groups)",
+          "task": "humaneval",
+          "tests": [
+            "assert blush_shims([[5,1,3],[],[2],[1,4,1],[2,5]])==2",
+            "assert blush_shims([[0,0]])==0",
+            "assert blush_shims([])==0"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "cedar-roll",
+          "signature": "cedar_roll(a, b)",
+          "task": "humaneval",
+          "tests": [
+            "assert cedar_roll([4,2,1],[9,1,4,2])==2",
+            "assert cedar_roll([8],[1,4])==-1",
+            "assert cedar_roll([],[0])==-1"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "dahlia-bridges",
+          "signature": "dahlia_bridges(text)",
+          "task": "humaneval",
+          "tests": [
+            "assert dahlia_bridges('abbbbccc')==4",
+            "assert dahlia_bridges('')==0",
+            "assert dahlia_bridges('abc')==1"
+          ]
+        },
+        "ids": [
+          755,
+          294,
+          17137,
+          689,
+          890,
+          1907,
+          4282,
+          7383,
+          997,
+          262,
+          4304,
+          5715,
+          279,
+          3160,
+          315,
+          279,
+          22807,
+          1629,
+          315,
+          20086,
+          12197,
+          13,
+          3494,
+          7315,
+          369,
+          4384,
+          1495,
+          14781
+        ],
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "egret-groups",
+          "signature": "egret_groups(nums, size)",
+          "task": "humaneval",
+          "tests": [
+            "assert egret_groups([1,2,3,4,5],3)==[3,2,1,5,4]",
+            "assert egret_groups([4,5],1)==[4,5]",
+            "assert egret_groups([],4)==[]"
+          ]
+        },
+        "ids": [
+          755,
+          92292,
+          21833,
+          21777,
+          11,
+          1404,
+          997,
+          262,
+          4304,
+          23340,
+          10520,
+          1139,
+          24871,
+          5315,
+          315,
+          1404,
+          11,
+          1243,
+          10134,
+          1855,
+          1912,
+          596,
+          10925,
+          32399,
+          13,
+          13969,
+          264,
+          2875,
+          1566,
+          1912,
+          14781
+        ],
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "fennel-deltas",
+          "signature": "fennel_deltas(values)",
+          "task": "humaneval",
+          "tests": [
+            "assert fennel_deltas([5,9,7,8])==1",
+            "assert fennel_deltas([0,8,3])==-5",
+            "assert fennel_deltas([3]) is None"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "grove-rail",
+          "signature": "grove_rail(first, second)",
+          "task": "humaneval",
+          "tests": [
+            "assert grove_rail([1,2,3],[9])==[1,9,2,3]",
+            "assert grove_rail([1],[7,8])==[1,7,8]",
+            "assert grove_rail([],[7])==[7]"
+          ]
+        },
+        "ids": [
+          755,
+          10707,
+          588,
+          1745,
+          607,
+          18465,
+          11,
+          2132,
+          997,
+          262,
+          4304,
+          3386,
+          22233,
+          279,
+          1403,
+          11725,
+          6041,
+          449,
+          1176,
+          13,
+          30907,
+          904,
+          69477,
+          9986,
+          505,
+          279,
+          5129,
+          1160,
+          14781
+        ],
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "hazy-bundles",
+          "signature": "hazy_bundles(rows)",
+          "task": "humaneval",
+          "tests": [
+            "assert hazy_bundles([[3],[],[-1],[4,-2],[5]])==(2,3)",
+            "assert hazy_bundles([[],[1]])==(-1,-1)",
+            "assert hazy_bundles([[-1]])==(0,0)"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "indigo-nubs",
+          "signature": "indigo_nubs(words)",
+          "task": "humaneval",
+          "tests": [
+            "assert indigo_nubs(['b','ax','a','r','ay'])==['r','b','a','ay','ax']",
+            "assert indigo_nubs([''])==['']",
+            "assert indigo_nubs([])==[]"
+          ]
+        },
+        "ids": [
+          755,
+          1280,
+          7992,
+          1107,
+          16115,
+          37389,
+          997,
+          262,
+          4304,
+          10442,
+          9246,
+          555,
+          7859,
+          3160,
+          11,
+          1243,
+          10134,
+          279,
+          78686,
+          2015,
+          2949,
+          1475,
+          17791,
+          3160,
+          14781
+        ],
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "jute-marks",
+          "signature": "jute_marks(values, gap)",
+          "task": "humaneval",
+          "tests": [
+            "assert jute_marks([4,3,6,7,9,14],3)==[4,7,14]",
+            "assert jute_marks([],1)==[]",
+            "assert jute_marks([4,4,4],0)==[4,4,4]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "khaki-sieve",
+          "signature": "khaki_sieve(values, cap)",
+          "task": "humaneval",
+          "tests": [
+            "assert khaki_sieve([2,-3,8,2],6)==2",
+            "assert khaki_sieve([3,3],6)==-1",
+            "assert khaki_sieve([],4)==-1"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "lavender-hands",
+          "signature": "lavender_hands(values, amount)",
+          "task": "humaneval",
+          "tests": [
+            "assert lavender_hands([9,1,8,9,1],7)==2",
+            "assert lavender_hands([8,7],7)==-1",
+            "assert lavender_hands([],1)==-1"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "meadow-coils",
+          "signature": "meadow_coils(groups)",
+          "task": "humaneval",
+          "tests": [
+            "assert meadow_coils([[4,1],[2],[],[-1,-2]])==3",
+            "assert meadow_coils([])==0",
+            "assert meadow_coils([[2,5,4],[3,2]])==8"
+          ]
+        },
+        "ids": [
+          755,
+          757,
+          5967,
+          11647,
+          8839,
+          68319,
+          997,
+          262,
+          4304,
+          5715,
+          279,
+          2694,
+          315,
+          279,
+          7928,
+          2819,
+          4315,
+          682,
+          5315,
+          449,
+          520,
+          3325,
+          1403,
+          5540,
+          14781
+        ],
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "nutmeg-turns",
+          "signature": "nutmeg_turns(seq)",
+          "task": "humaneval",
+          "tests": [
+            "assert nutmeg_turns([1,2,3,4,5])==[2,1,4,3,5]",
+            "assert nutmeg_turns([1])==[1]",
+            "assert nutmeg_turns([])==[]"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "osier-mills",
+          "signature": "osier_mills(rows)",
+          "task": "humaneval",
+          "tests": [
+            "assert osier_mills([[],[2],[5,1],[3,8,3]])==[1,3]",
+            "assert osier_mills([[]])==[]",
+            "assert osier_mills([])==[]"
+          ]
+        },
+        "ids": [
+          755,
+          2709,
+          1291,
+          722,
+          3385,
+          33011,
+          997,
+          262,
+          4304,
+          5715,
+          279,
+          25998,
+          315,
+          2536,
+          3274,
+          7123,
+          6832,
+          1176,
+          323,
+          1566,
+          1537,
+          7655,
+          13,
+          362,
+          38003,
+          81007,
+          14781
+        ],
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "plum-porter",
+          "signature": "plum_porter(words)",
+          "task": "humaneval",
+          "tests": [
+            "assert plum_porter(['a','xy','m','abc'])==['xy','abc']",
+            "assert plum_porter(['word'])==[]",
+            "assert plum_porter([])==[]"
+          ]
+        },
+        "ids": [
+          755,
+          42272,
+          8889,
+          261,
+          37389,
+          997,
+          262,
+          4304,
+          10086,
+          682,
+          9246,
+          5129,
+          1109,
+          872,
+          14247,
+          40274,
+          304,
+          279,
+          4113,
+          1160,
+          13,
+          26869,
+          279,
+          1176,
+          925,
+          14781
+        ],
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "quartz-median",
+          "signature": "quartz_median(values)",
+          "task": "humaneval",
+          "tests": [
+            "assert quartz_median([0,4,1,9,3])==4",
+            "assert quartz_median([0,0]) is None",
+            "assert quartz_median([-3,0,-4])==-3"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "rye-knurls",
+          "signature": "rye_knurls(values)",
+          "task": "humaneval",
+          "tests": [
+            "assert rye_knurls([2,2,-4,-4,-4])==(2,3)",
+            "assert rye_knurls([-3,-2]) is None",
+            "assert rye_knurls([]) is None"
+          ]
+        },
+        "ids": [
+          755,
+          436,
+          9188,
+          4803,
+          77,
+          21141,
+          20706,
+          997,
+          262,
+          4304,
+          10086,
+          1403,
+          24871,
+          20086,
+          8389,
+          2819,
+          13,
+          3494,
+          279,
+          25998,
+          315,
+          279,
+          1176,
+          1778,
+          6857,
+          477,
+          2290,
+          14781
+        ],
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "sprig-meters",
+          "signature": "sprig_meters(text, sep)",
+          "task": "humaneval",
+          "tests": [
+            "assert sprig_meters('a|b||c|d','|')==['b','c']",
+            "assert sprig_meters('one','|')==[]",
+            "assert sprig_meters('||','|')==['']"
+          ]
+        },
+        "budget": 384
+      },
+      {
+        "row": {
+          "id": "tamarack-stone",
+          "signature": "tamarack_stone(values)",
+          "task": "humaneval",
+          "tests": [
+            "assert tamarack_stone([5,7,7,5,9])==5",
+            "assert tamarack_stone([4,4,2])==4",
+            "assert tamarack_stone([]) is None"
+          ]
+        },
+        "ids": [
+          755,
+          259,
+          15924,
+          474,
+          1284,
+          606,
+          20706,
+          997,
+          262,
+          4304,
+          5715,
+          279,
+          25655,
+          907,
+          6832,
+          11900,
+          374,
+          54229,
+          11,
+          477,
+          2290,
+          389,
+          459,
+          4384,
+          1160,
+          14781
+        ],
+        "budget": 384
+      }
+    ],
+    "evaluation": {
+      "development": [
+        {
+          "row": {
+            "id": "urn-cistern",
+            "answer": "415",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "vervain-trucks",
+            "answer": "152",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "wren-bars",
+            "answer": "224",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "xylem-table",
+            "answer": "90",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "yarrow-baubles",
+            "answer": "117",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "zinnia-hooks",
+            "answer": "180",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "bayleaf-press",
+            "answer": "93",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "cedar-crowd",
+            "answer": "293",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "driftwood-repairs",
+            "answer": "283",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "ember-flax",
+            "answer": "391",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "fable-slots",
+            "answer": "106",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "glisten-box",
+            "answer": "72",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "applewood-slots",
+            "signature": "applewood_slots(values)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert applewood_slots([4,7,8,0,9])==[3,2,0]",
+              "assert applewood_slots([1,5])==[]",
+              "assert applewood_slots([])==[]"
+            ]
+          },
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "bluebird-brackets",
+            "signature": "bluebird_brackets(words)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert bluebird_brackets(['four','a','rr'])==['uof','a','rr']",
+              "assert bluebird_brackets([])==[]",
+              "assert bluebird_brackets(['abcd'])==['cba']"
+            ]
+          },
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "crimson-hooks",
+            "signature": "crimson_hooks(values, n)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert crimson_hooks([3,5,7,9,11],2)==[3,7,11]",
+              "assert crimson_hooks([],3)==[]",
+              "assert crimson_hooks([1,9],5)==[1]"
+            ]
+          },
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "dove-bricks",
+            "signature": "dove_bricks(items)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert dove_bricks([2,2,4,4,4,3])==2",
+              "assert dove_bricks([3,9])==0",
+              "assert dove_bricks([])==0"
+            ]
+          },
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "edelweiss-tags",
+            "signature": "edelweiss_tags(text)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert edelweiss_tags('aabcca')==['aa','b','cc','a']",
+              "assert edelweiss_tags('a')==['a']",
+              "assert edelweiss_tags('')==[]"
+            ]
+          },
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "frost-brush",
+            "signature": "frost_brush(groups, key)",
+            "task": "humaneval",
+            "tests": [
+              "assert frost_brush([[1,3,3],[],[2]],3)==[2,-1,-1]",
+              "assert frost_brush([],'a')==[]",
+              "assert frost_brush([['x','x']], 'x')==[1]"
+            ]
+          },
+          "ids": [
+            755,
+            45834,
+            18150,
+            1136,
+            68319,
+            11,
+            1401,
+            997,
+            262,
+            4304,
+            2520,
+            1855,
+            1912,
+            471,
+            1202,
+            1566,
+            1963,
+            315,
+            1401,
+            11,
+            477,
+            28382,
+            832,
+            422,
+            279,
+            1912,
+            37856,
+            433,
+            14781
+          ],
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "grape-wheels",
+            "signature": "grape_wheels(values)",
+            "task": "humaneval",
+            "tests": [
+              "assert grape_wheels([2,-1,3,0,-4])==[-3,4]",
+              "assert grape_wheels([1,3])==[]",
+              "assert grape_wheels([])==[]"
+            ]
+          },
+          "ids": [
+            755,
+            52252,
+            1704,
+            73610,
+            20706,
+            997,
+            262,
+            4304,
+            5715,
+            279,
+            12062,
+            1990,
+            42617,
+            2819,
+            1193,
+            994,
+            814,
+            25631,
+            1879,
+            13,
+            362,
+            7315,
+            706,
+            14188,
+            1879,
+            14781
+          ],
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "harvest-dowel",
+            "signature": "harvest_dowel(values, cap)",
+            "task": "humaneval",
+            "tests": [
+              "assert harvest_dowel([4,4,6,6,1,1],4)==[4,6,6,1]",
+              "assert harvest_dowel([],3)==[]",
+              "assert harvest_dowel([2,2],1)==[2,2]"
+            ]
+          },
+          "ids": [
+            755,
+            24322,
+            821,
+            68157,
+            20706,
+            11,
+            2107,
+            997,
+            262,
+            4304,
+            24374,
+            569,
+            279,
+            2132,
+            323,
+            3010,
+            57115,
+            315,
+            904,
+            2819,
+            912,
+            8294,
+            1109,
+            2107,
+            13,
+            13969,
+            1475,
+            907,
+            3485,
+            2107,
+            14781
+          ],
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "iris-trays",
+            "signature": "iris_trays(items)",
+            "task": "humaneval",
+            "tests": [
+              "assert iris_trays([2,3,1,-2,4])==[5,4]",
+              "assert iris_trays([9])==[]",
+              "assert iris_trays([])==[]"
+            ]
+          },
+          "ids": [
+            755,
+            65042,
+            3631,
+            954,
+            25331,
+            997,
+            262,
+            4304,
+            5715,
+            279,
+            37498,
+            315,
+            682,
+            63676,
+            315,
+            1524,
+            3160,
+            11,
+            2085,
+            2737,
+            279,
+            4384,
+            9436,
+            14781
+          ],
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "jasmine-needle",
+            "signature": "jasmine_needle(records)",
+            "task": "humaneval",
+            "tests": [
+              "assert jasmine_needle(['xyz','zz','aa'])=='zz'",
+              "assert jasmine_needle(['q',''])==''",
+              "assert jasmine_needle([]) is None"
+            ]
+          },
+          "budget": 384
+        }
+      ],
+      "independent": [
+        {
+          "row": {
+            "id": "hazelnut-wheel",
+            "answer": "259",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "inkwell-harbor",
+            "answer": "109",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "jade-needle",
+            "answer": "113",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "kettle-shade",
+            "answer": "355",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "lamplight-audit",
+            "answer": "139",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "moth-bell",
+            "answer": "100",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "needle-run",
+            "answer": "268",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "orchid-carriers",
+            "answer": "173",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "pepper-sign",
+            "answer": "160",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "quay-shifts",
+            "answer": "134",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "raven-numbers",
+            "answer": "171",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "sapling-knot",
+            "answer": "163",
+            "task": "gsm_diag"
+          },
+          "budget": 512
+        },
+        {
+          "row": {
+            "id": "kestrel-buckle",
+            "signature": "kestrel_buckle(text)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert kestrel_buckle('abaezu')==[2,5]",
+              "assert kestrel_buckle('u')==[]",
+              "assert kestrel_buckle('zzzz')==[]"
+            ]
+          },
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "lilypad-films",
+            "signature": "lilypad_films(rows)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert lilypad_films([[2,0,-4],[],[-1,8,9]])==[1,0,2]",
+              "assert lilypad_films([])==[]",
+              "assert lilypad_films([[0]])==[0]"
+            ]
+          },
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "mango-pulses",
+            "signature": "mango_pulses(sequence)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert mango_pulses([1,2,3,4,5])==[2,4,1,3,5]",
+              "assert mango_pulses([0])==[0]",
+              "assert mango_pulses([])==[]"
+            ]
+          },
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "navy-hatches",
+            "signature": "navy_hatches(numbers, x)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert navy_hatches([4,4,2,4,5],4)==3",
+              "assert navy_hatches([1,8],2)==0",
+              "assert navy_hatches([],1)==0"
+            ]
+          },
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "oat-hurdles",
+            "signature": "oat_hurdles(heights)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert oat_hurdles([4,7,7,2])==[3,-5]",
+              "assert oat_hurdles([5])==[]",
+              "assert oat_hurdles([])==[]"
+            ]
+          },
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "pearl-stripes",
+            "signature": "pearl_stripes(values)",
+            "task": "humaneval",
+            "tests": [
+              "assert pearl_stripes([1,2,1,2,2,3])==1",
+              "assert pearl_stripes([3,4,4,3])==3",
+              "assert pearl_stripes([]) is None"
+            ]
+          },
+          "ids": [
+            755,
+            70723,
+            67230,
+            288,
+            20706,
+            997,
+            262,
+            4304,
+            25017,
+            279,
+            30758,
+            907,
+            430,
+            8111,
+            7041,
+            11157,
+            477,
+            471,
+            2290,
+            422,
+            912,
+            1778,
+            907,
+            8111,
+            14781
+          ],
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "quail-slots",
+            "signature": "quail_slots(words)",
+            "task": "humaneval",
+            "tests": [
+              "assert quail_slots(['ab','aba','','def'])==5",
+              "assert quail_slots(['x','a'])==0",
+              "assert quail_slots([])==0"
+            ]
+          },
+          "ids": [
+            755,
+            934,
+            607,
+            55261,
+            37389,
+            997,
+            262,
+            4304,
+            5715,
+            279,
+            2694,
+            315,
+            29416,
+            315,
+            9246,
+            6832,
+            1176,
+            323,
+            1566,
+            3752,
+            1782,
+            11,
+            32003,
+            4384,
+            9246,
+            14781
+          ],
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "reed-wishes",
+            "signature": "reed_wishes(items, step)",
+            "task": "humaneval",
+            "tests": [
+              "assert reed_wishes([1,2,3,4,5],2)==[[1,2],[3,4]]",
+              "assert reed_wishes([1],3)==[]",
+              "assert reed_wishes([],2)==[]"
+            ]
+          },
+          "ids": [
+            755,
+            312,
+            291,
+            1704,
+            21168,
+            25331,
+            11,
+            3094,
+            997,
+            262,
+            4304,
+            5715,
+            24871,
+            35354,
+            315,
+            3160,
+            3094,
+            11,
+            3734,
+            52144,
+            264,
+            24210,
+            1620,
+            16363,
+            13,
+            578,
+            3094,
+            374,
+            6928,
+            14781
+          ],
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "sorrel-chords",
+            "signature": "sorrel_chords(nums)",
+            "task": "humaneval",
+            "tests": [
+              "assert sorrel_chords([-1,2,-3,8,-4])==-7",
+              "assert sorrel_chords([0,4,-3])==-3",
+              "assert sorrel_chords([])==0"
+            ]
+          },
+          "ids": [
+            755,
+            25551,
+            3833,
+            4231,
+            2311,
+            21777,
+            997,
+            262,
+            4304,
+            5715,
+            279,
+            2694,
+            315,
+            279,
+            1566,
+            1403,
+            2819,
+            3770,
+            7315,
+            11,
+            477,
+            279,
+            2694,
+            315,
+            682,
+            3770,
+            7315,
+            422,
+            17162,
+            3073,
+            14781
+          ],
+          "budget": 384
+        },
+        {
+          "row": {
+            "id": "trout-locks",
+            "signature": "trout_locks(values)",
+            "task": "humaneval",
+            "tests": [
+              "assert trout_locks([1,5,4,8,7,2])==[(1,5),(3,8)]",
+              "assert trout_locks([1,2])==[]",
+              "assert trout_locks([3,4,4,2])==[]"
+            ]
+          },
+          "ids": [
+            755,
+            80827,
+            10019,
+            82,
+            20706,
+            997,
+            262,
+            4304,
+            5715,
+            46325,
+            48813,
+            459,
+            1963,
+            449,
+            1202,
+            907,
+            369,
+            1475,
+            2254,
+            7340,
+            26549,
+            8294,
+            1109,
+            2225,
+            1202,
+            19228,
+            13,
+            40071,
+            2225,
+            37442,
+            14781
+          ],
+          "budget": 384
+        }
+      ]
+    },
+    "overlap": {
+      "pool_versus_development": {
+        "pairs": 1188,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "pool_versus_independent": {
+        "pairs": 1188,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "development_versus_independent": {
+        "pairs": 484,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "original_pool": {
+        "pairs": 2916,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "original_development": {
+        "pairs": 1188,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      },
+      "original_independent": {
+        "pairs": 1188,
+        "exact": 0,
+        "whole_prompt_embedding": 0,
+        "shared_8gram": 0
+      }
+    },
+    "cache_length": 896,
+    "stop_ids": [
+      100257,
+      100265
+    ]
+  }
+}

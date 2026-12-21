@@ -1,0 +1,153 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "dcb23d910807dbd2bc325d430e357cd32b15b8573fb8a01e7883a488dd033e5d",
+  "omitted_payload_fields": {
+    "input_ids": 8
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo3_teacher_body_path_alignment.py": "0fea2aa50617bc3a694e26327d9f175c067bfb3befb29c34ed03f143bcd7772d",
+      "reports/delta_geometry/math500_teacher_complementarity/plan.json": "5e3abeef20b700abd0307e5ead2a61f734678b8573abb8106a47819e05ce244f",
+      "reports/delta_geometry/math500_teacher_complementarity/scores.json": "677bfc232ab0ead3fad373ab55bdcbe9d0f300129e87089bdd5296405cf153db",
+      "results/ifeval_fusion/math500_teacher_complementarity/trajectory_math31.json": "af8e642efba7fa1cf10bcb6c29883cc2e90705f9366b379564f1b868d0de5812",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/conditioned_body_transfer/short_math_action_transfer/graft_native_arithmetic_pivots/hard_algorithm_plan/protocol.json": "5181a80c25878473b9af959178c8c4db091215ed92a295fafa8f60b122bb9065",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/protocol.json": "4a6bbf6beb108221e399840b14e1ead7c02cab7ab3eb8d076bb2bcf850fdce72",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/joint_b1_b4_causal_archive_graft.json": "ca76959f4a95d715bf02ccef18f1b9d1b3c67a1cd68bfdd0b02252c5e12c68c6",
+      "/tmp/dry_disutil_20261218/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/joint_b1_b4_causal_archive_graft/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+      "data/models/olmo-math31/tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_short_math_action_transfer.py": "5cd61c61a75aff7e7349ba0b91fe2d39fd85b23f760ccd44efe83bcc9e1a18e7"
+    },
+    "scope": "Eight previously exposed MATH500 tasks with native correct Math3.1 completion by 1152 tokens and no old early-plan intervention. Fixed shared prefill and generation. On-policy teacher has exactly the generated history of each receiver branch. Apply only bounded same-state teacher body direction through fixed student output head, versus equal-dose lagged history and matched-step wrong-question teacher body. No text or gold is supplied during generation. Both control logit vectors are scale-matched after removing special IDs. After the fixed early window all branches are natively greedy until exact EOS or length.",
+    "cases": [
+      {
+        "id": "test/number_theory/156.json",
+        "gold": "13",
+        "subject": "Number Theory",
+        "source_tokens": 832,
+        "code_reference_strict": false
+      },
+      {
+        "id": "test/number_theory/691.json",
+        "gold": "255",
+        "subject": "Number Theory",
+        "source_tokens": 1032,
+        "code_reference_strict": true
+      },
+      {
+        "id": "test/algebra/2570.json",
+        "gold": "2107",
+        "subject": "Algebra",
+        "source_tokens": 831,
+        "code_reference_strict": true
+      },
+      {
+        "id": "test/number_theory/427.json",
+        "gold": "25",
+        "subject": "Number Theory",
+        "source_tokens": 884,
+        "code_reference_strict": true
+      },
+      {
+        "id": "test/algebra/2102.json",
+        "gold": "56",
+        "subject": "Algebra",
+        "source_tokens": 817,
+        "code_reference_strict": true
+      },
+      {
+        "id": "test/algebra/1934.json",
+        "gold": "13",
+        "subject": "Algebra",
+        "source_tokens": 1030,
+        "code_reference_strict": true
+      },
+      {
+        "id": "test/algebra/694.json",
+        "gold": "16",
+        "subject": "Algebra",
+        "source_tokens": 763,
+        "code_reference_strict": true
+      },
+      {
+        "id": "test/algebra/858.json",
+        "gold": "-2",
+        "subject": "Algebra",
+        "source_tokens": 1030,
+        "code_reference_strict": true
+      }
+    ],
+    "cap": 1152,
+    "batch": 8,
+    "cases_per_batch": 2,
+    "gpus": [
+      1,
+      2
+    ],
+    "teacher": {
+      "path": "data/models/olmo-math31",
+      "receipt": "data/models/olmo-math31/source.json",
+      "revision": "364820b002fc8e81d11a81c7fc9dd6b49c83cd05",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      },
+      "parameters": 7298011136,
+      "tokenizer_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+    },
+    "student": {
+      "protocol_sha256": "9f72497c303eed4113e8042fbfd139e47de8d9fe271db6f245dbdf7809eed9cb",
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/joint_b1_b4_causal_archive_graft",
+      "files": {
+        "config.json": "8c707044484daab542e54d63b473de9394e5d876fb5f52c1883bbdea43f01867",
+        "mapping.json": "acad0c23e0d331545fd1bccdd3c9bd7be48bbee736b6ff5a69fd39ed351587a3",
+        "model.safetensors": "969649f406bb31b5d6e69706f5d3cb2cf599cfb2d6dc48538668367c1cee5a54",
+        "embedding_parent.safetensors": "7b4b5472f0223583c181b899b57bb476e699581e34bd8019742e4f2ce6a125de",
+        "embedding_second_parent.safetensors": "8d7aa8e2999ca8475896b068d12778283faf69d2a33db79d56f4e7b8451a9255",
+        "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+        "tokenizer_config.json": "5b602e67ef60c878dc2c1bc626532171b4e17034a95b97fdb7c95931943921cc",
+        "merges.txt": "b6fe424e334903f7fb84d3a106d9730455f4744b9fe3c21ee136d97a00e72502",
+        "vocab.json": "1ff0268113f38035e61859dad673eee8a485073d62986a30e43b2c78d918a545",
+        "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+        "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b"
+      },
+      "parameters": 6933386752,
+      "text_tokens": 0,
+      "model_forwards": 0,
+      "gradient_updates": 0,
+      "archive_causal_graft": true,
+      "positions": 4542,
+      "new_teacher_rollouts": 0
+    },
+    "stops": [
+      100257,
+      100265
+    ],
+    "reserved_or_stop": [
+      100256,
+      100257,
+      100265,
+      100266,
+      100267,
+      100268,
+      100269,
+      100270,
+      100271,
+      100272,
+      100273,
+      100274,
+      100275
+    ],
+    "start": 16,
+    "stop": 144,
+    "lag": 16,
+    "strength": 0.35,
+    "arms": [
+      "native",
+      "aligned",
+      "lag",
+      "cross_case"
+    ],
+    "independent_opened": false
+  }
+}

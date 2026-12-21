@@ -1,0 +1,91 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_qk_budget_holdout.py": "03aa29b4df6b95b56137e9f5e7d4eaf171141421c786882ee7b3785317cf3da9",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_qk_restore_holdout.py": "ad978b5bbc29c7869961c7fab0a77999bb2b25c6c21efdaf45e1758fa2220a36",
+    "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_qk_restored_holdout/protocol.json": "a309c0f3053e6c903ea8e21fcea3a88a8c55109d7a4d2501c42e02fe708f5663",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_qk_restored_holdout/cases.json": "0799094278fc68ae6ea4a3fbf2d060dbd4c968203997a56dfb27a562d6415d66",
+    "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_readout_budget/protocol.json": "7d97b80c95dc369c884282978cd5ce3d3a607be03576df5fbd8bb2448be859e8",
+    "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_readout_budget/readout_budget.json": "4389841eb2ea83d4939c65399a715f24a70d1e8a6f3f7d13a5929802a301f3b1",
+    "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_readout_budget/kl_budget.json": "48853733de676067cc15c59c0f3805fc59d0ac1020ab2b8b693451ac535123ba"
+  },
+  "models": {
+    "restored": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_qk_restored/restore_qk_physical",
+      "receipt": "reports/delta_geometry/olmo3_think_complementarity/physical_compression_transfer_qk_restored/restore_qk_physical.json",
+      "shards": {
+        "model.safetensors": "decda78fbcb981a7fe4ac7001b0f09293b5487e3e5f0d797ef3af3f9d62e12a6",
+        "embedding_parent.safetensors": "7b4b5472f0223583c181b899b57bb476e699581e34bd8019742e4f2ce6a125de",
+        "embedding_second_parent.safetensors": "8d7aa8e2999ca8475896b068d12778283faf69d2a33db79d56f4e7b8451a9255"
+      }
+    },
+    "interp75": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/weight_only_row_transport/interpolate_75",
+      "shards": {
+        "model-00001-of-00003.safetensors": "441287310557cbd39bc1ccd577a48421495f7bdd7b1f1f6e885a9ddac11c9c81",
+        "model-00002-of-00003.safetensors": "89d1f8d7514a33933e35951bd8462c9b3722d0422923ed3fe89b3f0a2ef7aee0",
+        "model-00003-of-00003.safetensors": "f0e3c26548797842b86b8f57e15906885670b98af6e51fc4cc89b22ba4b51b24"
+      },
+      "receipt": "reports/delta_geometry/olmo3_think_complementarity/weight_only_row_transport/anchor_alias_rows/interpolate_75.json"
+    },
+    "readout_budget": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_readout_budget/readout_budget",
+      "shards": {
+        "model.safetensors": "f240bfddbe23d29b8a86d3f9cc9cfef9d0bcea6f004fc661d8ec5877c3bdfe15",
+        "embedding_parent.safetensors": "7b4b5472f0223583c181b899b57bb476e699581e34bd8019742e4f2ce6a125de",
+        "embedding_second_parent.safetensors": "8d7aa8e2999ca8475896b068d12778283faf69d2a33db79d56f4e7b8451a9255"
+      }
+    },
+    "kl_budget": {
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_transfer_readout_budget/kl_budget",
+      "shards": {
+        "model.safetensors": "ad950c6dcb799702d8b1fc66045fbb6c20afa4c5d2d7a44236019b6a2fe1a6b5",
+        "embedding_parent.safetensors": "7b4b5472f0223583c181b899b57bb476e699581e34bd8019742e4f2ce6a125de",
+        "embedding_second_parent.safetensors": "8d7aa8e2999ca8475896b068d12778283faf69d2a33db79d56f4e7b8451a9255"
+      }
+    }
+  },
+  "parameters": {
+    "restored": 7215248896,
+    "interp75": 7298011136,
+    "readout_budget": 6933386752,
+    "kl_budget": 6933386752
+  },
+  "batch": 8,
+  "caps": {
+    "math": 2048,
+    "code": 1536
+  },
+  "context": {
+    "math": 2304,
+    "code": 1792
+  },
+  "stops": [
+    100257,
+    100265
+  ],
+  "comparisons": [
+    [
+      "readout_budget",
+      "kl_budget"
+    ],
+    [
+      "readout_budget",
+      "interp75"
+    ],
+    [
+      "kl_budget",
+      "interp75"
+    ],
+    [
+      "readout_budget",
+      "restored"
+    ],
+    [
+      "kl_budget",
+      "restored"
+    ]
+  ],
+  "scope": "Supplementary comparison on the existing frozen held-out cohort. Both 4.996% physical manifests predate the existing endpoint completion. Exposed development motivated evaluating both. This registration reads no existing held-out scores and does not change models or cases.",
+  "replicates": 20000,
+  "seed": 120483
+}

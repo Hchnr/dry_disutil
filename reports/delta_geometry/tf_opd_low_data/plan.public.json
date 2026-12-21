@@ -1,0 +1,260 @@
+{
+  "original_file": "plan.json",
+  "original_sha256": "ed3197f18d1832cde770511049ae6871fd3ba3757f388689937ce6653eccfe96",
+  "omitted_payload_fields": {
+    "completion": 12,
+    "input": 12,
+    "question": 12
+  },
+  "public_evidence": {
+    "paper": "https://arxiv.org/html/2610.22236v2",
+    "alpha": 0.9,
+    "teacher_weights": [
+      1,
+      1
+    ],
+    "protocol": "Use only the frozen six complete Math ASDiv and six executed Code references. Capture each native prompt and recorded accepted continuation without padding or synthetic EOS. Fit four grouped input moments per layer and independent output head. Use Float64 exact dual diagonal shrinkage with BF16 activations and one final BF16 rounding. Non-regressed weights are Math+Code-base. Preserve Code configuration, generation settings and vocabulary. Fixed 88-item eval.",
+    "inputs": {
+      "math31": [
+        {
+          "row": {
+            "id": "nluds-0350",
+            "task": "gsm_diag",
+            "answer": "11",
+            "operation_count": 2,
+            "grade": "3"
+          },
+          "finish": "eos"
+        },
+        {
+          "row": {
+            "id": "nluds-2232",
+            "task": "gsm_diag",
+            "answer": "9",
+            "operation_count": 2,
+            "grade": "3"
+          },
+          "finish": "eos"
+        },
+        {
+          "row": {
+            "id": "nluds-2240",
+            "task": "gsm_diag",
+            "answer": "2",
+            "operation_count": 2,
+            "grade": "3"
+          },
+          "finish": "eos"
+        },
+        {
+          "row": {
+            "id": "nluds-2099",
+            "task": "gsm_diag",
+            "answer": "19",
+            "operation_count": 2,
+            "grade": "3"
+          },
+          "finish": "eos"
+        },
+        {
+          "row": {
+            "id": "nluds-2248",
+            "task": "gsm_diag",
+            "answer": "36",
+            "operation_count": 2,
+            "grade": "3"
+          },
+          "finish": "eos"
+        },
+        {
+          "row": {
+            "id": "nluds-0987",
+            "task": "gsm_diag",
+            "answer": "35",
+            "operation_count": 2,
+            "grade": "3"
+          },
+          "finish": "eos"
+        }
+      ],
+      "code": [
+        {
+          "row": {
+            "id": "teal-tongues",
+            "signature": "teal_tongues(values)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert teal_tongues([1,2,3,4,5])==[6,9,12]",
+              "assert teal_tongues([2,5])==[]",
+              "assert teal_tongues([2,5,-4])==[3]"
+            ]
+          },
+          "finish": "eos",
+          "emitted_length_before_verified_prefix": 26
+        },
+        {
+          "row": {
+            "id": "nectar-dots",
+            "signature": "nectar_dots(points)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert nectar_dots([-4,0,2,1])==[4,2,1]",
+              "assert nectar_dots([0])==[]",
+              "assert nectar_dots([])==[]"
+            ]
+          },
+          "finish": "eos",
+          "emitted_length_before_verified_prefix": 45
+        },
+        {
+          "row": {
+            "id": "jasper-counts",
+            "signature": "jasper_counts(groups, q)",
+            "task": "mbpp_diag",
+            "tests": [
+              "assert jasper_counts([[1,4,1],[4],[2,3,8]],4)==[3,1]",
+              "assert jasper_counts([[]],2)==[]",
+              "assert jasper_counts([[0,1]],0)==[2]"
+            ]
+          },
+          "finish": "stop",
+          "emitted_length_before_verified_prefix": 80
+        },
+        {
+          "row": {
+            "id": "osier-mills",
+            "signature": "osier_mills(rows)",
+            "task": "humaneval",
+            "tests": [
+              "assert osier_mills([[],[2],[5,1],[3,8,3]])==[1,3]",
+              "assert osier_mills([[]])==[]",
+              "assert osier_mills([])==[]"
+            ]
+          },
+          "finish": "stop",
+          "emitted_length_before_verified_prefix": 32
+        },
+        {
+          "row": {
+            "id": "lavender-hands",
+            "signature": "lavender_hands(values, amount)",
+            "task": "humaneval",
+            "tests": [
+              "assert lavender_hands([9,1,8,9,1],7)==2",
+              "assert lavender_hands([8,7],7)==-1",
+              "assert lavender_hands([],1)==-1"
+            ]
+          },
+          "finish": "stop",
+          "emitted_length_before_verified_prefix": 48
+        },
+        {
+          "row": {
+            "id": "jute-marks",
+            "signature": "jute_marks(values, gap)",
+            "task": "humaneval",
+            "tests": [
+              "assert jute_marks([4,3,6,7,9,14],3)==[4,7,14]",
+              "assert jute_marks([],1)==[]",
+              "assert jute_marks([4,4,4],0)==[4,4,4]"
+            ]
+          },
+          "finish": "stop",
+          "emitted_length_before_verified_prefix": 64
+        }
+      ]
+    },
+    "holdout_overlap": {
+      "pairs": 1056,
+      "exact": 0,
+      "whole_prompt_embedding": 0,
+      "shared_8gram": 0
+    },
+    "vocabulary_semantic_aliases": {
+      "100267": {
+        "base": "<|extra_id_2|>",
+        "code": "<|assistant|>",
+        "math31": "<|extra_id_2|>"
+      },
+      "100273": {
+        "base": "<|extra_id_8|>",
+        "code": "</function_calls>",
+        "math31": "<|extra_id_8|>"
+      },
+      "100266": {
+        "base": "<|extra_id_1|>",
+        "code": "<|user|>",
+        "math31": "<|extra_id_1|>"
+      },
+      "100256": {
+        "base": "<|extra_id_0|>",
+        "code": "<|system|>",
+        "math31": "<|extra_id_0|>"
+      },
+      "100269": {
+        "base": "<|extra_id_4|>",
+        "code": "</think>",
+        "math31": "<|extra_id_4|>"
+      },
+      "100270": {
+        "base": "<|extra_id_5|>",
+        "code": "<functions>",
+        "math31": "<|extra_id_5|>"
+      },
+      "100274": {
+        "base": "<|extra_id_9|>",
+        "code": "<answer>",
+        "math31": "<|extra_id_9|>"
+      },
+      "100271": {
+        "base": "<|extra_id_6|>",
+        "code": "</functions>",
+        "math31": "<|extra_id_6|>"
+      },
+      "100272": {
+        "base": "<|extra_id_7|>",
+        "code": "<function_calls>",
+        "math31": "<|extra_id_7|>"
+      },
+      "100268": {
+        "base": "<|extra_id_3|>",
+        "code": "<think>",
+        "math31": "<|extra_id_3|>"
+      },
+      "100275": {
+        "base": "<|extra_id_10|>",
+        "code": "</answer>",
+        "math31": "<|extra_id_10|>"
+      }
+    },
+    "weights": {
+      "base": {
+        "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+        "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+        "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+      },
+      "code": {
+        "model-00001-of-00003.safetensors": "7714e11a8d367ebc1b9dfb687ebbe88fb7243f2f7556afc500a270238e1f5107",
+        "model-00002-of-00003.safetensors": "1a86b0add5c62209e1661460690c56532843e596d4abd85c4c1e604af710aaf6",
+        "model-00003-of-00003.safetensors": "c8b77ff7162e6f4c1458668fe9eac752e60e18c5848727c68964adb3359bd852"
+      },
+      "math31": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      }
+    },
+    "checksums": {
+      "reports/delta_geometry/math_counterfactual_lock.json": "b9b7bdb3a6b0c58db5c5052929686e810cc78edb72fcd3d58b7ae4e8524f5070",
+      "results/ifeval_fusion/math_counterfactual/discovery_math31.json": "2f491a82b75ec2f5b149a0da31868c5e7e6205559ba2c70d1e263596a29aece5",
+      "reports/delta_geometry/math_qk_verified_transfer_selection.json": "440782ec85cbd6c77bb424ac724cb333a243283ef99a6c6d1838e6f16968449b",
+      "results/ifeval_fusion/math_qk_verified_transfer/pool_olmo-code.json": "6757b4dda33c075e6da3ce322d252321a699a8645c8bfd645246478ae566a949",
+      "reports/delta_geometry/math_delta_path_lock.json": "08ded908ebf5e82d563f596efacef618861f77f4e69f39e3405facf4ed916a2d",
+      "reports/delta_geometry/olmo_math_code_deltas/geometry.json": "70cfa2409ce4841011578d88795ba72e56164a9a882e7b7b776e1785d079c611",
+      "reports/delta_geometry/math_code_revision_diagnostic_lock.json": "8fdc20b129fbb61d9834bea2a53b7d644c9b8d070e24e9b26f4d05cd1344d30e",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/tf_opd_capture.py": "9484bc20d23b4678a33f31de1fff965ebc7de1185e35d0402033622dbf4e9624",
+      "src/drydistill/regmean_dual.py": "a0a823b630fa5543cb8d242135de96d60069765f66f4a7752ea47adcae262732",
+      "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0"
+    }
+  }
+}

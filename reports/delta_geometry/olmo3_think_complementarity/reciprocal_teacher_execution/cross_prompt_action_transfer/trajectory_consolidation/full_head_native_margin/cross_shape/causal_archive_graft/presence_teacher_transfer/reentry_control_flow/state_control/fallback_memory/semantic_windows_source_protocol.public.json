@@ -1,0 +1,806 @@
+{
+  "original_file": "semantic_windows_source_protocol.json",
+  "original_sha256": "3fb91810e8bfad6157244b1e73581a7c428ed84b411b1f62f400d3f84ceab354",
+  "omitted_payload_fields": {
+    "input_ids": 20,
+    "prefix": 10,
+    "prompt": 20,
+    "question": 20
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo3_fallback_semantic_windows.py": "9fc0985227df2605bd8c80d9c601d23bb2450d504c690df6ba5db0ee4e2dd800",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo3_fallback_branch_coverage.py": "ecb1b6b2c08a3f0bd5fdefe55927e0ee267ab254147494e54c7303fd871cf05b",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/presence_teacher_transfer/reentry_control_flow/state_control/fallback_memory/protocol.json": "98f1fb5cfa2d75e2207c9c7d0f132d90a50e0a7a62cae0e481fbddd6c9868d8d",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/presence_teacher_transfer/reentry_control_flow/state_control/fallback_memory/student.json": "5065a52a4d9dc855ae140bd73c55dde6204b94898c92b63f36ec8275a90c425a",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/presence_teacher_transfer/reentry_control_flow/state_control/fallback_memory/physical_teachers_only_protocol.json": "92f1161da0ae857715bb1954b75dffdfc27cfa0614c0bb7f13ea136137c56701",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/protocol.json": "4a6bbf6beb108221e399840b14e1ead7c02cab7ab3eb8d076bb2bcf850fdce72"
+    },
+    "gpu": 3,
+    "profiles": [
+      {
+        "family": "confirmed_lookup",
+        "pair": "resolve_device_slot",
+        "cases": [
+          {
+            "id": "fallback-train-resolve_device_slot-related",
+            "function": "resolve_device_slot",
+            "heading": "def resolve_device_slot(slots, device):",
+            "family": "confirmed_lookup",
+            "stratum": "related",
+            "tests": [
+              "assert resolve_device_slot(['', 'x', 'd', 'd'], 'd') == 2",
+              "assert resolve_device_slot([], 'a') == -1",
+              "assert resolve_device_slot(['b', ''], 'a') == 1",
+              "assert resolve_device_slot(['b', 'c'], 'a') == -1",
+              "assert resolve_device_slot(['a', ''], 'a') == 0",
+              "assert resolve_device_slot(['', '', 'a'], 'a') == 2",
+              "assert resolve_device_slot(['', '', 'x'], 'a') == 0",
+              "assert resolve_device_slot(['', 'zz', 'z'], 'z') == 2"
+            ],
+            "pair": "resolve_device_slot",
+            "mode": "related"
+          },
+          {
+            "id": "fallback-train-resolve_device_slot-inverse",
+            "function": "resolve_device_slot",
+            "heading": "def resolve_device_slot(slots, device):",
+            "family": "confirmed_lookup",
+            "stratum": "inverse",
+            "tests": [
+              "assert resolve_device_slot(['', 'x', 'd', 'd'], 'd') == 0",
+              "assert resolve_device_slot([], 'a') == -1",
+              "assert resolve_device_slot(['b', ''], 'a') == 1",
+              "assert resolve_device_slot(['b', 'c'], 'a') == -1",
+              "assert resolve_device_slot(['a', ''], 'a') == 0",
+              "assert resolve_device_slot(['', '', 'a'], 'a') == 0",
+              "assert resolve_device_slot(['', '', 'x'], 'a') == 0",
+              "assert resolve_device_slot(['', 'zz', 'z'], 'z') == 0"
+            ],
+            "pair": "resolve_device_slot",
+            "mode": "inverse"
+          }
+        ],
+        "sites": [
+          [
+            "predicate",
+            41
+          ],
+          [
+            "suite",
+            46
+          ],
+          [
+            "predicate",
+            53
+          ],
+          [
+            "suite",
+            57
+          ],
+          [
+            "predicate",
+            64
+          ],
+          [
+            "suite",
+            71
+          ],
+          [
+            "predicate",
+            77
+          ],
+          [
+            "suite",
+            84
+          ]
+        ],
+        "history_shape": 4,
+        "history_side": 0
+      },
+      {
+        "family": "confirmed_lookup",
+        "pair": "choose_active_cabinet",
+        "cases": [
+          {
+            "id": "fallback-train-choose_active_cabinet-related",
+            "function": "choose_active_cabinet",
+            "heading": "def choose_active_cabinet(records, key):",
+            "family": "confirmed_lookup",
+            "stratum": "related",
+            "tests": [
+              "assert choose_active_cabinet([('a', 0), ('*', 5), ('b', 1), ('a', 3)], 'a') == 3",
+              "assert choose_active_cabinet([], 'p') == -1",
+              "assert choose_active_cabinet([('*', 0), ('c', 0)], 'c') == -1",
+              "assert choose_active_cabinet([('n', 7), ('*', 1), ('*', 2)], 'n') == 0",
+              "assert choose_active_cabinet([('*', 1), ('m', 0), ('*', 2)], 'm') == 0",
+              "assert choose_active_cabinet([('x', 3), ('*', 2)], 'n') == 1",
+              "assert choose_active_cabinet([('y', -1), ('*', -2), ('y', 2)], 'y') == 2",
+              "assert choose_active_cabinet([('z', 1), ('z', 3)], 'z') == 0"
+            ],
+            "pair": "choose_active_cabinet",
+            "mode": "related"
+          },
+          {
+            "id": "fallback-train-choose_active_cabinet-inverse",
+            "function": "choose_active_cabinet",
+            "heading": "def choose_active_cabinet(records, key):",
+            "family": "confirmed_lookup",
+            "stratum": "inverse",
+            "tests": [
+              "assert choose_active_cabinet([('a', 0), ('*', 5), ('b', 1), ('a', 3)], 'a') == 1",
+              "assert choose_active_cabinet([], 'p') == -1",
+              "assert choose_active_cabinet([('*', 0), ('c', 0)], 'c') == -1",
+              "assert choose_active_cabinet([('n', 7), ('*', 1), ('*', 2)], 'n') == 0",
+              "assert choose_active_cabinet([('*', 1), ('m', 0), ('*', 2)], 'm') == 0",
+              "assert choose_active_cabinet([('x', 3), ('*', 2)], 'n') == 1",
+              "assert choose_active_cabinet([('y', -1), ('*', -2), ('y', 2)], 'y') == 2",
+              "assert choose_active_cabinet([('z', 1), ('z', 3)], 'z') == 0"
+            ],
+            "pair": "choose_active_cabinet",
+            "mode": "inverse"
+          }
+        ],
+        "sites": [
+          [
+            "predicate",
+            40
+          ],
+          [
+            "suite",
+            46
+          ],
+          [
+            "predicate",
+            50
+          ],
+          [
+            "suite",
+            55
+          ],
+          [
+            "predicate",
+            62
+          ],
+          [
+            "suite",
+            67
+          ],
+          [
+            "predicate",
+            75
+          ],
+          [
+            "suite",
+            79
+          ]
+        ],
+        "history_shape": 4,
+        "history_side": 0
+      },
+      {
+        "family": "confirmed_lookup",
+        "pair": "dispatch_tag_channel",
+        "cases": [
+          {
+            "id": "fallback-train-dispatch_tag_channel-related",
+            "function": "dispatch_tag_channel",
+            "heading": "def dispatch_tag_channel(headers, query):",
+            "family": "confirmed_lookup",
+            "stratum": "related",
+            "tests": [
+              "assert dispatch_tag_channel(['q*', 'aa', 'bq', 'cq'], 'q') == 2",
+              "assert dispatch_tag_channel([], 'x') == -1",
+              "assert dispatch_tag_channel(['**', 'qq'], 'q') == 1",
+              "assert dispatch_tag_channel(['pa', '*b'], 'q') == -1",
+              "assert dispatch_tag_channel(['xq', 'y*'], 'q') == 0",
+              "assert dispatch_tag_channel(['aa', 'b*', 'c*'], 'c') == 1",
+              "assert dispatch_tag_channel(['pp', 'pq', 'p*'], 'q') == 1",
+              "assert dispatch_tag_channel(['*b', '*a', 'a*'], 'a') == 1"
+            ],
+            "pair": "dispatch_tag_channel",
+            "mode": "related"
+          },
+          {
+            "id": "fallback-train-dispatch_tag_channel-inverse",
+            "function": "dispatch_tag_channel",
+            "heading": "def dispatch_tag_channel(headers, query):",
+            "family": "confirmed_lookup",
+            "stratum": "inverse",
+            "tests": [
+              "assert dispatch_tag_channel(['q*', 'aa', 'bq', 'cq'], 'q') == 0",
+              "assert dispatch_tag_channel([], 'x') == -1",
+              "assert dispatch_tag_channel(['**', 'qq'], 'q') == 0",
+              "assert dispatch_tag_channel(['pa', '*b'], 'q') == -1",
+              "assert dispatch_tag_channel(['xq', 'y*'], 'q') == 0",
+              "assert dispatch_tag_channel(['aa', 'b*', 'c*'], 'c') == 1",
+              "assert dispatch_tag_channel(['pp', 'pq', 'p*'], 'q') == 1",
+              "assert dispatch_tag_channel(['*b', '*a', 'a*'], 'a') == 1"
+            ],
+            "pair": "dispatch_tag_channel",
+            "mode": "inverse"
+          }
+        ],
+        "sites": [
+          [
+            "predicate",
+            37
+          ],
+          [
+            "suite",
+            45
+          ],
+          [
+            "predicate",
+            52
+          ],
+          [
+            "suite",
+            60
+          ],
+          [
+            "predicate",
+            67
+          ],
+          [
+            "suite",
+            71
+          ],
+          [
+            "suite",
+            81
+          ]
+        ],
+        "history_shape": 4,
+        "history_side": 0
+      },
+      {
+        "family": "ordered_band",
+        "pair": "warehouse_charge_slot",
+        "cases": [
+          {
+            "id": "fallback-train-warehouse_charge_slot-related",
+            "function": "warehouse_charge_slot",
+            "heading": "def warehouse_charge_slot(loads, target, radius):",
+            "family": "ordered_band",
+            "stratum": "related",
+            "tests": [
+              "assert warehouse_charge_slot([9, 11, 3, 10, 10], 10, 2) == 3",
+              "assert warehouse_charge_slot([], 1, 0) == -1",
+              "assert warehouse_charge_slot([0, 2, 3], 1, 0) == -1",
+              "assert warehouse_charge_slot([4, 4, 6], 5, 1) == 0",
+              "assert warehouse_charge_slot([-6, -5, -4], -5, 1) == 1",
+              "assert warehouse_charge_slot([2, 3, 1], 3, 0) == 1",
+              "assert warehouse_charge_slot([6, 9, 3], 5, 1) == 0",
+              "assert warehouse_charge_slot([2, 4, 6, 8], 20, 2) == -1"
+            ],
+            "pair": "warehouse_charge_slot",
+            "mode": "related"
+          },
+          {
+            "id": "fallback-train-warehouse_charge_slot-inverse",
+            "function": "warehouse_charge_slot",
+            "heading": "def warehouse_charge_slot(loads, target, radius):",
+            "family": "ordered_band",
+            "stratum": "inverse",
+            "tests": [
+              "assert warehouse_charge_slot([9, 11, 3, 10, 10], 10, 2) == 0",
+              "assert warehouse_charge_slot([], 1, 0) == -1",
+              "assert warehouse_charge_slot([0, 2, 3], 1, 0) == -1",
+              "assert warehouse_charge_slot([4, 4, 6], 5, 1) == 0",
+              "assert warehouse_charge_slot([-6, -5, -4], -5, 1) == 0",
+              "assert warehouse_charge_slot([2, 3, 1], 3, 0) == 1",
+              "assert warehouse_charge_slot([6, 9, 3], 5, 1) == 0",
+              "assert warehouse_charge_slot([2, 4, 6, 8], 20, 2) == -1"
+            ],
+            "pair": "warehouse_charge_slot",
+            "mode": "inverse"
+          }
+        ],
+        "sites": [
+          [
+            "predicate",
+            29
+          ],
+          [
+            "suite",
+            34
+          ],
+          [
+            "predicate",
+            39
+          ],
+          [
+            "suite",
+            48
+          ]
+        ],
+        "history_shape": 4,
+        "history_side": 0
+      },
+      {
+        "family": "ordered_band",
+        "pair": "advancing_ledger_witness",
+        "cases": [
+          {
+            "id": "fallback-train-advancing_ledger_witness-related",
+            "function": "advancing_ledger_witness",
+            "heading": "def advancing_ledger_witness(changes, exact, low):",
+            "family": "ordered_band",
+            "stratum": "related",
+            "tests": [
+              "assert advancing_ledger_witness([3, 1, 4, 2], 8, 2) == 2",
+              "assert advancing_ledger_witness([], 4, -1) == -1",
+              "assert advancing_ledger_witness([1, 1, 1], 5, 2) == 1",
+              "assert advancing_ledger_witness([1, 1, -2, 4], 4, 1) == 3",
+              "assert advancing_ledger_witness([7, -3, -2], 2, 0) == 2",
+              "assert advancing_ledger_witness([-2, -1, 4], 2, -3) == 0",
+              "assert advancing_ledger_witness([1, -1, 1, -1], 0, -1) == 1",
+              "assert advancing_ledger_witness([-5, 2, 2], 6, 0) == -1"
+            ],
+            "pair": "advancing_ledger_witness",
+            "mode": "related"
+          },
+          {
+            "id": "fallback-train-advancing_ledger_witness-inverse",
+            "function": "advancing_ledger_witness",
+            "heading": "def advancing_ledger_witness(changes, exact, low):",
+            "family": "ordered_band",
+            "stratum": "inverse",
+            "tests": [
+              "assert advancing_ledger_witness([3, 1, 4, 2], 8, 2) == 0",
+              "assert advancing_ledger_witness([], 4, -1) == -1",
+              "assert advancing_ledger_witness([1, 1, 1], 5, 2) == 1",
+              "assert advancing_ledger_witness([1, 1, -2, 4], 4, 1) == 0",
+              "assert advancing_ledger_witness([7, -3, -2], 2, 0) == 2",
+              "assert advancing_ledger_witness([-2, -1, 4], 2, -3) == 0",
+              "assert advancing_ledger_witness([1, -1, 1, -1], 0, -1) == 1",
+              "assert advancing_ledger_witness([-5, 2, 2], 6, 0) == -1"
+            ],
+            "pair": "advancing_ledger_witness",
+            "mode": "inverse"
+          }
+        ],
+        "sites": [
+          [
+            "predicate",
+            54
+          ],
+          [
+            "suite",
+            59
+          ],
+          [
+            "predicate",
+            69
+          ],
+          [
+            "suite",
+            76
+          ],
+          [
+            "predicate",
+            83
+          ],
+          [
+            "suite",
+            90
+          ],
+          [
+            "predicate",
+            96
+          ],
+          [
+            "suite",
+            103
+          ]
+        ],
+        "history_shape": 4,
+        "history_side": 0
+      },
+      {
+        "family": "ordered_band",
+        "pair": "circular_registration_hit",
+        "cases": [
+          {
+            "id": "fallback-train-circular_registration_hit-related",
+            "function": "circular_registration_hit",
+            "heading": "def circular_registration_hit(moves, size, target, reserve):",
+            "family": "ordered_band",
+            "stratum": "related",
+            "tests": [
+              "assert circular_registration_hit([2, 1, -1, 3, 4], 7, 5, 2) == 3",
+              "assert circular_registration_hit([], 8, 0, 1) == -1",
+              "assert circular_registration_hit([2, -2, 2, -2], 5, 3, 2) == 0",
+              "assert circular_registration_hit([-1, -1, 1], 6, 4, 5) == 1",
+              "assert circular_registration_hit([10, 1, 1, -1], 5, 1, 0) == 1",
+              "assert circular_registration_hit([0, 0, 0], 3, 2, 1) == -1",
+              "assert circular_registration_hit([1, 3, -2], 7, 2, 1) == 2",
+              "assert circular_registration_hit([3, 3, -3, 2], 5, 1, 3) == 1"
+            ],
+            "pair": "circular_registration_hit",
+            "mode": "related"
+          },
+          {
+            "id": "fallback-train-circular_registration_hit-inverse",
+            "function": "circular_registration_hit",
+            "heading": "def circular_registration_hit(moves, size, target, reserve):",
+            "family": "ordered_band",
+            "stratum": "inverse",
+            "tests": [
+              "assert circular_registration_hit([2, 1, -1, 3, 4], 7, 5, 2) == 0",
+              "assert circular_registration_hit([], 8, 0, 1) == -1",
+              "assert circular_registration_hit([2, -2, 2, -2], 5, 3, 2) == 0",
+              "assert circular_registration_hit([-1, -1, 1], 6, 4, 5) == 0",
+              "assert circular_registration_hit([10, 1, 1, -1], 5, 1, 0) == 0",
+              "assert circular_registration_hit([0, 0, 0], 3, 2, 1) == -1",
+              "assert circular_registration_hit([1, 3, -2], 7, 2, 1) == 0",
+              "assert circular_registration_hit([3, 3, -3, 2], 5, 1, 3) == 0"
+            ],
+            "pair": "circular_registration_hit",
+            "mode": "inverse"
+          }
+        ],
+        "sites": [
+          [
+            "predicate",
+            43
+          ],
+          [
+            "suite",
+            49
+          ],
+          [
+            "predicate",
+            54
+          ],
+          [
+            "suite",
+            60
+          ]
+        ],
+        "history_shape": 4,
+        "history_side": 0
+      },
+      {
+        "family": "lexical_fallback",
+        "pair": "quote_shadow_preference",
+        "cases": [
+          {
+            "id": "fallback-train-quote_shadow_preference-related",
+            "function": "quote_shadow_preference",
+            "heading": "def quote_shadow_preference(quotes, name):",
+            "family": "lexical_fallback",
+            "stratum": "related",
+            "tests": [
+              "assert quote_shadow_preference([('?', 7), ('q', 5), ('a', -5), ('a', 1)], 'a') == ('a', -5, 2)",
+              "assert quote_shadow_preference([], 'x') == ('', 0, -1)",
+              "assert quote_shadow_preference([('?', -3), ('?', 9)], 'a') == ('?', -3, 0)",
+              "assert quote_shadow_preference([('b', 6), ('c', 0)], 'x') == ('', 0, -1)",
+              "assert quote_shadow_preference([('t', 7), ('?', -2)], 't') == ('t', 7, 0)",
+              "assert quote_shadow_preference([('z', 3), ('z', 2)], 'z') == ('z', 3, 0)",
+              "assert quote_shadow_preference([('x', 1), ('?', 0), ('f', 2)], 'a') == ('?', 0, 1)",
+              "assert quote_shadow_preference([('?', 1), ('o', 6)], 'o') == ('o', 6, 1)"
+            ],
+            "pair": "quote_shadow_preference",
+            "mode": "related"
+          },
+          {
+            "id": "fallback-train-quote_shadow_preference-inverse",
+            "function": "quote_shadow_preference",
+            "heading": "def quote_shadow_preference(quotes, name):",
+            "family": "lexical_fallback",
+            "stratum": "inverse",
+            "tests": [
+              "assert quote_shadow_preference([('?', 7), ('q', 5), ('a', -5), ('a', 1)], 'a') == ('?', 7, 0)",
+              "assert quote_shadow_preference([], 'x') == ('', 0, -1)",
+              "assert quote_shadow_preference([('?', -3), ('?', 9)], 'a') == ('?', -3, 0)",
+              "assert quote_shadow_preference([('b', 6), ('c', 0)], 'x') == ('', 0, -1)",
+              "assert quote_shadow_preference([('t', 7), ('?', -2)], 't') == ('t', 7, 0)",
+              "assert quote_shadow_preference([('z', 3), ('z', 2)], 'z') == ('z', 3, 0)",
+              "assert quote_shadow_preference([('x', 1), ('?', 0), ('f', 2)], 'a') == ('?', 0, 1)",
+              "assert quote_shadow_preference([('?', 1), ('o', 6)], 'o') == ('?', 1, 0)"
+            ],
+            "pair": "quote_shadow_preference",
+            "mode": "inverse"
+          }
+        ],
+        "sites": [
+          [
+            "predicate",
+            46
+          ],
+          [
+            "suite",
+            51
+          ],
+          [
+            "predicate",
+            65
+          ],
+          [
+            "suite",
+            70
+          ],
+          [
+            "predicate",
+            81
+          ],
+          [
+            "suite",
+            84
+          ],
+          [
+            "predicate",
+            89
+          ],
+          [
+            "suite",
+            92
+          ]
+        ],
+        "history_shape": 4,
+        "history_side": 0
+      },
+      {
+        "family": "segment_fallback",
+        "pair": "block_label_dispatch",
+        "cases": [
+          {
+            "id": "fallback-train-block_label_dispatch-related",
+            "function": "block_label_dispatch",
+            "heading": "def block_label_dispatch(entries, tag):",
+            "family": "segment_fallback",
+            "stratum": "related",
+            "tests": [
+              "assert block_label_dispatch(['', 'z', 'k', None, '', None, 'h', 'k'], 'k') == [2, 4, 7]",
+              "assert block_label_dispatch([], 'k') == []",
+              "assert block_label_dispatch([None, '', None, None, 'f'], 'k') == [1, -1]",
+              "assert block_label_dispatch(['q', '', None, 'q', None, 'z'], 'q') == [0, 3, -1]",
+              "assert block_label_dispatch(['g', None, 'h'], 'n') == [-1, -1]",
+              "assert block_label_dispatch(['', None, '', ''], 'b') == [0, 2]",
+              "assert block_label_dispatch(['n', '', 'b', None, '', None], 'b') == [2, 4]",
+              "assert block_label_dispatch([None, None, 'a', None], 'a') == [2]"
+            ],
+            "pair": "block_label_dispatch",
+            "mode": "related"
+          },
+          {
+            "id": "fallback-train-block_label_dispatch-inverse",
+            "function": "block_label_dispatch",
+            "heading": "def block_label_dispatch(entries, tag):",
+            "family": "segment_fallback",
+            "stratum": "inverse",
+            "tests": [
+              "assert block_label_dispatch(['', 'z', 'k', None, '', None, 'h', 'k'], 'k') == [0, 4, 7]",
+              "assert block_label_dispatch([], 'k') == []",
+              "assert block_label_dispatch([None, '', None, None, 'f'], 'k') == [1, -1]",
+              "assert block_label_dispatch(['q', '', None, 'q', None, 'z'], 'q') == [0, 3, -1]",
+              "assert block_label_dispatch(['g', None, 'h'], 'n') == [-1, -1]",
+              "assert block_label_dispatch(['', None, '', ''], 'b') == [0, 2]",
+              "assert block_label_dispatch(['n', '', 'b', None, '', None], 'b') == [1, 4]",
+              "assert block_label_dispatch([None, None, 'a', None], 'a') == [2]"
+            ],
+            "pair": "block_label_dispatch",
+            "mode": "inverse"
+          }
+        ],
+        "sites": [
+          [
+            "predicate",
+            26
+          ],
+          [
+            "suite",
+            32
+          ],
+          [
+            "predicate",
+            33
+          ],
+          [
+            "suite",
+            38
+          ],
+          [
+            "suite",
+            47
+          ],
+          [
+            "suite",
+            56
+          ],
+          [
+            "predicate",
+            64
+          ],
+          [
+            "predicate",
+            76
+          ]
+        ],
+        "history_shape": 4,
+        "history_side": 0
+      },
+      {
+        "family": "segment_fallback",
+        "pair": "island_numeric_dispatch",
+        "cases": [
+          {
+            "id": "fallback-train-island_numeric_dispatch-related",
+            "function": "island_numeric_dispatch",
+            "heading": "def island_numeric_dispatch(measurements, exact, distance):",
+            "family": "segment_fallback",
+            "stratum": "related",
+            "tests": [
+              "assert island_numeric_dispatch([9, 0, 10, None, 11, None, 20, 10], 10, 1) == [2, 4, 7]",
+              "assert island_numeric_dispatch([], 3, 0) == []",
+              "assert island_numeric_dispatch([None, 3, None, 3], 3, 0) == [1, 3]",
+              "assert island_numeric_dispatch([-1, 0, 2, None, 0], 0, 1) == [1, 4]",
+              "assert island_numeric_dispatch([4, 2, None, -1, -4, None], 10, 1) == [-1, -1]",
+              "assert island_numeric_dispatch([0, 0, 0, None, 0], 0, 7) == [0, 4]",
+              "assert island_numeric_dispatch([3, 5, None, 3, 5, 4], 5, 2) == [1, 4]",
+              "assert island_numeric_dispatch([None, None, 6, None], 6, 3) == [2]"
+            ],
+            "pair": "island_numeric_dispatch",
+            "mode": "related"
+          },
+          {
+            "id": "fallback-train-island_numeric_dispatch-inverse",
+            "function": "island_numeric_dispatch",
+            "heading": "def island_numeric_dispatch(measurements, exact, distance):",
+            "family": "segment_fallback",
+            "stratum": "inverse",
+            "tests": [
+              "assert island_numeric_dispatch([9, 0, 10, None, 11, None, 20, 10], 10, 1) == [0, 4, 7]",
+              "assert island_numeric_dispatch([], 3, 0) == []",
+              "assert island_numeric_dispatch([None, 3, None, 3], 3, 0) == [1, 3]",
+              "assert island_numeric_dispatch([-1, 0, 2, None, 0], 0, 1) == [0, 4]",
+              "assert island_numeric_dispatch([4, 2, None, -1, -4, None], 10, 1) == [-1, -1]",
+              "assert island_numeric_dispatch([0, 0, 0, None, 0], 0, 7) == [0, 4]",
+              "assert island_numeric_dispatch([3, 5, None, 3, 5, 4], 5, 2) == [0, 3]",
+              "assert island_numeric_dispatch([None, None, 6, None], 6, 3) == [2]"
+            ],
+            "pair": "island_numeric_dispatch",
+            "mode": "inverse"
+          }
+        ],
+        "sites": [
+          [
+            "predicate",
+            36
+          ],
+          [
+            "suite",
+            41
+          ],
+          [
+            "predicate",
+            42
+          ],
+          [
+            "suite",
+            47
+          ],
+          [
+            "predicate",
+            63
+          ],
+          [
+            "suite",
+            73
+          ],
+          [
+            "predicate",
+            74
+          ],
+          [
+            "suite",
+            79
+          ]
+        ],
+        "history_shape": 4,
+        "history_side": 0
+      },
+      {
+        "family": "segment_fallback",
+        "pair": "first_export_permission",
+        "cases": [
+          {
+            "id": "fallback-train-first_export_permission-related",
+            "function": "first_export_permission",
+            "heading": "def first_export_permission(actions, preferred):",
+            "family": "segment_fallback",
+            "stratum": "related",
+            "tests": [
+              "assert first_export_permission(['@', 'q', 'y', '#', '@', '#', 'x', 'y'], 'y') == [2, 4, 7]",
+              "assert first_export_permission([], 'y') == []",
+              "assert first_export_permission(['#', '#', '@', '#'], 'y') == [2]",
+              "assert first_export_permission(['y', '@', '#', 'y'], 'y') == [0, 3]",
+              "assert first_export_permission(['n', '#', 'x'], 'y') == [-1, -1]",
+              "assert first_export_permission(['#', '@', '@', '#', '@'], 'x') == [1, 4]",
+              "assert first_export_permission(['@', 'y', '#', 'y', '@'], 'y') == [1, 3]",
+              "assert first_export_permission(['y', '#', '@', '#', 'y'], 'y') == [0, 2, 4]"
+            ],
+            "pair": "first_export_permission",
+            "mode": "related"
+          },
+          {
+            "id": "fallback-train-first_export_permission-inverse",
+            "function": "first_export_permission",
+            "heading": "def first_export_permission(actions, preferred):",
+            "family": "segment_fallback",
+            "stratum": "inverse",
+            "tests": [
+              "assert first_export_permission(['@', 'q', 'y', '#', '@', '#', 'x', 'y'], 'y') == [0, 4, 7]",
+              "assert first_export_permission([], 'y') == []",
+              "assert first_export_permission(['#', '#', '@', '#'], 'y') == [2]",
+              "assert first_export_permission(['y', '@', '#', 'y'], 'y') == [0, 3]",
+              "assert first_export_permission(['n', '#', 'x'], 'y') == [-1, -1]",
+              "assert first_export_permission(['#', '@', '@', '#', '@'], 'x') == [1, 4]",
+              "assert first_export_permission(['@', 'y', '#', 'y', '@'], 'y') == [0, 3]",
+              "assert first_export_permission(['y', '#', '@', '#', 'y'], 'y') == [0, 2, 4]"
+            ],
+            "pair": "first_export_permission",
+            "mode": "inverse"
+          }
+        ],
+        "sites": [
+          [
+            "predicate",
+            32
+          ],
+          [
+            "suite",
+            37
+          ],
+          [
+            "predicate",
+            42
+          ],
+          [
+            "suite",
+            53
+          ],
+          [
+            "predicate",
+            66
+          ],
+          [
+            "suite",
+            69
+          ],
+          [
+            "predicate",
+            106
+          ],
+          [
+            "suite",
+            109
+          ]
+        ],
+        "history_shape": 4,
+        "history_side": 0
+      }
+    ],
+    "models": [
+      "code31",
+      "think"
+    ],
+    "orthogonal_rows": [
+      11,
+      284,
+      471,
+      539,
+      1332,
+      3644,
+      11007,
+      18839,
+      78090
+    ],
+    "dose": 0.04,
+    "site_limit_per_kind": 4,
+    "control_seed": 12092026,
+    "scope": "Use only reciprocal source instructions. Get authentic Code31 and Think normalised residuals for the same existing compact program prefix on both specifications. Average unit differences within pair, family and teacher. Separately group predicate starts and first suite actions. Project off all prior edited output rows and the observed incumbent of the collateral flip. The same projection and magnitude apply to reverse and shuffled controls."
+  }
+}

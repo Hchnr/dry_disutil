@@ -1,0 +1,99 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "d7456910d14dcc9a03868303b73445357fb6af1b72b3462eaf77fb7dac2008be",
+  "omitted_payload_fields": {
+    "prefix": 1,
+    "prompt": 1
+  },
+  "public_evidence": {
+    "evaluation_cohort_sha256": "08ded908ebf5e82d563f596efacef618861f77f4e69f39e3405facf4ed916a2d",
+    "generation_settings": {
+      "version": "olmo3-dry-v1",
+      "seed": 20261217,
+      "math": {
+        "max_new": 512,
+        "suffix": "\n\nRemember to put your answer on its own line after \"Answer:\"\n"
+      },
+      "human": {
+        "max_new": 384,
+        "prompt": "raw function completion"
+      },
+      "mbpp": {
+        "max_new": 384
+      },
+      "decoder": "greedy",
+      "bos": false,
+      "stops": [
+        100257,
+        100265
+      ],
+      "batch_size": 24,
+      "cache_length": 896,
+      "bootstrap": 10000,
+      "tokenizer": "data/models/olmo-math/tokenizer.json"
+    },
+    "composition_protocol_sha256": "e2b867722ddcde3d5a097cbb49745a85e4c14d1866ce0fec9cceb5844960191d",
+    "composed_checkpoint_sha256": "41a2b5499aabd5b827db772e74f46c861369d93d128cbad9d7704a9e4fde8e97",
+    "composed_params": 6932262912,
+    "dense_params": 7298011136,
+    "raw_reference_receipts": {
+      "code": {
+        "raw_output_sha256": "caa53fe6347eaae79e114c7624868d72a0397fec7d9244d4fc52ae8780edf5e5",
+        "model_receipt_sha256": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c",
+        "preflight": {
+          "relative_logits": [
+            0.002888529561460018,
+            0.003346758196130395
+          ],
+          "top1": [
+            true,
+            true
+          ]
+        }
+      },
+      "math31": {
+        "raw_output_sha256": "2829a18255314cc3df06aab99662fc89da2d4146b727cf67f8ae0fe4525266e4",
+        "model_receipt_sha256": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+        "preflight": {
+          "relative_logits": [
+            0.0031513418070971966,
+            0.0029949124436825514
+          ],
+          "top1": [
+            true,
+            true
+          ]
+        }
+      },
+      "directional": {
+        "raw_output_sha256": "d9b22743b89e2b4776d2fe56912799e095c619ef9a29a23fb4eefad23f88aac4",
+        "model_receipt_sha256": "b9c67cc49ac64a2fa4d6f455d12efae05f46729eec40e9f08aec257a02399851",
+        "preflight": {
+          "relative_logits": [
+            0.0030252039432525635,
+            0.004426187835633755
+          ],
+          "top1": [
+            true,
+            true
+          ]
+        }
+      }
+    },
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo_direct_fusion_qk_holdout.py": "f9e576aee7972b296cc4e873a39a7a35e8c0634b092e85bee3e219533958892f",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/math_counterfactual_protocol.py": "413a02e590bbb661be075ba1254cb195f6c122edae0d729739403c5d7046e1e6",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/math_delta_path_protocol.py": "578198e0b69d3ce971833abb8295bd16389ee56f559edb0f660e78394a42b101",
+      "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+      "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+      "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+      "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+      "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+      "src/drydistill/generation.py": "4ab9dfafeee3ed7c777e0b8030d4aa711743d752f42932640f7991963cbbd273",
+      "data/models/olmo-math/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b"
+    },
+    "fixed_generation": "Use the original layered-RoPE Flash Decoder and exact inputs, batch/cache, stopping rules, scorer, emitted tokens.",
+    "local_loader": "Byte-identical per tensor aggregation of the original three immutable shards for compression_nll.load_checkpoint.",
+    "statistical_scope": "External diagnostic reuse. Same-item 10000 bootstrap comparisons. Dense directional is the primary retention comparison. Report raw and completion-aware metrics and intervals."
+  }
+}

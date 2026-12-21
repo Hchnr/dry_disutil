@@ -1,0 +1,60 @@
+{
+  "original_file": "math_delta_dense_control_evaluation_lock.json",
+  "original_sha256": "46907382d00fedb9714905eaef39e7a7384c5c024d48dd4fa0b8f044bffcf0c1",
+  "omitted_payload_fields": {
+    "prefix": 1,
+    "prompt": 1
+  },
+  "public_evidence": {
+    "weight_only_lock_sha256": "6b107af65007c1d3d1a5876ab6f79f61c08672ba3e075179568fe980c341fbe8",
+    "fit_sha256": "d1da014ac3ba497908604d01009a7c431c01b3dee8512ba324e2a6c4ec0bf408",
+    "candidate_checkpoint_sha256": "082edb491d39739e3c29fab7a7efa2cd70f3a49e885ae722836cd53ed906f8e4",
+    "external_protocol_sha256": "08ded908ebf5e82d563f596efacef618861f77f4e69f39e3405facf4ed916a2d",
+    "generator_sha256": "413a02e590bbb661be075ba1254cb195f6c122edae0d729739403c5d7046e1e6",
+    "task_settings": {
+      "version": "olmo3-dry-v1",
+      "seed": 20261217,
+      "math": {
+        "max_new": 512,
+        "suffix": "\n\nRemember to put your answer on its own line after \"Answer:\"\n"
+      },
+      "human": {
+        "max_new": 384,
+        "prompt": "raw function completion"
+      },
+      "mbpp": {
+        "max_new": 384
+      },
+      "decoder": "greedy",
+      "bos": false,
+      "stops": [
+        100257,
+        100265
+      ],
+      "batch_size": 24,
+      "cache_length": 896,
+      "bootstrap": 10000,
+      "tokenizer": "data/models/olmo-math/tokenizer.json"
+    },
+    "baseline_cached": {
+      "code": {
+        "run_sha256": "caa53fe6347eaae79e114c7624868d72a0397fec7d9244d4fc52ae8780edf5e5",
+        "model_sha256": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c"
+      },
+      "math31": {
+        "run_sha256": "2829a18255314cc3df06aab99662fc89da2d4146b727cf67f8ae0fe4525266e4",
+        "model_sha256": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8"
+      },
+      "directional": {
+        "run_sha256": "d9b22743b89e2b4776d2fe56912799e095c619ef9a29a23fb4eefad23f88aac4",
+        "model_sha256": "b9c67cc49ac64a2fa4d6f455d12efae05f46729eec40e9f08aec257a02399851"
+      },
+      "uniform": {
+        "run_sha256": "c7ebe192aef62dc73329f39aef82fb59890935640158df69f6d7ad24ab5e0863",
+        "model_sha256": "8bfd5bfc0691593c9a340cf90893092d1122d5498d5cdae437d7bcc7b22f89d3"
+      }
+    },
+    "coefficient": 0.49999237060546875,
+    "comparison": "preexisting 64+24 only; uniform coefficient computed before evaluation; no formal test"
+  }
+}

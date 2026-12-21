@@ -1,0 +1,883 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "0573037e01655a4b8d7986940b2ecf20e7ba83cdc80399aedc8e4c61800f8bd8",
+  "omitted_payload_fields": {
+    "input_ids": 38,
+    "prompt": 38,
+    "question": 6,
+    "reference": 2,
+    "tokens": 2
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_cross_prompt_action_transfer.py": "24339e20d35c6c342933cce52d9fb9f24c45ec85c6d4191707bbf158b78d4bd5",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_cross_prompt_transfer_variants.py": "fc0d3adf4c6a9219002973641675c2dc5c47ecd333f258fed95d3e1eae1ba112",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/protocol.json": "4a6bbf6beb108221e399840b14e1ead7c02cab7ab3eb8d076bb2bcf850fdce72",
+      "reports/delta_geometry/olmo3_think_complementarity/physical_compression_execution_panel/protocol.json": "8463ddd3cef81ee68a838c513c55dab383e6673ca4431b0cd5b0c65e149c2919",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo3_reciprocal_closed_body.py": "6f9febbd817f2758b7c181369d98273c326adde0ab892d6572dd4b2ab217f485",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/conditioned_body_transfer/joint_teacher_readout.json": "d2108b63b2853571ca24089a3e3cca6c1bca0f44c62b01ab22b3746ed7ef0ae1",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/conditioned_body_transfer/physical_audit.json": "cf2e1c1fae80b36ca3254f3c96f361e6d879e736b4dfcfc4984c1307daf65172",
+      "/tmp/dry_disutil_20261218/olmo3_think_complementarity/reciprocal_teacher_execution/conditioned_body_transfer/recertified_witnesses.json": "b30c708c809ad382ce7b8ab4cbfff1448c617e20cf1c0e1eff056f416899f98b",
+      "reports/delta_geometry/olmo3_think_complementarity/physical_compression_execution_panel/native_oracles.json": "91f83f88ddcbb5054925453b0ee8423622bd01955fcd2f5c562ad1042efe33f2",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/conditioned_body_transfer/joint_fit.json": "197076b7032b58b7ab81d8152cddbebd9d3e0d830cbd3a83cd39f82701a33cf6"
+    },
+    "sets": {
+      "support": [
+        {
+          "id": "cross-prompt-support-register_overflows",
+          "function": "register_overflows",
+          "tests": [
+            "assert register_overflows(89, 11, 10) == 2",
+            "assert register_overflows(56, 56, 10) == 2",
+            "assert register_overflows(15, 2, 16) == 1",
+            "assert register_overflows(3, 5, 2) == 3",
+            "assert register_overflows(124, 31, 5) == 3",
+            "assert register_overflows(0, 0, 11) == 0"
+          ],
+          "heading": "def register_overflows(first, second, radix):",
+          "family": "carry",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-support-carry_flags_for_entries",
+          "function": "carry_flags_for_entries",
+          "tests": [
+            "assert carry_flags_for_entries([]) == []",
+            "assert carry_flags_for_entries([(10, 49, 51), (10, 202, 100)]) == [2, 0]",
+            "assert carry_flags_for_entries([(2, 14, 3), (4, 63, 2)]) == [3, 3]",
+            "assert carry_flags_for_entries([(16, 127, 130)]) == [2]",
+            "assert carry_flags_for_entries([(3, 80, 1), (8, 64, 8), (2, 0, 1)]) == [4, 0, 0]",
+            "assert carry_flags_for_entries([(7, 2, 5), (7, 2, 4), (7, 0, 0)]) == [1, 0, 0]"
+          ],
+          "heading": "def carry_flags_for_entries(entries):",
+          "family": "carry",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-support-carry_trigger_columns",
+          "function": "carry_trigger_columns",
+          "tests": [
+            "assert carry_trigger_columns(51, 59, 10) == [0, 1]",
+            "assert carry_trigger_columns(194, 108, 10) == [0, 1]",
+            "assert carry_trigger_columns(7, 3, 2) == [0, 1, 2]",
+            "assert carry_trigger_columns(342, 2, 7) == [0, 1, 2]",
+            "assert carry_trigger_columns(0, 23, 8) == []",
+            "assert carry_trigger_columns(50, 50, 10) == [1]"
+          ],
+          "heading": "def carry_trigger_columns(first, second, radix):",
+          "family": "carry",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-support-tally_carries_with_increment",
+          "function": "tally_carries_with_increment",
+          "tests": [
+            "assert tally_carries_with_increment(98, 1, 10, 1) == 2",
+            "assert tally_carries_with_increment(98, 1, 10, 0) == 0",
+            "assert tally_carries_with_increment(0, 31, 2, 1) == 5",
+            "assert tally_carries_with_increment(3, 4, 8, 1) == 1",
+            "assert tally_carries_with_increment(6, 6, 12, 0) == 1",
+            "assert tally_carries_with_increment(0, 0, 2, 1) == 0"
+          ],
+          "heading": "def tally_carries_with_increment(first, second, radix, incoming):",
+          "family": "carry",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-support-compatible_schedule_pair_count",
+          "function": "compatible_schedule_pair_count",
+          "tests": [
+            "assert compatible_schedule_pair_count(5, -6, [-8, 2, 12], [2, 7, -3]) == 9",
+            "assert compatible_schedule_pair_count(7, 3, [1, 2, 3], [0, 1, 2]) == 3",
+            "assert compatible_schedule_pair_count(1, 90, [2, -2], [-1, 8, 3]) == 6",
+            "assert compatible_schedule_pair_count(4, 21, [], [8, 2]) == 0",
+            "assert compatible_schedule_pair_count(10, -13, [1, 2, 2], [5, 6, 15]) == 5",
+            "assert compatible_schedule_pair_count(6, 8, [-3, 4], [0, 12]) == 0"
+          ],
+          "heading": "def compatible_schedule_pair_count(period, marker, left, right):",
+          "family": "residue",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-support-cross_inventory_class_matches",
+          "function": "cross_inventory_class_matches",
+          "tests": [
+            "assert cross_inventory_class_matches(([-5, 0, 7], [2, 3, 8]), -3, 5) == 2",
+            "assert cross_inventory_class_matches(([3, 3, 4], [2, 2]), 31, 6) == 0",
+            "assert cross_inventory_class_matches(([9, 1], []), 0, 4) == 0",
+            "assert cross_inventory_class_matches(([-1, 1], [1, -1, 1]), -2, 2) == 6",
+            "assert cross_inventory_class_matches(([0, 5, 10], [1, 5]), 16, 5) == 3",
+            "assert cross_inventory_class_matches(([7], [5, 17]), 5, 6) == 0"
+          ],
+          "heading": "def cross_inventory_class_matches(groups, marker, period):",
+          "family": "residue",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-support-modular_transition_count",
+          "function": "modular_transition_count",
+          "tests": [
+            "assert modular_transition_count([-4, 2, 2], [3, 9, 2], 6, 19) == 6",
+            "assert modular_transition_count([5, 11], [0, 4, 6], 8, -5) == 2",
+            "assert modular_transition_count([1, 2], [1, 2], 9, 0) == 2",
+            "assert modular_transition_count([-9, 0], [7], 1, 5) == 2",
+            "assert modular_transition_count([4], [3, 8, 13], 5, -1) == 3",
+            "assert modular_transition_count([1, 7], [], 6, 1) == 0"
+          ],
+          "heading": "def modular_transition_count(starts, ends, period, shift):",
+          "family": "residue",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-support-count_distinct_index_residue_pairs",
+          "function": "count_distinct_index_residue_pairs",
+          "tests": [
+            "assert count_distinct_index_residue_pairs([1, 1, 2, 3], 4, 2) == 1",
+            "assert count_distinct_index_residue_pairs([-5, 2, 2, 9], 7, 18) == 6",
+            "assert count_distinct_index_residue_pairs([10], 3, 2) == 0",
+            "assert count_distinct_index_residue_pairs([7, 7, 8, 8], 1, -9) == 6",
+            "assert count_distinct_index_residue_pairs([0, 3, 6, 1], 3, 0) == 3",
+            "assert count_distinct_index_residue_pairs([-2, -1, 4, 5], 6, 3) == 4"
+          ],
+          "heading": "def count_distinct_index_residue_pairs(values, period, marker):",
+          "family": "residue",
+          "stratum": "substantive"
+        }
+      ],
+      "holdout": [
+        {
+          "id": "cross-prompt-holdout-tally_column_transfers",
+          "function": "tally_column_transfers",
+          "tests": [
+            "assert tally_column_transfers(10, 79, 31) == 2",
+            "assert tally_column_transfers(3, 26, 2) == 3",
+            "assert tally_column_transfers(16, 240, 16) == 1",
+            "assert tally_column_transfers(5, 10, 6) == 0",
+            "assert tally_column_transfers(8, 127, 1) == 2",
+            "assert tally_column_transfers(7, 0, 99) == 0"
+          ],
+          "heading": "def tally_column_transfers(radix, primary, secondary):",
+          "family": "carry",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-holdout-ledger_addition_promotions",
+          "function": "ledger_addition_promotions",
+          "tests": [
+            "assert ledger_addition_promotions((459, 54), 10) == 2",
+            "assert ledger_addition_promotions((31, 3), 2) == 5",
+            "assert ledger_addition_promotions((20, 77), 5) == 0",
+            "assert ledger_addition_promotions((5, 2), 7) == 1",
+            "assert ledger_addition_promotions((255, 16), 16) == 1",
+            "assert ledger_addition_promotions((0, 81), 3) == 0"
+          ],
+          "heading": "def ledger_addition_promotions(pair, scale):",
+          "family": "carry",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-holdout-carry_counts_for_radix_pairs",
+          "function": "carry_counts_for_radix_pairs",
+          "tests": [
+            "assert carry_counts_for_radix_pairs(10, [(993, 8), (20, 15)]) == (3, 0)",
+            "assert carry_counts_for_radix_pairs(2, [(2, 3), (4, 4), (2, 5)]) == (1, 1, 0)",
+            "assert carry_counts_for_radix_pairs(3, [(8, 2), (2, 2), (27, 1)]) == (2, 1, 0)",
+            "assert carry_counts_for_radix_pairs(16, [(31, 1)]) == (1,)",
+            "assert carry_counts_for_radix_pairs(8, [(7, 9), (56, 10), (0, 27)]) == (1, 1, 0)",
+            "assert carry_counts_for_radix_pairs(10, []) == ()"
+          ],
+          "heading": "def carry_counts_for_radix_pairs(radix, pairs):",
+          "family": "carry",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-holdout-total_carries_in_jobs",
+          "function": "total_carries_in_jobs",
+          "tests": [
+            "assert total_carries_in_jobs([(16, 16, 10), (9, 18, 10)]) == 2",
+            "assert total_carries_in_jobs([(3, 1, 2), (12, 3, 4), (30, 30, 7)]) == 3",
+            "assert total_carries_in_jobs([(255, 2, 16), (0, 15, 16)]) == 2",
+            "assert total_carries_in_jobs([(307, 198, 10)]) == 2",
+            "assert total_carries_in_jobs([(3, 3, 7), (4, 3, 7), (5, 5, 7)]) == 2",
+            "assert total_carries_in_jobs([]) == 0"
+          ],
+          "heading": "def total_carries_in_jobs(jobs):",
+          "family": "carry",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-holdout-carry_histogram_for_additions",
+          "function": "carry_histogram_for_additions",
+          "tests": [
+            "assert carry_histogram_for_additions(10, [(190, 911), (21, 22), (1, 199), (89, 11)]) == {0: 1, 2: 3}",
+            "assert carry_histogram_for_additions(2, [(3, 2), (8, 8), (1, 6), (3, 2)]) == {0: 1, 1: 3}",
+            "assert carry_histogram_for_additions(3, [(22, 5), (2, 2), (0, 8)]) == {0: 1, 1: 1, 3: 1}",
+            "assert carry_histogram_for_additions(10, []) == {}",
+            "assert carry_histogram_for_additions(16, [(4095, 16), (31, 3), (15, 5)]) == {1: 2, 2: 1}",
+            "assert carry_histogram_for_additions(8, [(9, 19), (63, 9), (6, 1)]) == {0: 2, 2: 1}"
+          ],
+          "heading": "def carry_histogram_for_additions(radix, additions):",
+          "family": "carry",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-holdout-stack_digit_carry_total",
+          "function": "stack_digit_carry_total",
+          "tests": [
+            "assert stack_digit_carry_total([8, 7, 9], [4, 2], 10) == 3",
+            "assert stack_digit_carry_total([1, 1, 0, 1], [1, 1], 2) == 2",
+            "assert stack_digit_carry_total([6, 6], [2, 0, 1], 7) == 2",
+            "assert stack_digit_carry_total([0, 2], [0, 4], 5) == 1",
+            "assert stack_digit_carry_total([], [1, 3, 0], 4) == 0",
+            "assert stack_digit_carry_total([15, 14, 1], [1, 1, 15], 16) == 3"
+          ],
+          "heading": "def stack_digit_carry_total(first_digits, second_digits, radix):",
+          "family": "carry",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-holdout-carry_run_lengths",
+          "function": "carry_run_lengths",
+          "tests": [
+            "assert carry_run_lengths(15909, 941, 10) == [1, 1]",
+            "assert carry_run_lengths(9999, 9, 10) == [4]",
+            "assert carry_run_lengths(80808, 30303, 10) == [1, 1, 1]",
+            "assert carry_run_lengths(5, 16, 2) == []",
+            "assert carry_run_lengths(1, 16, 4) == []",
+            "assert carry_run_lengths(242, 1, 3) == [5]"
+          ],
+          "heading": "def carry_run_lengths(first, second, radix):",
+          "family": "carry",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-holdout-carry_leaving_low_columns",
+          "function": "carry_leaving_low_columns",
+          "tests": [
+            "assert carry_leaving_low_columns(95, 8, 10, 2) == 1",
+            "assert carry_leaving_low_columns(95, 8, 10, 3) == 0",
+            "assert carry_leaving_low_columns(5, 5, 10, 1) == 1",
+            "assert carry_leaving_low_columns(7, 2, 2, 0) == 0",
+            "assert carry_leaving_low_columns(25, 2, 3, 3) == 1",
+            "assert carry_leaving_low_columns(1009, 41, 10, 2) == 0"
+          ],
+          "heading": "def carry_leaving_low_columns(first, second, radix, width):",
+          "family": "carry",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-holdout-sum_forwarded_units",
+          "function": "sum_forwarded_units",
+          "tests": [
+            "assert sum_forwarded_units([9, 9, 9], 10) == 2",
+            "assert sum_forwarded_units([99, 99, 99], 10) == 4",
+            "assert sum_forwarded_units([1, 1, 1, 1, 1, 1, 1], 2) == 4",
+            "assert sum_forwarded_units([7, 7, 8, 8], 8) == 1",
+            "assert sum_forwarded_units([0, 0], 3) == 0",
+            "assert sum_forwarded_units([1, 8, 26, 9], 3) == 3"
+          ],
+          "heading": "def sum_forwarded_units(addends, radix):",
+          "family": "carry",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-holdout-borrow_source_columns",
+          "function": "borrow_source_columns",
+          "tests": [
+            "assert borrow_source_columns(1000, 1, 10) == [0, 1, 2]",
+            "assert borrow_source_columns(1020, 99, 10) == [0, 1, 2]",
+            "assert borrow_source_columns(30102, 1919, 10) == [0, 1, 2, 3]",
+            "assert borrow_source_columns(16, 7, 2) == [0, 1, 2, 3]",
+            "assert borrow_source_columns(62, 17, 5) == [1]",
+            "assert borrow_source_columns(0, 0, 10) == []"
+          ],
+          "heading": "def borrow_source_columns(positive, deducted, radix):",
+          "family": "carry",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-holdout-mixed_radix_column_overflows",
+          "function": "mixed_radix_column_overflows",
+          "tests": [
+            "assert mixed_radix_column_overflows([1, 2, 4], [1, 0, 0], [2, 3, 5]) == 3",
+            "assert mixed_radix_column_overflows([0, 1], [1, 2], [3, 4]) == 0",
+            "assert mixed_radix_column_overflows([1, 0, 1, 0], [1, 0, 1, 1], [2, 2, 2, 2]) == 3",
+            "assert mixed_radix_column_overflows([9, 5], [0, 5], [10, 6]) == 1",
+            "assert mixed_radix_column_overflows([4, 0, 2], [2, 2, 1], [5, 3, 3]) == 3",
+            "assert mixed_radix_column_overflows([], [], []) == 0"
+          ],
+          "heading": "def mixed_radix_column_overflows(first_digits, second_digits, radices):",
+          "family": "carry",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-holdout-direct_carry_columns",
+          "function": "direct_carry_columns",
+          "tests": [
+            "assert direct_carry_columns(97, 3, 10) == 1",
+            "assert direct_carry_columns(666, 555, 10) == 3",
+            "assert direct_carry_columns(199, 11, 10) == 2",
+            "assert direct_carry_columns(15, 1, 2) == 1",
+            "assert direct_carry_columns(28, 17, 5) == 1",
+            "assert direct_carry_columns(0, 100, 10) == 0"
+          ],
+          "heading": "def direct_carry_columns(first, second, radix):",
+          "family": "carry",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-holdout-opposite_collections_congruence_total",
+          "function": "opposite_collections_congruence_total",
+          "tests": [
+            "assert opposite_collections_congruence_total([-8, -1, 6], [5, 12, 2], 7, -10) == 6",
+            "assert opposite_collections_congruence_total([2, 3, 4], [4, 5, 5], 6, 9) == 2",
+            "assert opposite_collections_congruence_total([11], [-8, 2, 3], 5, 1) == 0",
+            "assert opposite_collections_congruence_total([-2, -1], [2, 2, 2], 1, 0) == 6",
+            "assert opposite_collections_congruence_total([0, 8], [4, 12], 8, -4) == 4",
+            "assert opposite_collections_congruence_total([], [1, 2], 3, 1) == 0"
+          ],
+          "heading": "def opposite_collections_congruence_total(west, east, period, phase):",
+          "family": "residue",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-holdout-count_label_arrangements",
+          "function": "count_label_arrangements",
+          "tests": [
+            "assert count_label_arrangements(9, -11, ([-8, 1, 10], [-3, 6, 0])) == 6",
+            "assert count_label_arrangements(4, 0, ([1, 1, 2], [2, 3, 3])) == 5",
+            "assert count_label_arrangements(1, -20, ([1, 2], [-3, -4])) == 4",
+            "assert count_label_arrangements(5, 21, ([4, 9], [])) == 0",
+            "assert count_label_arrangements(7, 3, ([11, 12], [5, 12])) == 2",
+            "assert count_label_arrangements(6, -1, ([-7, -1], [0, 6, 12])) == 6"
+          ],
+          "heading": "def count_label_arrangements(period, marker, signal_groups):",
+          "family": "residue",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-holdout-matching_phase_pairs_for_runs",
+          "function": "matching_phase_pairs_for_runs",
+          "tests": [
+            "assert matching_phase_pairs_for_runs([]) == []",
+            "assert matching_phase_pairs_for_runs([([2, 4], [3, 5], 4, -1), ([-4, -4], [0, 5, 5], 5, 6)]) == [2, 6]",
+            "assert matching_phase_pairs_for_runs([([-2, -1], [1, 2, 3], 1, -20)]) == [6]",
+            "assert matching_phase_pairs_for_runs([([3, 9], [], 6, 1), ([], [2], 3, 2)]) == [0, 0]",
+            "assert matching_phase_pairs_for_runs([([3], [3, 3, 9], 6, 12), ([1, 2], [4, 6, 8], 5, 6)]) == [3, 1]",
+            "assert matching_phase_pairs_for_runs([([7], [8], 3, -1), ([7], [8], 3, -3)]) == [0, 1]"
+          ],
+          "heading": "def matching_phase_pairs_for_runs(runs):",
+          "family": "residue",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-holdout-total_hits_for_modular_batches",
+          "function": "total_hits_for_modular_batches",
+          "tests": [
+            "assert total_hits_for_modular_batches([(6, 11, [2, 8], [3, 9]), (5, 0, [0], [5, 10])]) == 6",
+            "assert total_hits_for_modular_batches([(1, 99, [-1, -1], [2, 4, 6])]) == 6",
+            "assert total_hits_for_modular_batches([(7, -2, [], [4]), (4, -9, [3, 8], [-4, 1])]) == 1",
+            "assert total_hits_for_modular_batches([(10, 5, [12, 2, 2], [3, 13, 7])]) == 6",
+            "assert total_hits_for_modular_batches([(2, 1, [0, 2], [0, 2]), (2, 2, [1, 1], [1, 1])]) == 4",
+            "assert total_hits_for_modular_batches([]) == 0"
+          ],
+          "heading": "def total_hits_for_modular_batches(batches):",
+          "family": "residue",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-holdout-count_modular_stamp_matches",
+          "function": "count_modular_stamp_matches",
+          "tests": [
+            "assert count_modular_stamp_matches([2, 2, -4], [1, 1, 7], (6, -3)) == 9",
+            "assert count_modular_stamp_matches([-10, 4], [1, 2, 3], (7, 11)) == 0",
+            "assert count_modular_stamp_matches([1, 3], [2, 4], (1, -4)) == 4",
+            "assert count_modular_stamp_matches([8], [], (5, 3)) == 0",
+            "assert count_modular_stamp_matches([30, 40, 50], [7, 9], (10, -1)) == 3",
+            "assert count_modular_stamp_matches([1, -1, 0], [4, 4], (5, 3)) == 2"
+          ],
+          "heading": "def count_modular_stamp_matches(first, second, window):",
+          "family": "residue",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-holdout-matching_slot_counts_per_lane",
+          "function": "matching_slot_counts_per_lane",
+          "tests": [
+            "assert matching_slot_counts_per_lane([[2, 7], [], [-2, 3]], [1, 6, 6], 3, 5) == [6, 0, 0]",
+            "assert matching_slot_counts_per_lane([[-3], [3, 3]], [4, -2], -5, 6) == [2, 4]",
+            "assert matching_slot_counts_per_lane([[1, 2, 3], [4]], [9, 9], 18, 1) == [6, 2]",
+            "assert matching_slot_counts_per_lane([], [-1, 5], 3, 2) == []",
+            "assert matching_slot_counts_per_lane([[4, 8], []], [], 0, 4) == [0, 0]",
+            "assert matching_slot_counts_per_lane([[5, 10], [1, 1], [0]], [-1, 4, 1], -1, 5) == [4, 0, 2]"
+          ],
+          "heading": "def matching_slot_counts_per_lane(lanes, shared, marker, period):",
+          "family": "residue",
+          "stratum": "paraphrase"
+        },
+        {
+          "id": "cross-prompt-holdout-weighted_cross_residue_total",
+          "function": "weighted_cross_residue_total",
+          "tests": [
+            "assert weighted_cross_residue_total([(2, 3), (7, 1)], [(1, 2), (6, 4)], 5, 3) == 24",
+            "assert weighted_cross_residue_total([(0, 0), (4, 2)], [(-5, 7), (0, 3)], 4, -1) == 14",
+            "assert weighted_cross_residue_total([(1, 2), (1, 4)], [(2, 2), (2, 1)], 3, 0) == 18",
+            "assert weighted_cross_residue_total([(4, 9)], [], 2, 1) == 0",
+            "assert weighted_cross_residue_total([(4, 2), (-3, 1)], [(8, 2), (3, 1)], 7, -3) == 0",
+            "assert weighted_cross_residue_total([(-2, 2), (9, 4)], [(0, 3), (99, 9)], 1, 42) == 72"
+          ],
+          "heading": "def weighted_cross_residue_total(first, second, period, marker):",
+          "family": "residue",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-holdout-modular_slice_match_count",
+          "function": "modular_slice_match_count",
+          "tests": [
+            "assert modular_slice_match_count([1, 2, 3], 3, 0) == 3",
+            "assert modular_slice_match_count([-1, 2, -1, 4], 4, -4) == 3",
+            "assert modular_slice_match_count([0, 0, 0], 5, 0) == 6",
+            "assert modular_slice_match_count([8, -1, 8], 7, -6) == 3",
+            "assert modular_slice_match_count([], 3, -4) == 0",
+            "assert modular_slice_match_count([2, 5, 8], 1, 17) == 6"
+          ],
+          "heading": "def modular_slice_match_count(values, period, marker):",
+          "family": "residue",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-holdout-first_modular_partner_indices",
+          "function": "first_modular_partner_indices",
+          "tests": [
+            "assert first_modular_partner_indices([2, 2, 3, 8], [5, 1, 6], 5, 3) == [1, 1, 0, 0]",
+            "assert first_modular_partner_indices([-3, 3, 2], [2, 8, -4, 1], 6, -1) == [0, 0, -1]",
+            "assert first_modular_partner_indices([2, 12, -2], [6, 3], 1, 8) == [0, 0, 0]",
+            "assert first_modular_partner_indices([], [2, 3], 4, 1) == []",
+            "assert first_modular_partner_indices([0, 1], [], 3, 4) == [-1, -1]",
+            "assert first_modular_partner_indices([0, 4, 6], [-7, 1, 7, 1], 4, 3) == [2, 2, 0]"
+          ],
+          "heading": "def first_modular_partner_indices(first, second, period, marker):",
+          "family": "residue",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-holdout-count_accepted_modular_cross_matches",
+          "function": "count_accepted_modular_cross_matches",
+          "tests": [
+            "assert count_accepted_modular_cross_matches([2, 3], [0, 1, 1], 4, [2, 6, -2]) == 1",
+            "assert count_accepted_modular_cross_matches([-3, 2], [0, 1, 2], 5, [1, 3]) == 2",
+            "assert count_accepted_modular_cross_matches([1, 2], [3, 4], 1, []) == 0",
+            "assert count_accepted_modular_cross_matches([], [1], 3, [0, 1, 2]) == 0",
+            "assert count_accepted_modular_cross_matches([0, 2, 4], [1, 3], 2, [1, 3, 5]) == 6",
+            "assert count_accepted_modular_cross_matches([1, 1, 4], [-8, 5], 3, [-1, 0]) == 6"
+          ],
+          "heading": "def count_accepted_modular_cross_matches(first, second, period, markers):",
+          "family": "residue",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-holdout-three_list_residue_total",
+          "function": "three_list_residue_total",
+          "tests": [
+            "assert three_list_residue_total([1, 1], [3, 4], [1, 5], 4, 1) == 4",
+            "assert three_list_residue_total([-4, 7], [-2], [2, -3, 4], 5, -4) == 2",
+            "assert three_list_residue_total([1], [2], [], 1, 0) == 0",
+            "assert three_list_residue_total([5, 5], [-3, 5], [0, 2], 1, -99) == 8",
+            "assert three_list_residue_total([1, 3], [2, 4], [3, 5], 2, 0) == 8",
+            "assert three_list_residue_total([8, 10], [2, 12], [1, 3], 6, 5) == 3"
+          ],
+          "heading": "def three_list_residue_total(first, second, third, period, marker):",
+          "family": "residue",
+          "stratum": "substantive"
+        },
+        {
+          "id": "cross-prompt-holdout-distinct_value_modular_pair_count",
+          "function": "distinct_value_modular_pair_count",
+          "tests": [
+            "assert distinct_value_modular_pair_count([1, 1, 5], [3, 3, 7], 4, 0) == 4",
+            "assert distinct_value_modular_pair_count([-8, -8, 1], [-3, 2, -3], 5, -1) == 2",
+            "assert distinct_value_modular_pair_count([1, 1, 2], [9, 9, 8], 1, 77) == 4",
+            "assert distinct_value_modular_pair_count([], [2, 1], 4, -1) == 0",
+            "assert distinct_value_modular_pair_count([0, 6, 0], [-1, 0, 5], 6, 5) == 4",
+            "assert distinct_value_modular_pair_count([2, 2, 7], [4, 4, 9], 5, 0) == 0"
+          ],
+          "heading": "def distinct_value_modular_pair_count(first, second, period, marker):",
+          "family": "residue",
+          "stratum": "substantive"
+        }
+      ]
+    },
+    "old_repairs": [
+      {
+        "id": "reciprocal-adapt-repeated_carry_count",
+        "function": "repeated_carry_count",
+        "tests": [
+          "assert repeated_carry_count(99, 1, 10) == 2",
+          "assert repeated_carry_count(105, 202, 10) == 0",
+          "assert repeated_carry_count(7, 1, 2) == 3",
+          "assert repeated_carry_count(0, 0, 8) == 0",
+          "assert repeated_carry_count(63, 17, 8) == 2",
+          "assert repeated_carry_count(19, 12, 10) == 1"
+        ],
+        "domain": "arithmetic"
+      },
+      {
+        "id": "reciprocal-adapt-count_cross_residue_pairs",
+        "function": "count_cross_residue_pairs",
+        "tests": [
+          "assert count_cross_residue_pairs([-1, 2, 2], [4, 1, 0], 3, 0) == 6",
+          "assert count_cross_residue_pairs([], [7], 4, 2) == 0",
+          "assert count_cross_residue_pairs([5], [2, 2], 4, -1) == 2",
+          "assert count_cross_residue_pairs([-3, 9], [-4, 7], 1, 20) == 4",
+          "assert count_cross_residue_pairs([0, 4], [2, 6], 4, 0) == 0",
+          "assert count_cross_residue_pairs([1, -1], [1, 2], 5, 0) == 1"
+        ],
+        "domain": "arithmetic"
+      },
+      {
+        "id": "think-author-code-last_valid_window_ending",
+        "heading": "def last_valid_window_ending(weights, size, limit):",
+        "tests": [
+          "assert last_valid_window_ending([5, 1, 4, 0], 2, 4) == 3",
+          "assert last_valid_window_ending([2, 2], 2, 4) == 1",
+          "assert last_valid_window_ending([], 4, 0) == -1",
+          "assert last_valid_window_ending([-4, 9, -3], 1, -1) == 2",
+          "assert last_valid_window_ending([1, 2, 3], 4, 9) == -1",
+          "assert last_valid_window_ending([9, 8, 4], 2, 5) == -1"
+        ],
+        "function": "last_valid_window_ending",
+        "think_chat_ids": [
+          100264,
+          9125,
+          198,
+          2675,
+          527,
+          507,
+          11237,
+          78,
+          11,
+          264,
+          11190,
+          734,
+          1824,
+          17157,
+          15592,
+          18328,
+          5918,
+          555,
+          57086,
+          17,
+          13,
+          4718,
+          2457,
+          45379,
+          374,
+          6841,
+          220,
+          2366,
+          19,
+          11,
+          323,
+          701,
+          1646,
+          14661,
+          527,
+          2561,
+          520,
+          3788,
+          1129,
+          71,
+          36368,
+          1594,
+          6973,
+          32506,
+          268,
+          2192,
+          13,
+          1472,
+          656,
+          539,
+          5131,
+          617,
+          2680,
+          311,
+          904,
+          5865,
+          13,
+          366,
+          22124,
+          1500,
+          22124,
+          29,
+          100265,
+          198,
+          100264,
+          882,
+          198,
+          8144,
+          264,
+          4686,
+          13325,
+          734,
+          369,
+          279,
+          2768,
+          3465,
+          13,
+          5560,
+          279,
+          5300,
+          734,
+          12223,
+          323,
+          471,
+          279,
+          11472,
+          907,
+          13,
+          10435,
+          279,
+          8292,
+          304,
+          832,
+          13325,
+          2082,
+          2565,
+          382,
+          38275,
+          1475,
+          24871,
+          3321,
+          315,
+          279,
+          2728,
+          6928,
+          1404,
+          304,
+          264,
+          1160,
+          315,
+          8667,
+          7698,
+          14661,
+          13,
+          3494,
+          279,
+          12474,
+          7315,
+          6108,
+          1620,
+          1963,
+          315,
+          904,
+          3321,
+          6832,
+          2694,
+          374,
+          520,
+          1455,
+          279,
+          4017,
+          11,
+          477,
+          482,
+          16,
+          422,
+          912,
+          3321,
+          81007,
+          382,
+          755,
+          1566,
+          8501,
+          12856,
+          62,
+          2518,
+          63701,
+          11,
+          1404,
+          11,
+          4017,
+          1680,
+          100265,
+          198,
+          100264,
+          78191,
+          198,
+          14023,
+          771,
+          29
+        ],
+        "archive": {
+          "id": "think-author-code-last_valid_window_ending",
+          "finish": "eos",
+          "score": "pass",
+          "correct": true,
+          "strict": true
+        }
+      },
+      {
+        "id": "think-author-code-overlap_with_residue_bound",
+        "heading": "def overlap_with_residue_bound(left, right, modulus):",
+        "tests": [
+          "assert overlap_with_residue_bound([18, 1, 4, 7], [11, 14, 17, 2], 5) == 3",
+          "assert overlap_with_residue_bound([3, 4], [9, 10], 3) == 2",
+          "assert overlap_with_residue_bound([], [9], 1) == 0",
+          "assert overlap_with_residue_bound([0, 1], [2, 2], 2) == 0",
+          "assert overlap_with_residue_bound([-3], [2], 5) == 1",
+          "assert overlap_with_residue_bound([10, 2, 1], [5, 7], 4) == 1"
+        ],
+        "function": "overlap_with_residue_bound",
+        "archive": {
+          "id": "think-author-code-overlap_with_residue_bound",
+          "finish": "eos",
+          "score": "pass",
+          "correct": true,
+          "strict": true
+        }
+      },
+      {
+        "id": "execution-adapt-filter_sensor_patch",
+        "function": "filter_sensor_patch",
+        "tests": [
+          "assert filter_sensor_patch([[1, 2, 4], [3, 7, 8]], [[2, -1]]) == [[0, 0], [-1, 6]]",
+          "assert filter_sensor_patch([], [[1]]) == []",
+          "assert filter_sensor_patch([[1], [2]], [[1, 2]]) == []",
+          "assert filter_sensor_patch([[1, 2]], [[1], [2]]) == []",
+          "assert filter_sensor_patch([[1, 2], [3, 4]], [[1, 0], [0, -1]]) == [[-3]]",
+          "assert filter_sensor_patch([[-1, 2], [0, 4]], [[-3]]) == [[3, -6], [0, -12]]"
+        ]
+      },
+      {
+        "id": "execution-adapt-nth_distinct_tile_arrangement",
+        "function": "nth_distinct_tile_arrangement",
+        "tests": [
+          "assert nth_distinct_tile_arrangement('aba', 1) == 'aba'",
+          "assert nth_distinct_tile_arrangement('aba', 2) == 'baa'",
+          "assert nth_distinct_tile_arrangement('zz', 1) == None",
+          "assert nth_distinct_tile_arrangement('', 0) == ''",
+          "assert nth_distinct_tile_arrangement('', 1) == None",
+          "assert nth_distinct_tile_arrangement('baaC', 6) == 'aabC'"
+        ]
+      }
+    ],
+    "models": {
+      "original_student": {
+        "protocol_sha256": "b70474ebe508c405497f409d5aa2327476d0a0a60e87a85a897c92017b0d7284",
+        "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/physical_compression_execution_panel/released_readout",
+        "files": {
+          "config.json": "8c707044484daab542e54d63b473de9394e5d876fb5f52c1883bbdea43f01867",
+          "mapping.json": "baa3b99a3952a7d42671120e9052d5b963a7be4c234c2666b1687f4d4fa8359a",
+          "model.safetensors": "d66444b6cb8554cd7d1a4aa55140d27fc67e103ea85f73c4344b64b7aee06f4b",
+          "embedding_parent.safetensors": "7b4b5472f0223583c181b899b57bb476e699581e34bd8019742e4f2ce6a125de",
+          "embedding_second_parent.safetensors": "8d7aa8e2999ca8475896b068d12778283faf69d2a33db79d56f4e7b8451a9255",
+          "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+          "tokenizer_config.json": "5b602e67ef60c878dc2c1bc626532171b4e17034a95b97fdb7c95931943921cc",
+          "merges.txt": "b6fe424e334903f7fb84d3a106d9730455f4744b9fe3c21ee136d97a00e72502",
+          "vocab.json": "1ff0268113f38035e61859dad673eee8a485073d62986a30e43b2c78d918a545",
+          "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+          "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b"
+        },
+        "parameters": 6933386752,
+        "text_tokens": 0,
+        "model_forwards": 0,
+        "gradient_updates": 0,
+        "changed_tensors": [
+          "lm_head.weight"
+        ],
+        "changed_readout_rows": [
+          422,
+          10839
+        ],
+        "native_oracle_fit_sha256": "71d65a6bb89c759b75176d25e083e3874e240d9ee37282e5b530191f0b5a49c3",
+        "oracle_receipt_sha256": "91f83f88ddcbb5054925453b0ee8423622bd01955fcd2f5c562ad1042efe33f2"
+      },
+      "prior_two_teacher": {
+        "protocol_sha256": "c3533a00bd486c18df356be9506064e18721bd1624ac760153df948a821306df",
+        "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/reciprocal_teacher_execution/conditioned_body_transfer/joint_teacher_readout",
+        "files": {
+          "config.json": "8c707044484daab542e54d63b473de9394e5d876fb5f52c1883bbdea43f01867",
+          "mapping.json": "fa1c02d74057e1e8a8b70e4779089b5e848b232acdbf2629fd14e56fb082d15d",
+          "model.safetensors": "af34d35e8c7c8bfc06ffeee8268f4730e547afb39e1313323e87063d0e41ac6f",
+          "embedding_parent.safetensors": "7b4b5472f0223583c181b899b57bb476e699581e34bd8019742e4f2ce6a125de",
+          "embedding_second_parent.safetensors": "8d7aa8e2999ca8475896b068d12778283faf69d2a33db79d56f4e7b8451a9255",
+          "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+          "tokenizer_config.json": "5b602e67ef60c878dc2c1bc626532171b4e17034a95b97fdb7c95931943921cc",
+          "merges.txt": "b6fe424e334903f7fb84d3a106d9730455f4744b9fe3c21ee136d97a00e72502",
+          "vocab.json": "1ff0268113f38035e61859dad673eee8a485073d62986a30e43b2c78d918a545",
+          "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+          "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b"
+        },
+        "parameters": 6933386752,
+        "text_tokens": 0,
+        "model_forwards": 0,
+        "gradient_updates": 0,
+        "fit_sha256": "197076b7032b58b7ab81d8152cddbebd9d3e0d830cbd3a83cd39f82701a33cf6",
+        "controls_sha256": "da4f2c26fe2367dde248452381b08a330bf6c690b3dc924274d9ba0ba85712ed",
+        "changed_tensors": [
+          "lm_head.weight"
+        ],
+        "changed_readout_rows": [
+          505,
+          6920
+        ],
+        "changed_coordinates": 7206
+      },
+      "math31": {
+        "path": "data/models/olmo-math31",
+        "receipt": "data/models/olmo-math31/source.json",
+        "revision": "364820b002fc8e81d11a81c7fc9dd6b49c83cd05",
+        "shards": {
+          "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+          "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+          "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+        },
+        "parameters": 7298011136,
+        "tokenizer_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      },
+      "think": {
+        "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/model",
+        "receipt": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/official_manifest.json",
+        "revision": "61748f8c6c5c88533dba6560f211d4d1be51b31a",
+        "shards": {
+          "model-00001-of-00003.safetensors": "611c266f99a1e0575ba9f595e2f44e103aaa03a0c83b244725d6598aee934a7d",
+          "model-00002-of-00003.safetensors": "a032a27f1768184ad0d955752e3564c14b7d1c673d1630f0df7429a439da4f41",
+          "model-00003-of-00003.safetensors": "50ba91f88796c1ed04cacdb9271fa02d213722734dffe05d399eb27bcff7129b"
+        },
+        "parameters": 7298011136,
+        "tokenizer_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      }
+    },
+    "batch": 4,
+    "cap": 768,
+    "teacher_cap": 384,
+    "stops": [
+      100257,
+      100265
+    ],
+    "seed": {
+      "carry": 6920,
+      "residue": 505
+    },
+    "dose_grid": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "max_competitive": 8,
+    "screen_cap": 256,
+    "max_screened": 6,
+    "discovery": "Only support. Try the exact old source action at the first body position (native three-space prefix). For unresolved failures only, collect prefixed signatures from both source teachers and test native release; no reference body as input.",
+    "verification": "Freeze model receipts before any holdout rollout. Compare unchanged old action transfer against original student, and same-witness L2 versus guarded norm fits.",
+    "solver": {
+      "margin": 0.25,
+      "guard": 0.125,
+      "max_rounds": 24,
+      "row_relative_limit": 0.14,
+      "guard_covariance_weight": 16.0
+    }
+  }
+}

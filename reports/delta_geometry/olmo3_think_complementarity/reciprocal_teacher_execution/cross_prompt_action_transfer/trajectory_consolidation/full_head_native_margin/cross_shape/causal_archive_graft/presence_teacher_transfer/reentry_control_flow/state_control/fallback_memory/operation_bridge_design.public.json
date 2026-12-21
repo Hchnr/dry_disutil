@@ -1,0 +1,211 @@
+{
+  "original_file": "operation_bridge_design.json",
+  "original_sha256": "fae67f3fb7abdc773c8578b0b66c5685e31bf3984aa5adb917724d8c34dab232",
+  "omitted_payload_fields": {
+    "input_ids": 8,
+    "prompt": 8,
+    "question": 8
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo3_fallback_operation_bridge.py": "3a0a33213e8d3779d340682848bd5ea71f752eeb9c566a361a84f80eb1b75970",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo3_fallback_semantic_windows.py": "9fc0985227df2605bd8c80d9c601d23bb2450d504c690df6ba5db0ee4e2dd800",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/presence_teacher_transfer/reentry_control_flow/state_control/fallback_memory/protocol.json": "98f1fb5cfa2d75e2207c9c7d0f132d90a50e0a7a62cae0e481fbddd6c9868d8d",
+      "reports/delta_geometry/olmo3_think_complementarity/reciprocal_teacher_execution/protocol.json": "4a6bbf6beb108221e399840b14e1ead7c02cab7ab3eb8d076bb2bcf850fdce72"
+    },
+    "teacher": "think",
+    "base": {
+      "protocol_sha256": "ddcaaf610875fee5aea72c452a260fcc6e2a9be7acd3260c847bbfefe8d758ce",
+      "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/reciprocal_teacher_execution/cross_prompt_action_transfer/trajectory_consolidation/full_head_native_margin/cross_shape/causal_archive_graft/presence_teacher_transfer/reentry_control_flow/state_control/state_control_compact_multi_fork",
+      "files": {
+        "config.json": "8c707044484daab542e54d63b473de9394e5d876fb5f52c1883bbdea43f01867",
+        "mapping.json": "105de8919cacbd431c64af57756a475cb78dc467e594eeb7e9847da073f37ecf",
+        "model.safetensors": "68f6663181e5d3e9fa49cfa1b5af5b4fe100a9e833888c970d3f2d157562c299",
+        "embedding_parent.safetensors": "7b4b5472f0223583c181b899b57bb476e699581e34bd8019742e4f2ce6a125de",
+        "embedding_second_parent.safetensors": "8d7aa8e2999ca8475896b068d12778283faf69d2a33db79d56f4e7b8451a9255",
+        "tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+        "tokenizer_config.json": "5b602e67ef60c878dc2c1bc626532171b4e17034a95b97fdb7c95931943921cc",
+        "merges.txt": "b6fe424e334903f7fb84d3a106d9730455f4744b9fe3c21ee136d97a00e72502",
+        "vocab.json": "1ff0268113f38035e61859dad673eee8a485073d62986a30e43b2c78d918a545",
+        "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+        "generation_config.json": "49b7b376c9a77281e37b1544e00f6b83ffe1d46bd47ff1c5ee04a7d642ecbe2b"
+      },
+      "parameters": 6933386752,
+      "text_tokens": 0,
+      "model_forwards": 0,
+      "gradient_updates": 0,
+      "distinct_initial_actions": 2,
+      "prior_exact_paths_protected": true
+    },
+    "cap": 256,
+    "stops": [
+      100257,
+      100265
+    ],
+    "source": [
+      {
+        "own": {
+          "id": "fallback-train-resolve_device_slot-related",
+          "function": "resolve_device_slot",
+          "heading": "def resolve_device_slot(slots, device):",
+          "family": "confirmed_lookup",
+          "stratum": "related",
+          "tests": [
+            "assert resolve_device_slot(['', 'x', 'd', 'd'], 'd') == 2",
+            "assert resolve_device_slot([], 'a') == -1",
+            "assert resolve_device_slot(['b', ''], 'a') == 1",
+            "assert resolve_device_slot(['b', 'c'], 'a') == -1",
+            "assert resolve_device_slot(['a', ''], 'a') == 0",
+            "assert resolve_device_slot(['', '', 'a'], 'a') == 2",
+            "assert resolve_device_slot(['', '', 'x'], 'a') == 0",
+            "assert resolve_device_slot(['', 'zz', 'z'], 'z') == 2"
+          ],
+          "pair": "resolve_device_slot",
+          "mode": "related"
+        },
+        "inverse": {
+          "id": "fallback-train-resolve_device_slot-inverse",
+          "function": "resolve_device_slot",
+          "heading": "def resolve_device_slot(slots, device):",
+          "family": "confirmed_lookup",
+          "stratum": "inverse",
+          "tests": [
+            "assert resolve_device_slot(['', 'x', 'd', 'd'], 'd') == 0",
+            "assert resolve_device_slot([], 'a') == -1",
+            "assert resolve_device_slot(['b', ''], 'a') == 1",
+            "assert resolve_device_slot(['b', 'c'], 'a') == -1",
+            "assert resolve_device_slot(['a', ''], 'a') == 0",
+            "assert resolve_device_slot(['', '', 'a'], 'a') == 0",
+            "assert resolve_device_slot(['', '', 'x'], 'a') == 0",
+            "assert resolve_device_slot(['', 'zz', 'z'], 'z') == 0"
+          ],
+          "pair": "resolve_device_slot",
+          "mode": "inverse"
+        }
+      },
+      {
+        "own": {
+          "id": "fallback-train-warehouse_charge_slot-related",
+          "function": "warehouse_charge_slot",
+          "heading": "def warehouse_charge_slot(loads, target, radius):",
+          "family": "ordered_band",
+          "stratum": "related",
+          "tests": [
+            "assert warehouse_charge_slot([9, 11, 3, 10, 10], 10, 2) == 3",
+            "assert warehouse_charge_slot([], 1, 0) == -1",
+            "assert warehouse_charge_slot([0, 2, 3], 1, 0) == -1",
+            "assert warehouse_charge_slot([4, 4, 6], 5, 1) == 0",
+            "assert warehouse_charge_slot([-6, -5, -4], -5, 1) == 1",
+            "assert warehouse_charge_slot([2, 3, 1], 3, 0) == 1",
+            "assert warehouse_charge_slot([6, 9, 3], 5, 1) == 0",
+            "assert warehouse_charge_slot([2, 4, 6, 8], 20, 2) == -1"
+          ],
+          "pair": "warehouse_charge_slot",
+          "mode": "related"
+        },
+        "inverse": {
+          "id": "fallback-train-warehouse_charge_slot-inverse",
+          "function": "warehouse_charge_slot",
+          "heading": "def warehouse_charge_slot(loads, target, radius):",
+          "family": "ordered_band",
+          "stratum": "inverse",
+          "tests": [
+            "assert warehouse_charge_slot([9, 11, 3, 10, 10], 10, 2) == 0",
+            "assert warehouse_charge_slot([], 1, 0) == -1",
+            "assert warehouse_charge_slot([0, 2, 3], 1, 0) == -1",
+            "assert warehouse_charge_slot([4, 4, 6], 5, 1) == 0",
+            "assert warehouse_charge_slot([-6, -5, -4], -5, 1) == 0",
+            "assert warehouse_charge_slot([2, 3, 1], 3, 0) == 1",
+            "assert warehouse_charge_slot([6, 9, 3], 5, 1) == 0",
+            "assert warehouse_charge_slot([2, 4, 6, 8], 20, 2) == -1"
+          ],
+          "pair": "warehouse_charge_slot",
+          "mode": "inverse"
+        }
+      },
+      {
+        "own": {
+          "id": "fallback-train-quote_shadow_preference-related",
+          "function": "quote_shadow_preference",
+          "heading": "def quote_shadow_preference(quotes, name):",
+          "family": "lexical_fallback",
+          "stratum": "related",
+          "tests": [
+            "assert quote_shadow_preference([('?', 7), ('q', 5), ('a', -5), ('a', 1)], 'a') == ('a', -5, 2)",
+            "assert quote_shadow_preference([], 'x') == ('', 0, -1)",
+            "assert quote_shadow_preference([('?', -3), ('?', 9)], 'a') == ('?', -3, 0)",
+            "assert quote_shadow_preference([('b', 6), ('c', 0)], 'x') == ('', 0, -1)",
+            "assert quote_shadow_preference([('t', 7), ('?', -2)], 't') == ('t', 7, 0)",
+            "assert quote_shadow_preference([('z', 3), ('z', 2)], 'z') == ('z', 3, 0)",
+            "assert quote_shadow_preference([('x', 1), ('?', 0), ('f', 2)], 'a') == ('?', 0, 1)",
+            "assert quote_shadow_preference([('?', 1), ('o', 6)], 'o') == ('o', 6, 1)"
+          ],
+          "pair": "quote_shadow_preference",
+          "mode": "related"
+        },
+        "inverse": {
+          "id": "fallback-train-quote_shadow_preference-inverse",
+          "function": "quote_shadow_preference",
+          "heading": "def quote_shadow_preference(quotes, name):",
+          "family": "lexical_fallback",
+          "stratum": "inverse",
+          "tests": [
+            "assert quote_shadow_preference([('?', 7), ('q', 5), ('a', -5), ('a', 1)], 'a') == ('?', 7, 0)",
+            "assert quote_shadow_preference([], 'x') == ('', 0, -1)",
+            "assert quote_shadow_preference([('?', -3), ('?', 9)], 'a') == ('?', -3, 0)",
+            "assert quote_shadow_preference([('b', 6), ('c', 0)], 'x') == ('', 0, -1)",
+            "assert quote_shadow_preference([('t', 7), ('?', -2)], 't') == ('t', 7, 0)",
+            "assert quote_shadow_preference([('z', 3), ('z', 2)], 'z') == ('z', 3, 0)",
+            "assert quote_shadow_preference([('x', 1), ('?', 0), ('f', 2)], 'a') == ('?', 0, 1)",
+            "assert quote_shadow_preference([('?', 1), ('o', 6)], 'o') == ('?', 1, 0)"
+          ],
+          "pair": "quote_shadow_preference",
+          "mode": "inverse"
+        }
+      },
+      {
+        "own": {
+          "id": "fallback-train-block_label_dispatch-related",
+          "function": "block_label_dispatch",
+          "heading": "def block_label_dispatch(entries, tag):",
+          "family": "segment_fallback",
+          "stratum": "related",
+          "tests": [
+            "assert block_label_dispatch(['', 'z', 'k', None, '', None, 'h', 'k'], 'k') == [2, 4, 7]",
+            "assert block_label_dispatch([], 'k') == []",
+            "assert block_label_dispatch([None, '', None, None, 'f'], 'k') == [1, -1]",
+            "assert block_label_dispatch(['q', '', None, 'q', None, 'z'], 'q') == [0, 3, -1]",
+            "assert block_label_dispatch(['g', None, 'h'], 'n') == [-1, -1]",
+            "assert block_label_dispatch(['', None, '', ''], 'b') == [0, 2]",
+            "assert block_label_dispatch(['n', '', 'b', None, '', None], 'b') == [2, 4]",
+            "assert block_label_dispatch([None, None, 'a', None], 'a') == [2]"
+          ],
+          "pair": "block_label_dispatch",
+          "mode": "related"
+        },
+        "inverse": {
+          "id": "fallback-train-block_label_dispatch-inverse",
+          "function": "block_label_dispatch",
+          "heading": "def block_label_dispatch(entries, tag):",
+          "family": "segment_fallback",
+          "stratum": "inverse",
+          "tests": [
+            "assert block_label_dispatch(['', 'z', 'k', None, '', None, 'h', 'k'], 'k') == [0, 4, 7]",
+            "assert block_label_dispatch([], 'k') == []",
+            "assert block_label_dispatch([None, '', None, None, 'f'], 'k') == [1, -1]",
+            "assert block_label_dispatch(['q', '', None, 'q', None, 'z'], 'q') == [0, 3, -1]",
+            "assert block_label_dispatch(['g', None, 'h'], 'n') == [-1, -1]",
+            "assert block_label_dispatch(['', None, '', ''], 'b') == [0, 2]",
+            "assert block_label_dispatch(['n', '', 'b', None, '', None], 'b') == [1, 4]",
+            "assert block_label_dispatch([None, None, 'a', None], 'a') == [2]"
+          ],
+          "pair": "block_label_dispatch",
+          "mode": "inverse"
+        }
+      }
+    ],
+    "max_sites": 2,
+    "max_operation_tokens": 16,
+    "scope": "Test a frozen source cohort and independent held cohorts on full native Think and compact base. Discover at most two earliest common true B1/B4 student conditional suite openings within a loop. Ask actual teacher for two natural continuations under original and genuinely reciprocal prompts at identical emitted token histories. Select the first site where own complete elementary op differs in syntax category from baseline and reciprocal, and reciprocal matches baseline category. Prefer token-count matches and explicitly stratify equal-operation-dose matches of different lengths. Replay only this operation, then allow all student continuation to be free. All proposal choices use only tokens and parse classes; tests and EOS are reserved for fixed paired scoring, teacher complement attribution and regression. Require at least one direction-specific strict source gain and no source dual losses before releasing any operation on an independent cohort."
+  }
+}

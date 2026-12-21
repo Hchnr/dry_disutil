@@ -1,0 +1,600 @@
+{
+  "archives": {
+    "code31": {
+      "formal_output": "results/ifeval_fusion/math_delta_path/code31_transfer/results/generation/olmo-code31/formal.jsonl",
+      "sha256": "d9ad2df694a4d78aa9a14c00c5b8c0c60d9fa1c6d569fed86bdb0495443fe56d",
+      "configuration_sha256": "68b3563d1dd312e82a05e0946bdc51e652176bb2b5cd84ff5a9835e3952249db",
+      "receipt_sha256": "da3a85c93d978bf75e9862b1fe93af9201b8bfe6c5f836aefc909635d361a2fd",
+      "model_hash": "ea6bf0cdb5fbe6ceb9a5c026f142240aa3713c9349d9290c6bb59364bdad675c"
+    },
+    "code": {
+      "formal_output": "results/ifeval_fusion/layer_rope512/results/generation/olmo-code/formal.jsonl",
+      "sha256": "fc7d2a26f6024ddb97b9ac50494e6c96ab843934e9a813d441bd0ad5074a054d",
+      "configuration_sha256": "e5e45d93a499e61bc2a118f5fdb853bec16bc9a638c8e6accd4d843f3d585f6e",
+      "receipt_sha256": "aecec1e3ed306a05531e6c2d6f4ecae1716aee76cd9f3fb745baa756855dae63",
+      "model_hash": "da397e1de4685deb83b96e1a7409f8eafbf4c815206f6473c7b6f46bb5c30e8c"
+    },
+    "base": {
+      "formal_output": "results/ifeval_fusion/layer_rope512/results/generation/olmo-base/formal.jsonl",
+      "sha256": "d40902667a2c5e273f38402f2c770f43dd03f81e83e278aa987c9bac3347a670",
+      "configuration_sha256": "1ea822b429cc8f66374a7bd2f18d66927aee4a518941b155048d39886d11a2d5",
+      "receipt_sha256": "c183e32db8021a73865f3df125f4bac46137fb57e12ccafa8911cdc0a879b16c",
+      "model_hash": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3"
+    },
+    "if": {
+      "formal_output": "results/ifeval_fusion/layer_rope512/results/generation/olmo-if/formal.jsonl",
+      "sha256": "edd70396c60dab30dce205372c1c33d42653855823a570c4f54eec489c17a9db",
+      "configuration_sha256": "11b820c680e7509986ae22be69543b71ca4727f0fb1ca2b2874ead0c30e07ae1",
+      "receipt_sha256": "eccee5f58959111d25c5f5b089973badf95d23d0cc522d08e018385c610702ec",
+      "model_hash": "329a569dae88cc806a7aaad10e75871db6276f3fb900dbdc814cec010d5301ee"
+    },
+    "math31": {
+      "formal_output": "results/ifeval_fusion/math_delta_path/code31_transfer/results/generation/olmo-math31/formal.jsonl",
+      "sha256": "2ade357f5f142fbae8c61abf7cbaebdf188783fc18bcc006f7c00b13d9244274",
+      "configuration_sha256": "2f1295395ede72eecaeb58311fd3027284022ef08ce0ff1f04c9303b349b53ca",
+      "receipt_sha256": "c3da047a014691dc5eb748e2425ec7448a0b6611964e971f77cb4c20bb6fff57",
+      "model_hash": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8"
+    },
+    "historical_code_if_midpoint": {
+      "formal_output": "results/ifeval_fusion/layer_rope512/results/generation/code-if-mean/formal.jsonl",
+      "sha256": "15a084b017e17252259dda8901ffd3ebb62fc888428c66130dc7573d5b92333e",
+      "configuration_sha256": "0ed2c3ec88f3687a192a907b1ee4b3af43a296eaa33575859e46db862d6d78be",
+      "receipt_sha256": "996e4c0be7bbd46b3c50e4ad5ccad4d8a8041e084ae1d27dd9ba3607e9f989e2",
+      "model_hash": "b78ec5a25b30409563f90da007f7688cb3609f6834dad914a2c1f2ee2f7289a4"
+    }
+  },
+  "teacher_cap": {
+    "gsm8k": 512,
+    "humaneval": 384
+  },
+  "comparisons": {
+    "code": {
+      "gsm8k_raw": {
+        "anchor": 849,
+        "donor": 712,
+        "both": 587,
+        "anchor_only": 262,
+        "donor_only": 125,
+        "neither": 345,
+        "oracle": 974,
+        "donor_only_finish_status": {
+          "eos/length": 17,
+          "eos/eos": 25,
+          "length/length": 62,
+          "length/eos": 21
+        }
+      },
+      "gsm8k_completed": {
+        "anchor": 726,
+        "donor": 471,
+        "both": 405,
+        "anchor_only": 321,
+        "donor_only": 66,
+        "neither": 527,
+        "oracle": 792,
+        "donor_only_finish_status": {
+          "eos/eos": 25,
+          "length/eos": 41
+        }
+      },
+      "humaneval": {
+        "anchor": 77,
+        "donor": 74,
+        "both": 66,
+        "anchor_only": 11,
+        "donor_only": 8,
+        "neither": 79,
+        "oracle": 85,
+        "donor_only_finish_status": {
+          "stop/stop": 5,
+          "eos/eos": 1,
+          "length/eos": 1,
+          "stop/eos": 1
+        }
+      },
+      "raw_macro": {
+        "anchor_percent": 55.659082083618415,
+        "donor_percent": 49.551119658277706,
+        "oracle_percent": 62.836544684628045,
+        "oracle_gain_pp": 7.17746260100963,
+        "oracle_gain_95_pp": [
+          5.463534828676565,
+          9.156742913145585
+        ]
+      },
+      "completed_macro": {
+        "anchor_percent": 50.99645888422492,
+        "donor_percent": 40.415410787921374,
+        "oracle_percent": 55.93737864975314,
+        "oracle_gain_pp": 4.940919765528221,
+        "oracle_gain_95_pp": [
+          3.3028070045673985,
+          6.808095563897261
+        ]
+      },
+      "posthoc_length_cascade": {
+        "gsm8k_raw": {
+          "calls": 506,
+          "accepted_donor": 42,
+          "correct": 870,
+          "gains": 21,
+          "losses": 0,
+          "emitted_token_ratio": 1.4940575417282562
+        },
+        "gsm8k_completed": {
+          "calls": 506,
+          "accepted_donor": 42,
+          "correct": 767,
+          "gains": 41,
+          "losses": 0,
+          "emitted_token_ratio": 1.4940575417282562
+        },
+        "humaneval": {
+          "calls": 8,
+          "accepted_donor": 5,
+          "correct": 78,
+          "gains": 1,
+          "losses": 0,
+          "emitted_token_ratio": 1.1254565376186998
+        },
+        "raw_macro": {
+          "composite_percent": 56.76001775180754,
+          "vs_anchor_pp": 1.1009356681891234,
+          "vs_anchor_95_pp": [
+            0.5686125852918877,
+            1.9002292941807397
+          ]
+        },
+        "completed_macro": {
+          "composite_percent": 52.85554466613658,
+          "vs_anchor_pp": 1.8590857819116593,
+          "vs_anchor_95_pp": [
+            1.2130401819560248,
+            2.7341944192755037
+          ]
+        }
+      }
+    },
+    "base": {
+      "gsm8k_raw": {
+        "anchor": 849,
+        "donor": 357,
+        "both": 289,
+        "anchor_only": 560,
+        "donor_only": 68,
+        "neither": 402,
+        "oracle": 917,
+        "donor_only_finish_status": {
+          "length/length": 13,
+          "length/eos": 49,
+          "eos/eos": 6
+        }
+      },
+      "gsm8k_completed": {
+        "anchor": 726,
+        "donor": 331,
+        "both": 251,
+        "anchor_only": 475,
+        "donor_only": 80,
+        "neither": 513,
+        "oracle": 806,
+        "donor_only_finish_status": {
+          "length/eos": 74,
+          "eos/eos": 6
+        }
+      },
+      "humaneval": {
+        "anchor": 77,
+        "donor": 74,
+        "both": 66,
+        "anchor_only": 11,
+        "donor_only": 8,
+        "neither": 79,
+        "oracle": 85,
+        "donor_only_finish_status": {
+          "stop/stop": 3,
+          "length/stop": 1,
+          "eos/eos": 2,
+          "stop/eos": 2
+        }
+      },
+      "raw_macro": {
+        "anchor_percent": 55.659082083618415,
+        "donor_percent": 36.09395513970303,
+        "oracle_percent": 60.67581686051887,
+        "oracle_gain_pp": 5.016734776900456,
+        "oracle_gain_95_pp": [
+          3.343910066754192,
+          6.846003069583389
+        ]
+      },
+      "completed_macro": {
+        "anchor_percent": 50.99645888422492,
+        "donor_percent": 35.10835999186376,
+        "oracle_percent": 56.4680837293589,
+        "oracle_gain_pp": 5.471624845133981,
+        "oracle_gain_95_pp": [
+          3.831894080881682,
+          7.303297028421376
+        ]
+      },
+      "posthoc_length_cascade": {
+        "gsm8k_raw": {
+          "calls": 506,
+          "accepted_donor": 439,
+          "correct": 814,
+          "gains": 49,
+          "losses": 84,
+          "emitted_token_ratio": 1.1116511496589856
+        },
+        "gsm8k_completed": {
+          "calls": 506,
+          "accepted_donor": 439,
+          "correct": 800,
+          "gains": 74,
+          "losses": 0,
+          "emitted_token_ratio": 1.1116511496589856
+        },
+        "humaneval": {
+          "calls": 8,
+          "accepted_donor": 5,
+          "correct": 78,
+          "gains": 1,
+          "losses": 0,
+          "emitted_token_ratio": 1.1701972242512784
+        },
+        "raw_macro": {
+          "composite_percent": 54.6371974333845,
+          "vs_anchor_pp": -1.0218846502339147,
+          "vs_anchor_95_pp": [
+            -2.0090978013646676,
+            0.04276151556057073
+          ]
+        },
+        "completed_macro": {
+          "composite_percent": 54.106492353778734,
+          "vs_anchor_pp": 3.1100334695538123,
+          "vs_anchor_95_pp": [
+            2.3139354000628685,
+            4.023049612603785
+          ]
+        }
+      }
+    },
+    "if": {
+      "gsm8k_raw": {
+        "anchor": 849,
+        "donor": 255,
+        "both": 215,
+        "anchor_only": 634,
+        "donor_only": 40,
+        "neither": 430,
+        "oracle": 889,
+        "donor_only_finish_status": {
+          "length/eos": 34,
+          "eos/eos": 6
+        }
+      },
+      "gsm8k_completed": {
+        "anchor": 726,
+        "donor": 255,
+        "both": 197,
+        "anchor_only": 529,
+        "donor_only": 58,
+        "neither": 535,
+        "oracle": 784,
+        "donor_only_finish_status": {
+          "length/eos": 52,
+          "eos/eos": 6
+        }
+      },
+      "humaneval": {
+        "anchor": 77,
+        "donor": 70,
+        "both": 63,
+        "anchor_only": 14,
+        "donor_only": 7,
+        "neither": 80,
+        "oracle": 84,
+        "donor_only_finish_status": {
+          "stop/stop": 2,
+          "length/eos": 1,
+          "eos/eos": 3,
+          "stop/eos": 1
+        }
+      },
+      "raw_macro": {
+        "anchor_percent": 55.659082083618415,
+        "donor_percent": 31.007877364596236,
+        "oracle_percent": 59.30952865252686,
+        "oracle_gain_pp": 3.6504465689084427,
+        "oracle_gain_95_pp": [
+          2.201871336378261,
+          5.365992344532998
+        ]
+      },
+      "completed_macro": {
+        "anchor_percent": 50.99645888422492,
+        "donor_percent": 31.007877364596236,
+        "oracle_percent": 55.32924055548364,
+        "oracle_gain_pp": 4.332781671258722,
+        "oracle_gain_95_pp": [
+          2.846298933042398,
+          6.084616949277908
+        ]
+      },
+      "posthoc_length_cascade": {
+        "gsm8k_raw": {
+          "calls": 506,
+          "accepted_donor": 506,
+          "correct": 778,
+          "gains": 34,
+          "losses": 105,
+          "emitted_token_ratio": 1.0040971838124624
+        },
+        "gsm8k_completed": {
+          "calls": 506,
+          "accepted_donor": 506,
+          "correct": 778,
+          "gains": 52,
+          "losses": 0,
+          "emitted_token_ratio": 1.0040971838124624
+        },
+        "humaneval": {
+          "calls": 8,
+          "accepted_donor": 7,
+          "correct": 78,
+          "gains": 1,
+          "losses": 0,
+          "emitted_token_ratio": 1.0989773557341125
+        },
+        "raw_macro": {
+          "composite_percent": 53.27252722868397,
+          "vs_anchor_pp": -2.3865548549344453,
+          "vs_anchor_95_pp": [
+            -3.410097958542137,
+            -1.3234862423491498
+          ]
+        },
+        "completed_macro": {
+          "composite_percent": 53.27252722868397,
+          "vs_anchor_pp": 2.2760683444590484,
+          "vs_anchor_95_pp": [
+            1.5921152388172857,
+            3.1495589785314095
+          ]
+        }
+      }
+    },
+    "math31": {
+      "gsm8k_raw": {
+        "anchor": 849,
+        "donor": 695,
+        "both": 576,
+        "anchor_only": 273,
+        "donor_only": 119,
+        "neither": 351,
+        "oracle": 968,
+        "donor_only_finish_status": {
+          "length/length": 47,
+          "eos/eos": 30,
+          "length/eos": 28,
+          "eos/length": 14
+        }
+      },
+      "gsm8k_completed": {
+        "anchor": 726,
+        "donor": 529,
+        "both": 457,
+        "anchor_only": 269,
+        "donor_only": 72,
+        "neither": 521,
+        "oracle": 798,
+        "donor_only_finish_status": {
+          "eos/eos": 30,
+          "length/eos": 42
+        }
+      },
+      "humaneval": {
+        "anchor": 77,
+        "donor": 67,
+        "both": 63,
+        "anchor_only": 14,
+        "donor_only": 4,
+        "neither": 83,
+        "oracle": 81,
+        "donor_only_finish_status": {
+          "stop/stop": 1,
+          "eos/eos": 1,
+          "length/eos": 1,
+          "stop/eos": 1
+        }
+      },
+      "raw_macro": {
+        "anchor_percent": 55.659082083618415,
+        "donor_percent": 46.77254572015015,
+        "oracle_percent": 61.38958745538934,
+        "oracle_gain_pp": 5.730505371770924,
+        "oracle_gain_95_pp": [
+          4.402084219382752,
+          7.25568150298637
+        ]
+      },
+      "completed_macro": {
+        "anchor_percent": 50.99645888422492,
+        "donor_percent": 40.47989977625326,
+        "oracle_percent": 54.94531148874795,
+        "oracle_gain_pp": 3.948852604523026,
+        "oracle_gain_95_pp": [
+          2.7309584126925444,
+          5.394191830470234
+        ]
+      },
+      "posthoc_length_cascade": {
+        "gsm8k_raw": {
+          "calls": 506,
+          "accepted_donor": 42,
+          "correct": 877,
+          "gains": 28,
+          "losses": 0,
+          "emitted_token_ratio": 1.4936605427323166
+        },
+        "gsm8k_completed": {
+          "calls": 506,
+          "accepted_donor": 42,
+          "correct": 768,
+          "gains": 42,
+          "losses": 0,
+          "emitted_token_ratio": 1.4936605427323166
+        },
+        "humaneval": {
+          "calls": 8,
+          "accepted_donor": 6,
+          "correct": 78,
+          "gains": 1,
+          "losses": 0,
+          "emitted_token_ratio": 1.1447224251278305
+        },
+        "raw_macro": {
+          "composite_percent": 57.02537029161042,
+          "vs_anchor_pp": 1.3662882079920067,
+          "vs_anchor_95_pp": [
+            0.7581501137225217,
+            2.203489339669744
+          ]
+        },
+        "completed_macro": {
+          "composite_percent": 52.8934521718227,
+          "vs_anchor_pp": 1.8969932875977804,
+          "vs_anchor_95_pp": [
+            1.250947687642153,
+            2.735812422566987
+          ]
+        }
+      }
+    },
+    "historical_code_if_midpoint": {
+      "gsm8k_raw": {
+        "anchor": 849,
+        "donor": 301,
+        "both": 248,
+        "anchor_only": 601,
+        "donor_only": 53,
+        "neither": 417,
+        "oracle": 902,
+        "donor_only_finish_status": {
+          "length/eos": 42,
+          "eos/eos": 8,
+          "length/length": 3
+        }
+      },
+      "gsm8k_completed": {
+        "anchor": 726,
+        "donor": 297,
+        "both": 230,
+        "anchor_only": 496,
+        "donor_only": 67,
+        "neither": 526,
+        "oracle": 793,
+        "donor_only_finish_status": {
+          "length/eos": 59,
+          "eos/eos": 8
+        }
+      },
+      "humaneval": {
+        "anchor": 77,
+        "donor": 78,
+        "both": 69,
+        "anchor_only": 8,
+        "donor_only": 9,
+        "neither": 78,
+        "oracle": 86,
+        "donor_only_finish_status": {
+          "stop/stop": 3,
+          "length/stop": 1,
+          "eos/eos": 3,
+          "length/eos": 1,
+          "stop/eos": 1
+        }
+      },
+      "raw_macro": {
+        "anchor_percent": 55.659082083618415,
+        "donor_percent": 35.19064701640193,
+        "oracle_percent": 60.41208232400747,
+        "oracle_gain_pp": 4.753000240389056,
+        "oracle_gain_95_pp": [
+          3.1132290260544706,
+          6.733898555816488
+        ]
+      },
+      "completed_macro": {
+        "anchor_percent": 50.99645888422492,
+        "donor_percent": 35.03901699365743,
+        "oracle_percent": 56.28016420421975,
+        "oracle_gain_pp": 5.28370531999483,
+        "oracle_gain_95_pp": [
+          3.607685053347886,
+          7.266221638713731
+        ]
+      },
+      "posthoc_length_cascade": {
+        "gsm8k_raw": {
+          "calls": 506,
+          "accepted_donor": 488,
+          "correct": 790,
+          "gains": 42,
+          "losses": 101,
+          "emitted_token_ratio": 1.026065103980975
+        },
+        "gsm8k_completed": {
+          "calls": 506,
+          "accepted_donor": 488,
+          "correct": 785,
+          "gains": 59,
+          "losses": 0,
+          "emitted_token_ratio": 1.026065103980975
+        },
+        "humaneval": {
+          "calls": 8,
+          "accepted_donor": 7,
+          "correct": 79,
+          "gains": 2,
+          "losses": 0,
+          "emitted_token_ratio": 1.1029035792549307
+        },
+        "raw_macro": {
+          "composite_percent": 54.03229534569796,
+          "vs_anchor_pp": -1.6267867379204546,
+          "vs_anchor_95_pp": [
+            -2.765629911795706,
+            -0.37098504040385194
+          ]
+        },
+        "completed_macro": {
+          "composite_percent": 53.84275781726733,
+          "vs_anchor_pp": 2.846298933042405,
+          "vs_anchor_95_pp": [
+            1.9711902956785465,
+            3.9126035522106597
+          ]
+        }
+      }
+    }
+  },
+  "ifeval_legacy_diagnostic": {
+    "archived_only_older_code": true,
+    "sha256": "30aac88d5fcecc09c01fb9891f50c8081b566d834bb02acf33b12b3a84693867",
+    "code": 106,
+    "if": 326,
+    "both": 93,
+    "code_only": 13,
+    "if_only": 233,
+    "oracle": 339,
+    "mean": 292,
+    "n": 413
+  },
+  "cascade_rule": "Call donor when new Code reaches the limit, accept its answer if donor does not reach the limit. Offline diagnostic on already-evaluated test items.",
+  "oracle_rule": "Question-wise union with gold.",
+  "bootstrap_reps": 10000,
+  "bootstrap_seed": 20261219
+}

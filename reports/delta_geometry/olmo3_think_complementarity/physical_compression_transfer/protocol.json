@@ -1,0 +1,53 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_compress_fused_teacher.py": "b2783e995110ee6455760948424c39c01a7bebe8e34836ebd021696ee9085c11",
+    "reports/query_compact/olmo3_vocab_paired_parent/real_attention_swap/construction.json": "59bb2a0820405def9d8147d72d123de144c97d0d66dbb4a9e6e9f1c172992623",
+    "reports/delta_geometry/olmo3_think_complementarity/weight_only_row_transport/anchor_alias_rows/interpolate_75.json": "e238cf50acc68252f48019cacb719eb464acd943925768a8813d591f8afec5cb",
+    "reports/delta_geometry/olmo3_think_complementarity/weight_only_row_transport/anchor_alias_rows/protocol.json": "35f0d4167533b8335814c9cb9f84a481d634c9c709ce1aa2927b731286eb4ae0",
+    "reports/delta_geometry/olmo3_think_complementarity/protocol.json": "0f10a887dc8f9ae508b4c63eafd5f31b37350735c87a903e1b35a5041bb9cf58",
+    "reports/delta_geometry/olmo3_think_complementarity/closed_code_protocol.json": "714a1b37c4ca99257d043f09edb69cfa06c7cd2811283d876f42f5ccec7c8699",
+    "/tmp/dry_disutil_20261218/olmo3_vocab_paired_parent/real_attention_swap/rank384_real_attention/config.json": "f2095ec0af74be5dbcc73d0ee448debccd1b784f4a73fcdf981cdb50cf5abd99",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/weight_only_row_transport/interpolate_75/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+    "data/models/olmo-base/model.safetensors.index.json": "47a8266860f2a5f95c021fb4d7d3a469a95ee8b445742becbb6b19632cfc6e95",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/weight_only_row_transport/interpolate_75/model.safetensors.index.json": "cbf17a153aa267947ff0504f6590ce2c0c3f3babf6c45dfaf1b2942964d548cb",
+    "/tmp/dry_disutil_20261218/olmo3_think_complementarity/weight_only_row_transport/interpolate_75/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+    "src/drydistill/olmo_vocab_paired_parent.py": "266814d9e57d52df044634a55bc1017a72429f65f687b01fb15135a869337080",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498",
+    "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+    "scripts/eval_olmo_vocab_tail_late_ffn.py": "6202dc6f5d60fcb0ec2862199664e6b5a3467c64c2d73858dedf27f6ca59d3e5"
+  },
+  "fused": {
+    "path": "/tmp/dry_disutil_20261218/olmo3_think_complementarity/weight_only_row_transport/interpolate_75",
+    "shards": {
+      "model-00001-of-00003.safetensors": "441287310557cbd39bc1ccd577a48421495f7bdd7b1f1f6e885a9ddac11c9c81",
+      "model-00002-of-00003.safetensors": "89d1f8d7514a33933e35951bd8462c9b3722d0422923ed3fe89b3f0a2ef7aee0",
+      "model-00003-of-00003.safetensors": "f0e3c26548797842b86b8f57e15906885670b98af6e51fc4cc89b22ba4b51b24"
+    }
+  },
+  "shape": {
+    "path": "/tmp/dry_disutil_20261218/olmo3_vocab_paired_parent/real_attention_swap/rank384_real_attention",
+    "parameters": 6849500672,
+    "untouched_tensors": 229,
+    "sha256": {
+      "model.safetensors": "f1291ad272c501e0512942d7d0e0b6a49c87a43328d1a04c2c28af7ab10b8b91",
+      "embedding_parent.safetensors": "4dc5f0a4026913ba02d8193c53ccbf4a10e5abd2d4a7ef4c2521d9515cf2932b",
+      "embedding_second_parent.safetensors": "ef476d13b83d24123a08a7b19c28f6d3e4189c9799ff70f16cc7fe150c2d350a",
+      "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "config.json": "f2095ec0af74be5dbcc73d0ee448debccd1b784f4a73fcdf981cdb50cf5abd99",
+      "mapping.json": "298391f0d74c54da0cb8cc7022a8305db50bc2c21add695140ea2b45344654b2"
+    }
+  },
+  "base_parts": {
+    "model-00001-of-00003.safetensors": "0490d6668e613a29b23367e3a7aa9cc6aced3d162694445bb969ed7622b3c4e2",
+    "model-00002-of-00003.safetensors": "e127ea479fb6e208fe9d48d23b11212b5722f4873f6eef9c009b7a855866c641",
+    "model-00003-of-00003.safetensors": "f3ddff10052ffe5de5c6b4cad45c422c0d898acc6beb21b1b8531244adfb3c70"
+  },
+  "uncompressed_parameters": 7298011136,
+  "compressed_parameters": 6849500672,
+  "seeds": {
+    "vocabulary_fit": 76289,
+    "qk_tail": 61220
+  },
+  "rotary_distance": 2048,
+  "method": "Reuse the physical FFN widths, verified FFN support, logical token layout, and two exact parent IDs per tail row from an accepted single-teacher 7B student. Refit both input embeddings and dropped Q/K energy to the fused checkpoint. Preserve the dense fused head, V/O, and residual normalization. Build two distinct equal-parameter artifacts: inherited Q/K row support, and support reselected jointly per head using the new teacher's row energies and relative rotary phase. Construction uses zero text, teacher forwards or gradients. Compare on the old exposed 16+16 only. The previous 48+32 and new guarded-model holdouts are excluded from construction and evaluation."
+}

@@ -1,0 +1,111 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo_ov_bf16_one_factor.py": "ec298c5a694f1b050fdf6d9caf21e296e15aa7160280f7d81a8f6332145b075a",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo_ov_product_transport.py": "7cefb14273a0d47e0a2fda8da388f217649a1a59a035700301dd7c5383b92c32",
+    "reports/delta_geometry/olmo_ov_product_transport/plan.json": "d6625addb5213025b2662e775cc9c582efcc9ab8a79d55a3e0fb215837b133b9",
+    "reports/delta_geometry/olmo_ov_product_transport/fit.json": "1724eea03aa101a48051b1fce831884aa5b7f6180b3393363ef207291b77911d",
+    "reports/delta_geometry/olmo_ov_product_transport/restore.json": "a9061af52433c9e5fb5bfceeca483a1953f6098849d9962afa97b927e18a408d",
+    "reports/delta_geometry/olmo_ov_product_transport/uniform.json": "c8ab21a546f438ace2c5ed186a5c562b1bfdfde25fab6136bd2fa1b8cd75f5fa",
+    "reports/delta_geometry/olmo_ov_product_transport/precision_audit.json": "cfbda4bdf96d5d816672389b55dac010790742d21ca134266ff2a568ca9e4491",
+    "scripts/olmo_swiglu_function_arithmetic.py": "fcdc0b12b9beeb6e13119e8b518d1b2c214d49bc4eec79ac40bb22307bc62342",
+    "src/drydistill/fusion_export.py": "ef3a5bbd1eec2b93634949e63c20acbb8f39da7bb7c278db01b6982d1d5c3a96",
+    "data/models/olmo-base/source.json": "88adbebba47a593919059efc75fa21dd7856fa316db6797425c521a89bed19c3",
+    "data/models/olmo-code31/source.json": "ea6bf0cdb5fbe6ceb9a5c026f142240aa3713c9349d9290c6bb59364bdad675c",
+    "data/models/olmo-math31/source.json": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+    "reports/delta_geometry/olmo31_sequence_weight_balance/donor_only/construction.json": "2ba4a6e5b4f2db91da74d961b71936e3bbf20b581913517156e958df31ba8b31"
+  },
+  "pilot_layer_head": [
+    [
+      16,
+      0
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      16,
+      19
+    ],
+    [
+      16,
+      31
+    ]
+  ],
+  "heldout_layer_head": [
+    [
+      18,
+      1
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      18,
+      17
+    ],
+    [
+      18,
+      25
+    ],
+    [
+      22,
+      1
+    ],
+    [
+      22,
+      9
+    ],
+    [
+      22,
+      17
+    ],
+    [
+      22,
+      25
+    ],
+    [
+      26,
+      1
+    ],
+    [
+      26,
+      9
+    ],
+    [
+      26,
+      17
+    ],
+    [
+      26,
+      25
+    ],
+    [
+      30,
+      1
+    ],
+    [
+      30,
+      9
+    ],
+    [
+      30,
+      17
+    ],
+    [
+      30,
+      25
+    ]
+  ],
+  "alpha": 0.625,
+  "selection": "Using only four previously audited heads, reject either fixed factor if any Gram condition number is over 1e6. Among eligible choices minimize summed exact FP64 irreducible least-squares squared error. Tie prefers fixed V.",
+  "condition_limit": 1000000.0,
+  "algorithm": "Keep the original Code BF16 factor. Solve the other in FP64 by the 128x128 Gram. Initialize with nearest BF16. In order of descending Gram diagonal, and then the reverse order, update each active coordinate of all output rows to its nearest BF16 coordinate conditional minimizer, accepting decreases only. Use the unchanged target from the prior OV transport.",
+  "comparison": "Read original stored BF16 OV refactor and original matched-dose raw arithmetic. Also build an independent raw Math-base additive control with total realized BF16 V+O squared dose matched per head to the new one-factor edit; record unrounded fixed-alpha direct and refactor/least-squares errors separately.",
+  "gate": "Across the 16 untouched heads, summed actual BF16 one-factor product error has to be at least 20 percent below both the prior actual matched-control error and the new actual total-dose matched additive error. No further candidates if failed.",
+  "required_reduction": 0.2,
+  "text_tokens": 0,
+  "model_forwards": 0,
+  "backwards": 0
+}
