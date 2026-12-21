@@ -1,0 +1,33 @@
+{
+  "code_sha256": "77312babe46c728aac0d8914d982503ba03bd4212839ca7dff1922e6355f88ba",
+  "existing_four_term_construction_sha256": "8d379d71bf9d761df9e461a5332603a06906d218324135bc0d14bf21987dc822",
+  "known_weights": {
+    "base": {
+      "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+      "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+      "mapping.json": "e022dd75cb6240ec4a8965a8b488b7d8d3b6b3acd0183024d4a5d8f21aef68b5",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocabulary.safetensors": "c5e9804f455f9d517d2a53d2f0e4ec9e06333ef895698acac8f3f9c8995d34d3"
+    },
+    "four_term": {
+      "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+      "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+      "mapping.json": "9da10bd9000ca41123ef464ebc8ecf88ed417fc0992348518b96da17ddbb300b",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocabulary.safetensors": "410b1fe02e9d7475c7d77cae5b2380832025374fa3db99049b687e9f904f1be8"
+    },
+    "teacher": {
+      "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+      "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+    }
+  },
+  "static_scope": "No documents, no tokens from model outputs or historical IDs, no deployment export.",
+  "choice": "One new 6-term design with 48 row-adaptive 2-bit BF16 carriers. Choose each row's lowest abs(clear_low_bits(C_ij))*norm(B_j) coordinates with stable physical index ties. This ranking is invariant under its own 2-bit encoding. Preserve all 128 original basis directions. Use the already-fixed 256-axis dictionary derived from exact rows; both candidates use the same CPU dictionary for this comparison, with old four-term indices/amplitudes read from the actual packed artifact. Six directions are the highest absolute exact-teacher row projections; same signed uint8 and row-norm/256 scale.",
+  "success": {
+    "max_individual_input_relative_l2_pct_le": 1,
+    "worst_script_relative_teacher_row_RMS_improves_vs_four": true,
+    "minimum_script_rows_for_worst": 128
+  }
+}

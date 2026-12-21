@@ -1,0 +1,50 @@
+{
+  "anchor": {
+    "path": "/tmp/dry_disutil_20261218/qwen15b_morphology_tail_residual/rank128_morphology_tail_residual",
+    "files": {
+      "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+      "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+      "mapping.json": "08644c565d0a27fa3729c3ed0733d130de3143024a394824cce3340362012b42",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "vocabulary.safetensors": "b66644da3ba049ead571cf4fa686377529a8d2f78dc493898f35bf3138447d72"
+    },
+    "parameters": 1497373952,
+    "physical_directions": 128,
+    "native_output_cache_bytes": 3202752,
+    "cache_bytes_by_name": {
+      "directions": 786432,
+      "indices": 1610880,
+      "correction": 805440
+    },
+    "native_BF16_logical_logits": 151936,
+    "exact_dynamic_carrier_roundtrip": true,
+    "same_persistent_factor_size_bytes": 6836936,
+    "same_persistent_mapping_size_bytes": 2046187,
+    "cpu_dictionary_sha256": "4701ea8252ece69455bdfe30054a008d8371be73935d116ce18dc43cd3dc07b1",
+    "plan_sha256": "f33ada46e610e247d0c105de05fef5c2bb89fd6d3f1534d1a4e8c258fdc45242",
+    "static_evidence_sha256": "7ccc26853be0a9f71ac57a7d3c7f769ebc79b75c239d891b4c3171a8ade29add"
+  },
+  "teacher": {
+    "path": "data/models/qwen-1.5b",
+    "files": {
+      "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+      "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+    }
+  },
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_qwen15b_weight_parent_tail_residual.py": "4cf37af51c922b9c73753fab546dbd45137df8cfaf009f68445605501c05b28f",
+    "reports/query_compact/qwen15b_morphology_tail_residual/construction.json": "7e0ca5696cbfa9ec18ed1d238affeca898c3726fafd3f43e48aca41b24113c2e",
+    "reports/query_compact/qwen15b_morphology_tail_residual/plan.json": "f33ada46e610e247d0c105de05fef5c2bb89fd6d3f1534d1a4e8c258fdc45242",
+    "src/drydistill/qwen_weight_parent_tail_residual.py": "c7fbbf8783cea3e5f2b140faf3861f66c17d132772e763f909d12300c694ea61",
+    "src/drydistill/qwen_byte_morphology_tail_residual.py": "55aa19cb31a0b4a8bc71396101f200b0fc35be0f8fb772fa06a10ee8159fd677",
+    "src/drydistill/qwen_morphology_tail_residual.py": "c97538cd7856edd1678f1739c5dde2d161a2a445bc993864a55386e640cbc782",
+    "src/drydistill/qwen_packed_tail_residual.py": "95b6a47846f65742461966c3594cf34cc303117e2470168505fa7eca615c0c78",
+    "src/drydistill/qwen_eight_term_tail_residual.py": "5581d12941090c738cc15d0719beb6092073386333027892a98495182380e61e"
+  },
+  "training_tokens": 0,
+  "rule": "Preserve every active lexical parent. For other near rows, derive four exact neighbors in the same dominant Unicode script (including no visible letters) from normalized retained weight coordinates. B B^T = L L^T; use exact w B^T L^-T and query c L, rounded 20-bit cosine and exact-physical-ID tie break. Fit the same signed six-bit parent coefficient to the true teacher row residual after seven fixed global components. Only accept per-row F32 squared-error improvement over its unchanged eighth. Repack original seventh word and new eighth across two exposed words using the previously unavailable signed -128 value at seventh to distinguish the weight-derived bank.",
+  "static_gate": "At least 32 additional Cyrillic and 256 additional CJK/kana/hangul exact-parent rows; each group lowers relative reconstruction squared error by at least 0.10%. Preserve old selected parents, exact input weights, tokenizer, FFN, physical weights, factor bytes, mapping bytes and derived head storage.",
+  "data_boundary": "No natural or previously tested token identities enter either selection procedure; full teacher appears in export only."
+}

@@ -1,0 +1,111 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "140d48d8ad9f1c3d191caa6fc2a0fdbe6f436b8ffd28e8f83daeceec73698db9",
+  "omitted_payload_fields": {
+    "ids": 2
+  },
+  "public_evidence": {
+    "cases": [
+      {
+        "lang": "en",
+        "context": 64,
+        "source_id": "en-zh-validation-0146"
+      },
+      {
+        "lang": "ru",
+        "context": 320,
+        "source_id": "en-ru-validation-0238"
+      }
+    ],
+    "source_hashes": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_qwen15b_asymmetric_native.py": "ddbf6e368f1228c1b08d1cc2cb9023523c873cab3bb043e47bba4bddadf8a99c",
+      "reports/query_compact/qwen15b_ffn_layer2_factorial_runtime/protocol.json": "214bf75cefbe8beef30f97c1331d7dda0c90fd1925e068c6dd4386f370d90e8b",
+      "reports/query_compact/qwen15b_asymmetric_vocabulary/construction.json": "84d305e8b0328388d47b9075a8d4963fcb77e446d0a1f5849c9115669c5e0b18",
+      "reports/query_compact/qwen15b_asymmetric_vocabulary/plan.json": "ea125b25f99e030ddeb4afeff50fac391f5e7a661c98221cf246edf70c4d2444",
+      "reports/query_compact/qwen15b_rank512_subspace/construction.json": "e98312d77ad9772727588bb5f35aa6c0faacdb0e812f382dbd81397280ec9f43",
+      "reports/query_compact/qwen15b_rank512_subspace/plan.json": "8aefbb472a58ceab82a20ca02dae9fe3c7f92f0b56baa608b9a203319c0ec665",
+      "reports/query_compact/qwen15b_rank512_subspace/native_runtime/protocol.json": "bfb4233898023a526bbe9ff8fca04ce1af06e5c97e9ada75430307eddeda2ba1",
+      "scripts/bench_qwen15b_compiled_subspace.py": "d00d7d965220654a73397d6d94e6d9a66024c22147b788e364f2b9e29e98992c",
+      "scripts/score_qwen15b_asymmetric_vocabulary.py": "79f5f4a8bdd42bb565d98ce48ad8006963f1aa21d7fc65264bf4d45f2bccb19c",
+      "src/drydistill/qwen_vocab_asymmetric.py": "f13daf409ad52fe823644fbaedde48f85965ae7528ee9604bc35d366800f8996",
+      "src/drydistill/qwen_vocab_subspace.py": "4b6e12d32727f088398c858c0112fcf01745b9c2c22cd6393d992332dbbd3c48",
+      "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64"
+    },
+    "device": "cuda:7",
+    "checkpoints": {
+      "teacher": {
+        "path": "data/models/qwen-1.5b",
+        "parameters": 1543714304,
+        "sha256": {
+          "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+          "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+        }
+      },
+      "rank512_native": {
+        "path": "/tmp/dry_disutil_20261218/qwen15b_rank512_subspace/rank512",
+        "parameters": 1505051648,
+        "sha256": {
+          "config.json": "d2f3a37cae5dcc4d2217f3b70067b80ad4d39d4187ff1b8f7d480136da842aa3",
+          "model.safetensors": "53417014946002f80f4575f799f164f72f9a49ec945ed84575c2c06b5a19a14b",
+          "mapping.json": "993fa1b6ee27bf0bbfe67a7448d7a0d1b86a814e72a6c8a872bc7429bd730fb6",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "vocabulary.safetensors": "67c50b1b252f1659d22a8ba1fe61f5382461573069aae03449938a8e439cefb5"
+        }
+      },
+      "rank448_asymmetric": {
+        "path": "/tmp/dry_disutil_20261218/qwen15b_asymmetric_vocabulary/output_exact_rank448",
+        "parameters": 1505051648,
+        "sha256": {
+          "config.json": "d2f3a37cae5dcc4d2217f3b70067b80ad4d39d4187ff1b8f7d480136da842aa3",
+          "model.safetensors": "53417014946002f80f4575f799f164f72f9a49ec945ed84575c2c06b5a19a14b",
+          "mapping.json": "1bead5b102b076ed30adf60663011ca64f6000cadfe087f88e125063abbfc42a",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "vocabulary.safetensors": "be7b1bb7b5a997d888a24b357f516bc9b2232826bf8d3e7021f3ccb74379c16d",
+          "asymmetric_output.safetensors": "2b87c9c4850907f7bb24ce9c43d3b8694ab637c74f51ae60a26cbd66c28a0e2a"
+        }
+      }
+    },
+    "method": "Native BF16 SDPA, batch1 DynamicCache, six balanced timed triplets and two warmups. First identify each arm's free greedy trajectory, then replay its own 31 inputs through measure and require the full 32 output IDs to match its native free greedy trace. Timing includes first ID host transfer and the 31 remaining argmax predictions delivered together.",
+    "repeat_precision": "Rank448 duplicate replay checks full BF16 logits, greedy IDs and layer K/V bytes on the same forced continuation and on each actual free greedy trajectory.",
+    "orders": [
+      [
+        "teacher",
+        "rank512_native",
+        "rank448_asymmetric"
+      ],
+      [
+        "teacher",
+        "rank448_asymmetric",
+        "rank512_native"
+      ],
+      [
+        "rank512_native",
+        "teacher",
+        "rank448_asymmetric"
+      ],
+      [
+        "rank512_native",
+        "rank448_asymmetric",
+        "teacher"
+      ],
+      [
+        "rank448_asymmetric",
+        "teacher",
+        "rank512_native"
+      ],
+      [
+        "rank448_asymmetric",
+        "rank512_native",
+        "teacher"
+      ]
+    ],
+    "greedy_steps": 32,
+    "workspace": ":4096:8",
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261219
+    }
+  }
+}

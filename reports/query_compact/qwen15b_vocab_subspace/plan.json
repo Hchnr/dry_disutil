@@ -1,0 +1,425 @@
+{
+  "source": "data/models/qwen-1.5b",
+  "source_sha256": {
+    "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+    "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+  },
+  "teacher_parameters": 1543714304,
+  "development": {
+    "wiki_pg19_validation": {
+      "task": "wiki_pg19_validation",
+      "data": "data/pg19",
+      "documents": 50,
+      "corpus_sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+      "manifest_sha256": "6a9388ae049066a878dfec74d43f453cfe8dca5967ef0721a4439fa55f3c7607",
+      "teacher_cache": "results/qwen15b_ffn_moment_transfer/wiki_pg19_validation/teacher",
+      "teacher_files": {
+        "collected.json": "59aad768ff4a2670967efdd8fd77206e0e5324d26a8ba668a0741094e6e9f1cf",
+        "wiki_pg19_validation.jsonl": "906d15938917a94185bd105decd58f76d5145be16cffa87d3f8bdf04ac092ab7"
+      }
+    },
+    "wiki_c4_validation": {
+      "task": "wiki_c4_validation",
+      "data": "data/compression_cross_domain",
+      "documents": 128,
+      "corpus_sha256": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0",
+      "manifest_sha256": "7e4d8122003babb56bbf7c91872ce8ff86705cc81fa9bc8b68d722169fa24182",
+      "teacher_cache": "results/qwen15b_ffn_moment_transfer/wiki_c4_validation/teacher",
+      "teacher_files": {
+        "collected.json": "e55fd5755a49c4b4027405a7fe5a2e015770ad5d31a113a9858f1c2f1a634395",
+        "wiki_c4_validation.jsonl": "8d14e0ce25de3f04322d650d24f540911c8830e89728cf206ce2a480dd044b78"
+      }
+    }
+  },
+  "independent": {
+    "pg19_2048": {
+      "task": "wiki_pg19_test",
+      "data": "data/pg19",
+      "documents": 100,
+      "corpus_sha256": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+      "manifest_sha256": "6a9388ae049066a878dfec74d43f453cfe8dca5967ef0721a4439fa55f3c7607",
+      "cached_teacher_reference": "/tmp/dry_disutil_20261218/qwen15b_full_vocab_dedup/raw/independent/pg19_2048/teacher",
+      "cached_teacher_hashes": {
+        "collected.json": "7a3092009a7bcecfa25d808d33b8a99026bfd6780b162999f2e2e91f69e7ce30",
+        "wiki_pg19_test.jsonl": "5b3a08f2f76fe3909461240422ec4935a07206c5f7ae1cec6997ed6d88f4fc05"
+      }
+    },
+    "c4_2048": {
+      "task": "wiki_c4_confirmation",
+      "data": "data/query_frontier_confirmation",
+      "documents": 128,
+      "corpus_sha256": "c1fc0ae2ee6e026892b0a57a97c93da23381bda1925de9757c0face4a9e3e13f",
+      "manifest_sha256": "ecb877b38c98c9873e296adc85b3be69ef5671e876c4539d273d2d94425c4c11",
+      "cached_teacher_reference": "/tmp/dry_disutil_20261218/qwen15b_full_vocab_dedup/raw/independent/c4_2048/teacher",
+      "cached_teacher_hashes": {
+        "collected.json": "6b3e62e79d1cd7149993ff2b35f40803c7a54ac1b985acde0d946defbf0dadaa",
+        "wiki_c4_confirmation.jsonl": "e058ca95b85602c5484df459f82f7852ff69c1b45b52aaaf2d0293b3608b1149"
+      }
+    }
+  },
+  "paired_ratio_upper": 1.02,
+  "device": "cuda:0",
+  "work": "/tmp/dry_disutil_20261218/qwen15b_tail_subspace",
+  "training": {
+    "path": "data/eval/wiki_train.jsonl",
+    "sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "documents": [
+      {
+        "id": "train-0452",
+        "role": "fit",
+        "token_sha256": "23f7b89f2798accc5a06a0a68b5b9ab03d823d477e7310df345fa02367133dbb"
+      },
+      {
+        "id": "train-0325",
+        "role": "fit",
+        "token_sha256": "70c1088367adfd3b0259f2dab5e90b8f58a7042069ad18fa03c326e545c2d3ef"
+      },
+      {
+        "id": "train-0313",
+        "role": "fit",
+        "token_sha256": "bc4f3d38f66dc5519aaf4797574a1bdc06068e82a776044117a2ed59884ee940"
+      },
+      {
+        "id": "train-0589",
+        "role": "fit",
+        "token_sha256": "46d8d78f1e9237005fd4e96f2cc8a4c1746f6bf9b3c4b52d8b2971aaa3178b6b"
+      },
+      {
+        "id": "train-0493",
+        "role": "audit",
+        "token_sha256": "e7906116a2b0c27eff2bfb26c47ffe57291550db63026b7760003ad3edb38bea"
+      },
+      {
+        "id": "train-0198",
+        "role": "audit",
+        "token_sha256": "ed0bc5c6ac0a09cd55a1eebf1e487492207267e2ed243de4e401200924ec51a5"
+      },
+      {
+        "id": "train-0177",
+        "role": "audit",
+        "token_sha256": "82bfce4d0a117000a3545898445657fc53ff6b0f28ffd085523be87c7b532935"
+      },
+      {
+        "id": "train-0382",
+        "role": "audit",
+        "token_sha256": "7b5937d4935b45138114c3ca655d8fba8bd6786eae0ae61d1a61b96ba2b181fb"
+      }
+    ],
+    "excluded_training_ids": [
+      "train-0000",
+      "train-0001",
+      "train-0002",
+      "train-0003",
+      "train-0036",
+      "train-0039",
+      "train-0060",
+      "train-0076",
+      "train-0088",
+      "train-0132",
+      "train-0161",
+      "train-0166",
+      "train-0174",
+      "train-0185",
+      "train-0187",
+      "train-0208",
+      "train-0222",
+      "train-0241",
+      "train-0245",
+      "train-0255",
+      "train-0265",
+      "train-0280",
+      "train-0287",
+      "train-0302",
+      "train-0316",
+      "train-0320",
+      "train-0328",
+      "train-0329",
+      "train-0337",
+      "train-0346",
+      "train-0358",
+      "train-0386",
+      "train-0388",
+      "train-0395",
+      "train-0397",
+      "train-0416",
+      "train-0424",
+      "train-0447",
+      "train-0458",
+      "train-0466",
+      "train-0524",
+      "train-0538",
+      "train-0551",
+      "train-0559",
+      "train-0582",
+      "train-0586",
+      "train-0587"
+    ],
+    "windows_sha256": "f18c81bad31f86562524d72f6e1739b547ce33703268c2514e3a1c7348d5a0aa",
+    "tokens_total": 3072,
+    "fit_tokens": 1536,
+    "audit_tokens": 1536
+  },
+  "training_rank_replay": {
+    "path": "data/eval/wiki_train.jsonl",
+    "sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "manifest_sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+    "tokens": 4096,
+    "tokens_sha256": "93ade87381077bffb4c430201de358f8c40c686389e63a2a7f80577f32e6ca59",
+    "shape": [
+      16,
+      256
+    ],
+    "segments": [
+      {
+        "id": "train-0538",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "10d35aaef6aabca687287c735cb7dd4b3686f1201c271bd2aa1487596608d85b"
+      },
+      {
+        "id": "train-0587",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "30efdb73835fedbfa533fed652fc8f3c4f9089883014085e1b1b914c377baf45"
+      },
+      {
+        "id": "train-0222",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "20fb0890b78fa6cee46beda135431e523015ca836cb64d2c64767cac7e21464b"
+      },
+      {
+        "id": "train-0316",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "e71b39eaf7cc0395957464510f5c9dc98e76f18d7f3098bd062192b897217324"
+      },
+      {
+        "id": "train-0559",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "c7ead014653e0c792ad489cb9c0b63bfae349ac4d56cf77a9686b598dadadc10"
+      },
+      {
+        "id": "train-0447",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "687898afdbb8937601d32daa01393c013fb8ce6f7fe8ff1c00366e21a8936f98"
+      },
+      {
+        "id": "train-0416",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "93eeab2bb6b3cd92cb2dfb3affe3adce6f8eb1919052e6a7fe6d089ac8e042ff"
+      },
+      {
+        "id": "train-0039",
+        "group": "rank",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "ba83a212430de37034ca66a3b1e13401302a7f3c2533e8632b9f1ecc5965c900"
+      },
+      {
+        "id": "train-0174",
+        "group": "fit",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "14221d5ef428f071b36956900d2e165b08024782127b316236135f33beb58075"
+      },
+      {
+        "id": "train-0132",
+        "group": "fit",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "4abdcd3cf6042e6db0b88dcecdb02a023f152731d2904d829e8616286fbfc4f8"
+      },
+      {
+        "id": "train-0397",
+        "group": "fit",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "da3d58ddfc155e0326f3ca45dfc64b8d489ef865f1bae85d67384d966ee6a3f3"
+      },
+      {
+        "id": "train-0088",
+        "group": "fit",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "4a1860dc266685fb8d171072fc630929f1b2589c1572f80692f52503b42dabac"
+      },
+      {
+        "id": "train-0388",
+        "group": "probe",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "fd7fa111e435dc49822df7233b5f7128cb1549d8c251d191faa071d9765c58d9"
+      },
+      {
+        "id": "train-0320",
+        "group": "probe",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "f5d62dcd5e4a52f0f5bcaf88cc77a647949d0404cab58226c7b3318139bd0625"
+      },
+      {
+        "id": "train-0076",
+        "group": "probe",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "1525ef265f968140f504050f31d539bd3a08f7fee68f90773fd9d70d6335a97b"
+      },
+      {
+        "id": "train-0386",
+        "group": "probe",
+        "offset": 0,
+        "tokens": 256,
+        "token_sha256": "beca126ea96ad95cb60b2134ced602a212a1a4394c00414a05bb5d324524e4bf"
+      }
+    ]
+  },
+  "references": {
+    "reports/query_compact/qwen15b_ffn_tied_readout/plan.json": "8487d7f6390fd2832bacd91d94f37ff1473d0ac8a25f045fb292f2a3e1790af3",
+    "reports/query_compact/qwen15b_ffn_ridge_fold/plan.json": "63b3964fefe96813c70d53fbcc89a08758b66a9112e24c2f9ce9005ad6986cf5",
+    "reports/query_compact/qwen15b_full_vocab_dedup/plan.json": "d269c473188ac62f2d51c7b3c29abde432e28b292d157ccc5c8809bfa6437779",
+    "reports/query_compact/qwen15b_ffn_kl_fold/plan.json": "617cc683cca0613b2971c959eafd2ef173aaae468412c4ef40b15f0a79d916ff",
+    "reports/query_compact/qwen15b_ffn_joint_mask/plan.json": "048daf82f9d910e697c20469061257157a2e660387fac85e517f24b70c6f3197",
+    "reports/query_compact/qwen15b_full_vocab_dedup/construction.json": "9a33ad69f98ef0ddb314bf1c382701669bee939c99ab46a999279c63fe41a9e8",
+    "reports/query_compact/qwen15b_ffn_tied_readout/general_quality/protocol.json": "7d72d1867b70d08358f496f4a844288b11fd23ee03e76bd1b70cc1e72213d7ee",
+    "reports/query_compact/qwen15b_ffn_ridge_fold/construction.json": "6ddf1759276d837aeebf089fdcb72995d3e927e56fa2b0c47d9e0026464dc25d",
+    "data/eval/manifest.json": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+  },
+  "code_sha256": {
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/score_qwen15b_ffn_ridge_fold.py": "25d0e36ed3c5a2a5cc9df80f8d3f3c8970dbded737a11378f33b946cef7146ec",
+    "scripts/report_query_quality_gate.py": "d2525aa8a4a1b966ec96c7718ce5e927fb3b318fdb80e66111b89548cec1cb74",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/qwen_vocab_subspace.py": "4b6e12d32727f088398c858c0112fcf01745b9c2c22cd6393d992332dbbd3c48",
+    "scripts/score_qwen15b_vocab_subspace.py": "6eeee6e13ab1ec987ea4eaea5c7909d182f82ccab02ab7bcb3aa2ceb15fbd80f"
+  },
+  "comparison_cache": {
+    "development": {
+      "wiki_pg19_validation": {
+        "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/development/wiki_pg19_validation/readout",
+        "hashes": {
+          "collected.json": "412439dc0809955d102e7da36130865610594e6fd50465ed350b90e30898c7fb",
+          "wiki_pg19_validation.jsonl": "c84ba29279916c2e10238fd639b0aa0bee46db931029164716d0c9c038d6fc77"
+        }
+      },
+      "wiki_c4_validation": {
+        "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/development/wiki_c4_validation/readout",
+        "hashes": {
+          "collected.json": "a2cca0be8b1cc40f0e19b371453f757eb08ba420bba766caa8661e73eddea9a7",
+          "wiki_c4_validation.jsonl": "b563cd2adb07ef9eace9e1f2aba4666c9d46a2ebf2ba6a52602b63b47835dcee"
+        }
+      }
+    },
+    "formal": {
+      "wiki_test": {
+        "teacher": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/wiki_test/teacher",
+          "hashes": {
+            "collected.json": "0c31b5c6293f4bc806da44fcf4f947266c0d5a42ea118e7011fa99064eb6b89f",
+            "wiki_test.jsonl": "6c5c793425cf223950724b354a511b163a48688bd759aa70226f0b90e7c00267"
+          }
+        },
+        "readout": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/wiki_test/readout",
+          "hashes": {
+            "collected.json": "541b099da5f79e6c800640c793685070bb23c305ba02527396309f37407a4cd3",
+            "wiki_test.jsonl": "44108ea621bee257f29b2fac2dc97d9490765d26682cba43972ff7755ebc9c5c"
+          }
+        }
+      },
+      "piqa": {
+        "teacher": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/piqa/teacher",
+          "hashes": {
+            "collected.json": "a888183c7e8020fef82a7fda3f7454ca5b7b1f7104be0a3b70b6a2de952622fc",
+            "piqa.jsonl": "fadf5f0d5ed102dc018d41fce0810714768c3600b2daba46a94baf95fe522eec"
+          }
+        },
+        "readout": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/piqa/readout",
+          "hashes": {
+            "collected.json": "2bc69412fe160bbee33eefb6b4216dab6d4fc2ca43359ee489cec32767871a37",
+            "piqa.jsonl": "9bea345252767208aa419ae363f557fb0141bf0548c4f5c2c641c160659ef2ac"
+          }
+        }
+      },
+      "arc_easy": {
+        "teacher": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/arc_easy/teacher",
+          "hashes": {
+            "collected.json": "a1853497ca6fcce2d3fb8b2469fc56ce869480a20314fa6999210b72ce1a7bfe",
+            "arc_easy.jsonl": "0f1191e8d3d38cd45d3d8cddc41adb132105792dab943138225feff404829aed"
+          }
+        },
+        "readout": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/arc_easy/readout",
+          "hashes": {
+            "collected.json": "f20bf6fbba091ff689e04c6d2b8005ae7321882c144ef9aeb52bac2f935cb0f7",
+            "arc_easy.jsonl": "d648db5b317f2f81dab4ba6c0c5ff5c618da6209516f712eb0200d8e6e83e09e"
+          }
+        }
+      },
+      "hellaswag": {
+        "teacher": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/hellaswag/teacher",
+          "hashes": {
+            "collected.json": "f50cad3a53d3b5fb3207490c84fa0ba1c357eb11ec635c1d8e07c6706538621a",
+            "hellaswag.jsonl": "ddf76256cb1e341292c96273e23f215ed99db06894be956788ecb73a89dcfd47"
+          }
+        },
+        "readout": {
+          "path": "/tmp/dry_disutil_20261218/qwen15b_ffn_tied_readout/scores/formal/hellaswag/readout",
+          "hashes": {
+            "collected.json": "43bef5a92f5a43ccf335612a607fb776f9188f6e8c5fe216c2b340aeb7260e82",
+            "hellaswag.jsonl": "0f060c8d0b8f3f2f6f482be937137f0ec861cea328d42b208e8e681b8a6444ee"
+          }
+        }
+      }
+    }
+  },
+  "parameters": {
+    "subspace": 1519797248,
+    "restored_ffn_control": 1532183552
+  },
+  "dictionary": "/tmp/dry_disutil_20261218/qwen15b_full_vocab_dedup/model",
+  "dictionary_files": {
+    "model.safetensors": "918792d742967fe4a99d9b8fdacc08b10ff62103ce66214477e288b49b4424f7",
+    "mapping.json": "46cd743274a343e9f10c0001d6b6d2b6348c180597c424ab19eca618cbea5c26",
+    "config.json": "ea09ec6c3de233f94ebd9d90c94d2f4659aa423162b4ce973d6933b5a370eb91",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "saved_parameters": {
+    "ffn": 8257536,
+    "exact_vocabulary": 3273216,
+    "subspace": 12386304
+  },
+  "ffn": {
+    "retained_width": 8896,
+    "drop_per_layer": 64,
+    "selection": "replay original 128-channel ranking, prove its exact old indices, then remove only the first 64"
+  },
+  "vocabulary": {
+    "protected_prefix": 8192,
+    "rows": 27264,
+    "rank": 1024,
+    "ridge_trace_mix": 0.5,
+    "fit": "protect all previously common and added IDs and all actual fit input IDs, including their exact aliases; select fixed number by norm times 1 + sqrt(vocabulary size times max per-document mean teacher probability), stable ties; fit probability-weighted SVD in ridge-blended final-state second moment; no gradient"
+  },
+  "rules": {
+    "strict_holdout": "both original development upper limits <= +2%",
+    "formal": "all original WikiText-2 and 14,256 choice tasks irrespective of strict development",
+    "audit": "four held-aside training windows do not affect any choice"
+  }
+}

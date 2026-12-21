@@ -1,0 +1,52 @@
+{
+  "data_manifest": "data/opus100_context_rebalanced_fresh/manifest.json",
+  "manifest_sha256": "2e02d4797220141aa1a304dd8001f06eba2b237831405f4af0a4a4e78b247966",
+  "construction_sha256": "a36cd0117a4cab3e3e28e6a21f60ea4984d4b77a55c759eb4c90798a66f53318",
+  "subspace_tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "cohorts": {
+    "en": {
+      "path": "data/opus100_context_rebalanced_fresh/en.jsonl",
+      "sha256": "e4e88bd240b4dfd3b7d5f5dabeebd894dbac141bb4696e42a96720d2acc98542",
+      "documents": 121,
+      "pair": "en-zh"
+    },
+    "ar": {
+      "path": "data/opus100_context_rebalanced_fresh/ar.jsonl",
+      "sha256": "400db2673b0f781a8bd3edee326a86aeaeb1e1311aefa08423aef963edc921ab",
+      "documents": 120,
+      "pair": "ar-en"
+    },
+    "hi": {
+      "path": "data/opus100_context_rebalanced_fresh/hi.jsonl",
+      "sha256": "df2b374771f75ad8a9f8a2dba0f28f9448d1e97d323c84b9813681ba5892ba4f",
+      "documents": 109,
+      "pair": "en-hi"
+    },
+    "ja": {
+      "path": "data/opus100_context_rebalanced_fresh/ja.jsonl",
+      "sha256": "a2f76142f3d13878038af966e5ec5ed299b5598c8350b781184a129d752a939d",
+      "documents": 117,
+      "pair": "en-ja"
+    },
+    "ru": {
+      "path": "data/opus100_context_rebalanced_fresh/ru.jsonl",
+      "sha256": "f8d464468a98b1f9436d7dc1348e8801a7dc58cdbde58f4de45a7151171931e8",
+      "documents": 120,
+      "pair": "en-ru"
+    },
+    "zh": {
+      "path": "data/opus100_context_rebalanced_fresh/zh.jsonl",
+      "sha256": "cb30b8a82a8dc9e0e5dad98e9144b5141024bef34d471f7346c84d5d9631f04b",
+      "documents": 121,
+      "pair": "en-zh"
+    }
+  },
+  "settings": {
+    "context_length": 2048,
+    "tokens_per_batch": 8192,
+    "logits_chunk": 1024
+  },
+  "sole_comparator": "restored_ffn_control",
+  "rule": "count original token hits and separately compare native BF16 PPL with identical FFN weights; diagnostic only; no effect on the frozen candidate or original developer and general gates",
+  "code_sha256": "0938c0d420e8976f959d75a326c5332326ab4a939e17c6b8454cecf97ca2cc9b"
+}

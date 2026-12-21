@@ -1,0 +1,596 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "cd5e4fe8dd2e08c0e8ff215ea6da455d5d3de240d1ede3e8330903884d494c92",
+  "omitted_payload_fields": {
+    "text": 66
+  },
+  "public_evidence": {
+    "models": {
+      "teacher": {
+        "path": "data/models/qwen",
+        "model_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+        "parameters": 494032768,
+        "vocab_rows": 151936,
+        "boundary_id": 151643,
+        "tokenizer_file_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "cross49k": {
+        "path": "/tmp/dry_disutil_20261218/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/cross_ar",
+        "model_sha256": "3992bad3b5a9dfc75e3b5d396d4bacb44faabe4ba7df03956b3391bf4b92fd2f",
+        "parameters": 401938304,
+        "boundary_id": 0,
+        "changed_physical_rows": 1024,
+        "bitwise_unchanged_rows": 48128,
+        "bitwise_unchanged_body_tensors": 289,
+        "graphs_sha256": {
+          "row_exchange.json": "fd3e128b5dba76d1b3d20d35009971636ad4e774cf31bdcd5f72d630b680ba90",
+          "original_graph.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "promoted_graph.json": "9a5efb3b56e0b4abc3d46026916499ea8991949b84d746cf64c2e314979dc1e4"
+        }
+      },
+      "native49k": {
+        "path": "/tmp/dry_disutil_20261218/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/native_ar",
+        "model_sha256": "46384d95a6c0f724449ae308fc29209732c502ef13006251ccd28d497b402e1a",
+        "parameters": 401938304,
+        "boundary_id": 49130,
+        "changed_physical_rows": 1024,
+        "bitwise_unchanged_rows": 48128,
+        "bitwise_unchanged_body_tensors": 289,
+        "graphs_sha256": {
+          "visibility.json": "51a3b273ffdca6ad430898b163f8050045319b5a676d0138df9ed3bc433fd152",
+          "merge_graph.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        }
+      },
+      "old_rank122": {
+        "plan_sha256": "4a0a2d457dc8844d2bd9100f7a96a76c37cebf9c505bfae96019ee079246246f",
+        "parameters": 401906048,
+        "rank": 122,
+        "exact_count": 32768,
+        "logical_rows": 151936,
+        "model_sha256": "096b4ab6f658aa6792450b1b491bc902465a1ac25686cc98cde953871a4294f3",
+        "vocabulary_sha256": "4f3dae16d5d67180a80d24d3eef4d194a7eab5e61b9deb6422f53154e22c2a8e",
+        "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "weights_bytes": 803844448,
+        "body_tensors_equal_to_teacher": 289,
+        "original_assets_sha256": {
+          "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+          "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "physical_factor_tensor_shapes": {
+          "basis": [
+            122,
+            896
+          ],
+          "coefficients": [
+            119168,
+            122
+          ],
+          "weight": [
+            32768,
+            896
+          ]
+        },
+        "path": "/tmp/dry_disutil_20261218/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/full_id_factor_vocabulary/exact32768_rank122",
+        "storage_manifest_sha256": "b171362a67a8e16e0d4a6d35406154d2408f44d4c14f5bdf287ccc4ab0b6c63f",
+        "fit_weight_error_and_memory": {
+          "rank": 122,
+          "tail_count": 119168,
+          "relative_residual_squared_sum_after_BF16": 0.6223536915381288,
+          "median_row_relative_squared_residual_after_BF16": 0.652567885112064,
+          "unrounded_captured_squared_energy": 0.37764919411555836,
+          "condition_of_actual_basis_gram": 1.0052556265329147,
+          "seconds": 0.299,
+          "peak_temporary_cuda_allocated_bytes": 134509568
+        }
+      },
+      "parent_rank120": {
+        "path": "/tmp/dry_disutil_20261218/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/parent_residual_vocabulary",
+        "protocol_sha256": "db35df0e869f62b1c2bf22e19365ee17a2b9af4975d6e03e344cd6df9a3a9e4f",
+        "parameters": 401785088,
+        "files": {
+          "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+          "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "model.safetensors": "096b4ab6f658aa6792450b1b491bc902465a1ac25686cc98cde953871a4294f3",
+          "vocabulary.safetensors": "3467e6f50f124b4801009be29e10ff5edee904c441fc9f2afff0a1406d066db9",
+          "logical_index.bin": "aafa448fda8b113cc72020e3571f295fd99644e7e50417b185497f54e650efb2",
+          "parent_residual_vocabulary.json": "f4d3bcc44538e756ec3e3a967de4d53dbbb386a1ae751c86e092e5542b99e24e"
+        },
+        "body_tensors_bitwise_equal": 289,
+        "actual_storage_bytes_including_binary_index": 803874832,
+        "index_payload_bytes": 272224,
+        "shape": {
+          "weight": [
+            32768,
+            896
+          ],
+          "basis": [
+            120,
+            896
+          ],
+          "coefficients": [
+            119168,
+            120
+          ],
+          "scales": [
+            119168
+          ]
+        },
+        "weight_residual": {
+          "all_tail": {
+            "rows": 119168,
+            "teacher_weight_energy": 26153.800396069884,
+            "parent_only_squared_residual_fraction": 0.7208096686864764,
+            "parent_and_factors_BF16_squared_residual_fraction": 0.5032528539406247,
+            "old_no_parent_rank122_BF16_squared_residual_fraction": 0.6223536915381288
+          },
+          "lexical_parent": {
+            "rows": 19920,
+            "teacher_weight_energy": 4631.250741109252,
+            "parent_only_squared_residual_fraction": 0.7291926857263162,
+            "parent_and_factors_BF16_squared_residual_fraction": 0.49673956970183153,
+            "old_no_parent_rank122_BF16_squared_residual_fraction": 0.6644451311876461
+          },
+          "global_parent": {
+            "rows": 99248,
+            "teacher_weight_energy": 21522.549654960632,
+            "parent_only_squared_residual_fraction": 0.7190057999766396,
+            "parent_and_factors_BF16_squared_residual_fraction": 0.5046543910698937,
+            "old_no_parent_rank122_BF16_squared_residual_fraction": 0.6132963998047467
+          }
+        },
+        "residual_energy_retained_by_unrounded_subspace": 0.301826523346389,
+        "scales_quantiles": [
+          0.123046875,
+          0.28515625,
+          0.546875,
+          0.9296875,
+          1.765625
+        ],
+        "weight_fit_peak_cuda_extra_bytes": 821049344,
+        "build_seconds_observed": 4.397410192526877
+      },
+      "scriptwise118": {
+        "files": {
+          "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+          "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "model.safetensors": "096b4ab6f658aa6792450b1b491bc902465a1ac25686cc98cde953871a4294f3",
+          "vocabulary.safetensors": "6a352b50b64b6625cde805f543f090a99c426170fa9d271ae90608146f90afc9",
+          "logical_index.bin": "aafa448fda8b113cc72020e3571f295fd99644e7e50417b185497f54e650efb2",
+          "script_index.bin": "dfd9edecc1b10a60fb3aff6134dc9a51e2f88c9a6cc3307183c5a7c6ce9b369f"
+        },
+        "parameters": 401756416,
+        "storage_bytes": 803847280,
+        "rank_each": 118,
+        "group_widths": [
+          98410,
+          17821,
+          2937
+        ],
+        "path": "/tmp/dry_disutil_20261218/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/scriptwise_parent_vocabulary",
+        "protocol_sha256": "098a5fc042da5cc9c202b130907051a986bcd9f3b43b3d89b0ee669d6bab77da",
+        "native49k_tensor_storage_bytes": 803908888,
+        "weight_residual": {
+          "other": {
+            "tails": 98410,
+            "lexical_parent_rows": 15020,
+            "teacher_energy": 21589.82570370329,
+            "pure_parent_residual_energy": 15388.219944902257,
+            "new_error_energy": 10633.114870436335,
+            "old_error_energy": 10629.015389235612,
+            "residual_energy_capture_before_BF16": 0.30901340939257443,
+            "new_bf16_error_fraction": 0.4925058227131701,
+            "old_bf16_error_fraction": 0.4923159424771282
+          },
+          "han": {
+            "tails": 17821,
+            "lexical_parent_rows": 4669,
+            "teacher_energy": 4001.813798073725,
+            "pure_parent_residual_energy": 3043.9786850787123,
+            "new_error_energy": 2098.274042756919,
+            "old_error_energy": 2226.8886984755454,
+            "residual_energy_capture_before_BF16": 0.31068520136819844,
+            "new_bf16_error_fraction": 0.5243307531617099,
+            "old_bf16_error_fraction": 0.556469843636268
+          },
+          "arabic": {
+            "tails": 2937,
+            "lexical_parent_rows": 231,
+            "teacher_energy": 562.1612022980926,
+            "pure_parent_residual_energy": 419.7135684023943,
+            "new_error_energy": 240.54194680330681,
+            "old_error_energy": 306.070772751044,
+            "residual_energy_capture_before_BF16": 0.42689677991924774,
+            "new_bf16_error_fraction": 0.4278878475070512,
+            "old_bf16_error_fraction": 0.5444537465407411
+          }
+        },
+        "manifest_sha256": "7910eed6e2243aa5d5715f11e7b964e1d9faa3d2bcbdc605cfd57092d9f7074a",
+        "original_body_tensor_count": 289,
+        "physical_shapes": {
+          "basis": [
+            3,
+            118,
+            896
+          ],
+          "coefficients": [
+            119168,
+            118
+          ],
+          "scales": [
+            119168
+          ],
+          "weight": [
+            32768,
+            896
+          ]
+        },
+        "actual_fit_peak_extra_cuda_bytes": 449445888,
+        "observed_build_seconds": 1.4491271767765284,
+        "parents_scales_exact_rows_bitwise_preserved": true
+      }
+    },
+    "docs": {
+      "c4": [
+        {
+          "id": "c4-host-holdout-2-043548",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-014436",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-035247",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-008751",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-022908",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-006812",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-039547",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-019257",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-019605",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-011765",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-003088",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-027941",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-019399",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-043374",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-018429",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-021849",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-006926",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-037326",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-003869",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-032515",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-023044",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-006546",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-3-009569",
+          "bytes": 1536
+        },
+        {
+          "id": "c4-host-holdout-2-001239",
+          "bytes": 1536
+        }
+      ],
+      "zh": [
+        {
+          "id": "wiki40b-zh-test-17078",
+          "text": "1985年中国中央电视台春节联欢晚会\n纪念券与纪念章\n为解决本届春晚筹备时经费不足的问题，当时央视提出与中国工商银行联办本届春晚，并在全国各大中城市的工行网点发行“1985年春节联欢晚会赞助纪念券”，以募集50万元人民币的晚会赞助资金，其性质与彩票相同，面值为1元，在纪念券上印有6位数字的号码以及兑奖方法。奖品包括熊猫牌彩电（1台）、金质纪念章（10枚）、银质纪念章（100枚）、铜质纪念章（1000枚）、铝质纪念章（未获得上述奖品者凭纪念券至各地工行网点兑换）。在晚会直播当日由中国女排队员现场摇奖。这些纪念章直径33毫米，厚度3毫米，由中国造币公司上海六一四造币厂制造。正面中间是中国中央电视台的蝴蝶标，台徽上下分别印有“1985年春节联欢晚会纪念”和“中央电视台”的字样。背面图案为李可染绘制的牧牛图中国画作品，图中题有“孺子牛”与“乙丑年”字样，下面注明“中国造币公司”。\n批评\n本届春晚为追求创新，在北京工人体育馆举行，后因直播效果不佳，遭到媒体的强烈批评，中央电视台一天收到的批评信甚至多达数麻袋。迫于舆论压力，央视在1985年3月2日的《新闻联播》中向全国观众道歉，表示“……整个晚会拖沓、松散，追求形式，华而不实，某些节目格调不高，某些即席讲话很不得体，晚会",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-zh-test-13311",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-zh-test-17128",
+          "text": "不空\n遇金刚智\n不空是南天竺师子国人，自幼聪颖异常，十四岁时（718年，开元六年），在阇婆国依止金刚智。720年（开元八年）左右，跟随金刚智来到洛阳。724年（开元十二年），刚满二十的不空，于广福寺依说一切有部律仪受具足戒。由于不空才华出众，通晓多种语言，金刚智译经时，常请不空作译语，协助翻译。学习声论，通常要12年时间，但不空六个月就完成；背诵文殊愿，一般人需半年，而不空仅用几天时间。不空渴望得到瑜伽五部三密法，但求了三年，金刚智都没有传，于是准备远赴天竺求法，金刚智观察梦兆后，知道不空是真法器，很快就将五部灌顶、护摩阿阇黎教法、大日经悉地仪轨、诸佛顶部诸多真言仪轨等，悉数教授无余。\n赴狮子国\n741年（开元二十九年），唐玄宗准许金刚智返回天竺，8月行至洛阳时金刚智圆寂。12月，不空率弟子含光、惠辩等三十七人从广州出发，过诃陵国，历经艰险，于次年到达狮子国，受到国王的隆重欢迎，国王甚至亲自为不空沐浴。而后不空拜见普贤阿阇黎，恭敬供养，求十八会金刚顶瑜伽法门毗卢遮那大悲胎藏，普贤遂给不空及含光、惠辩授五部灌顶，此外还传授了其他一些密法。不空非常勤奋，“经余三岁，寝食无安”，将各种仪轨、造像、坛法，都学得很精通。通过到天竺各地游历，搜集了",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-zh-test-17091",
+          "text": "奇跡咖飛場\n奇迹咖飞场（繁体：奇跡咖飛場）是一处位于台湾桃园市大园区的私人民宅，原为1998年中华航空的大园空难失事现场，经重建后改为露天景观咖啡厅，因地理位置接近桃园国际机场，在互联网和旅游相关新闻以及部落格和外景节目的盛行之下，已经成为桃园国际机场周边一处有名的赏机景点。\n历史与由来\n咖啡厅所在的地点原本仅是私人住宅，由前大园乡长陈秋霖所持有，老板陈义丰是陈秋霖的二儿子（次子）。1998年2月16日，华航发生大园空难，空难波及到地面造成6人死亡，其中一名地面罹难者是陈义丰的堂妹。\n之后虽然房屋重建，但因为发生过空难的因素，导致房屋重建之后成为凶宅，无法转卖或转租出去。且部分大园乡的居民亦因为此地曾经是“空难现场”的阴影而选择搬离此地避免触景伤情，使原先本来就没有多少人居住的国际路在空难发生之后有一段时间几乎呈现无人的景况。\n故于2002年开始，由陈义丰自行接手，于原先的住宅楼顶利用其面向桃园国际机场的视野优势开起了露天咖啡厅，取名为“奇迹咖飞场”。借由期盼“奇迹”能为空难现场创造“奇迹”，除了恢复大园乡的昔日风采外，也希望能在当地的观光产业中更上一层楼，间接期望大家在观看机场航班起降的时候，不仅能够消除心中累积的悲痛、害怕，更能够以",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-zh-test-20931",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-zh-test-28501",
+          "bytes": 1266
+        },
+        {
+          "id": "wiki40b-zh-test-1900",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-zh-test-5715",
+          "bytes": 1534
+        },
+        {
+          "id": "wiki40b-zh-test-9534",
+          "bytes": 1261
+        },
+        {
+          "id": "wiki40b-zh-test-1939",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-zh-test-17135",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-zh-test-9493",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-zh-test-28506",
+          "text": "格桑塔钦\n格桑塔钦（藏文：བསྐལ་བཟང་དར་ཤིང་），位于西藏自治区拉萨市城关区八廓，是一座大经旗杆。“塔钦”意为“大经旗”。\n简介\n大昭寺讲经广场（藏语称“松曲热”）南侧，有一根大经旗杆，名叫“格桑塔钦”。该经旗杆经过七世达赖格桑嘉措亲手加持，据说很神圣。该经旗杆附近便是七世达赖的家“桑珠颇章”（狮龙宫），建筑壮美。西藏藏军司令的桑颇·才旺仁增，就出自该府第。\n八廓有四根大经旗杆，分别为乔塔钦、甘丹塔钦、嘎顿塔钦、格桑塔钦。旧时，拉萨有专人管理这些大经旗杆，称为“热结巴”，既是乞丐，又是西藏噶厦的差役。此外还有一种称作“边顿巴”的贱民，多是从监狱释放的囚犯，地位更低，只能当“热结巴”的助手。每年藏历腊月初八日，“热结巴”们便将四根经旗杆放倒，悬挂上新的旗幡、经文、哈达、彩布，到次年藏历正月初三日，将四根经旗杆重新竖立起来。\n西藏和平解放后，“热结巴”、“边顿巴”均没有了，该任务曾由拉萨市文教局清洁队承担。1960年代初，清洁队每次将经旗杆放倒又重新竖立时，仍完全靠手工操作，经旗杆立起来后，接着喇嘛们云集拉萨城，开始举行一年一度的传召大法会。文化大革命中，有两根经旗杆被毁，1986年十世班禅重新竖立。",
+          "bytes": 1509
+        },
+        {
+          "id": "wiki40b-zh-test-28465",
+          "text": "維多利亞·科莫娃\n少年组\n科莫娃;12岁即在俄罗斯传统赛事——沃罗宁杯上获得两枚金牌，因而颇受关注。因为拥有出色的身体条件和绝佳的悟性，科莫娃;小小年纪就具备了不低于成年组顶级选手的实力，她的出现也让在北京奥运会周期饱受了遗憾和失落的俄罗斯队看到了在伦敦的希望。2008年，科莫娃;进入国际视野，她在那年的泛太平洋锦标赛上获得全能铜牌，同时一套活泼灵动又不失难度的自由操让更多人记住了这个来自俄罗斯的小选手。2009年，科莫娃;新发展了一系列动作，她的所有项目在这一年难度达到6分以上，但因为不够成年组参赛年龄，科莫娃;继续参加了几个少年组赛事，巨大的难度优势让科莫娃;几乎每次都披金挂银。\n2010年，科莫娃;进入俄罗斯国内成年组后的第一场比赛——俄罗斯全国锦标赛，即以最小的年龄卷走全能冠军。紧接着，她又出征了伯明翰欧锦赛，在少年组中几乎毫无对手地狂扫四金一银，同时也为自己取得了8月新加坡青奥会的参赛资格。 转眼间4个月就过去了，科莫娃;随俄罗斯代表团来到新加坡参加自己在少年组的最后一场比赛。赛前，科莫娃;曾说自己承担着巨大的压力，但这届青奥会的表现无疑还是不错的，尽管最后一天的比赛出现多次失误，科莫娃;依旧获得了个人全能、跳马、高低杠三块金牌和自由体操铜",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-zh-test-17102",
+          "bytes": 1129
+        },
+        {
+          "id": "wiki40b-zh-test-13322",
+          "bytes": 1226
+        },
+        {
+          "id": "wiki40b-zh-test-9505",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-zh-test-28459",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-zh-test-17134",
+          "bytes": 1534
+        },
+        {
+          "id": "wiki40b-zh-test-20914",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-zh-test-9487",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-zh-test-1974",
+          "bytes": 1221
+        },
+        {
+          "id": "wiki40b-zh-test-1961",
+          "text": "五镇\n历史\n镇山概念的最早记载出现在《周礼》中。《周礼·夏官》中提到“九州”，每一州都有一座“山镇”：扬州，会稽山；荆州，衡山；豫州，华山；青州，沂山；兖州，岱山；雍州，岳山（今吴山）；幽州，医无闾；冀州，霍山；并州，恒山（今大茂山）。《周礼·春官·大司乐》将“四镇五岳崩”与“日月食”相提并论，是国家遭遇的重大异变。“镇”最初泛指地域内高大的名山，在这一含义上跟“岳”同义，两者常常混同。\n东晋时期，晋成帝设立北郊，地郊所祭祀的四十四神中，全国性大山包括五岳以及《周礼》九州山镇中未列入五岳的沂山、岳山、霍山、医无闾山、会稽山，但这五座山还没有像“五岳”那样用一个名称来概括和统称。南朝承袭东晋礼制，梁朝北郊同样祭祀以上诸山，当时的博士明山宾将其中五岳以外的全国性大山称为“镇”。北朝的北齐则明确特指沂山、会稽山、衡山、太岳山（即吴山）、医巫闾山为“镇”，超出一般的山。隋朝礼制在南北朝的基础上，创造性地开创了完整的岳镇海渎国家山川祭祀制度，确定东镇沂山，南镇会稽山，西镇吴山，北镇医巫闾山，冀州镇霍山，并分别立祠。\n隋朝确立东西南北镇，又将霍山定为冀州镇，是为了调和《周礼》中“五岳四镇”和九州镇山除诸岳之外尚有五座的矛盾。唐",
+          "bytes": 1534
+        },
+        {
+          "id": "wiki40b-zh-test-24676",
+          "bytes": 1536
+        }
+      ],
+      "ar": [
+        {
+          "id": "wiki40b-ar-test-2336",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-ar-test-809",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-ar-test-11521",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-ar-test-9973",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-ar-test-845",
+          "bytes": 1059
+        },
+        {
+          "id": "wiki40b-ar-test-5441",
+          "bytes": 1222
+        },
+        {
+          "id": "wiki40b-ar-test-769",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-ar-test-8515",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-ar-test-3872",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-ar-test-5375",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-ar-test-3881",
+          "bytes": 1423
+        },
+        {
+          "id": "wiki40b-ar-test-5382",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-ar-test-5369",
+          "bytes": 1119
+        },
+        {
+          "id": "wiki40b-ar-test-3862",
+          "bytes": 1463
+        },
+        {
+          "id": "wiki40b-ar-test-2335",
+          "bytes": 1095
+        },
+        {
+          "id": "wiki40b-ar-test-2364",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-ar-test-8439",
+          "bytes": 1536
+        },
+        {
+          "id": "wiki40b-ar-test-2353",
+          "bytes": 1496
+        },
+        {
+          "id": "wiki40b-ar-test-10039",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-ar-test-11575",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-ar-test-11558",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-ar-test-2348",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-ar-test-6907",
+          "bytes": 1535
+        },
+        {
+          "id": "wiki40b-ar-test-10015",
+          "bytes": 1535
+        }
+      ]
+    },
+    "roles": [
+      "teacher",
+      "native49k",
+      "cross49k",
+      "old_rank122",
+      "parent_rank120",
+      "scriptwise118",
+      "rate_distortion"
+    ],
+    "sources": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_qwen05_rate_distortion_vocabulary.py": "31ea2344f02a15e5458b85261c0065f375f57f51ed3d690db9f533ff76f618c9",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_qwen05_scriptwise_parent_vocabulary.py": "45bcc4b1c0201755c252b7685604877a6bdedf918befdadc53270573f0cf5448",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_qwen05_parent_residual_vocabulary.py": "8d4dcba53d56d3d08d64b0c6060fa922392876f73565bb87dca9f20489c2c4de",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_qwen05_full_id_factor_vocabulary.py": "83bdea633d2a21a601fcdde849e8e3c3564bac2f121f843097569cd3141b9fb0",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_qwen05_smollm2_tokenizer_mapping.py": "2da6a98122396ef63e58e6e36da4d5b96c93f48addf9445d54870c32e1c07e37",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/scriptwise_parent_vocabulary/construction.json": "d3e85ca94d60dbf866224098c081b929a433393268740c13648af1e5419ede56",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/aligned_conditional_readout/protocol.json": "25cf9f1b576182da124f3f07ae0dd9202bbbbe4ba3f876aee464690a2e484a73",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/aligned_conditional_readout/teacher_mass_oracle/protocol.json": "6feada3688effb9d3a124cd320932a863e46cf05cea61fe80b7c429fef2b9b1b",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/full_id_factor_vocabulary/protocol.json": "4a0a2d457dc8844d2bd9100f7a96a76c37cebf9c505bfae96019ee079246246f",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/native_fee_protection/protocol.json": "c0a623e9cc8a3d45019f5585bb0f3fa7d6a80038a4f634204952880e781bec85",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/parent_residual_vocabulary/protocol.json": "db35df0e869f62b1c2bf22e19365ee17a2b9af4975d6e03e344cd6df9a3a9e4f",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/protocol.json": "3386feab38a6a55036aeb1335f33063f2aed162784ba862e00639e99583bc2d8",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/arabic1024/scriptwise_parent_vocabulary/protocol.json": "098a5fc042da5cc9c202b130907051a986bcd9f3b43b3d89b0ee669d6bab77da",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/depth8192/protocol.json": "46636ff7db711667aff7984d8d89359d4f5fb4154d60acd9b64edd40294e576e",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/protocol.json": "a2ce7bfcf1e57b6388085275bb9362a51d990102568bb0e00ccd4267696f10b3",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/han_row_exchange/same_han_visible_control/protocol.json": "4a2ddca856a6a07f4d7951ff9c7b4853d5c06d173d329dc6b472dd9fcbc8bfe3",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/low_data_group_bias/protocol.json": "6709e13f3ad662b5369d5b93b30859f5586d8aebbff9d0f2bd3b1e3756e95f99",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/omp_external_baseline/protocol.json": "666298cf3f40b60210ed6b210f9954dcd5a1fd08a12807101cd6429d7eae063d",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/protocol.json": "8579a2848aec3fa63887438ad49207ec86b90b512f2c388996659ce2f7791a77",
+      "reports/query_compact/qwen05_smollm2_tokenizer_mapping/static_readout/protocol.json": "17955780917e077f8b381b5f5f639a832f95f668827c35e411f4da5f209e838c",
+      "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl": "466382e112e233192b049a24d00ad04f956312a5e24fdc2386dbee375c1b127c",
+      "data/wiki40b_body_exchange_native_utf8/zh.jsonl": "9a5ce54056af0694cd533f96979265dbf276a6baa65646fd4ec8f024c046b454",
+      "data/wiki40b_body_exchange_native_utf8/ar.jsonl": "179f993d954bdd72eb11a79cf6788a7e3626922c2cd268549fd86ad8d893b2dd"
+    },
+    "excluded_previous_protocols": 14,
+    "parameter_cap": 401756416,
+    "weight_and_binary_index_byte_cap": 803908888,
+    "rank_choices": [
+      64,
+      96,
+      118,
+      144,
+      176
+    ],
+    "arabic_rank_fixed": 118,
+    "construction_tokens": 0,
+    "construction_teacher_forwards": 0,
+    "construction_backward_calls": 0,
+    "rules": "Preserve all exact rows, parent IDs, BF16 scales and the Arabic old basis and row coefficients bitwise. For each Han and Other tail group, reverse the existing rank-118 basis so strongest axes come first and append 58 covariance directions from its orthogonal complement. At each allowed true rank evaluate the actual BF16 input reconstruction, multiplying row error by sqrt(151665/(1+source_BPE_ID)) clipped to 3, with a fixed coefficient 0.25 for inaccessible padding IDs >=151665. Buy ranks by one shadow price to improve weighted errors at the frozen parameter cap. Only the source vocabulary and model weights inform any ranking; all scored text is excluded from selection. Pack the 11 script/rank alternatives into 4-bit IDs."
+  }
+}

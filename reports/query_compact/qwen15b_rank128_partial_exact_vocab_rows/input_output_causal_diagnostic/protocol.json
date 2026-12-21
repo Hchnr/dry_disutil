@@ -1,0 +1,13 @@
+{
+  "source_sha256": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_qwen15b_partial_exact_vocab_roles.py": "8ba7e29d394ae7a9ce9cd7f7f13284f98e7d077d1dd2fb8c8d5a7637af9c4e66",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen15b_partial_exact_vocab_rows.py": "5ac74c236ab6ac14f0ef9a597de31822e933757c1eab9eef54f12120041cd466",
+    "reports/query_compact/qwen15b_rank128_partial_exact_vocab_rows/plan.json": "72e6ec34757723e6b7feb06ebac58f0285692e7bd4f8b6651681adf9230fdc3c",
+    "reports/query_compact/qwen15b_rank128_partial_exact_vocab_rows/construction.json": "6a79b8efea3a16a31dca2c488426b5b520e2c2a86f0186595b7a14edfdc7e267",
+    "reports/query_compact/qwen15b_rank128_partial_exact_vocab_rows/static_rank_transfer.json": "7e0797aae1e748ecc30c68ba41d918fd2f3f7525172b14c76cc13d1f71a08478",
+    "reports/query_compact/qwen15b_rank128_partial_exact_vocab_rows/fresh_blind_per_position.csv": "8a02afefdead11234ec4880e3d8a27d1e52437af78d4ad3a537017aa7f115542",
+    "reports/query_compact/qwen15b_rank128_partial_exact_vocab_rows/original_probe_per_position.csv": "1a7f5e2af6938406608d94bcab5d09ae596e379f8f24fe0df5c4f9f1c1e1cbc0"
+  },
+  "scope": "Only already observed C4 and English windows. Keep all body parameters identical. Share the two real loaded checkpoint's input and head modules only for transient causal arms: parent both, cropped both, cropped input plus original head, or original input plus cropped head. No new weights, selection, promotion, or one-sided deployed parameter comparison.",
+  "report": "Same old 3.109-reference losses but subtract parent same-document values, plus positions before any observed input crop and after an observed crop. Original endpoint token and score identity required."
+}

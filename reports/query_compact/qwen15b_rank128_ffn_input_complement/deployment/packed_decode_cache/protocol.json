@@ -1,0 +1,25 @@
+{
+  "original_benchmark_sha256": "9e56102fbb9e00f55c5af77315cd13035f7e3c27003b9dfd859413810a54cb34",
+  "original_exactness_sha256": "6c749eb88226cde265d14f056be2e69e1406863155179eb9e8dc848bcafc3833",
+  "manifest_file_sha256": "00c58cf2e3c8308152d77c71b1560f70419dd1f9a9c897fadd18f76fc689c06f",
+  "model": "/tmp/dry_disutil_20261218/qwen15b_rank128_ffn_input_complement/release",
+  "parameters": 1496157440,
+  "source_hashes": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_qwen15b_input_cache.py": "6b8a1b008071d3814baa0cc413bb24de8d3ba611a9d97f387805944332df6699",
+    "src/drydistill/qwen_input_complement.py": "076e5f8ab7eb492619d3e8f7d9e988b65bbffd112e935f463038008adf5eeab0",
+    "src/drydistill/qwen_input_complement_cache.py": "19d46086d6927b3866f46b9ff7a180efb7b7ab883e2de873b2d9f6ca2129dc94",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_qwen15b_input_complement_release.py": "69cf13c6487c41f9e7e1044923730ebac800e749fc75ba8dc091c5866e72a44e"
+  },
+  "positions": [
+    "one_row",
+    "two_low_left",
+    "two_low_right"
+  ],
+  "partner_offsets_including_validation": [
+    193,
+    977
+  ],
+  "bind_site": "single-token B1 and B2 only",
+  "proof": "Generate the singleton table from actual native fixed-shape CUDA replay, and record any differences for each of the two low-low batch positions. Replay all physical rows in a distinct pairing and require exact partner-invariance. Use lossless BF16 mantissa/sign bytes, four-bit exponent offsets with sparse escapes, and sparse batch-position patches. Evaluate both frozen B2 requests in forced and free exactness, followed by complete four-arm teacher A/A timing.",
+  "timing": "Compare only decode input replay with the already-qualified fixed decode and same fused head. Both student arms share precisely the same deterministic prefill. Existing two frozen requests and fairness conditions carry over. Derived GPU input storage is included in runtime memory."
+}

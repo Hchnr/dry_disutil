@@ -1,0 +1,104 @@
+{
+  "teacher": {
+    "path": "data/models/smollm2-360m",
+    "parameters": 361821120,
+    "files": {
+      "config.json": "34f7801487078de7e434e19162c497e5cc6ff397080e40e8586627cb68a5168a",
+      "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "model.safetensors": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f",
+      "source.json": "3a1fa6c0cca488076709f6b350aa102257b5131fd3322170bb5fadfbca241664"
+    }
+  },
+  "student_parameters": 353956800,
+  "removed": 8192,
+  "first_rank": 22005,
+  "maximum_analytic_mass_ratio": 2.0,
+  "self_mass": 0.25,
+  "other_positions": 8,
+  "outputs": {
+    "static": "/tmp/dry_disutil_20261218/smollm2_context_vocab_transfer/static",
+    "context": "/tmp/dry_disutil_20261218/smollm2_context_vocab_transfer/context"
+  },
+  "calibration": {
+    "path": "data/eval/wiki_train.jsonl",
+    "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "source_split": "train",
+    "dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "documents": [
+      {
+        "id": "train-0000",
+        "text_sha256": "f3a9ae3686a2c64c70212770b06836d08e81dbb5bf81d7158459008c041935fb",
+        "input_ids_sha256": "36830e2fa334b2f597a7649630a4857ed5c0bf8f409fe48c5c12355ba6b6a684"
+      },
+      {
+        "id": "train-0001",
+        "text_sha256": "65f085f7dfb80e45298333c99c54cb232bfe5d8fae3d7b064ac1f81207eecac3",
+        "input_ids_sha256": "e5866cc698ce1cb09c7ea6cd75daf368adcb27bf349db3a13ac8b089b66f67d6"
+      },
+      {
+        "id": "train-0002",
+        "text_sha256": "630d2265952215dc960026317255ce6cd6edeb00cb387f103c1b4ccdd6e81754",
+        "input_ids_sha256": "a3bfbdc7c79305132302cca8af5ca1218317bb485276a748b89f4ce427907bdc"
+      },
+      {
+        "id": "train-0003",
+        "text_sha256": "230f909aedcfc18015ff6874e35f89d672927ff1c8d96a1536afb1397661cbd2",
+        "input_ids_sha256": "8db525de1a44d8e1abeb28d7f6fe891d17670c4722a05fcb49641b007344b5a6"
+      }
+    ],
+    "tokens_per_document": 512,
+    "total_tokens": 2048,
+    "head_chunk": 256,
+    "prepend_special_tokens": false
+  },
+  "rule": "Original distinct native SmolLM2 BPE graph with all available atomic bytes, all control and non-ASCII/unmappable outputs, and all unmerged base IDs protected. The fixed 22005 min first-merge rank is 45% of 48900 original merges, qualifying 26324 unprotected ASCII outputs. Remove exactly 8192 tied rows once, native rows 49152 to 40960. Analytic prior propagates covariance through native pre-RMS grouped attention and SwiGLU weights, then projects through the final RMS and tied head. Same split reference and analytic mass cap as OLMo2: use the smallest mass feasible 8192-set, then cap candidate mass at twice that reference maximum. Both arms use identical first-piece KL and extra-piece entropy formula. Static uses only the analytical distribution; conditional ranks geometric mean of analytical and true conditional scores from exactly 2048 fixed WikiText-2 train tokens. One equal-budget comparison, no tuning or holdout selection. Native stock Llama default RoPE, exact alias verification after export and during scoring.",
+  "evaluation": {
+    "corpora": {
+      "wikitext2_test": {
+        "path": "data/eval/wiki_test.jsonl",
+        "documents": 60
+      },
+      "c4_hosts": {
+        "path": "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl",
+        "documents": 512
+      }
+    },
+    "byte_limit": 4096,
+    "tokens_per_batch": 8192,
+    "context": 8192,
+    "checksums": {
+      "data/eval/wiki_test.jsonl": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3",
+      "data/eval/manifest.json": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+      "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl": "466382e112e233192b049a24d00ad04f956312a5e24fdc2386dbee375c1b127c",
+      "data/olmo3_reserved_c4_hosts/manifest.json": "21a5b58c5de84097b171415ef918348a984e4ffcb008b4439fc860bbd3c00eba",
+      "data/olmo3_reserved_c4_hosts/provenance.json": "d118b8e3491a35012a0ef26be38407ea44e1c0523766f0c1c19e9bda70396f6f",
+      "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+      "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+      "scripts/olmo_bpe_weight_trim.py": "49ed3d52b661ba66b1d0abcdccc336db2cc6da47384fc799c0886fc6043a0f94",
+      "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+      "scripts/smollm2_context_vocab_transfer.py": "acd9c910224c7402843346d4afc566e9e08a7e2655428997627e49a352c81718"
+    }
+  },
+  "checksums": {
+    "scripts/smollm2_context_vocab_transfer.py": "acd9c910224c7402843346d4afc566e9e08a7e2655428997627e49a352c81718",
+    "scripts/olmo2_context_vocab_transfer.py": "3a2f84f10da52df19e925742473ae48f79696bbf30e8d7fd723c5ebc80c4d6d6",
+    "scripts/prepare_olmo_bpe_context_risk.py": "0f5f0fe78e1ccd45af51156af606d255f8cda2c8ad0892a89b9c05adc4b7055a",
+    "scripts/prepare_olmo_bpe_visibility.py": "00630192a4f99f5b9e360924d17a4ff6f8d6553075fc0333971197884adfaec9",
+    "scripts/prepare_olmo_bpe_semantic_guard.py": "a776a67a456e74a2151d145105c2823b3a1d09c1d0fcc522ddd15be91b3e0ba4",
+    "scripts/olmo_bpe_weight_trim.py": "49ed3d52b661ba66b1d0abcdccc336db2cc6da47384fc799c0886fc6043a0f94",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/weight_moments.py": "8bd53834cc14b6822627b2effe904b32fbad222b44a7f5f69c41afdc9cf7c2a3",
+    "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "data/eval/wiki_train.jsonl": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "data/eval/manifest.json": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+    "reports/query_compact/olmo2_context_vocab_transfer/evaluation.json": "c0622c4371114614f664f0b420c43a998610956e45d3c18d96be4b30019b8944",
+    "data/models/smollm2-360m/source.json": "3a1fa6c0cca488076709f6b350aa102257b5131fd3322170bb5fadfbca241664",
+    "data/models/smollm2-360m/config.json": "34f7801487078de7e434e19162c497e5cc6ff397080e40e8586627cb68a5168a",
+    "data/models/smollm2-360m/generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+    "data/models/smollm2-360m/tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "data/models/smollm2-360m/tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+    "data/models/smollm2-360m/model.safetensors": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f"
+  }
+}

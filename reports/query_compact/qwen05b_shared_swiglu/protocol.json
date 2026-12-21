@@ -1,0 +1,57 @@
+{
+  "calibration": {
+    "split": "WikiText-2 train",
+    "size": 2048,
+    "input_sha256": "8902d5cd0b34b62af16dd0cd485066cdbf75cc7756af186e9e17946fe188a841",
+    "seed": 20261217
+  },
+  "artifacts": {
+    "teacher": {
+      "config.json": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b",
+      "model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    "old_uniform_cal32": {
+      "config.json": "1a4238a13d9ea71308286f7667f0023a3035e5c1c16444662e7a3793cd3e7b02",
+      "model.safetensors": "ee77a314e8d836c92c79e07362a1c1b677e1fe466c1bb9b1674ad33eaaaf15c2",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    "old_variable_kl": {
+      "config.json": "1f0be1098eb2910cea74a95af240413c6444862aff0b204d556dcbf6ba096a29",
+      "model.safetensors": "515f0605ec34b3ec2c7c4dbb1d25b6003d5199ee760b5a343ac28d78c18c8b4b",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    }
+  },
+  "paths": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_qwen05b_shared_swiglu.py": "70cf856d2cdaed47db3b417f40a4b179b35144812b757c0eb6e3e28b67bc5f59",
+    "src/drydistill/qwen_ffn_shared_factors.py": "89d44ac4a921c0c24f70eaa0c3003c272dd421001db72aa6ee7fbde71fbd6a07",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "data/eval/wiki_train.jsonl": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "configs/single.json": "1f5a04a9ed9ca120043e9b05c1b4784a592e3661e4c962b319a40ce2e8746ca6"
+  },
+  "data": {
+    "wiki_validation": {
+      "sha256": "cf563177623a09dad39f8c4ab88da405e170b7a40a5f3048d22427d846fc2998",
+      "limit": 32
+    },
+    "wiki_pg19_validation": {
+      "sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e",
+      "limit": 32
+    }
+  },
+  "score": {
+    "context": 2048,
+    "tokens_per_batch": 8192,
+    "logits_chunk": 2048,
+    "fused": true,
+    "resamples": 10000,
+    "seed": 20261219
+  },
+  "ranks": {
+    "input_rank": 672,
+    "output_rank": 672
+  },
+  "parameters": 444487552,
+  "hypothesis": "Retain all 4864 nonlinear channels using a shared gate/up input factor and a down-output subspace. At fixed physical ranks, compare weight geometry, input/output activation metric, and the diagonal metric from the SwiGLU product Jacobian times squared down-column norm on the very same examples.",
+  "entry_gate": "To advance the product fit, require paired PPL improvement over weight and plain activation fits (95% upper below 1 on both development groups) and PPL vs teacher 95% upper at most 1.05 on both. Prior FFN width controls have the same parameter count."
+}

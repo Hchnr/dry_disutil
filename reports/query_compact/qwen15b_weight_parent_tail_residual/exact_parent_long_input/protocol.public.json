@@ -1,0 +1,237 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "8300ad96c20be65a1977cd0cfed91e3620d2ddd0330390bc238f80e626615c94",
+  "omitted_payload_fields": {
+    "ids": 1
+  },
+  "public_evidence": {
+    "sources_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_qwen15b_weight_parent_long_input.py": "92ef04d9ce6c0597ad8c5cb48d08ac00012187d0cd9c762d410c803365894fce",
+      "reports/query_compact/qwen15b_weight_parent_tail_residual/exact_parent_runtime/protocol.json": "b42df94c3e3334fbd674b000e393dc3801e5779015243228edcc5d93652b46fa",
+      "reports/query_compact/qwen15b_weight_parent_tail_residual/exact_parent_runtime/deterministic_long_protocol.json": "4b4b85e4dfbc7fad2ec9a0e0beb3214f274195662b31350210818eb78315dba5",
+      "reports/query_compact/qwen15b_weight_parent_tail_residual/exact_parent_runtime/deterministic_long_result.json": "8f001ad78a9305cc3c0b28121fff9eb8e2081b0ead84ebb40b49bf67685a02a4",
+      "reports/query_compact/qwen15b_weight_parent_tail_residual/exact_parent_runtime/native_initialization_replay.json": "11b37ae97887d81792f5333bb13939f3a912f712016d779a8de718e7dd80a479",
+      "reports/query_compact/qwen15b_weight_parent_tail_residual/construction.json": "3ec1b7d359972218c91bb669cac451ec70cc3509b497291558dfaba036daa4ab",
+      "reports/query_compact/qwen15b_weight_parent_tail_residual/general_quality/quality_gate_decisions.json": "b65abe95a45b40ad97c7401b52785e548165246a8e32738e5e41424dfc00ce5d",
+      "src/drydistill/qwen_parent_residual_input_kernel.py": "a37dde938dd321d678e77f1ab1a0103f0b2fbff13b8d0d60d3d8109e99fd0e9f",
+      "src/drydistill/qwen_parent_residual_kernel.py": "42ce38e5ce424bb93afc793b1f0564a9ce67a08ffa9849f774e5e4daab4f9fab",
+      "scripts/prepare_qwen15b_weight_parent_runtime.py": "d61b9ba977a7c3ab3fbea3aa50acb50102e23f8e57a9b004d45d232bbdb0f7dc",
+      "scripts/bench_qwen15b_compiled_subspace.py": "d00d7d965220654a73397d6d94e6d9a66024c22147b788e364f2b9e29e98992c",
+      "src/drydistill/qwen_vocab_subspace_runtime.py": "e403109bfaf8a272caf70bc0801547a665e87d6c3c2f84e169cf73ef311fee7b",
+      "src/drydistill/qwen_vocab_subspace.py": "4b6e12d32727f088398c858c0112fcf01745b9c2c22cd6393d992332dbbd3c48"
+    },
+    "staged_native_state_sha256": "72d89eebe86764e1abf739b613fb23fe69dfcd6c3e7994728432c53aa39bd9ce",
+    "student": {
+      "path": "/tmp/dry_disutil_20261218/qwen15b_weight_parent_tail_residual/rank128_weight_parent_tail_residual",
+      "files": {
+        "config.json": "346f6b46daa8878ced6f4f056eaba9492d714d5df7eca64f50c58d3ccf331a09",
+        "model.safetensors": "94fb021794585f59163d889c75af998c41a714e40a93dbff4bdaf7fc3474708f",
+        "mapping.json": "aad77289d473a4ac05bdc34ea97e4598d969feba2a229c7c109a8edac5234093",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "vocabulary.safetensors": "945cb41ef69bad08abfa257ffc1beec23a9eddab3fb76ea134c3e67bd0ac7099"
+      },
+      "parameters": 1497373952,
+      "native_BF16_logical_logits": 151936,
+      "native_output_cache_bytes": 3202752,
+      "cache_bytes_by_name": {
+        "directions": 786432,
+        "indices": 1610880,
+        "correction": 805440
+      },
+      "bank_sha256": "480df2f3a697ac5975f03407bc952332f3950fbfc97d4696bc694c450c9c17af",
+      "cpu_dictionary_sha256": "4701ea8252ece69455bdfe30054a008d8371be73935d116ce18dc43cd3dc07b1",
+      "weight_parent_rows": 7973,
+      "existing_morphology_rows": 6856,
+      "same_persistent_factor_size_bytes": 6836936,
+      "same_persistent_mapping_size_bytes": 2046187,
+      "export_protocol_sha256": "ce9972b63d6afde6b1aa3b33be4298341cfcc8f71abff4a4a76e04b912d5fc9b"
+    },
+    "teacher": {
+      "path": "data/models/qwen-1.5b",
+      "parameters": 1543714304,
+      "sha256": {
+        "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+        "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+      }
+    },
+    "archived_case": {
+      "context": 320,
+      "document": "en-ru-validation-0238"
+    },
+    "device": "cuda:7",
+    "previous_upper_pct": 5.654200177752255,
+    "threshold_teacher_wall_upper_pct": 5,
+    "probe_ids": {
+      "exact": [
+        29233,
+        31401,
+        109111,
+        118769,
+        63323,
+        5852,
+        118129,
+        60842,
+        62529,
+        118689,
+        90912,
+        98481,
+        16326,
+        103247,
+        11414,
+        860,
+        124671,
+        39271,
+        40938,
+        26446,
+        109283,
+        87092,
+        11175,
+        14775,
+        31181,
+        64495,
+        84509,
+        113406,
+        11180,
+        7882,
+        102444,
+        79828
+      ],
+      "low_rank": [
+        122251,
+        71126,
+        122263,
+        143091,
+        145835,
+        128694,
+        146740,
+        128608,
+        95273,
+        112218,
+        146370,
+        67703,
+        129972,
+        131289,
+        140993,
+        150135,
+        90873,
+        135245,
+        140045,
+        122767,
+        144190,
+        144896,
+        150552,
+        142305,
+        126921,
+        145704,
+        96947,
+        129269,
+        146818,
+        136836,
+        126612,
+        136425
+      ]
+    },
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261219
+    },
+    "orders": [
+      [
+        "teacher",
+        "fused_output",
+        "fused_input_output"
+      ],
+      [
+        "teacher",
+        "fused_input_output",
+        "fused_output"
+      ],
+      [
+        "fused_output",
+        "teacher",
+        "fused_input_output"
+      ],
+      [
+        "fused_output",
+        "fused_input_output",
+        "teacher"
+      ],
+      [
+        "fused_input_output",
+        "teacher",
+        "fused_output"
+      ],
+      [
+        "fused_input_output",
+        "fused_output",
+        "teacher"
+      ],
+      [
+        "fused_input_output",
+        "fused_output",
+        "teacher"
+      ],
+      [
+        "fused_input_output",
+        "teacher",
+        "fused_output"
+      ],
+      [
+        "fused_output",
+        "fused_input_output",
+        "teacher"
+      ],
+      [
+        "fused_output",
+        "teacher",
+        "fused_input_output"
+      ],
+      [
+        "teacher",
+        "fused_input_output",
+        "fused_output"
+      ],
+      [
+        "teacher",
+        "fused_output",
+        "fused_input_output"
+      ],
+      [
+        "teacher",
+        "fused_output",
+        "fused_input_output"
+      ],
+      [
+        "teacher",
+        "fused_input_output",
+        "fused_output"
+      ],
+      [
+        "fused_output",
+        "teacher",
+        "fused_input_output"
+      ],
+      [
+        "fused_output",
+        "fused_input_output",
+        "teacher"
+      ],
+      [
+        "fused_input_output",
+        "teacher",
+        "fused_output"
+      ],
+      [
+        "fused_input_output",
+        "fused_output",
+        "teacher"
+      ]
+    ],
+    "cublas_workspace_config": ":4096:8",
+    "deterministic_algorithms": true,
+    "steps": 32,
+    "scope": "Original RU320 and 32 outputs. Teacher uses the same deterministic eager native path. Two student arms share one verified staged checkpoint and the exact existing fused output head. The input change only applies to one token and keeps native BF16 rank GEMM. No changes to TTFT delivery, shared cache, decoding length or argmax. Require full forced/free BF16, IDs, and all occupied KV layers before timing. Same-request paired upper ≤+5%."
+  }
+}

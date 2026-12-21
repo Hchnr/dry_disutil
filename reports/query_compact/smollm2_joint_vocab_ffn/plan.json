@@ -1,0 +1,136 @@
+{
+  "rule": "Single primary joint allocation frozen before scoring. Param budget exactly matches old conditional vocab-only 8192-row result at 353956800. Restore IDs ranked 2048:8192 in the original conditional ordering and compensate with 2048 physical FFN channels. Same 2048 fixed WikiText-2 native teacher tokens, no new selection data, no backward pass, no weight update. Each layer forms a pool of the 256 bottom isolated maximum-per-document branch risks, estimates exact weighted pairwise output-quadratic deletion cost divided by the original block-output energy per position, then chooses a nested greedy order minimizing the worst of four per-document costs. Dynamic programming minimizes sum of those layer-conditional worst costs for the exact integer budget, cuts 0..128 in blocks of 16. Same-support ordering uniform 64 per layer and old vocab-only are physical same-size controls. Native BPE graph unchanged. Absolute +2 BPB upper limit in both development cohorts admits only the fixed primary candidate for both independent corpora. No candidate revisions or fallback.",
+  "teacher": {
+    "path": "data/models/smollm2-360m",
+    "parameters": 361821120,
+    "files": {
+      "config.json": "34f7801487078de7e434e19162c497e5cc6ff397080e40e8586627cb68a5168a",
+      "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "model.safetensors": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f",
+      "source.json": "3a1fa6c0cca488076709f6b350aa102257b5131fd3322170bb5fadfbca241664"
+    }
+  },
+  "vocab_only": {
+    "path": "/tmp/dry_disutil_20261218/smollm2_context_vocab_transfer/context",
+    "files": {
+      "config.json": "7836b8ef4c3f9925ca178f317eb4624736a7211ef6a41c5776e56eb4227db220",
+      "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+      "mapping.json": "085a91804d1eab5a39c104ac59ff3d81f2bf081b746f4ca03a1db8dedb6d8d99",
+      "model.safetensors": "500269940f6549313c1aa98c545af50524e68eae2b331965ec981fed38319953",
+      "merge_graph.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "visibility.json": "fc597671b07db94fb1db1bd09da32d85b3da5edc57469d9ea9f00ee1ff058006"
+    },
+    "parameters": 353956800
+  },
+  "outputs": {
+    "uniform": "/tmp/dry_disutil_20261218/smollm2_joint_vocab_ffn/uniform",
+    "joint": "/tmp/dry_disutil_20261218/smollm2_joint_vocab_ffn/joint"
+  },
+  "calibration": {
+    "path": "data/eval/wiki_train.jsonl",
+    "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "source_split": "train",
+    "dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "documents": [
+      {
+        "id": "train-0000",
+        "text_sha256": "f3a9ae3686a2c64c70212770b06836d08e81dbb5bf81d7158459008c041935fb",
+        "input_ids_sha256": "36830e2fa334b2f597a7649630a4857ed5c0bf8f409fe48c5c12355ba6b6a684"
+      },
+      {
+        "id": "train-0001",
+        "text_sha256": "65f085f7dfb80e45298333c99c54cb232bfe5d8fae3d7b064ac1f81207eecac3",
+        "input_ids_sha256": "e5866cc698ce1cb09c7ea6cd75daf368adcb27bf349db3a13ac8b089b66f67d6"
+      },
+      {
+        "id": "train-0002",
+        "text_sha256": "630d2265952215dc960026317255ce6cd6edeb00cb387f103c1b4ccdd6e81754",
+        "input_ids_sha256": "a3bfbdc7c79305132302cca8af5ca1218317bb485276a748b89f4ce427907bdc"
+      },
+      {
+        "id": "train-0003",
+        "text_sha256": "230f909aedcfc18015ff6874e35f89d672927ff1c8d96a1536afb1397661cbd2",
+        "input_ids_sha256": "8db525de1a44d8e1abeb28d7f6fe891d17670c4722a05fcb49641b007344b5a6"
+      }
+    ],
+    "tokens_per_document": 512,
+    "total_tokens": 2048,
+    "head_chunk": 256,
+    "prepend_special_tokens": false
+  },
+  "vocab_rows": 2048,
+  "total_ffn_channels": 2048,
+  "uniform_cut": 64,
+  "maximum_cut_per_layer": 128,
+  "granularity": 16,
+  "ffn_candidate_pool": 256,
+  "development": {
+    "corpora": {
+      "wikitext2_test": {
+        "path": "data/eval/wiki_test.jsonl",
+        "documents": 60
+      },
+      "c4_hosts": {
+        "path": "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl",
+        "documents": 512
+      }
+    }
+  },
+  "holdout": {
+    "corpora": {
+      "pg19_test": {
+        "path": "data/pg19/wiki_pg19_test.jsonl",
+        "documents": 100
+      },
+      "c4_fresh": {
+        "path": "data/smollm2_joint_vocab_ffn/wiki_c4_fresh.jsonl",
+        "documents": 256
+      }
+    }
+  },
+  "fresh_c4": {
+    "path": "data/smollm2_joint_vocab_ffn/wiki_c4_fresh.jsonl",
+    "per_shard": 128,
+    "cache": "data/query_c4_host_holdout/cache",
+    "salt": "drydistill-smollm2-budget-confirmation-v1",
+    "excluded_manifests": [
+      "data/query_c4_host_holdout",
+      "data/olmo3_reserved_c4_hosts"
+    ]
+  },
+  "byte_limit": 4096,
+  "context": 8192,
+  "tokens_per_batch": 8192,
+  "upper_bound_percent": 2.0,
+  "checksums": {
+    "scripts/smollm2_joint_vocab_ffn.py": "067fb107f9dce6eb7028873f1fe3dfceb94de7f82c47af3f93c9ae606b9f45a2",
+    "scripts/smollm2_context_vocab_transfer.py": "acd9c910224c7402843346d4afc566e9e08a7e2655428997627e49a352c81718",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/olmo_bpe_weight_trim.py": "49ed3d52b661ba66b1d0abcdccc336db2cc6da47384fc799c0886fc6043a0f94",
+    "scripts/report_query_frontier.py": "169469fcaaad1532ebc7e27f280b44d6a6fbfcf5e73cfd805be74a0f1ce1ddbc",
+    "scripts/prepare_olmo_bpe_context_risk.py": "0f5f0fe78e1ccd45af51156af606d255f8cda2c8ad0892a89b9c05adc4b7055a",
+    "scripts/prepare_c4_host_holdout.py": "232b70ef5463ac3c0a90c4ac6e67144c7af7d469cd7140f3ddca66710fd88699",
+    "scripts/prepare_query_frontier_confirmation.py": "bbc13833c250111753b2d8e40186a7154dd30486ba8ed837dc7d744f4fb90cb8",
+    "scripts/prepare_compression_cross_domain.py": "f26e876967912f0cab62c20b391768dd17d96a1ee1b5816ecf99c95cf1614678",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "reports/query_compact/smollm2_context_vocab_transfer/plan.json": "bb645e736b8cb391393887a71625ec1e6bd9860741ed729f49b7842dfcbf3c0d",
+    "reports/query_compact/smollm2_context_vocab_transfer/evaluation.json": "c5400fb306e21f0f5a13c39658eaeb9e4aa5b56e8a2cba389bcf580fa58f1fc7",
+    "reports/query_compact/smollm2_context_vocab_transfer/construction.json": "71c4dac5df4337b7837eefbced82e12c77c92ea4e4ee431bc1c1ecc51226ce85",
+    "data/eval/manifest.json": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+    "data/eval/wiki_train.jsonl": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "data/eval/wiki_test.jsonl": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3",
+    "data/pg19/manifest.json": "6a9388ae049066a878dfec74d43f453cfe8dca5967ef0721a4439fa55f3c7607",
+    "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+    "data/compression_cross_domain/manifest.json": "7e4d8122003babb56bbf7c91872ce8ff86705cc81fa9bc8b68d722169fa24182",
+    "data/query_frontier_confirmation/manifest.json": "ecb877b38c98c9873e296adc85b3be69ef5671e876c4539d273d2d94425c4c11",
+    "data/query_c4_host_holdout/manifest.json": "1999d3ae13d779ad378316195361e30da068ecf114174425d5906114457f84ce",
+    "data/query_c4_host_holdout/provenance.json": "926ed965ebcff0bd0c1d173f7589db8d1f4b749f10679c7e128eb8d2231d4e6a",
+    "data/query_c4_host_holdout/wiki_c4_confirmation.jsonl": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+    "data/olmo3_reserved_c4_hosts/manifest.json": "21a5b58c5de84097b171415ef918348a984e4ffcb008b4439fc860bbd3c00eba",
+    "data/olmo3_reserved_c4_hosts/provenance.json": "d118b8e3491a35012a0ef26be38407ea44e1c0523766f0c1c19e9bda70396f6f",
+    "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl": "466382e112e233192b049a24d00ad04f956312a5e24fdc2386dbee375c1b127c"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "teacher": "data/models/qwen-1.5b",
+  "teacher_parameters": 1543714304,
+  "parameters": 1494169088,
+  "original_width": 8960,
+  "width": 8576,
+  "model_family": "Qwen/Qwen2.5-1.5B",
+  "source_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "checkpoint_root": "/tmp/dry_disutil_20261218/qwen15b_ffn_moment_transfer_512",
+  "results": "results/qwen15b_ffn_moment_transfer_512",
+  "modes": [
+    "activation",
+    "guarded"
+  ],
+  "files": {
+    "data/models/qwen-1.5b/source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+    "data/models/qwen-1.5b/config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+    "data/models/qwen-1.5b/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "data/models/qwen-1.5b/model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+    "src/drydistill/weight_moments.py": "8bd53834cc14b6822627b2effe904b32fbad222b44a7f5f69c41afdc9cf7c2a3",
+    "src/drydistill/single_export.py": "219b15409ad9ed58fcee4dc9392167a5bdf22ebc442862c5bde1270f3de73fc1",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/eval_report.py": "94fb2c09b6a11b5d74ff9e01c26958bf0d2c7cc8e49d74425a16873eb10f706c",
+    "src/drydistill/eval_run.py": "d174208a4863f1331d09bb2d01068d477212f316b1adc38baa82bf190515b716"
+  },
+  "construction": {
+    "calibration_documents": 0,
+    "validation_documents": 0,
+    "attention_self_mass": 0.25
+  },
+  "window": {
+    "context": 2048,
+    "tokens_per_batch": 16384,
+    "logits_chunk": 4096,
+    "fused": true
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261218
+  },
+  "paired_ratio_upper": 1.02,
+  "development": {
+    "wiki_pg19_validation": {
+      "data": "data/pg19",
+      "sha256": "98a85001faf475801264884a7ef9f03f0d879823dd813405623c03054980856e"
+    },
+    "wiki_c4_validation": {
+      "data": "data/compression_cross_domain",
+      "sha256": "8508caf9edd2f4413475068a2d916d16bd9c15bdcfede7278bd5a5886b2cf3c0"
+    }
+  },
+  "independent_cohorts_source": "reports/query_compact/olmo2_bounded_axes/holdout/freeze.json",
+  "independent_cohorts_source_sha256": "625de6355a4ce00fef19708fb47107d4e895f37d1a327690b825f63adb07728f",
+  "definition": "Two same-width few-shot activation-rank controls. Reuse the locked zero-text checkpoints and exact archived score rows. Read no development or holdout examples in construction. Admit each new checkpoint only if both original development 95% upper PPL ratio bounds are <=1.02.",
+  "reference_plan": "reports/query_compact/qwen15b_ffn_moment_transfer/plan.json",
+  "reference_plan_sha256": "0d36ac2d16037bec291640338d159ee54b688ed70e00169c55181e630202d26b",
+  "reference_mappings": {
+    "norm": "6ad6f613e93973d85dcc5606714791b7a2edf80c8c407331777dc9571de10edf",
+    "diagonal": "fafe7084ad730e4ba233add43725b9322a88b73d8f6692fbe2f2329b14e16c41",
+    "depth": "ca6ae959f54905944c25db05bcf571aa6af057b1203cdb9c1b980c5b74bbbaf5"
+  },
+  "zero_modes": [
+    "norm",
+    "diagonal",
+    "depth"
+  ],
+  "calibration": {
+    "source": "data/eval/wiki_train.jsonl",
+    "source_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "source_manifest": "data/eval/manifest.json",
+    "source_manifest_sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+    "manifest_record": {
+      "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+      "source_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+      "items": 600,
+      "sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4"
+    },
+    "segments": [
+      {
+        "doc_id": "train-0000",
+        "offset": 0,
+        "length": 128,
+        "document_tokens": 4508,
+        "token_sha256": "b54cbd5bf630f9cb479c452a05688b6d2b96b08fc0d1e910a7b0cc377bc1b6a5"
+      },
+      {
+        "doc_id": "train-0001",
+        "offset": 0,
+        "length": 128,
+        "document_tokens": 4855,
+        "token_sha256": "aa75e6a0309dadd0914f873ce60665214586cd507d5298a525d723802c2499a7"
+      },
+      {
+        "doc_id": "train-0002",
+        "offset": 0,
+        "length": 128,
+        "document_tokens": 4180,
+        "token_sha256": "14d022db2071612a7c4778914d00222b45153df560faa22bdab9379e39629d1b"
+      },
+      {
+        "doc_id": "train-0003",
+        "offset": 0,
+        "length": 128,
+        "document_tokens": 874,
+        "token_sha256": "0baf89699fba546db21f61bc4d8483d97f1249999c86d15edfc6497bc9bfc88a"
+      }
+    ],
+    "batch_shape": [
+      4,
+      128
+    ],
+    "independent_positions": 512,
+    "distinct_token_ids": 224,
+    "ordered_tokens_sha256": "50409e52cbf05b3079d95ca24b5a4b8ac9e47f5c4d0dfd33557b636510e377e9",
+    "protected_channels": 85,
+    "prior_replay_float32_policy": "high",
+    "rules": "First 128 tokens in each of the four listed ordered WikiText train documents, no special tokens, one independent-document batch. Guard priority is the repository's top floor(width/100) complete-moment scores per layer, followed by measured mean squared activations times down-column squared norms."
+  }
+}

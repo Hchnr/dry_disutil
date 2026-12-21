@@ -1,0 +1,25 @@
+{
+  "code_sha256": "7bff1d59fef38e82ca61502dcb8c5e61b6f7100dfcaa139e428292d64bcfa812",
+  "parent_sha256": "358273a3249391be7d3769cbbaa4110791cb73b23dba3b0168fd3fc451679b10",
+  "diagnostic_sha256": "e6c87c289a42de5be43a6206cf2def49f0f3c523d8a2c5b06edb1829208394f1",
+  "calibration": {
+    "split": "WikiText-2 train",
+    "size": 2048,
+    "input_sha256": "8902d5cd0b34b62af16dd0cd485066cdbf75cc7756af186e9e17946fe188a841",
+    "seed": 20261217
+  },
+  "shapes": [
+    {
+      "channels": 4224,
+      "down_rank": 672
+    },
+    {
+      "channels": 4736,
+      "down_rank": 448
+    }
+  ],
+  "physical_parameters": 444487552,
+  "ridge": 0.1,
+  "selection": "Project the teacher down columns into its output activation eigenspace. Select channels by native gate-product energy times projected column energy. Compare direct slices to a sample-space ridge centered on the same retained projected down factor.",
+  "gate": "The refit must beat the old same-parameter variable KL reference on both fixed development groups (paired 95% upper < 1). Quality eligibility still requires upper <= 1.05 vs teacher."
+}

@@ -1,0 +1,108 @@
+{
+  "device": "cuda:7",
+  "final_subspace": "/tmp/dry_disutil_20261218/qwen15b_ffn_layer2_factorial/other_layers",
+  "teacher": "data/models/qwen-1.5b",
+  "exact_vocabulary_checkpoint": "/tmp/dry_disutil_20261218/qwen15b_full_vocab_dedup/model",
+  "source_exact_weights": {
+    "model.safetensors": "918792d742967fe4a99d9b8fdacc08b10ff62103ce66214477e288b49b4424f7",
+    "mapping.json": "46cd743274a343e9f10c0001d6b6d2b6348c180597c424ab19eca618cbea5c26"
+  },
+  "frozen_subspace_files": {
+    "config.json": "d2f3a37cae5dcc4d2217f3b70067b80ad4d39d4187ff1b8f7d480136da842aa3",
+    "model.safetensors": "53417014946002f80f4575f799f164f72f9a49ec945ed84575c2c06b5a19a14b",
+    "mapping.json": "a106e43659f760602984bcce7913a0106c9debaca1400d519d7de26ccd009b62",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "vocabulary.safetensors": "eb7b0b6d44de5a84f6b20ba87fe429ed7bc112274786899eddf64c3d65b8601c"
+  },
+  "frozen_teacher_files": {
+    "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+    "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+  },
+  "parameters": {
+    "teacher": 1543714304,
+    "same_body_exact_vocabulary": 1532183552,
+    "subspace": 1519797248
+  },
+  "references": {
+    "reports/query_compact/qwen15b_ffn_layer2_factorial/plan.json": "5c058d5ba4b7e71519cdcba1450e4b6922d0ee0233be8db22a1ac559826da696",
+    "reports/query_compact/qwen15b_ffn_layer2_factorial/construction.json": "edb78c6a2a225102ce66f218b0cbda8c2b90ee15ee65915c4e7f0636527c8764",
+    "reports/query_compact/qwen15b_ffn_layer2_factorial/general_quality/quality_gate_decisions.json": "973a53cbd57f6888a9613b926256b5f1c498944a3f502ab8406c62b9c56c0e72",
+    "reports/query_compact/qwen15b_multilingual_ffn/native_runtime/protocol.json": "d1782ef510f651ee0f393afce9a6c683e3d81d4d846bf37fd24cfda36cd2c0cc",
+    "data/opus100_envelope_validation/manifest.json": "ec70a08977d5dc3b61ed6d89b1baae980e954f62526e238dd4b6718f784e8331",
+    "reports/query_compact/qwen15b_full_vocab_dedup/construction.json": "9a33ad69f98ef0ddb314bf1c382701669bee939c99ab46a999279c63fe41a9e8",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_qwen15b_compiled_subspace.py": "d00d7d965220654a73397d6d94e6d9a66024c22147b788e364f2b9e29e98992c",
+    "src/drydistill/qwen_vocab_subspace_runtime.py": "e403109bfaf8a272caf70bc0801547a665e87d6c3c2f84e169cf73ef311fee7b",
+    "src/drydistill/qwen_vocab_subspace.py": "4b6e12d32727f088398c858c0112fcf01745b9c2c22cd6393d992332dbbd3c48",
+    "src/drydistill/qwen_tied_tail.py": "1baac16990f391d2d6c6ee9765e228a201c10bd5d00b1d51d2bf70577ca96467"
+  },
+  "cases": {
+    "en": {
+      "file": "data/opus100_envelope_validation/en.jsonl",
+      "sha256": "a42b7a6673736e9562809160a4a2c33910167611cea39b4801b51bcfdd849a6d",
+      "id": "en-zh-validation-0146",
+      "previous_id_excluded": "en-zh-validation-0078",
+      "all_measured_tokens_sha256": "fb0f038f8ecf954e70b825f7411af2ff65225efbb6c1728ff2d81a60ab5d671a",
+      "contexts": {
+        "64": {
+          "prefix": "3790432878b0b59809ab6bb702fd95ff56e9310d235cc146d8166f28f9f116e2",
+          "suffix": "83af3529218c28f537d1222f9a8542587829a34014ccc285102ef7936463ab3f",
+          "low_rank_ids_in_whole_request": 1
+        },
+        "320": {
+          "prefix": "5c5446e2bc9afea42e4bc96af495e90c08100c01f0f6cee40c359a79ab77953e",
+          "suffix": "1bddd9fa9e26aa883593b8fd4523756818f0e8f308d786688d9eccb9452a5e82",
+          "low_rank_ids_in_whole_request": 1
+        }
+      }
+    },
+    "ru": {
+      "file": "data/opus100_envelope_validation/ru.jsonl",
+      "sha256": "0d377f5afc8cd609163618b2119f87924069e64f6632d027f221f8f3c7663b74",
+      "id": "en-ru-validation-0238",
+      "previous_id_excluded": "en-ru-validation-0189",
+      "all_measured_tokens_sha256": "9e603ecb1180f460c983135f81dccb1cb913cebbce93e88230d942711def62bb",
+      "contexts": {
+        "64": {
+          "prefix": "baae77707220f47807311f0a9a9c81fe4b0bbf9d2fad73dcf8eea138260b3696",
+          "suffix": "922f53a396e1354e9ee4335b08ccd7bfc6113bd7b6e50fd14360ee90c87bf530",
+          "low_rank_ids_in_whole_request": 0
+        },
+        "320": {
+          "prefix": "2a48ad2ced853770874c5f0f8fd648779dfa1282a8944268434a580875f54bbf",
+          "suffix": "921fc22d0bddbbdc6e05062272882569405b80639ce5cc64aa9448ae7551e84e",
+          "low_rank_ids_in_whole_request": 0
+        }
+      }
+    }
+  },
+  "diagnostic_encoded_lowrank_ids": [
+    32898,
+    84781,
+    103052,
+    123358,
+    130475,
+    137603,
+    144058,
+    147948
+  ],
+  "configuration": {
+    "batch": 1,
+    "dtype": "bfloat16",
+    "steps": 32,
+    "warmups": 2,
+    "measured_rounds": 12,
+    "arithmetic": "unaltered native GEMMs and BF16 Rounding; original DynamicCache shapes",
+    "precision": "preserve all 151936 logits byte-for-byte for forced traces and all original greedy IDs",
+    "mask": "unpadded B1 native no-mask path, with explicit all-ones replay checked separately",
+    "timing": "TTFT includes first token host copy; remaining fixed-input predictions returned as a device-buffered batch",
+    "request_gate": "every candidate result bit-exact, performance reported only when complete",
+    "cublas_workspace": ":4096:8",
+    "deterministic_algorithms": true
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261219
+  }
+}

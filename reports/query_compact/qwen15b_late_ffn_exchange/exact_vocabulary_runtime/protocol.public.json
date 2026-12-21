@@ -1,0 +1,174 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "9757ddab2771231f1e53cf7451fc2bf10ef9fe90b8b265a1599076dbacecc3a8",
+  "omitted_payload_fields": {
+    "ids": 2
+  },
+  "public_evidence": {
+    "device": "cuda:7",
+    "cases": [
+      {
+        "lang": "en",
+        "context": 64,
+        "source_id": "en-zh-validation-0146"
+      },
+      {
+        "lang": "ru",
+        "context": 320,
+        "source_id": "en-ru-validation-0238"
+      }
+    ],
+    "checkpoints": {
+      "teacher": {
+        "path": "data/models/qwen-1.5b",
+        "parameters": 1543714304,
+        "sha256": {
+          "source.json": "347b4fc99f241baeb28706a693df14f62ebf711c37bfaf1cabfc51ab543d171e",
+          "config.json": "0e8c8aa86468aba09c9d32157ff4bc2301c7e6c50e4398960425b2ea71e66f77",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "model.safetensors": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+        }
+      },
+      "rank432_late_ffn_restored": {
+        "path": "/tmp/dry_disutil_20261218/qwen15b_late_ffn_exchange/rank432_late_ffn_restored",
+        "parameters": 1505050976,
+        "sha256": {
+          "config.json": "c7a35f3d5cc2558274c76b398004c405dd0136eb1bfc6914c7c50d4f9d766189",
+          "model.safetensors": "4a3471635184fabb0dad79e404264b463458e7557feb659b101d5a4137f890ab",
+          "mapping.json": "12f427370837faee8d61eee1cf4f1e5b5222327ed9c93bf2fb0ea5f970210a60",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "vocabulary.safetensors": "64df8e212e23c44defc4ea5ba558e0e697a8f651abf5f5d93cd90b7001705936"
+        }
+      }
+    },
+    "compressed_id_probes": [
+      32898,
+      84806,
+      107755,
+      123443,
+      131238,
+      138298,
+      144402,
+      148149
+    ],
+    "sources_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_qwen15b_late_ffn_exact_vocab.py": "9d75c72690429f977205787348f09a844bdc0eeeb799f9a30da221c948f736c5",
+      "reports/query_compact/qwen15b_late_ffn_exchange/native_and_ablation/protocol.json": "c3b8d07a2feaf37bf1035228b3bc39590b0deb8a2c7faa0ac753cf58c523d5b0",
+      "reports/query_compact/qwen15b_late_ffn_exchange/native_and_ablation/runtime_result.json": "aeb5536bd0cc7e0858704cff57267c8b9701a1216feefc60821c135cd29a3887",
+      "reports/query_compact/qwen15b_late_ffn_exchange/construction.json": "5e18104d3658c0f5c6aed49463c24ed24a38a9144149b5a7e867777b71a90002",
+      "reports/query_compact/qwen15b_late_ffn_exchange/general_quality/quality_gate_decisions.json": "489fc15f3287adaf3f0fc38134d371d518d0b1a2043582133cd9bc1f647e4a08",
+      "scripts/eval_qwen15b_late_ffn_followup.py": "6aa32bb6114ff6aa1a897489659d5e1375b536dfee834c6ab08c22a5425bd0f8",
+      "scripts/bench_qwen15b_compiled_subspace.py": "d00d7d965220654a73397d6d94e6d9a66024c22147b788e364f2b9e29e98992c",
+      "src/drydistill/qwen_vocab_subspace_runtime.py": "e403109bfaf8a272caf70bc0801547a665e87d6c3c2f84e169cf73ef311fee7b",
+      "src/drydistill/qwen_vocab_subspace.py": "4b6e12d32727f088398c858c0112fcf01745b9c2c22cd6393d992332dbbd3c48"
+    },
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261219
+    },
+    "warmups": 2,
+    "timed_orders": [
+      [
+        "teacher_native",
+        "teacher_head_graph",
+        "student_native",
+        "student_eager",
+        "student_head_graph"
+      ],
+      [
+        "teacher_head_graph",
+        "student_native",
+        "student_eager",
+        "student_head_graph",
+        "teacher_native"
+      ],
+      [
+        "student_native",
+        "student_eager",
+        "student_head_graph",
+        "teacher_native",
+        "teacher_head_graph"
+      ],
+      [
+        "student_eager",
+        "student_head_graph",
+        "teacher_native",
+        "teacher_head_graph",
+        "student_native"
+      ],
+      [
+        "student_head_graph",
+        "teacher_native",
+        "teacher_head_graph",
+        "student_native",
+        "student_eager"
+      ],
+      [
+        "student_head_graph",
+        "student_eager",
+        "student_native",
+        "teacher_head_graph",
+        "teacher_native"
+      ],
+      [
+        "student_eager",
+        "student_native",
+        "teacher_head_graph",
+        "teacher_native",
+        "student_head_graph"
+      ],
+      [
+        "student_native",
+        "teacher_head_graph",
+        "teacher_native",
+        "student_head_graph",
+        "student_eager"
+      ],
+      [
+        "teacher_head_graph",
+        "teacher_native",
+        "student_head_graph",
+        "student_eager",
+        "student_native"
+      ],
+      [
+        "teacher_native",
+        "student_head_graph",
+        "student_eager",
+        "student_native",
+        "teacher_head_graph"
+      ]
+    ],
+    "workspace": ":4096:8",
+    "pairs": [
+      [
+        "student_eager",
+        "student_native"
+      ],
+      [
+        "student_eager",
+        "teacher_native"
+      ],
+      [
+        "student_head_graph",
+        "student_eager"
+      ],
+      [
+        "student_head_graph",
+        "teacher_head_graph"
+      ],
+      [
+        "teacher_head_graph",
+        "teacher_native"
+      ],
+      [
+        "student_head_graph",
+        "teacher_native"
+      ]
+    ],
+    "latency_upper_margin_percent": 5,
+    "precision": "Native BF16 SDPA, same real input and original dynamic cache, full BF16 vocabulary logits for forced and free native vs eager and graph; same IDs and bytewise final K/V all layers.",
+    "method": "Teacher native/eager dense and teacher last-head graph compared to student native, exact single-ID input with eager merge, and exactly same single-ID input plus captured last head. Teacher and student head graph use the same existing class, same output cloning, same timing, no body/attention capture.",
+    "microbench": "Same actual prompt last hidden for each respective model. Six 16-call blocks, rotating whole-head routes & normal/low-rank single ID raw/eager lookup. CUDA event elapsed and host wall."
+  }
+}

@@ -1,0 +1,2301 @@
+{
+  "original_file": "timing.json",
+  "original_sha256": "639f9b0200734e4baa235bd4a260cea4f94e2f5d06a2755029cc01069034ec1c",
+  "omitted_payload_fields": {
+    "ids": 192
+  },
+  "public_evidence": {
+    "protocol_sha256": "ba86a9a7a70ed2b7d4d8d962e9d6c8f56c71d159f5267da475247bbc2c182493",
+    "completed": [
+      {
+        "case": "b2_en_ru_320",
+        "metrics": {
+          "ttft_ms": {
+            "aa": {
+              "median_pct": 1.7191588032439364,
+              "ci95_pct": [
+                -1.235878727343187,
+                3.358648437835998
+              ]
+            },
+            "cache_vs_teacher": {
+              "median_pct": 2.1501026989316996,
+              "ci95_pct": [
+                -0.6007668381063813,
+                4.74184469014407
+              ]
+            },
+            "cache_vs_fixed": {
+              "median_pct": 0.7368266298289461,
+              "ci95_pct": [
+                -0.33333838295390716,
+                2.2304284974609123
+              ]
+            },
+            "fair_teacher": true,
+            "cache_within_teacher_upper_5pct": true
+          },
+          "wall_ms": {
+            "aa": {
+              "median_pct": 0.16486075009276568,
+              "ci95_pct": [
+                -0.0347587035323671,
+                0.3905006221707641
+              ]
+            },
+            "cache_vs_teacher": {
+              "median_pct": 0.19574671245855546,
+              "ci95_pct": [
+                0.08028016192680454,
+                0.6295063006099166
+              ]
+            },
+            "cache_vs_fixed": {
+              "median_pct": -4.263112707857303,
+              "ci95_pct": [
+                -4.472601842510149,
+                -3.9589775390248216
+              ]
+            },
+            "fair_teacher": true,
+            "cache_within_teacher_upper_5pct": true
+          },
+          "decode_ms_per_step": {
+            "aa": {
+              "median_pct": 0.15425100564626648,
+              "ci95_pct": [
+                -0.09453383849780117,
+                0.3669553714110041
+              ]
+            },
+            "cache_vs_teacher": {
+              "median_pct": 0.12024049948541338,
+              "ci95_pct": [
+                0.029447626125822524,
+                0.7750849245429237
+              ]
+            },
+            "cache_vs_fixed": {
+              "median_pct": -4.429967621942888,
+              "ci95_pct": [
+                -4.608278392206033,
+                -4.190963209302534
+              ]
+            },
+            "fair_teacher": true,
+            "cache_within_teacher_upper_5pct": true
+          },
+          "ttft_cuda_ms": {
+            "aa": {
+              "median_pct": 1.7136200632455023,
+              "ci95_pct": [
+                -1.2299065947225296,
+                3.256346040384983
+              ]
+            },
+            "cache_vs_teacher": {
+              "median_pct": 2.168936721722581,
+              "ci95_pct": [
+                -0.5887245923748008,
+                4.74868700455755
+              ]
+            },
+            "cache_vs_fixed": {
+              "median_pct": 0.7993276535422478,
+              "ci95_pct": [
+                -0.33294286393495964,
+                2.225861645159033
+              ]
+            },
+            "fair_teacher": true,
+            "cache_within_teacher_upper_5pct": true
+          },
+          "cuda_ms": {
+            "aa": {
+              "median_pct": 0.16348513970481093,
+              "ci95_pct": [
+                -0.034603021390133826,
+                0.39064056252867685
+              ]
+            },
+            "cache_vs_teacher": {
+              "median_pct": 0.19689224578872677,
+              "ci95_pct": [
+                0.07750357364404437,
+                0.6297754979395664
+              ]
+            },
+            "cache_vs_fixed": {
+              "median_pct": -4.263052530479016,
+              "ci95_pct": [
+                -4.476012439819577,
+                -3.9606911305573256
+              ]
+            },
+            "fair_teacher": true,
+            "cache_within_teacher_upper_5pct": true
+          }
+        },
+        "rows": [
+          {
+            "order": [
+              "teacher_a",
+              "teacher_b",
+              "native_optimized",
+              "packed_cache"
+            ],
+            "roles": {
+              "teacher_a": {
+                "ttft_ms": 36.01476550102234,
+                "wall_ms": 1118.7862744554877,
+                "decode_ms_per_step": 34.92811319207953,
+                "ttft_cuda_ms": 35.9664306640625,
+                "cuda_ms": 1118.7310791015625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.64122335612774,
+                "wall_ms": 1124.9321326613426,
+                "decode_ms_per_step": 35.106158364684354,
+                "ttft_cuda_ms": 36.58860778808594,
+                "cuda_ms": 1124.8843994140625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 38.17787300795317,
+                "wall_ms": 1185.0894959643483,
+                "decode_ms_per_step": 36.99714912762565,
+                "ttft_cuda_ms": 38.127166748046875,
+                "cuda_ms": 1185.0413818359375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 38.05061150342226,
+                "wall_ms": 1132.088857702911,
+                "decode_ms_per_step": 35.29155632901576,
+                "ttft_cuda_ms": 38.00022506713867,
+                "cuda_ms": 1132.0430908203125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_a",
+              "teacher_b",
+              "packed_cache",
+              "native_optimized"
+            ],
+            "roles": {
+              "teacher_a": {
+                "ttft_ms": 36.3881504163146,
+                "wall_ms": 1127.4184361100197,
+                "decode_ms_per_step": 35.19452534495823,
+                "ttft_cuda_ms": 36.32476806640625,
+                "cuda_ms": 1127.351318359375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 37.60403394699097,
+                "wall_ms": 1137.4733122065663,
+                "decode_ms_per_step": 35.47965413740566,
+                "ttft_cuda_ms": 37.5140495300293,
+                "cuda_ms": 1137.380126953125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 39.40145578235388,
+                "wall_ms": 1134.6319122239947,
+                "decode_ms_per_step": 35.330014723923895,
+                "ttft_cuda_ms": 39.34889602661133,
+                "cuda_ms": 1134.5780029296875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 37.95996680855751,
+                "wall_ms": 1176.4565352350473,
+                "decode_ms_per_step": 36.72569575569322,
+                "ttft_cuda_ms": 37.909759521484375,
+                "cuda_ms": 1176.40283203125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_a",
+              "native_optimized",
+              "teacher_b",
+              "packed_cache"
+            ],
+            "roles": {
+              "teacher_a": {
+                "ttft_ms": 36.84521373361349,
+                "wall_ms": 1136.8475193157792,
+                "decode_ms_per_step": 35.48394534136018,
+                "ttft_cuda_ms": 36.77507019042969,
+                "cuda_ms": 1136.7789306640625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 37.38008625805378,
+                "wall_ms": 1180.161138996482,
+                "decode_ms_per_step": 36.86390492704607,
+                "ttft_cuda_ms": 37.33033752441406,
+                "cuda_ms": 1180.1075439453125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.79744899272919,
+                "wall_ms": 1124.0882575511932,
+                "decode_ms_per_step": 35.07389705027303,
+                "ttft_cuda_ms": 36.75212860107422,
+                "cuda_ms": 1124.0411376953125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 37.82385680824518,
+                "wall_ms": 1132.7113760635257,
+                "decode_ms_per_step": 35.318952234041305,
+                "ttft_cuda_ms": 37.777217864990234,
+                "cuda_ms": 1132.6529541015625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_a",
+              "native_optimized",
+              "packed_cache",
+              "teacher_b"
+            ],
+            "roles": {
+              "teacher_a": {
+                "ttft_ms": 39.67177867889404,
+                "wall_ms": 1127.5655897334218,
+                "decode_ms_per_step": 35.09334874369444,
+                "ttft_cuda_ms": 39.60927963256836,
+                "cuda_ms": 1127.46240234375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 37.392462603747845,
+                "wall_ms": 1176.5324315056205,
+                "decode_ms_per_step": 36.74645060973783,
+                "ttft_cuda_ms": 37.34688186645508,
+                "cuda_ms": 1176.482421875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 37.4302389100194,
+                "wall_ms": 1125.3172876313329,
+                "decode_ms_per_step": 35.09313060391334,
+                "ttft_cuda_ms": 37.38364791870117,
+                "cuda_ms": 1125.264892578125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.97521518915892,
+                "wall_ms": 1131.754926405847,
+                "decode_ms_per_step": 35.31547455537704,
+                "ttft_cuda_ms": 36.929534912109375,
+                "cuda_ms": 1131.7076416015625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_a",
+              "packed_cache",
+              "teacher_b",
+              "native_optimized"
+            ],
+            "roles": {
+              "teacher_a": {
+                "ttft_ms": 36.67997848242521,
+                "wall_ms": 1126.1024791747332,
+                "decode_ms_per_step": 35.14266131265509,
+                "ttft_cuda_ms": 36.60870361328125,
+                "cuda_ms": 1126.0284423828125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 40.29299132525921,
+                "wall_ms": 1139.3943829461932,
+                "decode_ms_per_step": 35.45488360067529,
+                "ttft_cuda_ms": 40.24582290649414,
+                "cuda_ms": 1139.3416748046875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 37.547956220805645,
+                "wall_ms": 1124.813687056303,
+                "decode_ms_per_step": 35.07308809146766,
+                "ttft_cuda_ms": 37.502464294433594,
+                "cuda_ms": 1124.758056640625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 38.7271111831069,
+                "wall_ms": 1190.5849613249302,
+                "decode_ms_per_step": 37.15670484328462,
+                "ttft_cuda_ms": 38.676513671875,
+                "cuda_ms": 1190.5299072265625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_a",
+              "packed_cache",
+              "native_optimized",
+              "teacher_b"
+            ],
+            "roles": {
+              "teacher_a": {
+                "ttft_ms": 39.90692738443613,
+                "wall_ms": 1133.8662020862103,
+                "decode_ms_per_step": 35.289008861347554,
+                "ttft_cuda_ms": 39.81657409667969,
+                "cuda_ms": 1133.7757568359375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 38.28951437026262,
+                "wall_ms": 1135.7210725545883,
+                "decode_ms_per_step": 35.40101800594599,
+                "ttft_cuda_ms": 38.23779296875,
+                "cuda_ms": 1135.6356201171875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 39.2301706597209,
+                "wall_ms": 1188.8956408947706,
+                "decode_ms_per_step": 37.085982910808056,
+                "ttft_cuda_ms": 39.18067169189453,
+                "cuda_ms": 1188.8486328125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 38.61014824360609,
+                "wall_ms": 1135.2623458951712,
+                "decode_ms_per_step": 35.37587734359887,
+                "ttft_cuda_ms": 38.56089782714844,
+                "cuda_ms": 1135.2056884765625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_b",
+              "teacher_a",
+              "native_optimized",
+              "packed_cache"
+            ],
+            "roles": {
+              "teacher_b": {
+                "ttft_ms": 36.91106475889683,
+                "wall_ms": 1130.9858718886971,
+                "decode_ms_per_step": 35.29273571386452,
+                "ttft_cuda_ms": 36.84092712402344,
+                "cuda_ms": 1130.9122314453125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 39.9785153567791,
+                "wall_ms": 1133.4191113710403,
+                "decode_ms_per_step": 35.27227729078262,
+                "ttft_cuda_ms": 39.931007385253906,
+                "cuda_ms": 1133.3326416015625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 37.89204265922308,
+                "wall_ms": 1181.874182075262,
+                "decode_ms_per_step": 36.9026496585819,
+                "ttft_cuda_ms": 37.84249496459961,
+                "cuda_ms": 1181.8284912109375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 36.58326342701912,
+                "wall_ms": 1128.3819284290075,
+                "decode_ms_per_step": 35.21931177425769,
+                "ttft_cuda_ms": 36.53123092651367,
+                "cuda_ms": 1128.3265380859375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_b",
+              "teacher_a",
+              "packed_cache",
+              "native_optimized"
+            ],
+            "roles": {
+              "teacher_b": {
+                "ttft_ms": 36.38865612447262,
+                "wall_ms": 1130.462328903377,
+                "decode_ms_per_step": 35.29269912190014,
+                "ttft_cuda_ms": 36.3221435546875,
+                "cuda_ms": 1130.388427734375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.19549735635519,
+                "wall_ms": 1141.6195593774319,
+                "decode_ms_per_step": 35.594324581325054,
+                "ttft_cuda_ms": 38.148223876953125,
+                "cuda_ms": 1141.5653076171875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 41.42500553280115,
+                "wall_ms": 1137.2837824746966,
+                "decode_ms_per_step": 35.350283127157915,
+                "ttft_cuda_ms": 41.376033782958984,
+                "cuda_ms": 1137.201904296875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 37.00789902359247,
+                "wall_ms": 1181.2595399096608,
+                "decode_ms_per_step": 36.9113432543893,
+                "ttft_cuda_ms": 36.936607360839844,
+                "cuda_ms": 1181.21337890625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_b",
+              "native_optimized",
+              "teacher_a",
+              "packed_cache"
+            ],
+            "roles": {
+              "teacher_b": {
+                "ttft_ms": 39.20060396194458,
+                "wall_ms": 1132.4793677777052,
+                "decode_ms_per_step": 35.2670568972826,
+                "ttft_cuda_ms": 39.12985610961914,
+                "cuda_ms": 1132.40380859375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 37.76271641254425,
+                "wall_ms": 1224.1552909836173,
+                "decode_ms_per_step": 38.2707282119701,
+                "ttft_cuda_ms": 37.70259094238281,
+                "cuda_ms": 1224.094482421875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.81405759602785,
+                "wall_ms": 1142.0913683250546,
+                "decode_ms_per_step": 35.589590668678284,
+                "ttft_cuda_ms": 38.76416015625,
+                "cuda_ms": 1142.0367431640625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 37.204732187092304,
+                "wall_ms": 1141.08697604388,
+                "decode_ms_per_step": 35.60910464054154,
+                "ttft_cuda_ms": 37.129695892333984,
+                "cuda_ms": 1141.0306396484375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_b",
+              "native_optimized",
+              "packed_cache",
+              "teacher_a"
+            ],
+            "roles": {
+              "teacher_b": {
+                "ttft_ms": 39.526503533124924,
+                "wall_ms": 1134.68942604959,
+                "decode_ms_per_step": 35.32783621020855,
+                "ttft_cuda_ms": 39.4587516784668,
+                "cuda_ms": 1134.614990234375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 41.89053736627102,
+                "wall_ms": 1201.5167968347669,
+                "decode_ms_per_step": 37.40729869253212,
+                "ttft_cuda_ms": 41.841087341308594,
+                "cuda_ms": 1201.46826171875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 37.97672316431999,
+                "wall_ms": 1128.0486779287457,
+                "decode_ms_per_step": 35.16361144401373,
+                "ttft_cuda_ms": 37.92435073852539,
+                "cuda_ms": 1127.9979248046875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 36.8860037997365,
+                "wall_ms": 1120.8737790584564,
+                "decode_ms_per_step": 34.96734758899097,
+                "ttft_cuda_ms": 36.839134216308594,
+                "cuda_ms": 1120.787353515625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_b",
+              "packed_cache",
+              "teacher_a",
+              "native_optimized"
+            ],
+            "roles": {
+              "teacher_b": {
+                "ttft_ms": 38.70265278965235,
+                "wall_ms": 1130.9124529361725,
+                "decode_ms_per_step": 35.23257419827484,
+                "ttft_cuda_ms": 38.63884735107422,
+                "cuda_ms": 1130.8448486328125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 38.10843825340271,
+                "wall_ms": 1144.7191582992673,
+                "decode_ms_per_step": 35.697120001479504,
+                "ttft_cuda_ms": 38.06224060058594,
+                "cuda_ms": 1144.6636962890625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 40.21463077515364,
+                "wall_ms": 1144.203863106668,
+                "decode_ms_per_step": 35.612555881661756,
+                "ttft_cuda_ms": 40.16889572143555,
+                "cuda_ms": 1144.1551513671875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 39.000495336949825,
+                "wall_ms": 1195.237168110907,
+                "decode_ms_per_step": 37.29795718625669,
+                "ttft_cuda_ms": 38.93996810913086,
+                "cuda_ms": 1195.177734375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_b",
+              "packed_cache",
+              "native_optimized",
+              "teacher_a"
+            ],
+            "roles": {
+              "teacher_b": {
+                "ttft_ms": 36.877088248729706,
+                "wall_ms": 1136.0219651833177,
+                "decode_ms_per_step": 35.45628635272865,
+                "ttft_cuda_ms": 36.812862396240234,
+                "cuda_ms": 1135.946044921875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 41.25220142304897,
+                "wall_ms": 1152.9524885118008,
+                "decode_ms_per_step": 35.86129958350812,
+                "ttft_cuda_ms": 41.20000076293945,
+                "cuda_ms": 1152.89599609375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 40.35217501223087,
+                "wall_ms": 1185.0164104253054,
+                "decode_ms_per_step": 36.92465275526047,
+                "ttft_cuda_ms": 40.302913665771484,
+                "cuda_ms": 1184.9666748046875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 41.60065855830908,
+                "wall_ms": 1133.2393810153008,
+                "decode_ms_per_step": 35.21415233732231,
+                "ttft_cuda_ms": 41.55059051513672,
+                "cuda_ms": 1133.1513671875,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "native_optimized",
+              "teacher_a",
+              "teacher_b",
+              "packed_cache"
+            ],
+            "roles": {
+              "native_optimized": {
+                "ttft_ms": 37.10078727453947,
+                "wall_ms": 1188.1876597180963,
+                "decode_ms_per_step": 37.131834594953446,
+                "ttft_cuda_ms": 37.00009536743164,
+                "cuda_ms": 1188.119384765625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 37.52386663109064,
+                "wall_ms": 1133.4962975233793,
+                "decode_ms_per_step": 35.353949383622215,
+                "ttft_cuda_ms": 37.47443389892578,
+                "cuda_ms": 1133.446533203125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.78713273257017,
+                "wall_ms": 1129.6118339523673,
+                "decode_ms_per_step": 35.25240971676765,
+                "ttft_cuda_ms": 36.738433837890625,
+                "cuda_ms": 1129.553955078125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 37.74163872003555,
+                "wall_ms": 1132.4624791741371,
+                "decode_ms_per_step": 35.313575498519405,
+                "ttft_cuda_ms": 37.6929931640625,
+                "cuda_ms": 1132.377197265625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "native_optimized",
+              "teacher_a",
+              "packed_cache",
+              "teacher_b"
+            ],
+            "roles": {
+              "native_optimized": {
+                "ttft_ms": 39.331698790192604,
+                "wall_ms": 1189.90932777524,
+                "decode_ms_per_step": 37.11540738661443,
+                "ttft_cuda_ms": 39.254913330078125,
+                "cuda_ms": 1189.83642578125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.520160131156445,
+                "wall_ms": 1136.0499942675233,
+                "decode_ms_per_step": 35.40418819794732,
+                "ttft_cuda_ms": 38.46656036376953,
+                "cuda_ms": 1135.994873046875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 40.379357524216175,
+                "wall_ms": 1137.935166247189,
+                "decode_ms_per_step": 35.40502608783783,
+                "ttft_cuda_ms": 40.32668685913086,
+                "cuda_ms": 1137.88037109375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 37.974982522428036,
+                "wall_ms": 1133.370442315936,
+                "decode_ms_per_step": 35.33533741269381,
+                "ttft_cuda_ms": 37.92652893066406,
+                "cuda_ms": 1133.3175048828125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "native_optimized",
+              "teacher_b",
+              "teacher_a",
+              "packed_cache"
+            ],
+            "roles": {
+              "native_optimized": {
+                "ttft_ms": 37.68368810415268,
+                "wall_ms": 1187.488792464137,
+                "decode_ms_per_step": 37.09048723741885,
+                "ttft_cuda_ms": 37.61119842529297,
+                "cuda_ms": 1187.416015625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 37.30969876050949,
+                "wall_ms": 1135.8582442626357,
+                "decode_ms_per_step": 35.4370498549073,
+                "ttft_cuda_ms": 37.26095962524414,
+                "cuda_ms": 1135.8017578125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.415360264480114,
+                "wall_ms": 1135.9254056587815,
+                "decode_ms_per_step": 35.40354985142908,
+                "ttft_cuda_ms": 38.35734558105469,
+                "cuda_ms": 1135.8704833984375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 37.87953592836857,
+                "wall_ms": 1137.5454254448414,
+                "decode_ms_per_step": 35.4730932102088,
+                "ttft_cuda_ms": 37.823936462402344,
+                "cuda_ms": 1137.492919921875,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "native_optimized",
+              "teacher_b",
+              "packed_cache",
+              "teacher_a"
+            ],
+            "roles": {
+              "native_optimized": {
+                "ttft_ms": 38.64715434610844,
+                "wall_ms": 1186.0881447792053,
+                "decode_ms_per_step": 37.014225497841835,
+                "ttft_cuda_ms": 38.57427215576172,
+                "cuda_ms": 1186.0162353515625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.76875587552786,
+                "wall_ms": 1130.7139676064253,
+                "decode_ms_per_step": 35.288555217125726,
+                "ttft_cuda_ms": 36.724510192871094,
+                "cuda_ms": 1130.66943359375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 39.13121484220028,
+                "wall_ms": 1145.1318953186274,
+                "decode_ms_per_step": 35.6774413056912,
+                "ttft_cuda_ms": 39.071231842041016,
+                "cuda_ms": 1145.0755615234375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.267333060503006,
+                "wall_ms": 1134.783273562789,
+                "decode_ms_per_step": 35.37148195168665,
+                "ttft_cuda_ms": 38.21535873413086,
+                "cuda_ms": 1134.7254638671875,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "native_optimized",
+              "packed_cache",
+              "teacher_a",
+              "teacher_b"
+            ],
+            "roles": {
+              "native_optimized": {
+                "ttft_ms": 39.66914303600788,
+                "wall_ms": 1186.0605208203197,
+                "decode_ms_per_step": 36.98036702530038,
+                "ttft_cuda_ms": 39.60358428955078,
+                "cuda_ms": 1185.9609375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 37.323339842259884,
+                "wall_ms": 1136.3221602514386,
+                "decode_ms_per_step": 35.451574851908994,
+                "ttft_cuda_ms": 37.272159576416016,
+                "cuda_ms": 1136.2698974609375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.25662471354008,
+                "wall_ms": 1140.344717539847,
+                "decode_ms_per_step": 35.551228800848605,
+                "ttft_cuda_ms": 38.20908737182617,
+                "cuda_ms": 1140.2889404296875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 37.43711672723293,
+                "wall_ms": 1135.3816771879792,
+                "decode_ms_per_step": 35.417566466475684,
+                "ttft_cuda_ms": 37.3919677734375,
+                "cuda_ms": 1135.331298828125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "native_optimized",
+              "packed_cache",
+              "teacher_b",
+              "teacher_a"
+            ],
+            "roles": {
+              "native_optimized": {
+                "ttft_ms": 37.275723181664944,
+                "wall_ms": 1180.505909025669,
+                "decode_ms_per_step": 36.87839309174207,
+                "ttft_cuda_ms": 37.20307159423828,
+                "cuda_ms": 1180.399169921875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 37.631310522556305,
+                "wall_ms": 1135.2146426215768,
+                "decode_ms_per_step": 35.40591393867808,
+                "ttft_cuda_ms": 37.5873908996582,
+                "cuda_ms": 1135.1552734375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 39.09485042095184,
+                "wall_ms": 1137.3412618413568,
+                "decode_ms_per_step": 35.42730359420661,
+                "ttft_cuda_ms": 39.04848098754883,
+                "cuda_ms": 1137.2882080078125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 36.81259136646986,
+                "wall_ms": 1132.1250051259995,
+                "decode_ms_per_step": 35.33265850837192,
+                "ttft_cuda_ms": 36.758880615234375,
+                "cuda_ms": 1132.0771484375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "packed_cache",
+              "teacher_a",
+              "teacher_b",
+              "native_optimized"
+            ],
+            "roles": {
+              "packed_cache": {
+                "ttft_ms": 39.47307541966438,
+                "wall_ms": 1138.993832282722,
+                "decode_ms_per_step": 35.46841151171154,
+                "ttft_cuda_ms": 39.40361785888672,
+                "cuda_ms": 1138.922119140625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 39.11182750016451,
+                "wall_ms": 1132.0338603109121,
+                "decode_ms_per_step": 35.25554944550799,
+                "ttft_cuda_ms": 39.061824798583984,
+                "cuda_ms": 1131.983154296875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.944687366485596,
+                "wall_ms": 1125.8708471432328,
+                "decode_ms_per_step": 35.126650315378946,
+                "ttft_cuda_ms": 36.890464782714844,
+                "cuda_ms": 1125.81201171875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 39.30829372256994,
+                "wall_ms": 1204.2266186326742,
+                "decode_ms_per_step": 37.57801048097111,
+                "ttft_cuda_ms": 39.254974365234375,
+                "cuda_ms": 1204.1767578125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "packed_cache",
+              "teacher_a",
+              "native_optimized",
+              "teacher_b"
+            ],
+            "roles": {
+              "packed_cache": {
+                "ttft_ms": 36.84197086840868,
+                "wall_ms": 1128.4064948558807,
+                "decode_ms_per_step": 35.21175883830555,
+                "ttft_cuda_ms": 36.776607513427734,
+                "cuda_ms": 1128.339111328125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 36.7177315056324,
+                "wall_ms": 1130.600519478321,
+                "decode_ms_per_step": 35.28654154750608,
+                "ttft_cuda_ms": 36.66851043701172,
+                "cuda_ms": 1130.5513916015625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 37.20557224005461,
+                "wall_ms": 1186.1340552568436,
+                "decode_ms_per_step": 37.06220912957384,
+                "ttft_cuda_ms": 37.1519660949707,
+                "cuda_ms": 1186.0758056640625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 37.18237020075321,
+                "wall_ms": 1126.7171250656247,
+                "decode_ms_per_step": 35.14628241499585,
+                "ttft_cuda_ms": 37.13516616821289,
+                "cuda_ms": 1126.66552734375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "packed_cache",
+              "teacher_b",
+              "teacher_a",
+              "native_optimized"
+            ],
+            "roles": {
+              "packed_cache": {
+                "ttft_ms": 39.0864796936512,
+                "wall_ms": 1131.7860065028071,
+                "decode_ms_per_step": 35.24837183255342,
+                "ttft_cuda_ms": 39.01606369018555,
+                "cuda_ms": 1131.680908203125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 38.7731958180666,
+                "wall_ms": 1134.3685053288937,
+                "decode_ms_per_step": 35.341784177768616,
+                "ttft_cuda_ms": 38.72025680541992,
+                "cuda_ms": 1134.3204345703125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.29400613903999,
+                "wall_ms": 1145.3522704541683,
+                "decode_ms_per_step": 35.711556913391235,
+                "ttft_cuda_ms": 38.24403381347656,
+                "cuda_ms": 1145.3001708984375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 38.94173540174961,
+                "wall_ms": 1189.5656306296587,
+                "decode_ms_per_step": 37.116899846061585,
+                "ttft_cuda_ms": 38.88739013671875,
+                "cuda_ms": 1189.51123046875,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "packed_cache",
+              "teacher_b",
+              "native_optimized",
+              "teacher_a"
+            ],
+            "roles": {
+              "packed_cache": {
+                "ttft_ms": 38.48916105926037,
+                "wall_ms": 1134.5004672184587,
+                "decode_ms_per_step": 35.35520342449027,
+                "ttft_cuda_ms": 38.41494369506836,
+                "cuda_ms": 1134.4283447265625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.52401641011238,
+                "wall_ms": 1131.2229232862592,
+                "decode_ms_per_step": 35.31286796374667,
+                "ttft_cuda_ms": 36.47411346435547,
+                "cuda_ms": 1131.1671142578125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 36.91782522946596,
+                "wall_ms": 1181.2665443867445,
+                "decode_ms_per_step": 36.91447481152512,
+                "ttft_cuda_ms": 36.83785629272461,
+                "cuda_ms": 1181.2125244140625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 37.660920061171055,
+                "wall_ms": 1132.2040501981974,
+                "decode_ms_per_step": 35.30784290764601,
+                "ttft_cuda_ms": 37.61337661743164,
+                "cuda_ms": 1132.1529541015625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "packed_cache",
+              "native_optimized",
+              "teacher_a",
+              "teacher_b"
+            ],
+            "roles": {
+              "packed_cache": {
+                "ttft_ms": 40.1352234184742,
+                "wall_ms": 1139.2535250633955,
+                "decode_ms_per_step": 35.45542908532004,
+                "ttft_cuda_ms": 40.066558837890625,
+                "cuda_ms": 1139.1861572265625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 37.994603626430035,
+                "wall_ms": 1178.1596029177308,
+                "decode_ms_per_step": 36.779516106170995,
+                "ttft_cuda_ms": 37.94355010986328,
+                "cuda_ms": 1178.0787353515625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 36.496114917099476,
+                "wall_ms": 1125.7122782990336,
+                "decode_ms_per_step": 35.13600527038497,
+                "ttft_cuda_ms": 36.451454162597656,
+                "cuda_ms": 1125.66357421875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.31861228495836,
+                "wall_ms": 1126.1036973446608,
+                "decode_ms_per_step": 35.154357582571045,
+                "ttft_cuda_ms": 36.27372741699219,
+                "cuda_ms": 1126.05322265625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "packed_cache",
+              "native_optimized",
+              "teacher_b",
+              "teacher_a"
+            ],
+            "roles": {
+              "packed_cache": {
+                "ttft_ms": 39.555905386805534,
+                "wall_ms": 1127.6880102232099,
+                "decode_ms_per_step": 35.10103563988401,
+                "ttft_cuda_ms": 39.48556900024414,
+                "cuda_ms": 1127.6212158203125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 37.930285558104515,
+                "wall_ms": 1170.8524078130722,
+                "decode_ms_per_step": 36.54587491145057,
+                "ttft_cuda_ms": 37.88300704956055,
+                "cuda_ms": 1170.8056640625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 37.34090365469456,
+                "wall_ms": 1115.2247255668044,
+                "decode_ms_per_step": 34.770445868132576,
+                "ttft_cuda_ms": 37.28847885131836,
+                "cuda_ms": 1115.1378173828125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 36.19053587317467,
+                "wall_ms": 1115.2993980795145,
+                "decode_ms_per_step": 34.8099632969787,
+                "ttft_cuda_ms": 36.14169692993164,
+                "cuda_ms": 1115.2467041015625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          }
+        ]
+      },
+      {
+        "case": "b2_c4_ru_320_mixed",
+        "metrics": {
+          "ttft_ms": {
+            "aa": {
+              "median_pct": 1.5038113255155805,
+              "ci95_pct": [
+                -3.2632651760943543,
+                2.4735437053186926
+              ]
+            },
+            "cache_vs_teacher": {
+              "median_pct": 9.272494198804193,
+              "ci95_pct": [
+                6.513283415422322,
+                10.048231296015008
+              ]
+            },
+            "cache_vs_fixed": {
+              "median_pct": -0.9172012438749766,
+              "ci95_pct": [
+                -2.707711626999132,
+                3.5519144019827253
+              ]
+            },
+            "fair_teacher": true,
+            "cache_within_teacher_upper_5pct": false
+          },
+          "wall_ms": {
+            "aa": {
+              "median_pct": 0.1772372842550607,
+              "ci95_pct": [
+                -0.07176305223230983,
+                0.5108281411869253
+              ]
+            },
+            "cache_vs_teacher": {
+              "median_pct": 0.8815766970243999,
+              "ci95_pct": [
+                0.5745036795754332,
+                1.1609276730381923
+              ]
+            },
+            "cache_vs_fixed": {
+              "median_pct": -4.25998281949484,
+              "ci95_pct": [
+                -4.504258956172369,
+                -3.845068396554885
+              ]
+            },
+            "fair_teacher": true,
+            "cache_within_teacher_upper_5pct": true
+          },
+          "decode_ms_per_step": {
+            "aa": {
+              "median_pct": 0.18018349824751034,
+              "ci95_pct": [
+                -0.23668405962150585,
+                0.4518315028818165
+              ]
+            },
+            "cache_vs_teacher": {
+              "median_pct": 0.6111952564372913,
+              "ci95_pct": [
+                0.3679538958846429,
+                0.8040715712126278
+              ]
+            },
+            "cache_vs_fixed": {
+              "median_pct": -4.422230702014302,
+              "ci95_pct": [
+                -4.53990568900463,
+                -4.064592080868456
+              ]
+            },
+            "fair_teacher": true,
+            "cache_within_teacher_upper_5pct": true
+          },
+          "ttft_cuda_ms": {
+            "aa": {
+              "median_pct": 1.5084572459421741,
+              "ci95_pct": [
+                -3.2338796338281295,
+                2.540642218796152
+              ]
+            },
+            "cache_vs_teacher": {
+              "median_pct": 9.288727806547847,
+              "ci95_pct": [
+                6.557645862867623,
+                10.054387221490813
+              ]
+            },
+            "cache_vs_fixed": {
+              "median_pct": -0.9290328231795653,
+              "ci95_pct": [
+                -2.7170245593172604,
+                3.622735766729912
+              ]
+            },
+            "fair_teacher": true,
+            "cache_within_teacher_upper_5pct": false
+          },
+          "cuda_ms": {
+            "aa": {
+              "median_pct": 0.17808478299734531,
+              "ci95_pct": [
+                -0.07164094661074039,
+                0.5111196977734433
+              ]
+            },
+            "cache_vs_teacher": {
+              "median_pct": 0.8816671522769659,
+              "ci95_pct": [
+                0.5728246367754153,
+                1.1616159760568845
+              ]
+            },
+            "cache_vs_fixed": {
+              "median_pct": -4.259159969465015,
+              "ci95_pct": [
+                -4.502988681608599,
+                -3.844704085000694
+              ]
+            },
+            "fair_teacher": true,
+            "cache_within_teacher_upper_5pct": true
+          }
+        },
+        "rows": [
+          {
+            "order": [
+              "teacher_a",
+              "teacher_b",
+              "native_optimized",
+              "packed_cache"
+            ],
+            "roles": {
+              "teacher_a": {
+                "ttft_ms": 38.295515812933445,
+                "wall_ms": 1114.2995106056333,
+                "decode_ms_per_step": 34.70980628363548,
+                "ttft_cuda_ms": 38.245887756347656,
+                "cuda_ms": 1114.2452392578125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.54297348111868,
+                "wall_ms": 1115.0997402146459,
+                "decode_ms_per_step": 34.792153765597654,
+                "ttft_cuda_ms": 36.495487213134766,
+                "cuda_ms": 1115.0440673828125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 39.934647269546986,
+                "wall_ms": 1174.0811532363296,
+                "decode_ms_per_step": 36.58537116021879,
+                "ttft_cuda_ms": 39.885215759277344,
+                "cuda_ms": 1174.02294921875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 40.817447938025,
+                "wall_ms": 1124.1652313619852,
+                "decode_ms_per_step": 34.94670269109549,
+                "ttft_cuda_ms": 40.775455474853516,
+                "cuda_ms": 1124.1085205078125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_a",
+              "teacher_b",
+              "packed_cache",
+              "native_optimized"
+            ],
+            "roles": {
+              "teacher_a": {
+                "ttft_ms": 38.026558235287666,
+                "wall_ms": 1124.0966254845262,
+                "decode_ms_per_step": 35.034518298362535,
+                "ttft_cuda_ms": 37.96345520019531,
+                "cuda_ms": 1124.02490234375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.67717147618532,
+                "wall_ms": 1116.5835475549102,
+                "decode_ms_per_step": 34.83568955092661,
+                "ttft_cuda_ms": 36.623905181884766,
+                "cuda_ms": 1116.525390625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 40.898134000599384,
+                "wall_ms": 1131.7094648256898,
+                "decode_ms_per_step": 35.187462284680336,
+                "ttft_cuda_ms": 40.84400177001953,
+                "cuda_ms": 1131.6558837890625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 42.03635733574629,
+                "wall_ms": 1184.0943954885006,
+                "decode_ms_per_step": 36.8405818758953,
+                "ttft_cuda_ms": 41.984737396240234,
+                "cuda_ms": 1184.0455322265625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_a",
+              "native_optimized",
+              "teacher_b",
+              "packed_cache"
+            ],
+            "roles": {
+              "teacher_a": {
+                "ttft_ms": 37.01775148510933,
+                "wall_ms": 1149.2984229698777,
+                "decode_ms_per_step": 35.88002166079898,
+                "ttft_cuda_ms": 36.95497512817383,
+                "cuda_ms": 1149.227783203125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 39.090972393751144,
+                "wall_ms": 1196.5340161696076,
+                "decode_ms_per_step": 37.336872379866335,
+                "ttft_cuda_ms": 39.016414642333984,
+                "cuda_ms": 1196.48193359375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.527843214571476,
+                "wall_ms": 1141.704075038433,
+                "decode_ms_per_step": 35.650846187866506,
+                "ttft_cuda_ms": 36.48179244995117,
+                "cuda_ms": 1141.6480712890625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 40.59192817658186,
+                "wall_ms": 1146.3032392784953,
+                "decode_ms_per_step": 35.66810680973914,
+                "ttft_cuda_ms": 40.545440673828125,
+                "cuda_ms": 1146.2542724609375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_a",
+              "native_optimized",
+              "packed_cache",
+              "teacher_b"
+            ],
+            "roles": {
+              "teacher_a": {
+                "ttft_ms": 37.413135170936584,
+                "wall_ms": 1117.143401876092,
+                "decode_ms_per_step": 34.83000860339211,
+                "ttft_cuda_ms": 37.34918212890625,
+                "cuda_ms": 1117.076171875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 41.98481887578964,
+                "wall_ms": 1176.9820703193545,
+                "decode_ms_per_step": 36.61281456269564,
+                "ttft_cuda_ms": 41.9334716796875,
+                "cuda_ms": 1176.9224853515625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 41.39587935060263,
+                "wall_ms": 1130.7692667469382,
+                "decode_ms_per_step": 35.14107701278502,
+                "ttft_cuda_ms": 41.35084915161133,
+                "cuda_ms": 1130.71923828125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.51072736829519,
+                "wall_ms": 1116.862054914236,
+                "decode_ms_per_step": 34.85004282406261,
+                "ttft_cuda_ms": 36.45951843261719,
+                "cuda_ms": 1116.8038330078125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_a",
+              "packed_cache",
+              "teacher_b",
+              "native_optimized"
+            ],
+            "roles": {
+              "teacher_a": {
+                "ttft_ms": 37.15788573026657,
+                "wall_ms": 1117.149593308568,
+                "decode_ms_per_step": 34.838442179945204,
+                "ttft_cuda_ms": 37.09187316894531,
+                "cuda_ms": 1117.0791015625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 41.06680117547512,
+                "wall_ms": 1129.4611897319555,
+                "decode_ms_per_step": 35.10949640504776,
+                "ttft_cuda_ms": 41.019039154052734,
+                "cuda_ms": 1129.373046875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.89235728234053,
+                "wall_ms": 1115.2099817991257,
+                "decode_ms_per_step": 34.78443950054146,
+                "ttft_cuda_ms": 36.84678268432617,
+                "cuda_ms": 1115.155517578125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 40.96359759569168,
+                "wall_ms": 1173.4517253935337,
+                "decode_ms_per_step": 36.53187509025297,
+                "ttft_cuda_ms": 40.91059112548828,
+                "cuda_ms": 1173.39501953125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_a",
+              "packed_cache",
+              "native_optimized",
+              "teacher_b"
+            ],
+            "roles": {
+              "teacher_a": {
+                "ttft_ms": 37.152606062591076,
+                "wall_ms": 1115.22479634732,
+                "decode_ms_per_step": 34.77652226724932,
+                "ttft_cuda_ms": 37.0827522277832,
+                "cuda_ms": 1115.1585693359375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 41.52315855026245,
+                "wall_ms": 1141.4608880877495,
+                "decode_ms_per_step": 35.48186224314474,
+                "ttft_cuda_ms": 41.467552185058594,
+                "cuda_ms": 1141.39697265625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 39.13136385381222,
+                "wall_ms": 1171.6677034273744,
+                "decode_ms_per_step": 36.533430308824585,
+                "ttft_cuda_ms": 39.05952072143555,
+                "cuda_ms": 1171.6116943359375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 39.18508626520634,
+                "wall_ms": 1125.0523710623384,
+                "decode_ms_per_step": 35.027976928939744,
+                "ttft_cuda_ms": 39.133087158203125,
+                "cuda_ms": 1125.0018310546875,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_b",
+              "teacher_a",
+              "native_optimized",
+              "packed_cache"
+            ],
+            "roles": {
+              "teacher_b": {
+                "ttft_ms": 37.469666451215744,
+                "wall_ms": 1121.8591080978513,
+                "decode_ms_per_step": 34.98030456924631,
+                "ttft_cuda_ms": 37.40227127075195,
+                "cuda_ms": 1121.7867431640625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.23492769151926,
+                "wall_ms": 1118.3971436694264,
+                "decode_ms_per_step": 34.84394245090023,
+                "ttft_cuda_ms": 38.18150329589844,
+                "cuda_ms": 1118.3092041015625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 38.32653257995844,
+                "wall_ms": 1174.6419994160533,
+                "decode_ms_per_step": 36.65533763987403,
+                "ttft_cuda_ms": 38.255008697509766,
+                "cuda_ms": 1174.586669921875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 40.31772445887327,
+                "wall_ms": 1129.8512453213334,
+                "decode_ms_per_step": 35.14624260846646,
+                "ttft_cuda_ms": 40.270145416259766,
+                "cuda_ms": 1129.798583984375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_b",
+              "teacher_a",
+              "packed_cache",
+              "native_optimized"
+            ],
+            "roles": {
+              "teacher_b": {
+                "ttft_ms": 38.19155599921942,
+                "wall_ms": 1112.6812752336264,
+                "decode_ms_per_step": 34.66095868498087,
+                "ttft_cuda_ms": 38.13017654418945,
+                "cuda_ms": 1112.6134033203125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 35.82653496414423,
+                "wall_ms": 1113.5023813694715,
+                "decode_ms_per_step": 34.76373698081701,
+                "ttft_cuda_ms": 35.7786865234375,
+                "cuda_ms": 1113.447265625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 41.910720989108086,
+                "wall_ms": 1126.0140193626285,
+                "decode_ms_per_step": 34.9710741410813,
+                "ttft_cuda_ms": 41.859039306640625,
+                "cuda_ms": 1125.95947265625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 39.59465213119984,
+                "wall_ms": 1205.6821417063475,
+                "decode_ms_per_step": 37.615725470166055,
+                "ttft_cuda_ms": 39.54636764526367,
+                "cuda_ms": 1205.6221923828125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_b",
+              "native_optimized",
+              "teacher_a",
+              "packed_cache"
+            ],
+            "roles": {
+              "teacher_b": {
+                "ttft_ms": 46.968198381364346,
+                "wall_ms": 1155.7591212913394,
+                "decode_ms_per_step": 35.76744912612823,
+                "ttft_cuda_ms": 46.88412857055664,
+                "cuda_ms": 1155.6776123046875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 41.03689827024937,
+                "wall_ms": 1195.841921493411,
+                "decode_ms_per_step": 37.25177494268264,
+                "ttft_cuda_ms": 40.98432159423828,
+                "cuda_ms": 1195.7923583984375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 36.59745492041111,
+                "wall_ms": 1124.7290214523673,
+                "decode_ms_per_step": 35.10101827522439,
+                "ttft_cuda_ms": 36.550689697265625,
+                "cuda_ms": 1124.67333984375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 40.50415754318237,
+                "wall_ms": 1136.703411117196,
+                "decode_ms_per_step": 35.361266244323026,
+                "ttft_cuda_ms": 40.451263427734375,
+                "cuda_ms": 1136.646484375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_b",
+              "native_optimized",
+              "packed_cache",
+              "teacher_a"
+            ],
+            "roles": {
+              "teacher_b": {
+                "ttft_ms": 37.91519347578287,
+                "wall_ms": 1132.6295789331198,
+                "decode_ms_per_step": 35.31336727281732,
+                "ttft_cuda_ms": 37.84473419189453,
+                "cuda_ms": 1132.5574951171875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 43.28993521630764,
+                "wall_ms": 1183.1099148839712,
+                "decode_ms_per_step": 36.76838644089237,
+                "ttft_cuda_ms": 43.23676681518555,
+                "cuda_ms": 1183.05126953125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 38.71230874210596,
+                "wall_ms": 1132.2032557800412,
+                "decode_ms_per_step": 35.27390151735275,
+                "ttft_cuda_ms": 38.64217758178711,
+                "cuda_ms": 1132.152587890625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.54702413082123,
+                "wall_ms": 1126.4426782727242,
+                "decode_ms_per_step": 35.0934081981259,
+                "ttft_cuda_ms": 38.4956169128418,
+                "cuda_ms": 1126.3846435546875,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_b",
+              "packed_cache",
+              "teacher_a",
+              "native_optimized"
+            ],
+            "roles": {
+              "teacher_b": {
+                "ttft_ms": 37.669459357857704,
+                "wall_ms": 1132.4705658480525,
+                "decode_ms_per_step": 35.316164725490154,
+                "ttft_cuda_ms": 37.594398498535156,
+                "cuda_ms": 1132.3876953125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 43.35250984877348,
+                "wall_ms": 1146.1805803701282,
+                "decode_ms_per_step": 35.57509904907596,
+                "ttft_cuda_ms": 43.30223846435547,
+                "cuda_ms": 1146.1260986328125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.60122989863157,
+                "wall_ms": 1135.6479646638036,
+                "decode_ms_per_step": 35.388604347263616,
+                "ttft_cuda_ms": 38.549537658691406,
+                "cuda_ms": 1135.5953369140625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 40.70117976516485,
+                "wall_ms": 1187.7350518479943,
+                "decode_ms_per_step": 37.00109264783321,
+                "ttft_cuda_ms": 40.65212631225586,
+                "cuda_ms": 1187.679443359375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "teacher_b",
+              "packed_cache",
+              "native_optimized",
+              "teacher_a"
+            ],
+            "roles": {
+              "teacher_b": {
+                "ttft_ms": 40.697178803384304,
+                "wall_ms": 1144.217417575419,
+                "decode_ms_per_step": 35.597427057162406,
+                "ttft_cuda_ms": 40.61097717285156,
+                "cuda_ms": 1144.1234130859375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 42.691487818956375,
+                "wall_ms": 1142.1009693294764,
+                "decode_ms_per_step": 35.464821984210325,
+                "ttft_cuda_ms": 42.6396484375,
+                "cuda_ms": 1142.010009765625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 39.36455398797989,
+                "wall_ms": 1182.797177694738,
+                "decode_ms_per_step": 36.88492334537929,
+                "ttft_cuda_ms": 39.314430236816406,
+                "cuda_ms": 1182.7412109375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.223959505558014,
+                "wall_ms": 1126.9366573542356,
+                "decode_ms_per_step": 35.11976444673154,
+                "ttft_cuda_ms": 38.17808151245117,
+                "cuda_ms": 1126.8876953125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "native_optimized",
+              "teacher_a",
+              "teacher_b",
+              "packed_cache"
+            ],
+            "roles": {
+              "native_optimized": {
+                "ttft_ms": 40.79844430088997,
+                "wall_ms": 1191.8416200205684,
+                "decode_ms_per_step": 37.13042502321543,
+                "ttft_cuda_ms": 40.72768020629883,
+                "cuda_ms": 1191.7652587890625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 39.32253085076809,
+                "wall_ms": 1132.1893418207765,
+                "decode_ms_per_step": 35.25376809580672,
+                "ttft_cuda_ms": 39.276737213134766,
+                "cuda_ms": 1132.1033935546875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.88727132976055,
+                "wall_ms": 1128.2683489844203,
+                "decode_ms_per_step": 35.20584121466644,
+                "ttft_cuda_ms": 36.8389778137207,
+                "cuda_ms": 1128.209716796875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 42.24757011979818,
+                "wall_ms": 1144.0017512068152,
+                "decode_ms_per_step": 35.54045745441991,
+                "ttft_cuda_ms": 42.2031364440918,
+                "cuda_ms": 1143.950439453125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "native_optimized",
+              "teacher_a",
+              "packed_cache",
+              "teacher_b"
+            ],
+            "roles": {
+              "native_optimized": {
+                "ttft_ms": 39.9099150672555,
+                "wall_ms": 1189.830626361072,
+                "decode_ms_per_step": 37.094216493348924,
+                "ttft_cuda_ms": 39.82988739013672,
+                "cuda_ms": 1189.750732421875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 37.47974708676338,
+                "wall_ms": 1126.6346173360944,
+                "decode_ms_per_step": 35.13402807255906,
+                "ttft_cuda_ms": 37.429439544677734,
+                "cuda_ms": 1126.5869140625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 38.522178307175636,
+                "wall_ms": 1136.2375738099217,
+                "decode_ms_per_step": 35.41017404847568,
+                "ttft_cuda_ms": 38.4477424621582,
+                "cuda_ms": 1136.1763916015625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.593218334019184,
+                "wall_ms": 1116.173742339015,
+                "decode_ms_per_step": 34.82517819370954,
+                "ttft_cuda_ms": 36.54780960083008,
+                "cuda_ms": 1116.1181640625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "native_optimized",
+              "teacher_b",
+              "teacher_a",
+              "packed_cache"
+            ],
+            "roles": {
+              "native_optimized": {
+                "ttft_ms": 42.513301596045494,
+                "wall_ms": 1193.4794411063194,
+                "decode_ms_per_step": 37.127939984202385,
+                "ttft_cuda_ms": 42.43766403198242,
+                "cuda_ms": 1193.3988037109375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 38.88398129492998,
+                "wall_ms": 1128.6454889923334,
+                "decode_ms_per_step": 35.15359702249688,
+                "ttft_cuda_ms": 38.83292770385742,
+                "cuda_ms": 1128.55712890625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 37.293932400643826,
+                "wall_ms": 1130.683271214366,
+                "decode_ms_per_step": 35.270623832700714,
+                "ttft_cuda_ms": 37.24300765991211,
+                "cuda_ms": 1130.6300048828125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 40.77432304620743,
+                "wall_ms": 1132.8863305971026,
+                "decode_ms_per_step": 35.22941959841597,
+                "ttft_cuda_ms": 40.723777770996094,
+                "cuda_ms": 1132.828369140625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "native_optimized",
+              "teacher_b",
+              "packed_cache",
+              "teacher_a"
+            ],
+            "roles": {
+              "native_optimized": {
+                "ttft_ms": 40.66702350974083,
+                "wall_ms": 1178.4364506602287,
+                "decode_ms_per_step": 36.70223958549961,
+                "ttft_cuda_ms": 40.601600646972656,
+                "cuda_ms": 1178.361328125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 37.60808892548084,
+                "wall_ms": 1119.3524729460478,
+                "decode_ms_per_step": 34.89498012969571,
+                "ttft_cuda_ms": 37.56195068359375,
+                "cuda_ms": 1119.3033447265625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 39.235180243849754,
+                "wall_ms": 1128.1351568177342,
+                "decode_ms_per_step": 35.12580569593176,
+                "ttft_cuda_ms": 39.182334899902344,
+                "cuda_ms": 1128.0836181640625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.6474821716547,
+                "wall_ms": 1117.3316594213247,
+                "decode_ms_per_step": 34.79626378224742,
+                "ttft_cuda_ms": 38.601566314697266,
+                "cuda_ms": 1117.27880859375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "native_optimized",
+              "packed_cache",
+              "teacher_a",
+              "teacher_b"
+            ],
+            "roles": {
+              "native_optimized": {
+                "ttft_ms": 42.74274222552776,
+                "wall_ms": 1188.0811611190438,
+                "decode_ms_per_step": 36.94640060946826,
+                "ttft_cuda_ms": 42.673057556152344,
+                "cuda_ms": 1188.0106201171875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 40.66748637706041,
+                "wall_ms": 1133.4070842713118,
+                "decode_ms_per_step": 35.249664448201656,
+                "ttft_cuda_ms": 40.62166213989258,
+                "cuda_ms": 1133.349365234375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 36.42538469284773,
+                "wall_ms": 1118.5253681614995,
+                "decode_ms_per_step": 34.906451079633925,
+                "ttft_cuda_ms": 36.38108825683594,
+                "cuda_ms": 1118.470947265625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 37.65413910150528,
+                "wall_ms": 1116.0753462463617,
+                "decode_ms_per_step": 34.78778087564053,
+                "ttft_cuda_ms": 37.596927642822266,
+                "cuda_ms": 1116.0172119140625,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "native_optimized",
+              "packed_cache",
+              "teacher_b",
+              "teacher_a"
+            ],
+            "roles": {
+              "native_optimized": {
+                "ttft_ms": 42.889188043773174,
+                "wall_ms": 1180.514357984066,
+                "decode_ms_per_step": 36.69758612710622,
+                "ttft_cuda_ms": 42.825984954833984,
+                "cuda_ms": 1180.4473876953125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "packed_cache": {
+                "ttft_ms": 40.68613983690739,
+                "wall_ms": 1127.3845927789807,
+                "decode_ms_per_step": 35.05478880458301,
+                "ttft_cuda_ms": 40.63395309448242,
+                "cuda_ms": 1127.3330078125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.69775277376175,
+                "wall_ms": 1117.481636814773,
+                "decode_ms_per_step": 34.86399625938746,
+                "ttft_cuda_ms": 36.650657653808594,
+                "cuda_ms": 1117.431396484375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 37.63957228511572,
+                "wall_ms": 1117.453083395958,
+                "decode_ms_per_step": 34.83269390680136,
+                "ttft_cuda_ms": 37.58921432495117,
+                "cuda_ms": 1117.3968505859375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "packed_cache",
+              "teacher_a",
+              "teacher_b",
+              "native_optimized"
+            ],
+            "roles": {
+              "packed_cache": {
+                "ttft_ms": 39.89565186202526,
+                "wall_ms": 1125.4584807902575,
+                "decode_ms_per_step": 35.018155771878455,
+                "ttft_cuda_ms": 39.82953643798828,
+                "cuda_ms": 1125.3905029296875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 37.293544970452785,
+                "wall_ms": 1122.6628422737122,
+                "decode_ms_per_step": 35.01191281623417,
+                "ttft_cuda_ms": 37.24860763549805,
+                "cuda_ms": 1122.6065673828125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 38.449897430837154,
+                "wall_ms": 1116.246803663671,
+                "decode_ms_per_step": 34.767642136543024,
+                "ttft_cuda_ms": 38.40435028076172,
+                "cuda_ms": 1116.1893310546875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 40.863861329853535,
+                "wall_ms": 1181.3428588211536,
+                "decode_ms_per_step": 36.78964508036452,
+                "ttft_cuda_ms": 40.81327819824219,
+                "cuda_ms": 1181.2872314453125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "packed_cache",
+              "teacher_a",
+              "native_optimized",
+              "teacher_b"
+            ],
+            "roles": {
+              "packed_cache": {
+                "ttft_ms": 39.90573715418577,
+                "wall_ms": 1124.5119664818048,
+                "decode_ms_per_step": 34.98729772024578,
+                "ttft_cuda_ms": 39.837120056152344,
+                "cuda_ms": 1124.441650390625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 40.22003896534443,
+                "wall_ms": 1140.208343975246,
+                "decode_ms_per_step": 35.48349370999682,
+                "ttft_cuda_ms": 40.16304016113281,
+                "cuda_ms": 1140.152099609375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 40.624125860631466,
+                "wall_ms": 1179.9653768539429,
+                "decode_ms_per_step": 36.7529435804294,
+                "ttft_cuda_ms": 40.573951721191406,
+                "cuda_ms": 1179.9178466796875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 38.07334788143635,
+                "wall_ms": 1119.7475111111999,
+                "decode_ms_per_step": 34.892714942895594,
+                "ttft_cuda_ms": 38.02956771850586,
+                "cuda_ms": 1119.69287109375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "packed_cache",
+              "teacher_b",
+              "teacher_a",
+              "native_optimized"
+            ],
+            "roles": {
+              "packed_cache": {
+                "ttft_ms": 39.81013409793377,
+                "wall_ms": 1126.7692176625133,
+                "decode_ms_per_step": 35.06319624401869,
+                "ttft_cuda_ms": 39.74409484863281,
+                "cuda_ms": 1126.698486328125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 39.567784406244755,
+                "wall_ms": 1119.7940818965435,
+                "decode_ms_per_step": 34.84600959646125,
+                "ttft_cuda_ms": 39.51811218261719,
+                "cuda_ms": 1119.7030029296875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 36.84637788683176,
+                "wall_ms": 1141.1856515333056,
+                "decode_ms_per_step": 35.62384753698303,
+                "ttft_cuda_ms": 36.796993255615234,
+                "cuda_ms": 1141.0234375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 40.02474807202816,
+                "wall_ms": 1184.1507963836193,
+                "decode_ms_per_step": 36.90729188101907,
+                "ttft_cuda_ms": 39.966880798339844,
+                "cuda_ms": 1184.0880126953125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "packed_cache",
+              "teacher_b",
+              "native_optimized",
+              "teacher_a"
+            ],
+            "roles": {
+              "packed_cache": {
+                "ttft_ms": 41.0942817106843,
+                "wall_ms": 1154.661194421351,
+                "decode_ms_per_step": 35.92151331324731,
+                "ttft_cuda_ms": 41.01939010620117,
+                "cuda_ms": 1154.5804443359375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.449975334107876,
+                "wall_ms": 1131.9921324029565,
+                "decode_ms_per_step": 35.340069582866086,
+                "ttft_cuda_ms": 36.40425491333008,
+                "cuda_ms": 1131.9310302734375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 39.99267611652613,
+                "wall_ms": 1181.3991460949183,
+                "decode_ms_per_step": 36.819563547690066,
+                "ttft_cuda_ms": 39.94643020629883,
+                "cuda_ms": 1181.341064453125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.2407046854496,
+                "wall_ms": 1137.7746667712927,
+                "decode_ms_per_step": 35.4688374866401,
+                "ttft_cuda_ms": 38.19251251220703,
+                "cuda_ms": 1137.716552734375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "packed_cache",
+              "native_optimized",
+              "teacher_a",
+              "teacher_b"
+            ],
+            "roles": {
+              "packed_cache": {
+                "ttft_ms": 46.46241758018732,
+                "wall_ms": 1134.8830349743366,
+                "decode_ms_per_step": 35.11034249658546,
+                "ttft_cuda_ms": 46.390689849853516,
+                "cuda_ms": 1134.816162109375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 39.8910203948617,
+                "wall_ms": 1178.1083894893527,
+                "decode_ms_per_step": 36.71668932562874,
+                "ttft_cuda_ms": 39.84431838989258,
+                "cuda_ms": 1178.0582275390625,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 38.23012858629227,
+                "wall_ms": 1118.762170895934,
+                "decode_ms_per_step": 34.85587233256909,
+                "ttft_cuda_ms": 38.17977523803711,
+                "cuda_ms": 1118.7088623046875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 39.9181954562664,
+                "wall_ms": 1126.2801587581635,
+                "decode_ms_per_step": 35.043934300061196,
+                "ttft_cuda_ms": 39.86355209350586,
+                "cuda_ms": 1126.2249755859375,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          },
+          {
+            "order": [
+              "packed_cache",
+              "native_optimized",
+              "teacher_b",
+              "teacher_a"
+            ],
+            "roles": {
+              "packed_cache": {
+                "ttft_ms": 39.89614639431238,
+                "wall_ms": 1127.0185699686408,
+                "decode_ms_per_step": 35.06846527659124,
+                "ttft_cuda_ms": 39.831390380859375,
+                "cuda_ms": 1126.9432373046875,
+                "request_peak_extra_bytes": 61049344
+              },
+              "native_optimized": {
+                "ttft_ms": 43.228826485574245,
+                "wall_ms": 1172.0860814675689,
+                "decode_ms_per_step": 36.4147501607095,
+                "ttft_cuda_ms": 43.17977523803711,
+                "cuda_ms": 1172.0032958984375,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_b": {
+                "ttft_ms": 36.417290568351746,
+                "wall_ms": 1114.2293429002166,
+                "decode_ms_per_step": 34.768130720382736,
+                "ttft_cuda_ms": 36.36652755737305,
+                "cuda_ms": 1114.1719970703125,
+                "request_peak_extra_bytes": 61049344
+              },
+              "teacher_a": {
+                "ttft_ms": 36.312428303062916,
+                "wall_ms": 1122.6309351623058,
+                "decode_ms_per_step": 35.04253247933042,
+                "ttft_cuda_ms": 36.261470794677734,
+                "cuda_ms": 1122.571533203125,
+                "request_peak_extra_bytes": 61049344
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "packed_cache_device_bytes": 58971492,
+    "teacher_storage": [
+      3087428608,
+      3087429120
+    ],
+    "student_storage": [
+      2992314880,
+      2997520064
+    ]
+  }
+}

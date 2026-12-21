@@ -1,0 +1,12 @@
+{
+  "construction_sha256": "8d379d71bf9d761df9e461a5332603a06906d218324135bc0d14bf21987dc822",
+  "transient_dictionary_workspace_excluded": true,
+  "added_runtime_buffers_by_name_bytes": {
+    "dictionary_bfloat16": 786432,
+    "index_buffer_int64": 805440,
+    "scaled_amplitude_float32": 402720
+  },
+  "added_native_buffers_bytes": 1994592,
+  "prior_estimate_bytes": 1591872,
+  "reason": "torch.sum of the unpacked integer words promotes int32 to int64. The index buffer consumes eight bytes per element; the amplitude buffer is float32. Original persistent payload and all scored arithmetic are unchanged."
+}

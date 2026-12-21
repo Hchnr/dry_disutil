@@ -1,0 +1,102 @@
+{
+  "source_protocol_sha256": "056dee0ccf0817e742c7e2c8cd8cabcebb981c23853bcbd68460d23b8f9217e0",
+  "source_result_sha256": "374fcc4559851396005a42ec5d41fed27fa6fc806161f176fa5339b246531ab9",
+  "source_construction_sha256": "6e577352625a5dfd1a19601612c53bff81c3aee440fad16ec92af8a142e9993b",
+  "code_sha256": "ab40dcc9642f5a9fa2be0cd9ca27475e59007a68c91c1658563e769e20f4240b",
+  "same_budget_center": {
+    "parameters": 444487552,
+    "weight_sha256": "ca91f965054dd4be1364de097fc90a9d9d14c798be6687c912a3e710b3dbc4d7",
+    "role": "matched_local",
+    "dose_bf16": 90.42566080763936,
+    "coefficients": [
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875,
+      0.30846405029296875
+    ]
+  },
+  "calibration": {
+    "source_sha256": "a8e19ce553265099e846ecc20c4f759df1ef9e39a99087ea9ca345c17ce2c9b5",
+    "domains": {
+      "wiki": {
+        "documents": [
+          "train-0000",
+          "train-0001",
+          "train-0002"
+        ],
+        "tokens": 1536,
+        "positions_per_document": 96,
+        "tokens_sha256": "ce0e15433971e0915c852eae1b047ac4bfddcf7d3c47ee6654e38d29ca295905"
+      },
+      "web": {
+        "documents": [
+          "c4-train-00000-000015",
+          "c4-train-00000-000063",
+          "c4-train-00000-000133"
+        ],
+        "tokens": 1536,
+        "positions_per_document": 96,
+        "tokens_sha256": "ce4c00a61f4fb031d699f2a72ce4163d42e17eeb3a6f512664a58e77ee871b49"
+      }
+    }
+  },
+  "heldout": {
+    "wiki_pg19_test": {
+      "sha256": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+      "limit": null
+    },
+    "wiki_c4_confirmation": {
+      "sha256": "95d52901c48ba7dcd65ff6ec7fb5ca0505d0249cfd07c81515bbc8b6af8a1a45",
+      "limit": null
+    }
+  },
+  "selection": "For each of two fixed rounds, test plus/minus 0.10 in leading or remaining directions shared by four adjacent layers. Keep rounded physical dose fixed; accept a move only when exact full-vocabulary teacher KL decreases by 0.00005 in each training domain. Tie-break by worst observed absolute improvement, then average improvement, then index.",
+  "delta": 0.1,
+  "steps": 2,
+  "minimum_gain_each_domain": 5e-05,
+  "heldout_gate": "Require teacher-relative 95% upper <= 1.05 for quality, and upper below 1 vs the physical local repair in each group for an improved method."
+}

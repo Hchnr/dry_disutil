@@ -1,0 +1,49 @@
+{
+  "original_file": "bitmap_protocol.json",
+  "original_sha256": "f225f902f6b1fc8087154f722aa415e1fcd193050f87d89afea3581aeb2c6b86",
+  "omitted_payload_fields": {
+    "input_ids": 3
+  },
+  "public_evidence": {
+    "source_sha256": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/bench_qwen15b_down_tile_bitmap.py": "9ad33418b16c24262934876d63a8841670727421b1c51e3028de934da8da19f2",
+      "src/drydistill/qwen_down_tile_rank_bitmap.py": "6c27ead2599b4111f5d98df75b62fc13a7c5d88c662953aa1e00da97834e79c9",
+      "reports/query_compact/qwen15b_rank128_sparse_down_closed_form/plan.json": "48e0d68778bb5d6b2b455ebe40a1bf182478a341c7eabb57b76d25054fb981d1",
+      "reports/query_compact/qwen15b_rank128_sparse_down_closed_form/construction.json": "3a00dea0d747dbc0b35f2fd60ee711cda952ede4c37cefe7aeaa82e38f8dfbb9",
+      "reports/query_compact/qwen15b_rank128_sparse_down_closed_form/static_rank_transfer.json": "3b89816a5fea3aab41875c2e4efc8cd9b6e92676e2e056c3f4bf7364f6e461f2",
+      "/tmp/dry_disutil_20261218/qwen15b_rank128_sparse_down_closed_form/sparse_down_closed_form/down_tile_indices.safetensors": "353d7beebd221a204cf23e5bf1fb1bc8857e69c549fc31c623480f1523cfca60"
+    },
+    "workloads": {
+      "C4_B1": [
+        {
+          "id": "c4-val-4-001176",
+          "host": "usakochan.net",
+          "source_text_sha256": "ff18037aa80a55d85784737ad25cb476bb0854a2553be0ae5620a10c8dc372a3",
+          "normalized_prefix_sha256": "f1eff4236710fde69ded23c3a81d5c034a5c483ec960e2af0f18ce18bb8baac3",
+          "source": "/tmp/dry_disutil_20261218/qwen15b_anchor_ffn/c4_validation_shard04.gz"
+        }
+      ],
+      "ZH_AR_B2": [
+        {
+          "id": "wiki40b-zh-test-9515",
+          "host": null,
+          "source_text_sha256": "12bb72cadab3876c09ea5643a21fc82ee1e376b386b8acc0736478796d38ddbb",
+          "normalized_prefix_sha256": "4dca5d4a09fe42bf1f49a1fee31da0130310d0099bb3eaab579acaa79d04d2bd",
+          "source": "data/wiki40b_body_exchange_native_utf8/zh.jsonl"
+        },
+        {
+          "id": "wiki40b-ar-test-782",
+          "host": null,
+          "source_text_sha256": "63cf015e8cf818e1ef2862127cb6829683fee169495feb509e88e38b783f405c",
+          "normalized_prefix_sha256": "c0be255c57ddab90ff892951e4ccb0a9d1f794b49aa8a8b2e79e583be543795c",
+          "source": "data/wiki40b_body_exchange_native_utf8/ar.jsonl"
+        }
+      ]
+    },
+    "prefix": 128,
+    "predicted_steps": 8,
+    "balanced_pairs": 8,
+    "device": "cuda:1",
+    "scope": "Same-weight BF16 parity and controlled request-latency diagnostic for index representation only. Both routes unpack the same temporary dense matrix for the same native GEMM and use the original vocabulary."
+  }
+}

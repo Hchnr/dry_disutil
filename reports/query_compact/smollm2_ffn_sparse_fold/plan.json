@@ -1,0 +1,116 @@
+{
+  "rule": "One fixed primary sparse fold and a physical no-repair control. Exactly 2731 FFN channels uniformly spread via floor((layer+1)*2731/32)-floor(layer*2731/32); 85 or 86 per layer and 960 more parameters removed than the 8192-row prior mixed study, below one 2880-parameter channel. Retain native shared vocabulary and all attention weights. Use the existing four-doc/2048-token nested ordering with no retuning. New calibration is one BF16 forward on the same four fixed WikiText-2 train documents, three fit fold coefficients; fourth gates local replay only, and was already used for original ranking. Per-token channel responses are weighted by full-block output norm. At most eight sign-consistent neighbours per removed channel chosen by maximum minimum absolute correlation across three fit documents. Fit standardized no-intercept ridge 0.15 and fold to original retained down columns, cap update to 10% original column norm before BF16 cast. Accept layer iff held-out-of-fit fourth-document BF16 projected relative block MSE decreases by at least 2%. No backwards, no new tokens, no parameter optimization. Only the fixed sparse fold qualifies this stage on two paired <=2% upper bounds against the teacher, then evaluate fresh PG-19/C4 and the 14256 existing general MCQ items with paired accuracy. No heldout tuning.",
+  "teacher": {
+    "path": "data/models/smollm2-360m",
+    "parameters": 361821120,
+    "files": {
+      "config.json": "34f7801487078de7e434e19162c497e5cc6ff397080e40e8586627cb68a5168a",
+      "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "model.safetensors": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f",
+      "source.json": "3a1fa6c0cca488076709f6b350aa102257b5131fd3322170bb5fadfbca241664"
+    }
+  },
+  "outputs": {
+    "no_fold": "/tmp/dry_disutil_20261218/smollm2_ffn_sparse_fold/no_fold",
+    "fold": "/tmp/dry_disutil_20261218/smollm2_ffn_sparse_fold/fold"
+  },
+  "expected_parameters": 353955840,
+  "removed_ffn_channels": 2731,
+  "frozen_ffn_order": "reports/query_compact/smollm2_joint_vocab_ffn/construction.json",
+  "calibration": {
+    "path": "data/eval/wiki_train.jsonl",
+    "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "source_split": "train",
+    "dataset_sha256": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "documents": [
+      {
+        "id": "train-0000",
+        "text_sha256": "f3a9ae3686a2c64c70212770b06836d08e81dbb5bf81d7158459008c041935fb",
+        "input_ids_sha256": "36830e2fa334b2f597a7649630a4857ed5c0bf8f409fe48c5c12355ba6b6a684"
+      },
+      {
+        "id": "train-0001",
+        "text_sha256": "65f085f7dfb80e45298333c99c54cb232bfe5d8fae3d7b064ac1f81207eecac3",
+        "input_ids_sha256": "e5866cc698ce1cb09c7ea6cd75daf368adcb27bf349db3a13ac8b089b66f67d6"
+      },
+      {
+        "id": "train-0002",
+        "text_sha256": "630d2265952215dc960026317255ce6cd6edeb00cb387f103c1b4ccdd6e81754",
+        "input_ids_sha256": "a3bfbdc7c79305132302cca8af5ca1218317bb485276a748b89f4ce427907bdc"
+      },
+      {
+        "id": "train-0003",
+        "text_sha256": "230f909aedcfc18015ff6874e35f89d672927ff1c8d96a1536afb1397661cbd2",
+        "input_ids_sha256": "8db525de1a44d8e1abeb28d7f6fe891d17670c4722a05fcb49641b007344b5a6"
+      }
+    ],
+    "tokens_per_document": 512,
+    "total_tokens": 2048,
+    "head_chunk": 256,
+    "prepend_special_tokens": false
+  },
+  "fold": {
+    "ridge": 0.15,
+    "column_cap_fraction": 0.1,
+    "minimum_relative_replay_improvement": 0.02,
+    "neighbours": 8
+  },
+  "development": {
+    "wikitext2_test": {
+      "path": "data/eval/wiki_test.jsonl",
+      "documents": 60
+    },
+    "c4_hosts": {
+      "path": "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl",
+      "documents": 512
+    }
+  },
+  "holdout": {
+    "pg19_test": {
+      "path": "data/pg19/wiki_pg19_test.jsonl",
+      "documents": 100
+    },
+    "c4_fresh": {
+      "path": "data/smollm2_joint_vocab_ffn/wiki_c4_fresh.jsonl",
+      "documents": 256
+    }
+  },
+  "general_checks_after_development": {
+    "piqa": 1838,
+    "arc_easy": 2376,
+    "hellaswag": 10042
+  },
+  "byte_limit": 4096,
+  "context": 8192,
+  "tokens_per_batch": 8192,
+  "upper_bound_percent": 2.0,
+  "checksums": {
+    "reports/query_compact/smollm2_joint_vocab_ffn/plan.json": "18662516db1c111f94148c140a3ad994c4e1c75a67649f04b734fb5e1630e6cc",
+    "reports/query_compact/smollm2_joint_vocab_ffn/construction.json": "3cd7b6f5be465fe30730afe8795d29e24641647a6c723622d75779f4eaa90917",
+    "reports/query_compact/smollm2_joint_vocab_ffn/fresh_c4_manifest.json": "74e1d41cb4a149e5d5daacb52192c0ed411759a52611c2d0c8af12c7486d0c4e",
+    "scripts/smollm2_ffn_sparse_fold.py": "1efc57c5dbfdc870c0a9f47ef03cdb4065b3c6066ba8c9847c22f9a0a14fe369",
+    "scripts/smollm2_context_vocab_transfer.py": "acd9c910224c7402843346d4afc566e9e08a7e2655428997627e49a352c81718",
+    "scripts/olmo_bpe_weight_trim.py": "49ed3d52b661ba66b1d0abcdccc336db2cc6da47384fc799c0886fc6043a0f94",
+    "scripts/prepare_olmo_bpe_context_risk.py": "0f5f0fe78e1ccd45af51156af606d255f8cda2c8ad0892a89b9c05adc4b7055a",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/bpe_visibility.py": "76dc4ec88a8fd41c50a45a468180d38c0c260882c9421badb2001a65dd7157e2",
+    "data/eval/wiki_train.jsonl": "fecc5124f96eb3b3c4ab0c62b2080804c36f91223da460ae9fd9bcf25ddf79a4",
+    "data/eval/wiki_test.jsonl": "fb5e233d843c8a278daa88d7256a469a23f2cf2d676edeaf89687a319196f0f3",
+    "data/eval/manifest.json": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7",
+    "data/olmo3_reserved_c4_hosts/wiki_c4_confirmation.jsonl": "466382e112e233192b049a24d00ad04f956312a5e24fdc2386dbee375c1b127c",
+    "data/pg19/wiki_pg19_test.jsonl": "a532e542c86f584eaf3e536d32a831b1da44bb3a7bd1ae34bf4e049162e23e0b",
+    "data/smollm2_joint_vocab_ffn/wiki_c4_fresh.jsonl": "46662f13047239702d4dc012b16b42c74397aab8a70712397c52983d19f340c2",
+    "configs/eval.json": "143222f0daec4a23ae2f9cecc474ce3a05b282d1960168426477c1ab1c5cce58",
+    "data/eval/piqa.jsonl": "e1fbce1cb24def23191ca111d1d266332abb98860e0948b71dda41cddd07195f",
+    "data/eval/arc_easy.jsonl": "4b7fd03ace8e5389f1dce63b632ea5b89d7871265ca21694233f075c0f559b84",
+    "data/eval/hellaswag.jsonl": "3d34b737c1fe218c8b890cf71e26aff20dea7d8c6b83d0eea6780032535dfa78",
+    "data/models/smollm2-360m/tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "data/models/smollm2-360m/tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+    "data/models/smollm2-360m/merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+    "data/models/smollm2-360m/vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79",
+    "data/models/smollm2-360m/special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3"
+  }
+}
