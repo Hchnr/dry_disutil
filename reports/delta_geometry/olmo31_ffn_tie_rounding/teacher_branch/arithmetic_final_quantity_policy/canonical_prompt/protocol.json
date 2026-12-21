@@ -1,0 +1,62 @@
+{
+  "models": {
+    "math31": {
+      "path": "data/models/olmo-math31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      }
+    },
+    "code": {
+      "path": "data/models/olmo-code31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      }
+    }
+  },
+  "parameters": 7298011136,
+  "stops": [
+    100257,
+    100265
+  ],
+  "batch": 8,
+  "archive_limits": {
+    "math_canonical": 2048,
+    "math_reordered": 2048,
+    "code_completion": 512,
+    "code_closed": 1024
+  },
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_arithmetic_final_quantity_policy.py": "d4adba4b4477c45c2e008d83f645502949d33feb4b5717670f41439420808475",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_arithmetic_final_quantity_policy_cases.py": "60189fee1e70999787355afde8f496a19d583eca9cc41562edaf6714bea5d95b",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_arithmetic_target_binding.py": "4d3318a6cf0ed280179b1f986cab4484f879d4fbe0d5a3b571821f6049e125ef",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_target_binding/protocol.json": "0813a9870567468fbaacabaa190c9ea58c392a2a4cbe79d5487dc1b17a4ac55d",
+    "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_target_binding/cases.json": "c516ef6badf85e40ac98062152809530fec72b76f8df1d22f9faf57d63d129f3",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_target_binding/math31_natural.json": "8649788725b0bc38f063210b93c7befbb6e986bae116e7d702f7aac69b41824e",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_target_binding/code_natural.json": "49d3a7c3e11c76f245c9590d14fd1df7811a7d7a60307c6ea0f0e1cc7121bd8b",
+    "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+    "src/drydistill/olmo_fixed_shape_decode.py": "952ef702379e43cf970f6f36d98750ce76c0c62dbc99bb95341ba4b529ee8613",
+    "src/drydistill/olmo_prefix_splice.py": "12b8706868d670a3b077d06bee19013ff17e990e09ac7154ed856fee04a0efe7",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_arithmetic_final_quantity_canonical.py": "acd4ed97115c15cd18ff0aa490ee41b43898427fd1e2bb49e7647623eff95b9e",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_final_quantity_policy/protocol.json": "343b585e13950653dabf03502523788a59581aec1f502fa56db42099d975aaae",
+    "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_final_quantity_policy/cases.json": "3a9ec35532436b85ff73d5f3790c875d6397015b0ac1ea21e21cdeed687312c6",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_final_quantity_policy/math31_ordinary.json": "ddd08a7319a7fe0dfb7760dd7d3bad5812882d4db875c902d9554ddd70f21cc8",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_final_quantity_policy/code_ordinary.json": "01c765139fad91a27483824405027bd4e4fbb1d0b86cc24508afedde972e3128"
+  },
+  "cases_sha256": "12026751858209c19be1a778cbcc9c015cdbb64a249552775cd04990a80b7f9b",
+  "original_cases": 32,
+  "old_marked_other": 14,
+  "authentic_double_box_count": 13,
+  "paired_boxes": 6,
+  "counts": {
+    "dev": 36,
+    "confirm": 24
+  },
+  "scope": "After observing empty-answer behavior, a development-only rerun changes the instruction to the previously fixed standard form. The same questions, hidden answers, physical B8 shape, greedy arithmetic scorer and natural completion budget remain paired. The untouched confirmation prompts are not run through either instruction.",
+  "decision": "Use an additional ordinary-prompt development panel that asks for only one quantity. A genuinely wrong final-decision source must naturally provide a single explicit alternate integer, after both quantities were naturally calculated, while the paired recipient strictly succeeds. Before copying, ensure both competing integers occupy one verified token each. Continue Code3.1 from the Math3.1 native prediction point; its preferred action and complete strict continuation are checked separately.",
+  "physical_gate": "Only a signal that repeats across at least three held-out-from-fit development examples in at least two arithmetic structures with intact matched opposite directions can qualify for low-rank physical fitting. Confirm using full native independent release and equal-dose control on the untouched 24-case cohort.",
+  "parent_protocol_sha256": "343b585e13950653dabf03502523788a59581aec1f502fa56db42099d975aaae"
+}

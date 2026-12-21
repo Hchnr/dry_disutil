@@ -1,0 +1,115 @@
+{
+  "datasets": {
+    "piqa": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/piqa.jsonl",
+        "sha256": "e1fbce1cb24def23191ca111d1d266332abb98860e0948b71dda41cddd07195f"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 1838
+    },
+    "arc_easy": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/arc_easy.jsonl",
+        "sha256": "4b7fd03ace8e5389f1dce63b632ea5b89d7871265ca21694233f075c0f559b84"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 2376
+    },
+    "hellaswag": {
+      "data": "data/eval",
+      "file": {
+        "path": "data/eval/hellaswag.jsonl",
+        "sha256": "3d34b737c1fe218c8b890cf71e26aff20dea7d8c6b83d0eea6780032535dfa78"
+      },
+      "manifest": {
+        "path": "data/eval/manifest.json",
+        "sha256": "fe124fb55d4705146165b6c3e65bb5fb9fe918437e2e314b002f96ad93f907b7"
+      },
+      "documents": 10042
+    }
+  },
+  "scorer": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_olmo31_topology_utility.py": "0c6e662302206e541d51ef97635853b3d1ca19d95f684721b3270eb3832e00d8",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_rebalanced_fusion_utility.py": "4df1377b8f25786e67ee62aa209320fbeae5aafa9a9a95637bbd289a0a9a3f2e",
+    "scripts/compression_nll.py": "b5a7d141dc6a6bb22c0a36fe3aa73b2f935529ee5f7a009eaf35726c0885bf64",
+    "scripts/report_query_quality_gate.py": "d2525aa8a4a1b966ec96c7718ce5e927fb3b318fdb80e66111b89548cec1cb74",
+    "src/drydistill/eval_score.py": "ec87b11a91a6161fc1641188ab5783b0be634da241dbd9017805e54dd4b59530",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "src/drydistill/width_search.py": "e19ff31efa63ffc736df25f022367a95cad0e307cd88c99d17c8f8c84535736c",
+    "src/drydistill/query_compact.py": "7b896d74022ebd20ec7b0958e1538bce209a423822caa81c38ee820cdfa58498"
+  },
+  "settings": {
+    "context_length": 2048,
+    "tokens_per_batch": 8192,
+    "logits_chunk": 4096,
+    "precision": "BF16",
+    "cross_entropy": "FP32 fused",
+    "rope": "default sliding, YaRN global",
+    "choice_score": "log likelihood per Unicode code point, original repository protocol",
+    "paired_bootstrap": 10000,
+    "seed": 20261218
+  },
+  "gate": {
+    "wiki_test_ppl_upper_relative_percent": 5,
+    "macro_tasks": [
+      "piqa",
+      "arc_easy",
+      "hellaswag"
+    ],
+    "macro_accuracy_lower_pp": -1,
+    "each_core_task_lower_pp": -3,
+    "secondary_tasks": [
+      "boolq_validation",
+      "arc_challenge_test"
+    ]
+  },
+  "reference_outputs": {
+    "results/query_quality_gate/piqa/teacher/collected.json": "eeb028e1bce79b617637fb059d1522bd72de5e370267463259b4889f9a235553",
+    "results/query_quality_gate/piqa/teacher/piqa.jsonl": "5f5699ec342ae3ff35a2f60c931dccab2dfecf8d4a7740400b24645a75c3a956",
+    "results/query_quality_gate/arc_easy/teacher/collected.json": "8f3b72a4afe532c8e05f0c4b5875b7b508744eefa6b88a5415217fb74755021b",
+    "results/query_quality_gate/arc_easy/teacher/arc_easy.jsonl": "e261a1ba4f4d4760e18da78f2b2dfe988a921d60fb643b98342bc8e240703fab",
+    "results/query_quality_gate/hellaswag/teacher/collected.json": "8a48a2bc18dfb55bcbd243e976a44883139c6724dbc6abd234e7a17836b66e94",
+    "results/query_quality_gate/hellaswag/teacher/hellaswag.jsonl": "667333e8440cb248ffb3d63a48fe7934feb932fd4cb2f081f882f284fcb1d0cd"
+  },
+  "count": 7263997952,
+  "model_paths": {
+    "math_forward_static_body_compact": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_overlay/math_forward_static_body_compact"
+  },
+  "frozen_files": {
+    "math_forward_static_body_compact": {
+      "config.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_overlay/math_forward_static_body_compact/config.json",
+        "sha256": "decd8b8aa00b2d94e5947a4c017ce92d107337fa994b3a24f16bc2f79e4ee7d0"
+      },
+      "tokenizer.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_overlay/math_forward_static_body_compact/tokenizer.json",
+        "sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+      },
+      "mapping.json": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_overlay/math_forward_static_body_compact/mapping.json",
+        "sha256": "72232684e1987af0131e2c87cd7a73c643a135502a6a34e2ff6febc38360ae67"
+      },
+      "model.safetensors": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/weight_transfer/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_overlay/math_forward_static_body_compact/model.safetensors",
+        "sha256": "d0aa20012793415c786de3e2726dd7f925ce5d97e9322479d49a16a49018d2d9"
+      }
+    }
+  },
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/score_olmo31_math_forward_qk_utility.py": "f1d4f71c1ef76c56a97f44c5123e423117a91ecee7ece637b48d21dd8368905b",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/natural_sources/ffn_factorial_replay/composition/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/utility_math_forward/protocol.json": "f7003667c57e65c78f0789278461a0271fd1dc06c1201cff6b02249c66193c82",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/natural_sources/ffn_factorial_replay/composition/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_overlay/protocol.json": "f984ece0fa190ad23fb956274999686ca53ad97a8150acbcd391c96ff3fb1871",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/natural_sources/ffn_factorial_replay/composition/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_overlay/physical_audit.json": "400130d37918341b154db4f5bff913d67b503e58589b157546fab200a577c36b",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/natural_sources/ffn_factorial_replay/composition/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/length_aligned_sided_qk/static_body_overlay/admission.json": "f5bec3282b9befbd38b15bae58fbb7f8e39f9fd22881e4a23c38618dbdf15d88"
+  },
+  "candidate_model_sha256": "d0aa20012793415c786de3e2726dd7f925ce5d97e9322479d49a16a49018d2d9"
+}

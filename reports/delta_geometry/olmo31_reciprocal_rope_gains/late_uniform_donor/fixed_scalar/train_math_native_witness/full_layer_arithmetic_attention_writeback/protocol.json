@@ -1,0 +1,56 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_layer_arithmetic_attention_writeback.py": "0b06669fb01d27e1fc23662dd89adb8c6563dd0cb1365eaab34ab49681867f25",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/full_layer_arithmetic_transport/protocol.json": "38649ed476a23067a00fd6adbd6372b4da0277989ce6d423d7fcab1aa0086856",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/semantic_arithmetic_writeback/runtime_protocol.json": "82cd71f345ae5e07703ecae0f533d6349c77b86041d7c219b7eab3df3331f83b",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/protocol.json": "fc883c21ae0bc0b078b12ab19b5110e94f1480ff335ec204b1951ec8891da178",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/ordering_slot_transport/context_guard/activation_protocol.json": "b8fff1f042560d9f05a39ac2e3c5596ca7496ed10df8705e1d0dc42815d58ce6",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/ordering_slot_transport/context_guard/fit_activations.json": "9c4ff5171fe7e199ffbb0c4aee3c0503d7df747bfd0f5ac7729de4152ca48a50"
+  },
+  "gpu": 2,
+  "cap": 1024,
+  "stops": [
+    100257,
+    100265
+  ],
+  "minimum_source_solutions": 2,
+  "steps": 36,
+  "learning_rate": 0.25,
+  "cap_norm_fraction": 0.006,
+  "logit_window": 24,
+  "code_guard_ids": [
+    "mbpp-guard-885",
+    "mbpp-guard-802",
+    "mbpp-guard-899",
+    "mbpp-guard-889",
+    "mbpp-guard-842",
+    "mbpp-guard-873",
+    "mbpp-guard-781",
+    "mbpp-guard-908",
+    "mbpp-guard-611"
+  ],
+  "math_guard_ids": [
+    "gsm8k-author-train-4795",
+    "gsm8k-author-train-3904",
+    "gsm8k-author-train-7446",
+    "gsm8k-author-train-3856",
+    "gsm8k-author-train-3639",
+    "gsm8k-author-train-1511",
+    "gsm8k-author-train-6805",
+    "gsm8k-author-train-6778",
+    "gsm8k-author-train-3606",
+    "gsm8k-author-train-2161"
+  ],
+  "guard_points": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    31,
+    -1
+  ],
+  "independent_opened": false,
+  "scope": "In the selected complete-layer replay, use only causally verified whole-solve witnesses. Write an at-most-three-rank increment to that layer attention o_proj. Capture native o_proj input and null out train-only protected code and math feature span. Fit centered full-suffix logits (union of fixed teacher-correct/wrong/native top 24) by 36 fixed Adam steps through the actual remaining BF16 layers, with no coordinate-wise inverse RMS gain. Use equal prequantization weight L2 for opposite-content donor targets. Candidates are full in-memory BF16 physical matrices under native greedy decoding and code/math start-to-EOS preservation. No independent training, frozen candidate inspection, or evaluation."
+}

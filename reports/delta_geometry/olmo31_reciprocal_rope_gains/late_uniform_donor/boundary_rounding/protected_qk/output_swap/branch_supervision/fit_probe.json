@@ -1,0 +1,108 @@
+{
+  "protocol_sha256": "6779bfa1c535cf1febc55977b18d71f189717806468bfcbdd21021787ddbb9c8",
+  "forks_sha256": "7db6cef82f1cc96f428d4fec332475b37deb7fa1bcc27572a3c17ebedcaeed87",
+  "fit_pass_patterns": {
+    "(False, False)": 69,
+    "(True, True)": 21,
+    "(True, False)": 2,
+    "(False, True)": 4
+  },
+  "forks": [
+    {
+      "id": "apps-train-03814",
+      "first_token": 29,
+      "compact_token": 274,
+      "dense_token": 364,
+      "compact_top_token": 274,
+      "pre_repair_gap": 0.21875,
+      "dense_rank": 2,
+      "compact_replay_matches": false,
+      "compact_arm": "wrong",
+      "dense_arm": "pass",
+      "dense_prefix_alone": "syntax",
+      "supported": true
+    },
+    {
+      "id": "apps-train-04018",
+      "first_token": 14,
+      "compact_token": 512,
+      "dense_token": 15764,
+      "compact_top_token": 512,
+      "pre_repair_gap": 0.1875,
+      "dense_rank": 2,
+      "compact_replay_matches": true,
+      "compact_arm": "syntax",
+      "dense_arm": "syntax",
+      "dense_prefix_alone": "syntax",
+      "supported": false
+    },
+    {
+      "id": "apps-train-04199",
+      "first_token": 20,
+      "compact_token": 510,
+      "dense_token": 32440,
+      "compact_top_token": 510,
+      "pre_repair_gap": 0.3125,
+      "dense_rank": 2,
+      "compact_replay_matches": true,
+      "compact_arm": "wrong",
+      "dense_arm": "pass",
+      "dense_prefix_alone": "exception",
+      "supported": true
+    }
+  ],
+  "supported_forks": 2,
+  "eligible_forks": 3,
+  "arms": {
+    "repair": {
+      "target_top1": 2,
+      "target_minus_old": [
+        0.03125,
+        0.1015625
+      ],
+      "bf16_squared_l2": 5.045695188427013e-05,
+      "changed_coordinates": 7493,
+      "max_row_relative_l2": 0.0036751755978912115,
+      "math_guard_overlap": 0.1272640973329544,
+      "math_shadow": {
+        "positions": 128,
+        "anchor_kl": 0.0,
+        "candidate_kl": 3.997265629607227e-09,
+        "anchor_nll": 1.237518548965454,
+        "candidate_nll": 1.237518072128296,
+        "anchor_teacher_top1": 128,
+        "candidate_teacher_top1": 128
+      }
+    },
+    "control": {
+      "target_top1": 0,
+      "target_minus_old": [
+        -0.25,
+        -0.3125
+      ],
+      "bf16_squared_l2": 5.0453184389676053e-05,
+      "changed_coordinates": 7896,
+      "max_row_relative_l2": 0.0036745090037584305,
+      "math_guard_overlap": 0.11757409572601318,
+      "math_shadow": {
+        "positions": 128,
+        "anchor_kl": 0.0,
+        "candidate_kl": 2.424741962769872e-09,
+        "anchor_nll": 1.237518548965454,
+        "candidate_nll": 1.237518072128296,
+        "anchor_teacher_top1": 128,
+        "candidate_teacher_top1": 128
+      }
+    }
+  },
+  "gate_passed": true,
+  "rows": [
+    274,
+    364,
+    510,
+    32440
+  ],
+  "guard_rank": 256,
+  "max_control_row_energy_relative_error": 0.0009619751552788737,
+  "total_control_energy_relative_error": 7.466750275997303e-05
+}

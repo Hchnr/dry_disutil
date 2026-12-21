@@ -1,0 +1,88 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_lag_projected_skew.py": "e1fc986c97039a82326d5565e5957ac7693afb047d7fca2ae8a6923440365ee4",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/teacher_skew_reciprocal/protocol.json": "6cb0c6c8df11848da0ff36fd9b13895ae6ea41b3a8155b5bb812fdd068d64f08",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/teacher_skew_reciprocal/planes.json": "639ede883ce2c81dc24018ea2ade3c91c9f8431d10cd55fe6fbf6a563b2a9527",
+    "data/models/olmo-code31/config.json": "1e2dff71c999ddad6ec7dc4afdd4544874e9cc0662ae8c1a94aac5753ed78973",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_teacher_skew_reciprocal.py": "e734d5a0fb4cec24c5b584c9a705e27f95990cb64e3dcfa855b3aa29a695c0bb",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0"
+  },
+  "models": {
+    "code31": {
+      "path": "data/models/olmo-code31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      },
+      "receipt": "data/models/olmo-code31/source.json"
+    },
+    "math31": {
+      "path": "data/models/olmo-math31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      },
+      "receipt": "data/models/olmo-math31/source.json"
+    },
+    "fixed_masked": {
+      "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked",
+      "shards": {
+        "model.safetensors": "33a0a644ffb511bdca87fbd74449644527c1d79aed9050283760bba8be8ad512"
+      },
+      "receipt": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked.json"
+    }
+  },
+  "mask": "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128/config.json",
+  "parameters": 7298011136,
+  "roles": [
+    "short_lag",
+    "long_lag"
+  ],
+  "short_distance_inclusive": [
+    16,
+    256
+  ],
+  "long_distance_inclusive": [
+    512,
+    1024
+  ],
+  "budget_per_layer": [
+    15,
+    8,
+    10,
+    6,
+    8,
+    7,
+    8,
+    7,
+    8,
+    5,
+    11,
+    10,
+    9,
+    6,
+    5,
+    7,
+    5,
+    6,
+    9,
+    11,
+    5,
+    7,
+    10,
+    8,
+    6,
+    12,
+    10,
+    10,
+    15,
+    7,
+    13,
+    11
+  ],
+  "maximum_bf16_global_dose_gap": 0.001,
+  "minimum_role_direction_disagreements": 24,
+  "method": "Full-head attention-kernel projection. Factor Math-minus-Code score kernels by the difference in effective Q and K rows. Integrate their projection onto each active Code reciprocal derivative over a band of positive causal distances. Include both teacher diagonal and cross terms and their interference across frequencies. Prioritize the short-band normalized projection using the same number of support planes per layer as the earlier method. The control uses long-band signs on the same selected support and matches actual total BF16 gain dose. Keep the native physical tensors, rotary tables, context and prompt behavior unchanged outside gains. No token inputs, generated samples, teacher forwards, or backpropagation during construction."
+}

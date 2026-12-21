@@ -1,0 +1,9 @@
+{
+  "input_protocol_sha256": "73e0ccc3ee221001e5df3643c2a564ac783e4cfa582ae4059424365800e9b19e",
+  "fit_source_sha256": "024e0493c6beb149efab23234896b5b2782d3b286967999f9a1406e0209ccd41",
+  "anchor": "Same actual fixed 0.75 full model; both full teachers generated from the same original token histories.",
+  "selection": "All candidate teacher trajectories must naturally pass; anchor fails originally; two exact live-cache rollouts under 4 and 12 non-terminal source actions must both eventually pass when freed. Use at most three shortest native shared histories per teacher, holding other eligible successful examples outside optimization.",
+  "objective": "For each of the four teacher×depth groups, sum exact tape mean log-prob gradients over the first at most sixteen actions from the genuinely completed short-window continuation from that divergence. Equal arithmetic sum of group unit directions. Protect a pooled original positive anchor gradient by projecting its first-order interference away.",
+  "dose": "One nonnegative scalar from predicted +0.15 nats/action in worst teacher/depth group, clipped to 0.4% per physical weight tensor Frobenius. BF16 physical permutation per matrix matches observed squared motion to 0.5%.",
+  "evaluation": "No blind samples or reported scores are used to select weights. Compare all physical models on frozen new public math and new program assertions; paired bootstrap over prompts with the strongest full teacher selected anew inside each resample."
+}

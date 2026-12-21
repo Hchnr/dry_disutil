@@ -1,0 +1,41 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/fit_olmo31_shared_row_modes.py": "8af1a485745076b1ac5dd7804debaee5956e1cb649589944e9805e5f694a8704",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/natural_sources/ffn_factorial_replay/composition/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/output_contract/completion_phase/static_body_transport/shared_row_modes/protocol.json": "4b6c9900462b4eafb55b816a6a874a56db260f1a716fae0b46645e07e640072f",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/natural_sources/ffn_factorial_replay/composition/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/output_contract/completion_phase/static_body_transport/shared_row_modes/original_break.json": "9497a3b8b410a763931ddd953c105d54eb20761fd225535a2fcbad8aa17e670a",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/natural_sources/ffn_factorial_replay/composition/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/output_contract/completion_phase/static_body_transport/shared_row_modes/direct_break.json": "817f63ea0d75e2b371aff6c75d51e4b35b38ee65d2ac636ae78692c4cb705838",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/natural_sources/ffn_factorial_replay/composition/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/output_contract/completion_phase/static_body_transport/shared_row_modes/math_canonical.json": "594b68f5ed1e9e03b403260d5759fa04cc8ccaa9c06551853d9005c7c2ca1666",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/winning_prefix_splice/lexical_code_branches/functional_forks/zero_based_runs/new_role_pairs/natural_sources/ffn_factorial_replay/composition/closed_loop_writeback/cross_format_body/opening_dose/readout_writeback/paired_prompt_writeback/evaluation/signature_ladder/stub_clause/signature_state/shared_clause_effect/unseeded/answer_boundary/math_row_transplant/output_contract/completion_phase/static_body_transport/shared_row_modes/math_reordered.json": "e42a03954e8f284768c92c41efb85e8570cadc710a0c48ea8092456616ede124"
+  },
+  "views": {
+    "original_break": "code_dev",
+    "direct_break": "code_dev",
+    "math_canonical": "math_dev",
+    "math_reordered": "math_dev"
+  },
+  "rows": [
+    369,
+    422
+  ],
+  "near_base_winner": 0.5,
+  "rank_tolerance": 1e-10,
+  "quantization_iterations": 128,
+  "control_seed": 642901,
+  "relative_squared_dose_tolerance": 0.01,
+  "reference_heads": {
+    "math_forward": {
+      "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+      "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+      "model-00003-of-00003.safetensors": "276027083f7784c8ede1ba920ffb79cfa377ac474ee38d6062c210b3f8902780"
+    },
+    "forward": {
+      "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+      "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+      "model-00003-of-00003.safetensors": "4461bc69856087097b35c0afec11e7c93dca8b4460412a7e901cc780cb57024d"
+    }
+  },
+  "fit": "Keep exact dense BF16 logits for both rows at all saved code_dev states. Restore exact base BF16 logits at saved math_dev states where the row won, became winner, or was <=0.5 below the base winner. Use minimum L2 correction to the dense row on normalized state constraints, and use quantized residual refinement toward BF16 bin centers.",
+  "control": "Use a seeded code-null direction preserving the fit correction's length and inner product with the dense update. Enforce the same exact code BF16 bin centers. Match physical squared dose within 1% per row relative to both source and dense rows.",
+  "admission": "Require BF16 score delta replay against all used raw events and exact retained code and restored math scores on the saved development constraints. Build a row bundle only if candidate/control pass code guard and match both physical doses, plus fit meets its arithmetic criterion. Any standalone checkpoint needs native BF16 verification.",
+  "scope": "CPU construction probe. Only original frozen code_dev and math_dev events. Readout state, final two rows, all other weights remain those of dense 25-row parent."
+}

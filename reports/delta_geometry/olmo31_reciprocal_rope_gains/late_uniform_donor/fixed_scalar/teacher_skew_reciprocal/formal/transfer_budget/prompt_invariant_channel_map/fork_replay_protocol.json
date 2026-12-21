@@ -1,0 +1,60 @@
+{
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_verify_prompt_invariant_forks.py": "55e66c74e743998de243e972b2242b223a9d5d88e9133d8a3ecdeccbc4f7f0c2",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/teacher_skew_reciprocal/formal/transfer_budget/prompt_invariant_channel_map/protocol.json": "4ffa59b4bb2ab65fac4c6164e19bfaae3159ada45275c900cb4222f0243fd9ea",
+    "/tmp/dry_disutil_20261218/olmo31_prompt_invariant_channel_map/anchor_raw.json": "ec80346927e05030eb72fb49a5e1713283cf113fd916dc34b76e0a49fd175395",
+    "/tmp/dry_disutil_20261218/olmo31_prompt_invariant_channel_map/removal_control_raw.json": "ec80346927e05030eb72fb49a5e1713283cf113fd916dc34b76e0a49fd175395",
+    "/tmp/dry_disutil_20261218/olmo31_prompt_invariant_channel_map/relocated_raw.json": "4d8b946307c0d3c0a51790e58c243f2c8a0f8bd12b5f238480eec5ddeb2a7f09",
+    "/tmp/dry_disutil_20261218/olmo31_prompt_invariant_channel_map/prompt_invariant_raw.json": "c5bd2e4f1ea31924f8c0e4ba5a96c63fecbd2ecc082b6747466539576c9d6031"
+  },
+  "targets": [
+    {
+      "id": "math-train-number_theory-0358/unfitted_wrapper_0",
+      "domain": "math",
+      "family": "math-train-number_theory-0358",
+      "index": 2,
+      "role": "relocated",
+      "base": 1095,
+      "choice": 779,
+      "prefix": [
+        33413,
+        11
+      ],
+      "matching_gate_positive": true,
+      "also_reproduced_by": [
+        "prompt_invariant"
+      ]
+    },
+    {
+      "id": "apps-train-04100/unfitted_wrapper_1",
+      "domain": "code",
+      "family": "apps-train-04100",
+      "index": 1,
+      "role": "relocated",
+      "base": 274,
+      "choice": 471,
+      "prefix": [
+        262
+      ],
+      "matching_gate_positive": true,
+      "also_reproduced_by": [
+        "prompt_invariant"
+      ]
+    },
+    {
+      "id": "apps-train-03750/unfitted_wrapper_1",
+      "domain": "code",
+      "family": "apps-train-03750",
+      "index": 1,
+      "role": "prompt_invariant",
+      "base": 674,
+      "choice": 471,
+      "prefix": [
+        262
+      ],
+      "matching_gate_positive": true,
+      "also_reproduced_by": []
+    }
+  ],
+  "criterion": "Take all strict wins versus both anchor and removal. Test each unique first emitted divergence on the unmodified native model, after the identical natural history. Require the new action to be among the four highest full-vocabulary choices and at most 4 logits below the original winner. The control is the closest distinct top-four action within 0.75 logit of its deficit if one exists. Force one token, release all later decisions and score author plus boundary assertions/real EOS. No teacher or student weight or threshold changes; these are exposed same-family examples."
+}

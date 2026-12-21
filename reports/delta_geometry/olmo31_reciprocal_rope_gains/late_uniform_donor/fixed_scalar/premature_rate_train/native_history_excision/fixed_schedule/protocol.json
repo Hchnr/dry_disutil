@@ -1,0 +1,84 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/recover_olmo31_native_history_excision_schedule.py": "4a58e308c4c7c50497dd8cab23c3d0700586e2e96224b666a20bd93c93c52595",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_native_history_excision.py": "fff693a6ea83b7ad65186f3b2decb7cd642c199bb1f84fe6d4a2b1cb21b9534e",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/premature_rate_train/native_history_excision/protocol.json": "010a107016b26c13bfa2452f8199a0bced424331f7c4b29bed21323562769675",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/premature_rate_train/native_history_excision/discovery_math_sham.json": "c636c9bc67a34961eb96448b92a7f68864c7b3b54cfdd4395f8f08a991fc56dd"
+  },
+  "source_intervention_sha256": "010a107016b26c13bfa2452f8199a0bced424331f7c4b29bed21323562769675",
+  "original_complete_sham_sha256": "c636c9bc67a34961eb96448b92a7f68864c7b3b54cfdd4395f8f08a991fc56dd",
+  "fixed_discovery_cohort_members": {
+    "math": [
+      [
+        "gsm8k-public-train-3196",
+        "gsm8k-public-train-3437",
+        "gsm8k-public-train-3694",
+        "gsm8k-public-train-2842",
+        "gsm8k-public-train-5354",
+        "gsm8k-public-train-105",
+        "gsm8k-public-train-5410",
+        "gsm8k-public-train-4367",
+        "gsm8k-public-train-754",
+        "gsm8k-public-train-3086",
+        "gsm8k-public-train-3494",
+        "gsm8k-public-train-3835"
+      ],
+      [
+        "gsm8k-public-train-1663",
+        "gsm8k-public-train-7041",
+        "gsm8k-public-train-4622",
+        "gsm8k-public-train-5401",
+        "gsm8k-public-train-4853",
+        "gsm8k-public-train-5037",
+        "gsm8k-public-train-3292",
+        "gsm8k-public-train-4643",
+        "gsm8k-public-train-2662",
+        "gsm8k-public-train-6202",
+        "gsm8k-public-train-5676",
+        "gsm8k-public-train-132"
+      ],
+      [
+        "gsm8k-public-train-1821",
+        "gsm8k-public-train-6821",
+        "gsm8k-public-train-5328",
+        "gsm8k-public-train-1492",
+        "gsm8k-public-train-6620",
+        "gsm8k-public-train-4216",
+        "gsm8k-public-train-7075",
+        "gsm8k-public-train-840",
+        "gsm8k-public-train-3569",
+        "gsm8k-public-train-4161",
+        "gsm8k-public-train-3133",
+        "gsm8k-public-train-4502"
+      ],
+      [
+        "gsm8k-public-train-3464",
+        "gsm8k-public-train-6152",
+        "gsm8k-public-train-6205",
+        "gsm8k-public-train-5189",
+        "gsm8k-public-train-2836",
+        "gsm8k-public-train-4318",
+        "gsm8k-public-train-2557",
+        "gsm8k-public-train-5742",
+        "gsm8k-public-train-6064",
+        "gsm8k-public-train-3512",
+        "gsm8k-public-train-7046",
+        "gsm8k-public-train-1486"
+      ]
+    ],
+    "code": [
+      [
+        "apps-train-03203",
+        "apps-train-03684",
+        "apps-train-04096",
+        "apps-train-02850",
+        "apps-train-04590",
+        "apps-train-03778",
+        "apps-train-03195",
+        "apps-train-03092"
+      ]
+    ]
+  },
+  "cause": "Initial 48-case sham exactly reproduced the archive. The old-history run aborted on a later case 5189 whose prefix changed before activation. No old-arm or recent-arm outcomes were sealed. The dynamic native scheduler could change later admissions/prefill shape after an earlier case differs.",
+  "recovery": "Use the same frozen case order, native B12 graph, all cache masks, layers, timing threshold, context budgets, EOS and scoring. Start one fixed group of at most 12 inputs and wait for it to finish completely before starting another. Verify every masked arm repeats its new same-schedule sham up to activation. Original sham is preserved and compared descriptively; primary outcome pairs compare the three groups under this one admission policy. Preserve the original >=3 rescues gate and independent reserved prompts."
+}

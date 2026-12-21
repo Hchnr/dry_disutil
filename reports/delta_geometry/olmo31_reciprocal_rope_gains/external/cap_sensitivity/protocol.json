@@ -1,0 +1,37 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/replay_olmo31_p1_cap.py": "ab81b2faf8b94ad0b27ef7a79d5c9bcd5182542269e9a53ddc77ab1a1d2137ce",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/external/protocol.json": "266db523961cacee1756609bf47f6570b6eef91cc55baf9f64363e02d2b202c8",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_reciprocal_external.py": "c418c53480b0e87407aa13a2b2feef7d1aed6b3c7c38b533f7f8bd8d6a9ae169",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/external/math_scores.json": "7a9eb3c7a32d9ae6ddf2ccb4507a2e2cdb66a428ada78269fc68fd0d579e02db",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/external/math_native_audit.json": "2bfb5dd9d8eb003449709edd3e652912ffbe9e8ffa2f460258b4e68dcebe578e",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_first_fork_state_patch.py": "9c991f95d6ccd475650b2d19c1d596df79d9beee06f79cd01e0cd323b3addc00",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/recover_olmo31_reciprocal_math_reference.py": "e58aa153f0bae007ffee1ac1316d858bc6f713ed014f1582d1cc60db9f3d2c17",
+    "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+    "src/drydistill/olmo_rope.py": "d65985df6643b783eeecd6c4d60c7da51b5b784fe97f54d41f9771fa9f4a32a0",
+    "src/drydistill/generation.py": "4ab9dfafeee3ed7c777e0b8030d4aa711743d752f42932640f7991963cbbd273",
+    "src/drydistill/generation_report.py": "142cf0c695ff1f139bdd24020a4d569e5e41b4bf2ccae3df1e755b27b0b20c54",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/external/reciprocal-p1.json": "0edccbd31e832475ce5b5bf757bcaf778d5c0fca999d1806e766e28ae7386fec",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/external/donor_only-p1.json": "ee2996b98629aafd2c5b211286919d7ec3e8e37515ad9acff5e6869d09450b6b",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/external/code31-p1.json": "519b0c042acef55425b9278668d004211078cc08642a7592193a968e6bd3d8fc",
+    "results/ifeval_fusion/olmo31_reciprocal_rope_gains/external/math31-p1.json": "595f3a1422a98f1921168452f38ebea94c3cc3ceb338f5058cb20ae2110e2626"
+  },
+  "old_limit": 512,
+  "new_limit": 1024,
+  "native_batch": 16,
+  "prompt_ids_sha256": "fd489d1c45f975d8b92cc05ae20a13adb9a61cdee6321b597cfe54b130abab89",
+  "bootstrap": [
+    10000,
+    20261218
+  ],
+  "template_clusters": 32,
+  "variants_per_template": 2,
+  "evaluation_order": [
+    "reciprocal",
+    "donor_only",
+    "code31",
+    "math31"
+  ],
+  "primary": "Actual EOS with correct original numeric extraction. Compare original 512 paired gap with extended paired gap.",
+  "scope": "Posthoc cap sensitivity on exactly the previously observed 64 P1 rows. No model fitting or selection. Replay each old batch shape/cache capacity, requiring each generated token and naturally stopped prefix to agree with its 512-token archive. At 512 move only still-active in-use KV into a long cache without replacing generated tokens or recomputing keys. Check the first new action in both capacities for all moved slots before continuing exclusively in the larger cache. A failed audit blocks inference from that arm. Primary comparison is reciprocal vs its exact donor; matched native Code and Math are optional as a pair after both primary arms pass and if feasible, with no cross-cap comparisons."
+}

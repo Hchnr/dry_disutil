@@ -1,0 +1,159 @@
+{
+  "original_file": "author_natural_protocol.json",
+  "original_sha256": "dcea6e05a44c550f80c7c2b73a129086fd92e4dde5cf956bb890d6b1b9f3133a",
+  "omitted_payload_fields": {
+    "input_ids": 7,
+    "prompt": 7,
+    "question": 3,
+    "reference": 3
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/probe_olmo31_midgate_natural.py": "028d921e3434548299401c9f9ab3daf591b22fdf9717e602947ccf87fff16d72",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/teacher_skew_reciprocal/formal/transfer_budget/midgate_adjoint/protocol.json": "f0ab15b37c3f085dcf28c3bcc56003cdef4ec99dd6a72cbee9eabe484ea07e39",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/rational_branch_scout/protocol.json": "ef0e5757425af37d430f6cc054c57e0199208e49b8bd7559788ad0a3a00cc41b",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/branch_supervision_expansion/cohorts.json": "85447199584411b2d1a2e38b76cbe26cfe929559f896071dd83cb2fcef03aca0",
+      "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/teacher_skew_reciprocal/formal/transfer_budget/protocol.json": "e9968f4fb623eef936bd67e0a3f20db021b0e4b22b7a26d1c188415e41f9eeda",
+      "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619"
+    },
+    "batch": 4,
+    "limits": {
+      "math": 1024,
+      "code": 384
+    },
+    "stops": [
+      100257,
+      100265
+    ],
+    "anchor": {
+      "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked",
+      "shards": {
+        "model.safetensors": "33a0a644ffb511bdca87fbd74449644527c1d79aed9050283760bba8be8ad512"
+      },
+      "receipt": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked.json"
+    },
+    "cases": {
+      "math": [
+        {
+          "id": "math-train-algebra-0686",
+          "gold": "-3/2"
+        },
+        {
+          "id": "math-train-algebra-0174",
+          "gold": "6"
+        },
+        {
+          "id": "math-train-number_theory-0300",
+          "gold": "57"
+        },
+        {
+          "id": "math-train-number_theory-0816",
+          "gold": "1"
+        }
+      ],
+      "code": [
+        {
+          "id": "apps-train-04461",
+          "tests": [
+            "actual = boxes_packing([883, 807], [772, 887], [950, 957])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = boxes_packing([5, 7, 4, 1, 2], [4, 10, 3, 1, 4], [6, 5, 5, 1, 2])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = boxes_packing([4, 10, 3, 1, 4], [5, 7, 4, 1, 2], [6, 5, 5, 1, 2])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = boxes_packing([6, 4], [5, 3], [4, 5])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = boxes_packing([6, 5], [5, 3], [4, 4])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)",
+            "actual = boxes_packing([6, 3], [5, 5], [4, 4])\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([True], True)"
+          ],
+          "reference_completion": "    return all((len(i) == len(set(i)) and list(i) == sorted(i) for i in list(zip(*sorted((sorted(i) for i in list(zip(l, w, h))))))))\n",
+          "prompt_sha256": "132e6bd3e1dbad30c1c204273d928fdda61f604247463e82920d94377a111ede",
+          "reference_sha256": "9e505dce5e164e35cf490508fa181f8c7d7eceb3817c671e9e6bb0a426b06be3",
+          "tests_sha256": "010fb98eb0e695392dc47129c968391f159eaf406431d8177c9e51414d5b5cd3",
+          "prompt_tokens": 203,
+          "reference_completion_tokens": 43,
+          "source": {
+            "dataset": "codeparrot/apps",
+            "revision": "21e74ddf8de1a21436da12e3e653065c5213e9d1",
+            "split": "train",
+            "source_id": 4461,
+            "difficulty": "introductory",
+            "problem_url": "https://www.codewars.com/kata/58957c5041c979cf9e00002f",
+            "upstream_solution_index": 3,
+            "upstream_solution_sha256": "43ba345689ae21a94130a999d369759c780fbaff2bce4028256b90b9f8bef415",
+            "official_test_indices_zero_based": [
+              8,
+              4,
+              10,
+              5,
+              9,
+              7
+            ]
+          }
+        },
+        {
+          "id": "apps-train-03445",
+          "tests": [
+            "actual = solve(10, 5)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([[5, 5]], [5, 5])",
+            "actual = solve(50, 4)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([-1], -1)",
+            "actual = solve(100, 5)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([[5, 95]], [5, 95])",
+            "actual = solve(1000, 5)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([[5, 995]], [5, 995])",
+            "actual = solve(50, 10)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([[10, 40]], [10, 40])",
+            "actual = solve(10, 3)\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([-1], -1)"
+          ],
+          "reference_completion": "    return [-1, (g, s - g)][s % g == 0]\n",
+          "prompt_sha256": "b133fc2bf8725fd4284e179594279942ec00dd1e9d6704eee035da1f46f312e4",
+          "reference_sha256": "9370f324e8ec17b96d1f3a5dfcbbf3ed7d8a5401c49147e4cba5cf301085432e",
+          "tests_sha256": "65e2b0bcb3feaa10871e7668fdc1be158cd4c75bc6061b40b2ff0a1a2b090492",
+          "prompt_tokens": 83,
+          "reference_completion_tokens": 19,
+          "source": {
+            "dataset": "codeparrot/apps",
+            "revision": "21e74ddf8de1a21436da12e3e653065c5213e9d1",
+            "split": "train",
+            "source_id": 3445,
+            "difficulty": "introductory",
+            "problem_url": "https://www.codewars.com/kata/5dd259444228280032b1ed2a",
+            "upstream_solution_index": 13,
+            "upstream_solution_sha256": "8e6c657f94ba015d7b528206047430f65d4af9657da36f68006e5e9f8c712668",
+            "official_test_indices_zero_based": [
+              7,
+              6,
+              8,
+              9,
+              5,
+              2
+            ]
+          }
+        },
+        {
+          "id": "apps-train-03750",
+          "tests": [
+            "actual = count_letters_and_digits('!@#$%^&`~.')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([0], 0)",
+            "actual = count_letters_and_digits('')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([0], 0)",
+            "actual = count_letters_and_digits('u_n_d_e_r__S_C_O_R_E')\nif isinstance(actual, tuple): actual = list(actual)\nassert actual in ([10], 10)"
+          ],
+          "reference_completion": "    return sum(map(str.isalnum, s))\n",
+          "prompt_sha256": "1736b13db2d7ea4ed04a34948baa62ea0a77abd5de4cf025868ff5682adfae65",
+          "reference_sha256": "52354d5f0bd78bbae7e0ee78219f506dffca98d03e5577de0e4269fc4cf8d1a7",
+          "tests_sha256": "3ef68ea5d9670be459a82028f07136566a325893b46ff99ef82f8ac0c83935a2",
+          "prompt_tokens": 31,
+          "reference_completion_tokens": 10,
+          "source": {
+            "dataset": "codeparrot/apps",
+            "revision": "21e74ddf8de1a21436da12e3e653065c5213e9d1",
+            "split": "train",
+            "source_id": 3750,
+            "difficulty": "introductory",
+            "problem_url": "https://www.codewars.com/kata/5738f5ea9545204cec000155",
+            "upstream_solution_index": 1,
+            "upstream_solution_sha256": "c000fd46f7c387a34a60cc90914efc12c75da1ed61d726642ee0526685cfb3d2",
+            "official_test_indices_zero_based": [
+              3,
+              2,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    "scope": "Four preset math-shadow author questions and three original causal-fit author programs, all from the bare prompt with no forced tokens. Descriptive, no promotion; never open the external screen as a result of this check."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "models": {
+    "math31": {
+      "path": "data/models/olmo-math31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      }
+    },
+    "code": {
+      "path": "data/models/olmo-code31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      }
+    }
+  },
+  "parameters": 7298011136,
+  "stops": [
+    100257,
+    100265
+  ],
+  "batch": 8,
+  "archive_limits": {
+    "math_canonical": 2048,
+    "math_reordered": 2048,
+    "code_completion": 512,
+    "code_closed": 1024
+  },
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_arithmetic_target_binding.py": "4d3318a6cf0ed280179b1f986cab4484f879d4fbe0d5a3b571821f6049e125ef",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_arithmetic_target_binding_cases.py": "d26f58b4593ee97937e1a8fd8b5899259b827614e63f42b8fe5b7bdf2d95f907",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_arithmetic_late_value_policy.py": "e9df288a4cf58850cd947ba515bd0a9d186b8ff2f91d13ecd8248b19bfd9b9c4",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_arithmetic_shared_value_handoff.py": "360f8b14574c03215caf6b67080278037886f6362397a96fdd8c927c44adbc5d",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_reciprocal_handoff.py": "2e42c29593a1b4eec7045f79af97f2839371d5ad018734dce79e8a454e556661",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/reciprocal_late_handoff/protocol.json": "d3a99e19297763144b38f115a80e20793c6bd6cc05d6fac3b196ee181303b104",
+    "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/official_replication/cases.json": "a70caa94f2cb9795804ce72279dd97bd23cce02baf73a15a43528332e35fb29d",
+    "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/reciprocal_late_handoff/novel.json": "f12bc294fa9c94ca965a46bf5c4e59a4d5becf3c99040f40f551ca8f4944395f",
+    "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_shared_value_handoff/cases.json": "afedfc3f298b3b0211206f277d9812d624f6b336e3b4d140a9fde613f19245ee",
+    "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/arithmetic_late_value_policy/cases.json": "89674b721e1e70c29898963576e7f90c40f15c61eedbd9a5d511deea5385af8f",
+    "src/drydistill/olmo_fixed_shape_decode.py": "952ef702379e43cf970f6f36d98750ce76c0c62dbc99bb95341ba4b529ee8613",
+    "src/drydistill/olmo_prefix_splice.py": "12b8706868d670a3b077d06bee19013ff17e990e09ac7154ed856fee04a0efe7"
+  },
+  "cases_sha256": "c516ef6badf85e40ac98062152809530fec72b76f8df1d22f9faf57d63d129f3",
+  "counts": {
+    "dev": 32,
+    "confirm": 24
+  },
+  "admission": "Fixed developers' prompts request two calculated quantities and explicit target binding before the final answer. Enroll the first native Target marker (or its natural wording) only after both correct integers appeared before any final answer and immediately before one real matching label token. Separate wrong from correct native selections. A correctly committed natural peer is the matched control if it also reaches this boundary.",
+  "cross": "First prioritize failed Math3.1 native wrong bindings; secondary failed Math3.1 with correct binding is closure-only evidence. Code3.1 continues the actual Math3.1 prompt/history using the identical label boundary. Observe its next token and complete free generation; no label, number or EOS is inserted at the branch. Rank enrollment by fixed ID across structures.",
+  "dose": "Apply only the actually selected Code3.1 different correct label to Math3.1, one nonnumeric non-EOS token. On the original recipient, match against the actual opposite label (or self if it already picked the opposite). On the paired successful other request, evaluate the same label and its actual correct native other label. All completions continue freely.",
+  "promotion": "At least three real forward rescues across at least two arithmetic structures, with successful paired native containment and evidence the positive effect needs the actual correct label. Only then fit a standard physical same-size model and verify the entire new differently named, reworded confirmation cohort against teachers and checked controls."
+}

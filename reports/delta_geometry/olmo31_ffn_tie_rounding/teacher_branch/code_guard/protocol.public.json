@@ -1,0 +1,462 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "19444833331cb2f0713e2a864384e565126fe2d5399fd8f502300c5e870b72ae",
+  "omitted_payload_fields": {
+    "ids": 96
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_ffn_tie_code_guard.py": "5f30b4d44559970e9c2665ea2343d5b9e40faa269d8ec517f5d0760bb6babd10",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/src/drydistill/bf16_rounding_guard.py": "b131db89efd8589dcc12245ff46e6c8ab113327e8898b1d6c062ed95d7a711c4",
+      "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/protocol.json": "da66589c6a684cc14e0d055f2fdb210805ab8392581a289a6a09ac9375f5dbfd",
+      "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/construction.json": "1cf29cd5ce954189ce0e743efecb7abfa3083fe5ed8809cb209d383980b36100",
+      "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/official_replication/protocol.json": "bbe9a35112832cee5840af6c5c5a5555f5aae14216ec8ae330989399d348174e",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_causal_late_margin_tasks.py": "364dfe9d6da6baedc8f81b82acefa82db79cfaeeb15c4d915a36b9c8a6002cf2",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo3_masked_probability_qk_tasks.py": "20f0ba2fd7c9c42ad5131e9aa2bdffc2b9fe8fd7084b014049528bef7533127d"
+    },
+    "models": {
+      "code": {
+        "path": "data/models/olmo-code31",
+        "shards": {
+          "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+          "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+          "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+        }
+      },
+      "math31": {
+        "path": "data/models/olmo-math31",
+        "shards": {
+          "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+          "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+          "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+        }
+      },
+      "half": {
+        "path": "/tmp/dry_disutil_20261218/tf_opd_code31_reference/half",
+        "shards": {
+          "model-00001-of-00003.safetensors": "e3909441a0c0d52ecc5fff722a764d81b39c69b84f2f4bc2851af1a24cd3723d",
+          "model-00002-of-00003.safetensors": "9aaf21814c7047594a930db16a86a156094efae2b673fbed0495a1b2ff0c92d2",
+          "model-00003-of-00003.safetensors": "2ae26e2c32557dfe4f6ac6003a377f88b84c4eb8b94739d3123295c59389a66c"
+        }
+      },
+      "coordinated": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/coordinated",
+        "shards": {
+          "model.safetensors": "76505b47281000756dc19ee66cf7d2f26645e8186d8bcba60255fe60893c4a78"
+        },
+        "parameters": 7298011136,
+        "changed_keys": [
+          "model.layers.15.mlp.down_proj.weight",
+          "model.layers.23.mlp.down_proj.weight",
+          "model.layers.31.mlp.down_proj.weight",
+          "model.layers.7.mlp.down_proj.weight"
+        ],
+        "identical_other_tensors": 351
+      },
+      "matched_shuffle": {
+        "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/matched_shuffle",
+        "shards": {
+          "model.safetensors": "bd5fc4868e425db0ca979459dc4f043cd9deb95d1f8c706675ed1a4ef202f7f1"
+        },
+        "parameters": 7298011136,
+        "changed_keys": [
+          "model.layers.15.mlp.down_proj.weight",
+          "model.layers.23.mlp.down_proj.weight",
+          "model.layers.31.mlp.down_proj.weight",
+          "model.layers.7.mlp.down_proj.weight"
+        ],
+        "identical_other_tensors": 351
+      }
+    },
+    "parameters": 7298011136,
+    "heads": 32,
+    "layers": 32,
+    "fixed_shape": {
+      "physical_batch": 8,
+      "prompt_bucket": 64,
+      "max_prompt": 128
+    },
+    "batch": 8,
+    "caps": {
+      "math": 2048,
+      "code": 1536
+    },
+    "stops": [
+      100257,
+      100265
+    ],
+    "seed": 73182003,
+    "draws": 20000,
+    "construction": "Keep the standard full BF16 parameter midpoint fixed except Q/K RMS gains. At exact BF16 midpoint ties enforce equal scalar rounding error. Among all at most 16 combinations per rotary plane, minimize a zero-data Frobenius objective to the mean full teacher Q/K phase operators. Use separate cosine and sine terms and the RMS under unit input covariance as a fixed per-projection normalizer.",
+    "control": "Shuffle moves among equally eligible ties with the same output row, signed step and step magnitude. Both checkpoints have identical elementwise distance to the exact weight midpoint, and identical per-row signed-step histograms relative to nearest even.",
+    "evaluation": "Reuse the already sealed collateral 60 arithmetic and ordinary program cases, with no examples entering this weight-only map. All five physical arms are compared under identical prompts and fixed numerical geometry. This is a secondary panel with previously reported scores for a different model family pairing.",
+    "layers_changed": [
+      7,
+      15,
+      23,
+      31
+    ],
+    "fit": [
+      {
+        "id": "train-0241"
+      },
+      {
+        "id": "train-0194"
+      },
+      {
+        "id": "train-0341"
+      },
+      {
+        "id": "train-0490"
+      },
+      {
+        "id": "train-0101"
+      },
+      {
+        "id": "train-0446"
+      },
+      {
+        "id": "train-0356"
+      },
+      {
+        "id": "train-0095"
+      },
+      {
+        "id": "train-0591"
+      },
+      {
+        "id": "train-0161"
+      },
+      {
+        "id": "train-0026"
+      },
+      {
+        "id": "train-0000"
+      },
+      {
+        "id": "train-0342"
+      },
+      {
+        "id": "train-0032"
+      },
+      {
+        "id": "train-0311"
+      },
+      {
+        "id": "train-0505"
+      },
+      {
+        "id": "train-0470"
+      },
+      {
+        "id": "train-0322"
+      },
+      {
+        "id": "train-0511"
+      },
+      {
+        "id": "train-0560"
+      },
+      {
+        "id": "train-0332"
+      },
+      {
+        "id": "train-0138"
+      },
+      {
+        "id": "train-0052"
+      },
+      {
+        "id": "train-0579"
+      }
+    ],
+    "held": {
+      "wiki": [
+        {
+          "id": "validation-0001"
+        },
+        {
+          "id": "validation-0050"
+        },
+        {
+          "id": "validation-0029"
+        },
+        {
+          "id": "validation-0023"
+        },
+        {
+          "id": "validation-0042"
+        },
+        {
+          "id": "validation-0010"
+        },
+        {
+          "id": "validation-0017"
+        },
+        {
+          "id": "validation-0024"
+        },
+        {
+          "id": "validation-0014"
+        },
+        {
+          "id": "validation-0039"
+        },
+        {
+          "id": "validation-0018"
+        },
+        {
+          "id": "validation-0055"
+        }
+      ],
+      "math": [
+        {
+          "id": "prealgebra/0864"
+        },
+        {
+          "id": "intermediate_algebra/0296"
+        },
+        {
+          "id": "algebra/0058"
+        },
+        {
+          "id": "counting_and_probability/0210"
+        },
+        {
+          "id": "intermediate_algebra/0607"
+        },
+        {
+          "id": "counting_and_probability/0352"
+        },
+        {
+          "id": "counting_and_probability/0338"
+        },
+        {
+          "id": "intermediate_algebra/0060"
+        },
+        {
+          "id": "intermediate_algebra/0114"
+        },
+        {
+          "id": "counting_and_probability/0371"
+        },
+        {
+          "id": "algebra/0509"
+        },
+        {
+          "id": "counting_and_probability/0220"
+        }
+      ],
+      "code": [
+        {
+          "id": "late-causal-held-middle_garden_jump"
+        },
+        {
+          "id": "late-causal-held-friendly_dictionary_report"
+        },
+        {
+          "id": "late-causal-held-day_second_distinct"
+        },
+        {
+          "id": "late-causal-held-courtyard_clock_downhill"
+        },
+        {
+          "id": "late-causal-held-calm_gate_ordinals"
+        },
+        {
+          "id": "late-causal-held-picnic_repeat_batches"
+        },
+        {
+          "id": "late-causal-held-craft_shared_runs"
+        },
+        {
+          "id": "late-causal-held-showcase_first_ladder_sum"
+        },
+        {
+          "id": "late-causal-held-orange_row_density"
+        },
+        {
+          "id": "late-causal-held-market_weights_convolution"
+        },
+        {
+          "id": "late-causal-held-paint_time_last_max"
+        },
+        {
+          "id": "late-causal-held-tram_paint_pairs"
+        }
+      ]
+    },
+    "width": 64,
+    "method": "Start from the frozen teacher-response variant. Move a nonzero rounding step to another exact tie in the same row with the same signed step. Require a local loss decrease in two teacher response cohorts and two midpoint code preservation cohorts. In each block of 64, a row can take one swap. A native fit gate requires 3% lower code deviation on both halves and permits 0.25% higher Wiki reconstruction loss on either half. Code prefixes are fixed previously authored safe reference functions outside the official benchmark.",
+    "test": "Measure held fixed-activation exact midpoint and real BF16 FFN responses; then run all checkpoints on paired full conditional output distributions and the already sealed 60-task panel. The 60 tasks appeared in prior related experiments; they are not new to the project.",
+    "projection_ridge_relative": 1e-05,
+    "prior_fit_labels": "None. Inputs to all three branches are from one midpoint model. Teachers are read only for layer-local calibration, with no generation or full teacher calibration run.",
+    "original_candidate": {
+      "path": "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/coordinated",
+      "shards": {
+        "model.safetensors": "76505b47281000756dc19ee66cf7d2f26645e8186d8bcba60255fe60893c4a78"
+      },
+      "parameters": 7298011136,
+      "changed_keys": [
+        "model.layers.15.mlp.down_proj.weight",
+        "model.layers.23.mlp.down_proj.weight",
+        "model.layers.31.mlp.down_proj.weight",
+        "model.layers.7.mlp.down_proj.weight"
+      ],
+      "identical_other_tensors": 351
+    },
+    "code_fit": [
+      {
+        "id": "late-causal-held-craft_shared_runs",
+        "native_code_positions": 64
+      },
+      {
+        "id": "late-causal-held-friendly_dictionary_report",
+        "native_code_positions": 41
+      },
+      {
+        "id": "late-causal-held-courtyard_clock_downhill",
+        "native_code_positions": 64
+      },
+      {
+        "id": "late-causal-held-orange_row_density",
+        "native_code_positions": 45
+      },
+      {
+        "id": "late-causal-held-tram_paint_pairs",
+        "native_code_positions": 49
+      },
+      {
+        "id": "late-causal-held-picnic_repeat_batches",
+        "native_code_positions": 44
+      },
+      {
+        "id": "late-causal-held-volunteer_rotating_leads",
+        "native_code_positions": 61
+      },
+      {
+        "id": "late-causal-held-showcase_first_ladder_sum",
+        "native_code_positions": 48
+      },
+      {
+        "id": "late-causal-held-market_weights_convolution",
+        "native_code_positions": 64
+      },
+      {
+        "id": "late-causal-held-calm_gate_ordinals",
+        "native_code_positions": 50
+      },
+      {
+        "id": "late-causal-held-theatre_side_matching",
+        "native_code_positions": 38
+      },
+      {
+        "id": "late-causal-held-paint_time_last_max",
+        "native_code_positions": 64
+      },
+      {
+        "id": "masked-qk-held-volunteer_group_imbalance",
+        "native_code_positions": 53
+      },
+      {
+        "id": "masked-qk-held-harvest_full_floor_boxes",
+        "native_code_positions": 39
+      },
+      {
+        "id": "masked-qk-held-theatre_interval_union",
+        "native_code_positions": 64
+      },
+      {
+        "id": "masked-qk-held-path_widest_walk",
+        "native_code_positions": 64
+      },
+      {
+        "id": "masked-qk-held-count_zero_row_blocks",
+        "native_code_positions": 64
+      },
+      {
+        "id": "masked-qk-held-reverse_even_library_groups",
+        "native_code_positions": 58
+      },
+      {
+        "id": "masked-qk-held-boardgame_finish_counts",
+        "native_code_positions": 62
+      },
+      {
+        "id": "masked-qk-held-diagonal_sale_difference",
+        "native_code_positions": 37
+      },
+      {
+        "id": "masked-qk-held-longest_growing_hillside",
+        "native_code_positions": 64
+      },
+      {
+        "id": "masked-qk-held-quiet_days_peak_run",
+        "native_code_positions": 52
+      },
+      {
+        "id": "masked-qk-held-fabric_pattern_compatible",
+        "native_code_positions": 48
+      },
+      {
+        "id": "masked-qk-held-courtyard_shifted_columns",
+        "native_code_positions": 64
+      }
+    ],
+    "code_hold": [
+      {
+        "id": "late-causal-held-middle_garden_jump",
+        "native_code_positions": 43
+      },
+      {
+        "id": "late-causal-held-opening_books_overlap",
+        "native_code_positions": 39
+      },
+      {
+        "id": "late-causal-held-atelier_adjacent_savings",
+        "native_code_positions": 51
+      },
+      {
+        "id": "late-causal-held-day_second_distinct",
+        "native_code_positions": 56
+      },
+      {
+        "id": "late-causal-held-parcel_pair_gap_histogram",
+        "native_code_positions": 64
+      },
+      {
+        "id": "late-causal-held-stack_on_orchard_rows",
+        "native_code_positions": 42
+      },
+      {
+        "id": "masked-qk-held-market_carry_after_trades",
+        "native_code_positions": 50
+      },
+      {
+        "id": "masked-qk-held-fewer_exact_vouchers",
+        "native_code_positions": 64
+      },
+      {
+        "id": "masked-qk-held-distance_to_refill_days",
+        "native_code_positions": 50
+      },
+      {
+        "id": "masked-qk-held-cart_center_first_position",
+        "native_code_positions": 50
+      },
+      {
+        "id": "masked-qk-held-one_skipped_parade",
+        "native_code_positions": 64
+      },
+      {
+        "id": "masked-qk-held-trellis_row_wrap_length",
+        "native_code_positions": 54
+      }
+    ],
+    "official_replication_identity": "bbe9a35112832cee5840af6c5c5a5555f5aae14216ec8ae330989399d348174e",
+    "sweeps": 2,
+    "block_width": 64,
+    "minimum_guard_gain": 0.03,
+    "max_relative_wiki_regression": 0.0025
+  }
+}

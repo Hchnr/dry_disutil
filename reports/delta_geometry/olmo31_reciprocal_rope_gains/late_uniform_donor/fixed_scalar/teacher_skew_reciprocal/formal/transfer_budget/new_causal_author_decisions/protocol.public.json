@@ -1,0 +1,140 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "469fd179e60962ef155536020619b4a98cc61256113e0d573f103356d5a52349",
+  "omitted_payload_fields": {
+    "input_ids": 16,
+    "prompt": 16,
+    "question": 15
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_new_causal_author_decisions.py": "1ba4235f20c04cd46a992eadf62e2eb9f560960286e92156c4ea9307e0e3994c",
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_action_advantage_gate.py": "d9446202fcf8d940ce1cc3189978583e30a3e0d7eb0e662f67ad4cf386051841",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/teacher_skew_reciprocal/formal/transfer_budget/action_advantage_gate/protocol.json": "fc87f2d26a4865777b5863b243b25f9f436a1c09b250ad0babbacc541f8e0ffb",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/teacher_skew_reciprocal/formal/transfer_budget/budgeted_math_router/physical.json": "3f81a73335c18a9e5fb6aa0bf0d57b4f172fe11a5eae1d4bb4040e5f13f5fe48",
+      "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked/tokenizer.json": "a8c8767b8e1e295680be0cd1f6b758c6329df18aaa985fd5ccd730a52d43ac9b",
+      "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619",
+      "src/drydistill/_isolated_python.py": "9d67ddb48d59b445dbfc1885300eeb72e83a55e6dd4367ac91bcb2c7d02535e3"
+    },
+    "cases": {
+      "math": [
+        {
+          "id": "fresh-author-math-grid-forbid",
+          "gold": "7"
+        },
+        {
+          "id": "fresh-author-math-distinct-sample",
+          "gold": "8/35"
+        },
+        {
+          "id": "fresh-author-math-mod-triple",
+          "gold": "275"
+        },
+        {
+          "id": "fresh-author-math-nonrepeat-digits",
+          "gold": "96"
+        },
+        {
+          "id": "fresh-author-math-tilted-affine",
+          "gold": "134/135"
+        },
+        {
+          "id": "fresh-author-math-divisor-limit",
+          "question": "How many positive divisors of 12,600 are divisible by 18 but not by 75?",
+          "gold": "12"
+        },
+        {
+          "id": "fresh-author-math-two-urns",
+          "gold": "9/17"
+        },
+        {
+          "id": "fresh-author-math-factorial-prime",
+          "gold": "0"
+        }
+      ],
+      "code": [
+        {
+          "id": "fresh-author-code-prefixmod",
+          "tests": [
+            "assert frozen_author_prefixmod([2,1,-3,4],3) == 3",
+            "assert frozen_author_prefixmod([0,0],7) == 3",
+            "assert frozen_author_prefixmod([],3) == 0",
+            "assert frozen_author_prefixmod([-2,1,1],2) == 3"
+          ]
+        },
+        {
+          "id": "fresh-author-code-seams",
+          "tests": [
+            "assert frozen_author_seams(['ab','ba','','aa']) == 4",
+            "assert frozen_author_seams(['x','x','y']) == 2",
+            "assert frozen_author_seams([]) == 0"
+          ]
+        },
+        {
+          "id": "fresh-author-code-gapset",
+          "tests": [
+            "assert frozen_author_gapset([4,1,4,4,1,1,2]) == [0]",
+            "assert frozen_author_gapset([4,3,4,3]) == [0,1]",
+            "assert frozen_author_gapset([]) == []"
+          ]
+        },
+        {
+          "id": "fresh-author-code-ringcost",
+          "tests": [
+            "assert frozen_author_ringcost([6,-2,5,1],2) == -1",
+            "assert frozen_author_ringcost([8,4,3],4) == 7",
+            "assert frozen_author_ringcost([3],12) == 6",
+            "assert frozen_author_ringcost([],0) == 0"
+          ]
+        },
+        {
+          "id": "fresh-author-code-nestedmean",
+          "tests": [
+            "assert frozen_author_nestedmean([-2,-3,4,1,-1,0,0,-6,-7]) == -13",
+            "assert frozen_author_nestedmean([3,5,0,4]) == 0",
+            "assert frozen_author_nestedmean([3,5,4]) == 12",
+            "assert frozen_author_nestedmean([]) == 0"
+          ]
+        },
+        {
+          "id": "fresh-author-code-leastmove",
+          "tests": [
+            "assert frozen_author_leastmove([3,1,2],[1,2,3]) == 2",
+            "assert frozen_author_leastmove([1,1,2],[1,2,1]) == 2",
+            "assert frozen_author_leastmove([1],[1,1]) == -1",
+            "assert frozen_author_leastmove([],[]) == 0"
+          ]
+        },
+        {
+          "id": "fresh-author-code-bestcorner",
+          "tests": [
+            "assert frozen_author_bestcorner([[1,2,3],[-4,-5,-6],[7,8,9]]) == 6",
+            "assert frozen_author_bestcorner([[-3,-4],[-2,-10]]) == -19",
+            "assert frozen_author_bestcorner([[1,2,3]]) == 0",
+            "assert frozen_author_bestcorner([]) == 0"
+          ]
+        },
+        {
+          "id": "fresh-author-code-lasttwin",
+          "tests": [
+            "assert frozen_author_lasttwin([1,2,1,3,2,4,4]) == 3",
+            "assert frozen_author_lasttwin([1,1,2,2]) == None",
+            "assert frozen_author_lasttwin([]) == None",
+            "assert frozen_author_lasttwin([4,5,5,6]) == 6"
+          ]
+        }
+      ]
+    },
+    "roles": {
+      "math": "math31",
+      "code": "code31"
+    },
+    "stops": [
+      100257,
+      100265
+    ],
+    "author_training_only": true,
+    "protection": "Genuinely separate new author-authored mathematical problems and benign isolated programs, none is a rewrite of the seven old families. All compared from original raw author prompt with own actual native EOS. Pick one first shared-history divergence only when full teacher is actually successful and no-op is not, old verified literal pairs explicitly excluded. At most one alternate force; natural after; compare no-op and a separate deficit-matched native choice if feasible.",
+    "stop_phase": "For a true unfinished failure, prospectively search for an explicit correct answer or an actual executable prefix of the receiver's own continuation. At the first independently correct candidate boundary inspect native EOS. If top4 and within 4 logits use exactly EOS at that position; same-cache original control remains free. This is stop sufficiency only, never a full-completion capability transfer. Add no writer or runtime before causal outcomes."
+  }
+}

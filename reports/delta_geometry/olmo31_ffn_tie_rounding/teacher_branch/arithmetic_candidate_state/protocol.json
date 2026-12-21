@@ -1,0 +1,58 @@
+{
+  "models": {
+    "math31": {
+      "path": "data/models/olmo-math31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      }
+    },
+    "code": {
+      "path": "data/models/olmo-code31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      }
+    }
+  },
+  "parameters": 7298011136,
+  "stops": [
+    100257,
+    100265
+  ],
+  "batch": 8,
+  "archive_limits": {
+    "math_canonical": 2048,
+    "math_reordered": 2048,
+    "code_completion": 512,
+    "code_closed": 1024
+  },
+  "pins": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_arithmetic_candidate_state.py": "00b1176a9b393dbb2be99a976d6ee7c0a5537bf2d61429d88902799493374484",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_arithmetic_candidate_state_cases.py": "7ff3476daf176fdf4ef3781b6a72e92aa21f5a19ff8a81c927e1197ca2f43d37",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_natural_arithmetic_closure.py": "76b5befa33cd8928c4b6bb73087a4fe67f2f7334e5517e5a70c3e2efc5491ea6",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_reciprocal_handoff.py": "2e42c29593a1b4eec7045f79af97f2839371d5ad018734dce79e8a454e556661",
+    "reports/delta_geometry/olmo31_ffn_tie_rounding/teacher_branch/reciprocal_late_handoff/protocol.json": "d3a99e19297763144b38f115a80e20793c6bd6cc05d6fac3b196ee181303b104",
+    "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/official_replication/cases.json": "a70caa94f2cb9795804ce72279dd97bd23cce02baf73a15a43528332e35fb29d",
+    "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/reciprocal_late_handoff/novel.json": "f12bc294fa9c94ca965a46bf5c4e59a4d5becf3c99040f40f551ca8f4944395f",
+    "/tmp/dry_disutil_20261218/olmo31_ffn_tie_rounding/teacher_branch/natural_arithmetic_closure/cases.json": "89c3cd2c2fed889645ce942d50e696e680cd96c7033314a44560d8fd4fdda01e",
+    "src/drydistill/olmo_prefix_splice.py": "12b8706868d670a3b077d06bee19013ff17e990e09ac7154ed856fee04a0efe7",
+    "src/drydistill/olmo_fixed_shape_decode.py": "952ef702379e43cf970f6f36d98750ce76c0c62dbc99bb95341ba4b529ee8613",
+    "src/drydistill/olmo_decode.py": "22151bcaab2240a5fe17d6ecc530c7106ffd6acd31a8e58a3627d2d040277619"
+  },
+  "case_sha256": "ba04331cd2be7d1e1e8fed50d96b54f57c1b14aa358013c5163107d6ce9d3f0c",
+  "actions": {
+    "check": 4061,
+    "answer": 16533,
+    "blank": 198
+  },
+  "counts": {
+    "dev": 36,
+    "confirm": 24
+  },
+  "admission": "Require a first-line integer produced naturally after the Candidate prompt end. Native history must end on a newline before the next token, before any final answer. Classify its integer by gold or the predeclared swapped distractor. Use all value-matched pairs up to six after one per family. If fewer than two matched families, allow up to two additional non-paired diagnostic histories per correctness group, selected by sealed ID only.",
+  "primary": "Use physical B8 packed as in the original rollout. Force the true self token, Check, Answer, or one blank newline, exactly one token each. No number or EOS is injected. Keep all future generation free and measure correct marked and natural EOS jointly. Native top event and relative Readout at the predeclared position are recorded even where treatments equal self.",
+  "physical_gate": "At least three same-numeral matched pairs across two distinct families on one intact recipient. Wrong-state Check must be strict with Answer and blank failing, and correct-state Answer must be strict on its own separately native history. Require exact self replay in both states. Only use development for any later physical fit."
+}

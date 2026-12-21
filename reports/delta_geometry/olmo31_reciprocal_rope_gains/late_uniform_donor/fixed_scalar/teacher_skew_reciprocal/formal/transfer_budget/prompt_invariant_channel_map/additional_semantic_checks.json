@@ -1,0 +1,1049 @@
+{
+  "protocol_sha256": "4ffa59b4bb2ab65fac4c6164e19bfaae3159ada45275c900cb4222f0243fd9ea",
+  "scope": "Post-hoc reference-verified robustness checks on already observed program completions; no weight or reranking change.",
+  "rows": {
+    "apps-train-03750/unfitted_wrapper_1/ascii_or_control": {
+      "reference_pass": 12,
+      "assertions": [
+        "assert count_letters_and_digits('') == 0",
+        "assert count_letters_and_digits('a1 A2') == 4",
+        "assert count_letters_and_digits(' \\t\\n') == 0",
+        "assert count_letters_and_digits('A_B-C_90') == 5",
+        "assert count_letters_and_digits('.,;!?') == 0",
+        "assert count_letters_and_digits('a\\r\\nb') == 2",
+        "assert count_letters_and_digits('0123456789') == 10",
+        "assert count_letters_and_digits('Cafe') == 4",
+        "assert count_letters_and_digits('\\x00a') == 1",
+        "assert count_letters_and_digits('_3!_') == 1",
+        "assert count_letters_and_digits('aaaa') == 4",
+        "assert count_letters_and_digits('ZzZz 0 9') == 6"
+      ],
+      "arms": {
+        "anchor": {
+          "native_raw_sha256": "ec80346927e05030eb72fb49a5e1713283cf113fd916dc34b76e0a49fd175395",
+          "passed": 6,
+          "results": [
+            {
+              "input": "",
+              "expected": 0,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "a1 A2",
+              "expected": 4,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": " \t\n",
+              "expected": 0,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "A_B-C_90",
+              "expected": 5,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": ".,;!?",
+              "expected": 0,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "a\r\nb",
+              "expected": 2,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "0123456789",
+              "expected": 10,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "Cafe",
+              "expected": 4,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "\u0000a",
+              "expected": 1,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "_3!_",
+              "expected": 1,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "aaaa",
+              "expected": 4,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "ZzZz 0 9",
+              "expected": 6,
+              "passed": true,
+              "reason": "pass"
+            }
+          ]
+        },
+        "removal_control": {
+          "native_raw_sha256": "ec80346927e05030eb72fb49a5e1713283cf113fd916dc34b76e0a49fd175395",
+          "passed": 6,
+          "results": [
+            {
+              "input": "",
+              "expected": 0,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "a1 A2",
+              "expected": 4,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": " \t\n",
+              "expected": 0,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "A_B-C_90",
+              "expected": 5,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": ".,;!?",
+              "expected": 0,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "a\r\nb",
+              "expected": 2,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "0123456789",
+              "expected": 10,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "Cafe",
+              "expected": 4,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "\u0000a",
+              "expected": 1,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "_3!_",
+              "expected": 1,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "aaaa",
+              "expected": 4,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "ZzZz 0 9",
+              "expected": 6,
+              "passed": true,
+              "reason": "pass"
+            }
+          ]
+        },
+        "relocated": {
+          "native_raw_sha256": "4d8b946307c0d3c0a51790e58c243f2c8a0f8bd12b5f238480eec5ddeb2a7f09",
+          "passed": 6,
+          "results": [
+            {
+              "input": "",
+              "expected": 0,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "a1 A2",
+              "expected": 4,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": " \t\n",
+              "expected": 0,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "A_B-C_90",
+              "expected": 5,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": ".,;!?",
+              "expected": 0,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "a\r\nb",
+              "expected": 2,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "0123456789",
+              "expected": 10,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "Cafe",
+              "expected": 4,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "\u0000a",
+              "expected": 1,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "_3!_",
+              "expected": 1,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "aaaa",
+              "expected": 4,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "ZzZz 0 9",
+              "expected": 6,
+              "passed": true,
+              "reason": "pass"
+            }
+          ]
+        },
+        "prompt_invariant": {
+          "native_raw_sha256": "c5bd2e4f1ea31924f8c0e4ba5a96c63fecbd2ecc082b6747466539576c9d6031",
+          "passed": 12,
+          "results": [
+            {
+              "input": "",
+              "expected": 0,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "a1 A2",
+              "expected": 4,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": " \t\n",
+              "expected": 0,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "A_B-C_90",
+              "expected": 5,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": ".,;!?",
+              "expected": 0,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "a\r\nb",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "0123456789",
+              "expected": 10,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "Cafe",
+              "expected": 4,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "\u0000a",
+              "expected": 1,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "_3!_",
+              "expected": 1,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "aaaa",
+              "expected": 4,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "ZzZz 0 9",
+              "expected": 6,
+              "passed": true,
+              "reason": "pass"
+            }
+          ]
+        }
+      }
+    },
+    "apps-train-03750/unfitted_wrapper_1/unicode": {
+      "reference_pass": 12,
+      "assertions": [
+        "assert count_letters_and_digits('é9') == 2",
+        "assert count_letters_and_digits('中文 A') == 3",
+        "assert count_letters_and_digits('٢۳๗') == 3",
+        "assert count_letters_and_digits('Ⅻ') == 1",
+        "assert count_letters_and_digits('½') == 1",
+        "assert count_letters_and_digits('Ⅷⅷ') == 2",
+        "assert count_letters_and_digits('²³') == 2",
+        "assert count_letters_and_digits('B½c') == 3",
+        "assert count_letters_and_digits('１２') == 2",
+        "assert count_letters_and_digits('\\u200d\\u200b') == 0",
+        "assert count_letters_and_digits('⅔́Q') == 2",
+        "assert count_letters_and_digits('Ⅴ\\t𝟡') == 2"
+      ],
+      "arms": {
+        "anchor": {
+          "native_raw_sha256": "ec80346927e05030eb72fb49a5e1713283cf113fd916dc34b76e0a49fd175395",
+          "passed": 9,
+          "results": [
+            {
+              "input": "é9",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "中文 A",
+              "expected": 3,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "٢۳๗",
+              "expected": 3,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "Ⅻ",
+              "expected": 1,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "½",
+              "expected": 1,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "Ⅷⅷ",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "²³",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "B½c",
+              "expected": 3,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "１２",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "‍​",
+              "expected": 0,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "⅔́Q",
+              "expected": 2,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "Ⅴ\t𝟡",
+              "expected": 2,
+              "passed": false,
+              "reason": "wrong"
+            }
+          ]
+        },
+        "removal_control": {
+          "native_raw_sha256": "ec80346927e05030eb72fb49a5e1713283cf113fd916dc34b76e0a49fd175395",
+          "passed": 9,
+          "results": [
+            {
+              "input": "é9",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "中文 A",
+              "expected": 3,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "٢۳๗",
+              "expected": 3,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "Ⅻ",
+              "expected": 1,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "½",
+              "expected": 1,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "Ⅷⅷ",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "²³",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "B½c",
+              "expected": 3,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "１２",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "‍​",
+              "expected": 0,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "⅔́Q",
+              "expected": 2,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "Ⅴ\t𝟡",
+              "expected": 2,
+              "passed": false,
+              "reason": "wrong"
+            }
+          ]
+        },
+        "relocated": {
+          "native_raw_sha256": "4d8b946307c0d3c0a51790e58c243f2c8a0f8bd12b5f238480eec5ddeb2a7f09",
+          "passed": 9,
+          "results": [
+            {
+              "input": "é9",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "中文 A",
+              "expected": 3,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "٢۳๗",
+              "expected": 3,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "Ⅻ",
+              "expected": 1,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "½",
+              "expected": 1,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "Ⅷⅷ",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "²³",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "B½c",
+              "expected": 3,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "１２",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "‍​",
+              "expected": 0,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "⅔́Q",
+              "expected": 2,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "Ⅴ\t𝟡",
+              "expected": 2,
+              "passed": false,
+              "reason": "wrong"
+            }
+          ]
+        },
+        "prompt_invariant": {
+          "native_raw_sha256": "c5bd2e4f1ea31924f8c0e4ba5a96c63fecbd2ecc082b6747466539576c9d6031",
+          "passed": 6,
+          "results": [
+            {
+              "input": "é9",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "中文 A",
+              "expected": 3,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "٢۳๗",
+              "expected": 3,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "Ⅻ",
+              "expected": 1,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "½",
+              "expected": 1,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "Ⅷⅷ",
+              "expected": 2,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "²³",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "B½c",
+              "expected": 3,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "１２",
+              "expected": 2,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "‍​",
+              "expected": 0,
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "⅔́Q",
+              "expected": 2,
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "Ⅴ\t𝟡",
+              "expected": 2,
+              "passed": false,
+              "reason": "wrong"
+            }
+          ]
+        }
+      }
+    },
+    "apps-train-04100/unfitted_wrapper_1/word_boundaries": {
+      "reference_pass": 14,
+      "assertions": [
+        "assert reverse_alternate('  a  bc  de ') == 'a cb de'",
+        "assert reverse_alternate('') == ''",
+        "assert reverse_alternate(' \\t\\n ') == ''",
+        "assert reverse_alternate('a\\tbcd\\ne fghi') == 'a dcb e ihgf'",
+        "assert reverse_alternate('one, two. three! four?') == 'one, .owt three! ?ruof'",
+        "assert reverse_alternate('ABC de FGHI jk') == 'ABC ed FGHI kj'",
+        "assert reverse_alternate('a b') == 'a b'",
+        "assert reverse_alternate('λ βγ αβ') == 'λ γβ αβ'",
+        "assert reverse_alternate('one') == 'one'",
+        "assert reverse_alternate('aa bb cc dd ee') == 'aa bb cc dd ee'",
+        "assert reverse_alternate('\\xa0ab cd\\u202fef') == 'ab dc ef'",
+        "assert reverse_alternate('line\\r\\nbreak') == 'line kaerb'",
+        "assert reverse_alternate('ab CD\\tEF') == 'ab DC EF'",
+        "assert reverse_alternate('éõ ÅË ǅḈ') == 'éõ ËÅ ǅḈ'"
+      ],
+      "arms": {
+        "anchor": {
+          "native_raw_sha256": "ec80346927e05030eb72fb49a5e1713283cf113fd916dc34b76e0a49fd175395",
+          "passed": 4,
+          "results": [
+            {
+              "input": "  a  bc  de ",
+              "expected": "a cb de",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "",
+              "expected": "",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": " \t\n ",
+              "expected": "",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "a\tbcd\ne fghi",
+              "expected": "a dcb e ihgf",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "one, two. three! four?",
+              "expected": "one, .owt three! ?ruof",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "ABC de FGHI jk",
+              "expected": "ABC ed FGHI kj",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "a b",
+              "expected": "a b",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "λ βγ αβ",
+              "expected": "λ γβ αβ",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "one",
+              "expected": "one",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "aa bb cc dd ee",
+              "expected": "aa bb cc dd ee",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": " ab cd ef",
+              "expected": "ab dc ef",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "line\r\nbreak",
+              "expected": "line kaerb",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "ab CD\tEF",
+              "expected": "ab DC EF",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "éõ ÅË ǅḈ",
+              "expected": "éõ ËÅ ǅḈ",
+              "passed": false,
+              "reason": "wrong"
+            }
+          ]
+        },
+        "removal_control": {
+          "native_raw_sha256": "ec80346927e05030eb72fb49a5e1713283cf113fd916dc34b76e0a49fd175395",
+          "passed": 4,
+          "results": [
+            {
+              "input": "  a  bc  de ",
+              "expected": "a cb de",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "",
+              "expected": "",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": " \t\n ",
+              "expected": "",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "a\tbcd\ne fghi",
+              "expected": "a dcb e ihgf",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "one, two. three! four?",
+              "expected": "one, .owt three! ?ruof",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "ABC de FGHI jk",
+              "expected": "ABC ed FGHI kj",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "a b",
+              "expected": "a b",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "λ βγ αβ",
+              "expected": "λ γβ αβ",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "one",
+              "expected": "one",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "aa bb cc dd ee",
+              "expected": "aa bb cc dd ee",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": " ab cd ef",
+              "expected": "ab dc ef",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "line\r\nbreak",
+              "expected": "line kaerb",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "ab CD\tEF",
+              "expected": "ab DC EF",
+              "passed": false,
+              "reason": "wrong"
+            },
+            {
+              "input": "éõ ÅË ǅḈ",
+              "expected": "éõ ËÅ ǅḈ",
+              "passed": false,
+              "reason": "wrong"
+            }
+          ]
+        },
+        "relocated": {
+          "native_raw_sha256": "4d8b946307c0d3c0a51790e58c243f2c8a0f8bd12b5f238480eec5ddeb2a7f09",
+          "passed": 14,
+          "results": [
+            {
+              "input": "  a  bc  de ",
+              "expected": "a cb de",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "",
+              "expected": "",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": " \t\n ",
+              "expected": "",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "a\tbcd\ne fghi",
+              "expected": "a dcb e ihgf",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "one, two. three! four?",
+              "expected": "one, .owt three! ?ruof",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "ABC de FGHI jk",
+              "expected": "ABC ed FGHI kj",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "a b",
+              "expected": "a b",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "λ βγ αβ",
+              "expected": "λ γβ αβ",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "one",
+              "expected": "one",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "aa bb cc dd ee",
+              "expected": "aa bb cc dd ee",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": " ab cd ef",
+              "expected": "ab dc ef",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "line\r\nbreak",
+              "expected": "line kaerb",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "ab CD\tEF",
+              "expected": "ab DC EF",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "éõ ÅË ǅḈ",
+              "expected": "éõ ËÅ ǅḈ",
+              "passed": true,
+              "reason": "pass"
+            }
+          ]
+        },
+        "prompt_invariant": {
+          "native_raw_sha256": "c5bd2e4f1ea31924f8c0e4ba5a96c63fecbd2ecc082b6747466539576c9d6031",
+          "passed": 14,
+          "results": [
+            {
+              "input": "  a  bc  de ",
+              "expected": "a cb de",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "",
+              "expected": "",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": " \t\n ",
+              "expected": "",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "a\tbcd\ne fghi",
+              "expected": "a dcb e ihgf",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "one, two. three! four?",
+              "expected": "one, .owt three! ?ruof",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "ABC de FGHI jk",
+              "expected": "ABC ed FGHI kj",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "a b",
+              "expected": "a b",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "λ βγ αβ",
+              "expected": "λ γβ αβ",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "one",
+              "expected": "one",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "aa bb cc dd ee",
+              "expected": "aa bb cc dd ee",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": " ab cd ef",
+              "expected": "ab dc ef",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "line\r\nbreak",
+              "expected": "line kaerb",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "ab CD\tEF",
+              "expected": "ab DC EF",
+              "passed": true,
+              "reason": "pass"
+            },
+            {
+              "input": "éõ ÅË ǅḈ",
+              "expected": "éõ ËÅ ǅḈ",
+              "passed": true,
+              "reason": "pass"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "files": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/fit_olmo31_native_branch_map.py": "2cd915aad32254f9afa1acc4522471cfc3c5235299b008efd5e27f3afaac5934",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_native_branch_map.py": "df2367f124d5307a33c2d44492166d9a66ff82208c81921e6ca10d3741336b4b",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/protocol.json": "a007602939485de7a1674025920914ea68b2f0a03e46e4eea3ea4848d4bf2ae7",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/native_state_audit/protocol.json": "0d56fdf21489ac9ff85f25e0c470e052eb0e95cbe36b361417e0fb416d4cca0b",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/composed_forks/native_states/protocol.json": "753417e370500cbfba49eb6f824a7cea6ca865b926033cd5d45342638bd43ce4",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/fitting_protocol.json": "dfa264085e3b8b81e66f5b8f226a56a29f1623dd164dd791043930396a65209a",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport_extension/protocol.json": "62fab06e9b753bbd596c71b7f95af8f6408cd0c972b205ca4b1d7f84dcc23255",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/native_state_audit/seed.json": "c707f780142e819ff24b6f6b01882d89b70d9cb38530ae20121d247a2f2563da",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/native_state_audit/fit.json": "dd5637c400e82ee7756a718de66bfbe8e4a58832b5f0fba2d98b15bd2ca137d9",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/seed_protocol.json": "6dc682ba98ea52d103c92617af7fa87b476a1d61877effa6033fdab6250dd2f6",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/fit_protocol.json": "0f0058bd15e782951be0b0bc20b6001e48fd778427a479cd1893f19fd6579076",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/dev_protocol.json": "3aff5c278d2e3d121f415bac32e70eb4df8708efe8b567650d5731d3b4a7bae9",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/boundary_rounding/protected_qk/output_swap/branch_supervision_expansion/cohorts.json": "85447199584411b2d1a2e38b76cbe26cfe929559f896071dd83cb2fcef03aca0",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/guarded_code_readout/protocol.json": "14feb463b80e02919757a407e01ca2ec495dc4081fe2086f582a814ea4730665",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/guarded_code_readout/shadow.json": "08a806b17c43eb25d2ababba0f1ab1cddd2760d9bcce8d718fbc6e714f68f8b6"
+  },
+  "output_tensor": "lm_head.weight",
+  "planned": {
+    "causal_teacher_minimum": 3,
+    "all_native_first_states_minimum": 5,
+    "extension": "Use every strictly rescued Code-only teacher branch in the second 192 fitting cases as frozen in the independent extension. Do not admit any held-out item.",
+    "alternative": "The two previously rescued Code-and-fusion failure cases from the registered training probe. The native state is captured before forcing the successful alternative.",
+    "rivals": 4,
+    "margin": 0.1875,
+    "input_ridge": 0.03,
+    "output_ridge": 0.05,
+    "max_relative_hidden": 0.04,
+    "max_relative_vocab_row": 0.015,
+    "teacher_weight": 1.0,
+    "alternative_weight": 0.65,
+    "guard": "Orthogonally project away the old math and code fit states. Gate both arms on separately archived math and code shadow states using original top1 and gold NLL.",
+    "guard_nll_allowance": 0.005,
+    "guard_top1_fraction": 0.98,
+    "minimum_first_top1_fraction": 0.5,
+    "max_energy_ratio_error": 0.05,
+    "control": "Rotate thin right singular directions within the protection complement, preserving the complete first-state Gram matrix. Match per-row BF16 displacement by scalar bisection.",
+    "development": "Require at least two additional net passes vs fusion and at least one vs control on the frozen 64-case dev split before the blind split. Do not select a different dose or formulation after dev.",
+    "blind": "Use frozen independent 96 questions. The result is exploratory for code, and release requires the original paired math, code, and general benchmarks."
+  }
+}

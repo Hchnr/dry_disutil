@@ -1,0 +1,51 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/olmo31_teacher_skew_reciprocal.py": "e734d5a0fb4cec24c5b584c9a705e27f95990cb64e3dcfa855b3aa29a695c0bb",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/design.json": "d2985383e6c5f163b34669d6a93d01d5a704666068f26539eb8bde119a847487",
+    "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128/config.json": "8388a601fd6a2f1fe80660228b5f3f87fe5328e43a44d3d2f3a60ae616383f83",
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/eval_olmo31_fixed_late_merge.py": "6db29a5b4a36750478db40b556904a69cdcb8ae88af9d7cb52f5e0e1551b0b43",
+    "src/drydistill/fusion_export.py": "ef3a5bbd1eec2b93634949e63c20acbb8f39da7bb7c278db01b6982d1d5c3a96",
+    "data/models/olmo-code31/source.json": "ea6bf0cdb5fbe6ceb9a5c026f142240aa3713c9349d9290c6bb59364bdad675c",
+    "data/models/olmo-math31/source.json": "a2357f14a83d878d8830aea1daced04adff44b93b0efe2b834817dc002d4e2d8",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked.json": "9ee411bc4f284a6625eec3892e339cfb87569445b0db1c7fb68cef8651139bb8"
+  },
+  "models": {
+    "code31": {
+      "path": "data/models/olmo-code31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "fc13a76e9d80f37703aaedcfe5757000b328b8a10a2a55bd80d52ac1700302c6",
+        "model-00002-of-00003.safetensors": "0d4b69599323c84bffe342f2d6f224dbf01e3be706ad12f8b355669c57fa3eef",
+        "model-00003-of-00003.safetensors": "231768a3c0271b186f1e5ce6ebe7c2f4ff5b14d79f227e8e4e6f2963700b1aa9"
+      },
+      "receipt": "data/models/olmo-code31/source.json"
+    },
+    "math31": {
+      "path": "data/models/olmo-math31",
+      "shards": {
+        "model-00001-of-00003.safetensors": "c2cc7984cd63582ca6f813e87022140556bd1c5d007015a301b350dfb2a96dcf",
+        "model-00002-of-00003.safetensors": "bc03dcc0a9291a476902e675a0a0215ef423f032f9fa283e8ee4016a08575bf9",
+        "model-00003-of-00003.safetensors": "cad83510bc384ac2ec7f58fd57d76819d8d5da486c342fb11e3537548a7461db"
+      },
+      "receipt": "data/models/olmo-math31/source.json"
+    },
+    "fixed_masked": {
+      "path": "/tmp/dry_disutil_20261218/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked",
+      "shards": {
+        "model.safetensors": "33a0a644ffb511bdca87fbd74449644527c1d79aed9050283760bba8be8ad512"
+      },
+      "receipt": "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/fixed_masked.json"
+    }
+  },
+  "mask": "/tmp/dry_disutil_20261218/math_delta_path/math_delta_path_qk_ffn_budget/ffn128/config.json",
+  "selected_fraction_per_layer": 0.25,
+  "relative_global_bf16_dose_tolerance": 0.001,
+  "roles": [
+    "teacher_skew",
+    "reverse_skew"
+  ],
+  "parameters": 7298011136,
+  "calibration_tokens": 0,
+  "teacher_forwards": 0,
+  "gradients": 0,
+  "method": "Read Code and Math Q/K weight rows multiplied by the actual normalization gains. For each already-active reciprocal plane, compute the skew term S=a0*b1^T-a1*b0^T and its teacher difference. The reciprocal sign controls sinh(2s)*(a0*b1^T+a1*b0^T) exactly in real arithmetic. Rank the current active planes by the magnitude of this projection relative to the native Code skew norm and select each layer's first quarter, stable by plane index. Use the sign matching the Math-minus-Code increment. Reverse the signs on the same planes for the control and match the realized BF16 squared displacement from Code's gains. Keep unelected gain coordinates and every other tensor from fixed fusion. No reading task prompts, predictions, reference activations or evaluation scores in construction."
+}

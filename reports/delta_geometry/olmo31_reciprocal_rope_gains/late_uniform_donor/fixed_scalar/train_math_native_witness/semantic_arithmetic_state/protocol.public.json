@@ -1,0 +1,203 @@
+{
+  "original_file": "protocol.json",
+  "original_sha256": "e502c9884cd165ed5f541cd5ba0c703966e80a80a2a85da9f9b531b798143461",
+  "omitted_payload_fields": {
+    "input_ids": 9,
+    "prefix": 3,
+    "question": 3
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_semantic_arithmetic_state.py": "ce9d570b29ad888e86ded817291ca51c4166a3b9601fb8285b214b6d2eedb7e2",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/protocol.json": "fc883c21ae0bc0b078b12ab19b5110e94f1480ff335ec204b1951ec8891da178",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/reviewed_native_actions/protocol.json": "a0a366a04186694ed4cd779a74060c46e7ff82fb05c21c3e43448c58d15a1fc9",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/reviewed_native_actions/paired.json": "7f7cc89f87d65cb7ff2de683b7ef2dc3c26bace9d1d277907b0320f420b15bf5",
+      "/tmp/dry_disutil_20261218/olmo3_think_complementarity/train_math_native_witness/reviewed_native_actions/raw.json": "8784957b3ac991995c1f3750197870287ff9fc0683387c64c604aad6cd17dcff"
+    },
+    "gpu": 1,
+    "cap": 1024,
+    "stops": [
+      100257,
+      100265
+    ],
+    "cases": [
+      {
+        "question": {
+          "id": "gsm8k-author-train-5129",
+          "author_row_index": 5129,
+          "family": "multiplication",
+          "gold": "96",
+          "verified_author_steps": [
+            [
+              "2",
+              "*",
+              "20",
+              "40"
+            ],
+            [
+              "100",
+              "-",
+              "40",
+              "60"
+            ],
+            [
+              "2",
+              "*",
+              "12",
+              "24"
+            ],
+            [
+              "60",
+              "-",
+              "24",
+              "36"
+            ],
+            [
+              "36",
+              "+",
+              "60",
+              "96"
+            ]
+          ],
+          "source_step_count": 8
+        },
+        "sources": {
+          "right": {
+            "expression": "48 - 12",
+            "expected": 1927,
+            "value": "36"
+          },
+          "wrong": {
+            "expression": "51 - 9",
+            "expected": 2983,
+            "value": "42"
+          }
+        },
+        "recorded_native": 2166
+      },
+      {
+        "question": {
+          "id": "gsm8k-author-train-468",
+          "author_row_index": 468,
+          "family": "multiplication",
+          "gold": "504",
+          "verified_author_steps": [
+            [
+              "6",
+              "*",
+              "8",
+              "48"
+            ],
+            [
+              "4",
+              "*",
+              "18",
+              "72"
+            ],
+            [
+              "5",
+              "*",
+              "80",
+              "400"
+            ],
+            [
+              "400",
+              "-",
+              "40",
+              "360"
+            ],
+            [
+              "480",
+              "+",
+              "24",
+              "504"
+            ]
+          ],
+          "source_step_count": 8
+        },
+        "sources": {
+          "right": {
+            "expression": "5 * 72",
+            "expected": 6843,
+            "value": "360"
+          },
+          "wrong": {
+            "expression": "5 * 80",
+            "expected": 3443,
+            "value": "400"
+          }
+        },
+        "recorded_native": 5332
+      },
+      {
+        "question": {
+          "id": "gsm8k-author-train-5693",
+          "author_row_index": 5693,
+          "family": "additive",
+          "gold": "34",
+          "verified_author_steps": [
+            [
+              "8",
+              "+",
+              "2",
+              "10"
+            ],
+            [
+              "10",
+              "+",
+              "8",
+              "18"
+            ],
+            [
+              "10",
+              "-",
+              "4",
+              "6"
+            ],
+            [
+              "18",
+              "+",
+              "6",
+              "24"
+            ],
+            [
+              "24",
+              "+",
+              "6",
+              "30"
+            ],
+            [
+              "30",
+              "+",
+              "4",
+              "34"
+            ]
+          ],
+          "source_step_count": 7
+        },
+        "sources": {
+          "right": {
+            "expression": "8 + 2",
+            "expected": 605,
+            "value": "10"
+          },
+          "wrong": {
+            "expression": "6 + 2",
+            "expected": 23,
+            "value": "8"
+          }
+        },
+        "recorded_native": 21
+      }
+    ],
+    "alpha_grid": [
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "scope": "The genuine recipient-native whole-solve oracle repairs on new author training only. Teacher state comes from a mathematically equivalent simplified operation; wrong teacher state is generated by altering an operand to compute the known matched wrong value. Verify the teacher computes both states by actual top1, take corresponding pre-final-norm representations, and project into the student native proof history. Compare equal residual L2 change between correct and corrupt cases. Quantize intervention input as student BF16 and use student's actual final norm/head. Choose first registered alpha that selects correct token only in the correct-state arm; no output token is prescribed in decoding. Require reproducible native prefix and first 128 continuation tokens before causal release. Only an executed teacher-state-exclusive pair may justify subsequent static feasibility.",
+    "independent_opened": false
+  }
+}

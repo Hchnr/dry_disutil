@@ -1,0 +1,96 @@
+{
+  "source_receipts": {
+    "baseline": {
+      "receipt_sha256": "b53653a85574dabd91a462b7766ce06c693fa0862d4022cdcdf384c8d7ca8c8d",
+      "protocol_sha256": "5ddad25fe150188caf64e98a5ce15158c0ab0d5318abc41a3308134795a885fc"
+    },
+    "same_one": {
+      "receipt_sha256": "a1fcea88fe9dd1be409758cab249664cda42b94976be1fc8645e23137cf0bdeb",
+      "protocol_sha256": "e95c19e7ab7129418ef50695af0e391d8c8252bddb1933f9a2803b5a7bb8b07c"
+    },
+    "same_four": {
+      "receipt_sha256": "24c88fb9bef25600f4191422cd73af11166e099498367cd64bdae41a44a20c0b",
+      "protocol_sha256": "e95c19e7ab7129418ef50695af0e391d8c8252bddb1933f9a2803b5a7bb8b07c"
+    },
+    "same_twelve": {
+      "receipt_sha256": "51ec56b8a3e5681e9a78f24465a14126935f60e7bcc9d9fb89165b4ac7203316",
+      "protocol_sha256": "e95c19e7ab7129418ef50695af0e391d8c8252bddb1933f9a2803b5a7bb8b07c"
+    },
+    "rotate_1": {
+      "receipt_sha256": "61ac7962e972b2c8eedde34d23b9bf5beb7993ac1df4372931ae7327cd2e657d",
+      "protocol_sha256": "f3a8ed6b8da98f1655af25f87f26554f6ce38fb1299c88b971df880539f99156"
+    },
+    "rotate_7": {
+      "receipt_sha256": "0e114bf7a994b378629d095da2ea510051e8de0bd8e95ff17b2b4183b3070ab5",
+      "protocol_sha256": "3fbd47c9b424b54e94a51b36c1570b3649691e25670cfac62e6c3c460f4ee8f6"
+    }
+  },
+  "strict_counts": {
+    "baseline": 0,
+    "same_one": 0,
+    "same_four": 6,
+    "same_twelve": 6,
+    "rotate_1": 2,
+    "rotate_7": 3
+  },
+  "paired_same_four": {
+    "baseline": {
+      "difference_pp": 37.5,
+      "ci95_pp": [
+        12.5,
+        62.5
+      ]
+    },
+    "rotate_1": {
+      "difference_pp": 25.0,
+      "ci95_pp": [
+        6.25,
+        50.0
+      ]
+    },
+    "rotate_7": {
+      "difference_pp": 18.75,
+      "ci95_pp": [
+        -6.25,
+        43.75
+      ]
+    },
+    "best_permutation": {
+      "difference_pp": 18.75,
+      "ci95_pp": [
+        -6.25,
+        37.5
+      ]
+    }
+  },
+  "successes": {
+    "baseline": [],
+    "same_one": [],
+    "same_four": [
+      "paired-body-blind/histogram/prefix_count_first_decrease",
+      "paired-body-blind/iteration/rotate_residual_queue",
+      "paired-body-blind/sequence/preceding_distance_to_smaller",
+      "paired-body-blind/series/consecutive_differences_tally",
+      "paired-body-blind/table/first_dense_row",
+      "paired-body-blind/tokens/isolated_marker_starts"
+    ],
+    "same_twelve": [
+      "paired-body-blind/histogram/prefix_count_first_decrease",
+      "paired-body-blind/iteration/rotate_residual_queue",
+      "paired-body-blind/sequence/preceding_distance_to_smaller",
+      "paired-body-blind/series/consecutive_differences_tally",
+      "paired-body-blind/table/first_dense_row",
+      "paired-body-blind/tokens/isolated_marker_starts"
+    ],
+    "rotate_1": [
+      "paired-body-blind/table/first_dense_row",
+      "paired-body-blind/tokens/isolated_marker_starts"
+    ],
+    "rotate_7": [
+      "paired-body-blind/histogram/prefix_count_first_decrease",
+      "paired-body-blind/series/consecutive_differences_tally",
+      "paired-body-blind/text/covered_literal_indices"
+    ]
+  },
+  "scope": "Same fixed 16 functions, exact four-token controls, 30000 paired resamples by function"
+}

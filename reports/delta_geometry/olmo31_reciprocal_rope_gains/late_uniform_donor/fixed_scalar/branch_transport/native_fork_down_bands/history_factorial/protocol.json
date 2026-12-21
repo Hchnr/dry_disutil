@@ -1,0 +1,95 @@
+{
+  "sources": {
+    "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_fork_weight_history.py": "e34b49803e0f66659b49ef8cfe9f54986b9181974a29bb71e11bb414d774a825",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/native_fork_down_bands/protocol.json": "b25ceb7cad61cb5f1b389d7cab6d3a9bdeb7923b350a65871eb3013a2b5bb949",
+    "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/branch_transport/last_ffn_native_states/protocol.json": "a2a26e1893fac25aff3f9c238d617d00b984f86c036a5f3b1082b53517f72ae4"
+  },
+  "depths": [
+    "01-08",
+    "25-32"
+  ],
+  "design": "Freeze the ten actual training fork token sequences. Force the identical prompt and each preceding emitted token under both prefix histories. For the exact next-token state, run both choices of current down weights using the same live cached history, then restore and verify full-batch BF16 logits. The first/last 8 layers are fixed before observing any depth result. Separately compare reconstructed anchor logits with logits from the original generation schedule. Report both the exact-native subset and all common-schedule forced-prefix measurements, including altered anchors.",
+  "positions": {
+    "seed": [
+      {
+        "id": "apps-train-03939",
+        "position": 35,
+        "old": 702,
+        "target": 2834,
+        "family": "code"
+      },
+      {
+        "id": "apps-train-04018",
+        "position": 27,
+        "old": 58,
+        "target": 624,
+        "family": "code"
+      }
+    ],
+    "fit": [
+      {
+        "id": "apps-train-02836",
+        "position": 29,
+        "old": 16830,
+        "target": 1577,
+        "family": "code"
+      },
+      {
+        "id": "apps-train-03011",
+        "position": 1,
+        "old": 422,
+        "target": 471,
+        "family": "math"
+      },
+      {
+        "id": "apps-train-02805",
+        "position": 1,
+        "old": 674,
+        "target": 264,
+        "family": "math"
+      },
+      {
+        "id": "apps-train-02842",
+        "position": 1,
+        "old": 865,
+        "target": 471,
+        "family": "math"
+      }
+    ],
+    "extension": [
+      {
+        "id": "apps-train-03698",
+        "position": 19,
+        "old": 78605,
+        "target": 79556,
+        "family": "code"
+      },
+      {
+        "id": "apps-train-04461",
+        "position": 7,
+        "old": 15039,
+        "target": 326,
+        "family": "math"
+      },
+      {
+        "id": "apps-train-03445",
+        "position": 12,
+        "old": 369,
+        "target": 422,
+        "family": "math"
+      },
+      {
+        "id": "apps-train-03750",
+        "position": 1,
+        "old": 12197,
+        "target": 471,
+        "family": "math"
+      }
+    ]
+  },
+  "reference_captures_sha256": {
+    "seed": "f5ecc5a931de07b1275370b6441ffd833ade4c1bc71ff2cbf1ac7033bfdba892",
+    "fit": "a0670e45a266ec429aa701be282253395f2a6245cec2d3ba27ec3115f392b2dc",
+    "extension": "61b3ce8d47efc6a145d2b96ab91be3ebcbbe35257b4cdef1acd46ba402dbca4d"
+  }
+}

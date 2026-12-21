@@ -1,0 +1,90 @@
+{
+  "original_file": "action_protocol.json",
+  "original_sha256": "856090f2085eee59a58323fbb378cda14d7be6f3415fa0234a3d1458392a4a4b",
+  "omitted_payload_fields": {
+    "input_ids": 2,
+    "question": 2
+  },
+  "public_evidence": {
+    "pins": {
+      "/share-mixed/project/eai_pwm/home/hcr/repos/dry_disutil/scripts/audit_olmo31_unit_action_support.py": "a67b2d76674495bba4239d30eb124c650afcad3e08659ca78772ae4bccbf1f21",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/unit_semantic_transport/source_protocol.json": "40368954241654c6255df8d10b5301967aaeb9e2bf0d44997b8798e9ea03e6a4",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/unit_semantic_transport/source_fixed_masked.json": "c7470f6308d78a3ee6225d4479c904f697807cae8c114763c9e4f2397cd6927d",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/unit_semantic_transport/source_math31.json": "9ff21ff9cdea28884ff0c25a9d23e7ab9cc8bd2d8ba6aac2f383a8939368ee13",
+      "reports/delta_geometry/olmo31_reciprocal_rope_gains/late_uniform_donor/fixed_scalar/train_math_native_witness/unit_semantic_transport/source_code31.json": "a9da093d5f777c8d384276f8e827843a39a6066f12f23ffa5daa5a129594cada"
+    },
+    "cases": [
+      {
+        "id": "gsm8k-author-train-6627",
+        "author_row_index": 6627,
+        "gold": "30",
+        "family": "relative_percent",
+        "verified_author_steps": [
+          [
+            "2",
+            "*",
+            "3",
+            "6"
+          ],
+          [
+            "5",
+            "*",
+            "24/5",
+            "24"
+          ],
+          [
+            "24",
+            "+",
+            "6",
+            "30"
+          ]
+        ],
+        "strict_teachers": [
+          "math31",
+          "code31"
+        ]
+      },
+      {
+        "id": "gsm8k-author-train-6874",
+        "author_row_index": 6874,
+        "gold": "175",
+        "family": "recurring_period",
+        "verified_author_steps": [
+          [
+            "30",
+            "/",
+            "3",
+            "10"
+          ],
+          [
+            "30",
+            "+",
+            "15",
+            "45"
+          ],
+          [
+            "6",
+            "-",
+            "2",
+            "4"
+          ]
+        ],
+        "strict_teachers": [
+          "math31"
+        ]
+      }
+    ],
+    "stops": [
+      100257,
+      100265
+    ],
+    "cap": 1024,
+    "selection": {
+      "max_rank": 12,
+      "maximum_logit_gap": 5.0,
+      "maximum_offsets": 4,
+      "maximum_prefix": 640
+    },
+    "scope": "Select only author-training cases where an intact teacher solves and the recipient fails under the registered batch. Probe B1 same-history actual teacher actions before an answer. Prefer explicit author-verified intermediate arithmetic, otherwise require a numeric action at a unit expression present in true independently verified author operands or results. A one-token true release must reproduce the former trace in its native arm; check a matched one-token competing control and preserve exact EOS scoring. Never force the author's final value."
+  }
+}

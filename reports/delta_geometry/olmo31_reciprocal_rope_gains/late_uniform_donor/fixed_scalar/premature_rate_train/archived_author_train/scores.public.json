@@ -1,0 +1,208 @@
+{
+  "original_file": "scores.json",
+  "original_sha256": "fd0d2c8f3d4e07e9ad1cbd7e2bac5eb53bda507c230cdcfc7338f299f6dc753e",
+  "omitted_payload_fields": {
+    "text": 3,
+    "tokens": 3
+  },
+  "public_evidence": {
+    "protocol_sha256": "42efbeacc38c9956225efc4b29c51b94d6c7787b0000c9ba704f22493aed714f",
+    "archive_sha256": "7709e33a94bbbe010b77d34a80215cba1cb9f4a099d1ec7ba014f2a8036b339a",
+    "control_preflight": {
+      "relative_logits": [
+        0.002816758817061782,
+        0.0026520192623138428
+      ],
+      "top1": [
+        true,
+        true
+      ]
+    },
+    "control_count": 80,
+    "control_mismatches": [],
+    "terminal_matrix_mismatches": [],
+    "control_events": {
+      "author-train-1115": [
+        {
+          "position": 6,
+          "eos": 100257,
+          "best_nonterminal": 271,
+          "margin": 2.4296875,
+          "native_logits_sha256": "70cd7808cd3365fc0e8ba61b5129328de0b2685fb513c37ec519e58ecff093b9"
+        }
+      ],
+      "author-train-3649": [
+        {
+          "position": 5,
+          "eos": 100257,
+          "best_nonterminal": 271,
+          "margin": 2.24609375,
+          "native_logits_sha256": "6479bfa26632f3ae13a423d95a435b4a8ed9f17c64751708e41a761608ec0bc2"
+        }
+      ],
+      "author-train-7421": [
+        {
+          "position": 4,
+          "eos": 100257,
+          "best_nonterminal": 271,
+          "margin": 1.3046875,
+          "native_logits_sha256": "9e117445cbf19a2dfdf71c547d171ef7ed295f347f15fb7327d10d62d1b9a098"
+        }
+      ]
+    },
+    "matrix_valid": true,
+    "delay_preflight": {
+      "relative_logits": [
+        0.002816758817061782,
+        0.0026520192623138428
+      ],
+      "top1": [
+        true,
+        true
+      ]
+    },
+    "cases": [
+      {
+        "id": "author-train-1115",
+        "valid_native_matrix": true,
+        "control": {
+          "id": "author-train-1115",
+          "tokens": [
+            16533,
+            25,
+            400,
+            4161,
+            13,
+            410
+          ],
+          "text": "Answer: $96.00",
+          "finish": "eos",
+          "answer": "96",
+          "exact": false,
+          "strict": false,
+          "premature_wrong": true,
+          "gold_events": []
+        },
+        "delay": {
+          "id": "author-train-1115",
+          "finish": "length",
+          "answer": "96",
+          "exact": false,
+          "strict": false,
+          "premature_wrong": false,
+          "gold_events": [
+            {
+              "category": "verified_equation",
+              "start": 1023,
+              "end": 1035,
+              "text": "2 * 24 = 48."
+            },
+            {
+              "category": "verified_equation",
+              "start": 1650,
+              "end": 1658,
+              "text": "2*24=48."
+            }
+          ]
+        },
+        "interventions": [
+          {
+            "position": 6,
+            "eos": 100257,
+            "best_nonterminal": 271,
+            "margin": 2.4296875,
+            "native_logits_sha256": "70cd7808cd3365fc0e8ba61b5129328de0b2685fb513c37ec519e58ecff093b9"
+          }
+        ]
+      },
+      {
+        "id": "author-train-3649",
+        "valid_native_matrix": true,
+        "control": {
+          "id": "author-train-3649",
+          "tokens": [
+            16533,
+            25,
+            220,
+            4513,
+            15
+          ],
+          "text": "Answer: 1230",
+          "finish": "eos",
+          "answer": "1230",
+          "exact": false,
+          "strict": false,
+          "premature_wrong": true,
+          "gold_events": []
+        },
+        "delay": {
+          "id": "author-train-3649",
+          "finish": "length",
+          "answer": "1230",
+          "exact": false,
+          "strict": false,
+          "premature_wrong": false,
+          "gold_events": []
+        },
+        "interventions": [
+          {
+            "position": 5,
+            "eos": 100257,
+            "best_nonterminal": 271,
+            "margin": 2.24609375,
+            "native_logits_sha256": "6479bfa26632f3ae13a423d95a435b4a8ed9f17c64751708e41a761608ec0bc2"
+          }
+        ]
+      },
+      {
+        "id": "author-train-7421",
+        "valid_native_matrix": true,
+        "control": {
+          "id": "author-train-7421",
+          "tokens": [
+            16533,
+            25,
+            220,
+            4364
+          ],
+          "text": "Answer: 120",
+          "finish": "eos",
+          "answer": "120",
+          "exact": false,
+          "strict": false,
+          "premature_wrong": true,
+          "gold_events": []
+        },
+        "delay": {
+          "id": "author-train-7421",
+          "finish": "length",
+          "answer": "120",
+          "exact": false,
+          "strict": false,
+          "premature_wrong": false,
+          "gold_events": []
+        },
+        "interventions": [
+          {
+            "position": 4,
+            "eos": 100257,
+            "best_nonterminal": 271,
+            "margin": 1.3046875,
+            "native_logits_sha256": "9e117445cbf19a2dfdf71c547d171ef7ed295f347f15fb7327d10d62d1b9a098"
+          }
+        ]
+      }
+    ],
+    "confirmed_rescues": [],
+    "elapsed_seconds": 145.59856104571372,
+    "delayed_case_tokens": {
+      "author-train-1115": 512,
+      "author-train-3649": 512,
+      "author-train-7421": 512
+    },
+    "whole_queue_native_emitted_tokens": {
+      "control": 29709,
+      "delay": 31230
+    }
+  }
+}
